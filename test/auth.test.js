@@ -16,13 +16,24 @@ test("demo session survives reload and expires at 24 hours", () => {
   assert.equal(readSession(store, 101).name, "Estudiante demo");
   assert.equal(readSession(store, 100 + 86400000), null);
 });
-test("logout removes session while preserving learning data", () => {
+test("logout removes demo session while preserving demo learning data, and clearAccountStorage wipes private account keys on shared PCs", async () => {
+  const { startAccountSession, clearAccountStorage } = await import("../public/auth.js");
   const store = storage();
   store.setItem("socatres.v1", "progress");
   startSession(store);
   endSession(store);
   assert.equal(readSession(store), null);
   assert.equal(store.getItem("socatres.v1"), "progress");
+
+  const acc = startAccountSession(store, { id: "u9", name: "Tomás", role: "student" }, 100);
+  store.setItem("socatres.v1.u9", '{"notes":[{"text":"privada"}]}');
+  store.setItem("socatres.v1.u9.photos", '{"1|foto":"data:image/jpeg;base64,AA"}');
+  store.setItem("socatres.coach.u9", '{"msg":"ánimo"}');
+  clearAccountStorage(store, acc);
+  assert.equal(store.getItem("socatres.v1.u9"), null);
+  assert.equal(store.getItem("socatres.v1.u9.photos"), null);
+  assert.equal(store.getItem("socatres.coach.u9"), null);
+  assert.equal(store.getItem("socatres.v1"), "progress", "unrelated demo storage untouched");
 });
 test("corrupt or inaccessible session storage fails closed", () => {
   const store = storage();

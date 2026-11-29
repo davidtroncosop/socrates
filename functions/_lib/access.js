@@ -59,8 +59,11 @@ export async function accessFor(env, user, { admin = false, now = Date.now() } =
     const covered = h.via !== "parent" || !SEATS[h.plan] || h.seat < SEATS[h.plan];
     if (covered && Number.isFinite(h.paid_until) && h.paid_until > now && (!paid || h.paid_until > paid.endsAt))
       paid = { endsAt: h.paid_until, via: h.via };
-    // Las cuentas que creó otra persona no tienen prueba propia.
-    if (h.consent_by) continue;
+    // Las cuentas que creó otra persona no tienen prueba propia, y un curso
+    // escolar solo cubre a sus alumnos cuando tiene piloto/licencia activa
+    // (paid_until en el docente): así registrar docentes ficticios no regala
+    // pruebas infinitas a cuentas vencidas.
+    if (h.consent_by || h.via === "school") continue;
     const ends = Math.max(h.created_at, start) + TRIAL_DAYS * DAY;
     if (ends > now && (!trial || ends > trial.endsAt)) trial = { endsAt: ends, via: h.via };
     if (!lastTrial || ends > lastTrial) lastTrial = ends;

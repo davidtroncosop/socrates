@@ -62,6 +62,15 @@ export function startAccountSession(storage, user, now = Date.now(), access) {
 export function endSession(storage) {
   storage.removeItem(SESSION_KEY);
 }
+// Limpia progreso, notas, fotos y mensajes locales de una cuenta al salir en
+// dispositivos compartidos (salas de computación o tablets familiares).
+export function clearAccountStorage(storage, session) {
+  if (session?.mode !== "account" || !session.userId) return;
+  const key = progressKey(session);
+  storage.removeItem(key);
+  storage.removeItem(`${key}.photos`);
+  storage.removeItem(`socatres.coach.${session.userId}`);
+}
 // Cada cuenta guarda su progreso aparte, aunque compartan el navegador.
 export const DEMO_PROGRESS_KEY = "socatres.v1";
 export const progressKey = (session) =>

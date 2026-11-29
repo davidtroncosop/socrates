@@ -1,6 +1,7 @@
-import { readSession, endSession, startAccountSession } from "./auth.js";
+import { readSession, endSession, clearAccountStorage, progressKey, startAccountSession } from "./auth.js";
 import { api } from "./api.js";
 import { registerServiceWorker } from "./notify.js";
+import { withoutPhotos } from "./learning.js";
 const getSession = () => {
   try {
     return readSession(localStorage);
@@ -14,9 +15,23 @@ else {
   document.querySelector("#session-name").textContent = session.name;
   document.querySelector(".avatar").textContent = session.name[0].toUpperCase();
   document.querySelector("#logout").onclick = async () => {
-    // La cookie se invalida en el servidor; sin conexión, vence sola.
-    if (session.mode === "account") await api.logout().catch(() => {});
+    let syncedLogout = false;
+    if (session.mode === "account") {
+      // Sube el último avance pendiente antes de cerrar la sesión y limpiar el equipo.
+      if (session.role !== "teacher") {
+        try {
+          const raw = localStorage.getItem(progressKey(session));
+          if (raw) await api.putProgress(withoutPhotos(JSON.parse(raw)));
+        } catch {}
+      }
+      syncedLogout = await api.logout().then(() => true, () => false);
+    }
     try {
+      // En equipos compartidos no quedan notas ni fotos tras salir en línea,
+      // y en cuentas escolares/infantiles se limpian siempre incluso sin red.
+      if (session.mode === "account" && (syncedLogout || session.managedByParent)) {
+        clearAccountStorage(localStorage, session);
+      }
       endSession(localStorage);
       location.replace("./");
     } catch {

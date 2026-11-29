@@ -896,23 +896,28 @@ test("children ride on their parent's trial or plan, and have no trial of their 
   assert.deepEqual((await kid.call("GET", "/api/me")).body.access, { status: "paid", endsAt: paidUntil, via: "parent" });
 });
 
-test("students in a class ride on their teacher's access; admins are always free", async () => {
+test("students in a class ride on their teacher's paid pilot/license, never a fake teacher trial; admins are always free", async () => {
   const e = env({ BILLING_START: "2026-01-01" });
   const teacher = client(e), teen = client(e), admin = client(e);
   await teacher.call("POST", "/api/auth/register", { name: "Profe", email: "profe@colegio.cl", role: "teacher", password: "clave-segura" });
+  assert.equal((await teacher.call("GET", "/api/me")).body.access.status, "trial", "the teacher keeps their own trial");
   const course = (await teacher.call("POST", "/api/classes", { name: "7B" })).body.course;
   await student(teen, "Sofía", "sofia@liceo.cl");
   await teen.call("POST", "/api/classes/join", { code: course.code });
   await age(e, "sofia@liceo.cl", 20);
-  assert.deepEqual(
-    [(await teen.call("GET", "/api/me")).body.access.status, (await teen.call("GET", "/api/me")).body.access.via],
-    ["trial", "school"],
+  assert.equal(
+    (await teen.call("GET", "/api/me")).body.access.status,
+    "expired",
+    "unverified teacher accounts cannot be used to reset expired student trials",
   );
-  await age(e, "profe@colegio.cl", 20);
-  assert.equal((await teen.call("GET", "/api/me")).body.access.status, "expired");
-  // Piloto con un colegio: se marca pagada la cuenta del docente.
-  await e.DB.prepare("UPDATE users SET paid_until = ? WHERE email = 'profe@colegio.cl'").bind(Date.now() + 60 * DAYS).run();
-  assert.equal((await teen.call("GET", "/api/me")).body.access.status, "paid");
+  // Piloto o licencia escolar activa: se marca pagada la cuenta del docente y cubre a su sala.
+  const paidUntil = Date.now() + 60 * DAYS;
+  await e.DB.prepare("UPDATE users SET paid_until = ? WHERE email = 'profe@colegio.cl'").bind(paidUntil).run();
+  assert.deepEqual((await teen.call("GET", "/api/me")).body.access, {
+    status: "paid",
+    endsAt: paidUntil,
+    via: "school",
+  });
 
   await student(admin, "Admin", "admin@socatres.cl");
   await age(e, "admin@socatres.cl", 400);
@@ -1120,4 +1125,106 @@ test("an unpaid renewal ends access after the grace days, and a paid one extends
     await mom.call("GET", "/api/billing/status");
     assert.equal((await row()).paid_until, first);
   });
+});
+
+test("security audit fixes: school lab NAT logins succeed while IP password spraying, oversized form bodies and preview checkout origins are hardened", async () => {
+  const e = env({ ...FLOW_ENV, APP_URL: "https://socatres.cl" });
+  const teacher = client(e);
+  await teacher.call("POST", "/api/auth/register", {
+    name: "Profe Lab",
+    email: "lab@colegio.cl",
+    role: "teacher",
+    password: "clave-segura",
+  });
+  const cls = await teacher.call("POST", "/api/classes", { name: "8° Básico Sala Enlaces", grade: "8b" });
+  const names = Array.from({ length: 36 }, (_, i) => `Alumno Sala ${i + 1}`).join("\n");
+  const { created } = (await teacher.call("POST", `/api/classes/${cls.body.course.id}/roster`, { namesText: names })).body;
+  assert.equal(created.length, 36);
+
+  // 36 estudiantes desde la misma IP escolar entran sin bloqueo 429 (antes el alumno 31 fallaba).
+  for (const st of created) {
+    const res = await handle(
+      new Request("https://socatres.test/api/auth/login", {
+        method: "POST",
+        headers: { "content-type": "application/json", "cf-connecting-ip": "190.45.10.2" },
+        body: JSON.stringify({ login: st.username, password: st.password }),
+      }),
+      e,
+    );
+    assert.equal(res.status, 200);
+  }
+
+  // En cambio, password spraying fallido contra múltiples cuentas desde otra IP se corta en 35 fallos.
+  let sprayStatus = 0;
+  for (let i = 0; i < 36; i++) {
+    const res = await handle(
+      new Request("https://socatres.test/api/auth/login", {
+        method: "POST",
+        headers: { "content-type": "application/json", "cf-connecting-ip": "198.51.100.99" },
+        body: JSON.stringify({ login: `usuario-inexistente-${i}`, password: "mala" }),
+      }),
+      e,
+    );
+    sprayStatus = res.status;
+  }
+  assert.equal(sprayStatus, 429, "IP-wide password spraying across distinct accounts is rate limited");
+
+  // Cuerpos gigantes en rutas públicas de Flow se cortan por fragmentos con 413.
+  const hugeForm = "token=" + "A".repeat(12_000);
+  for (const path of ["/api/billing/card-return", "/api/billing/flow-callback"]) {
+    const res = await handle(
+      new Request("https://socatres.test" + path, {
+        method: "POST",
+        headers: { "content-type": "application/x-www-form-urlencoded" },
+        body: hugeForm,
+      }),
+      e,
+    );
+    assert.equal(res.status, 413, `${path} rejects >8 KB form bodies`);
+  }
+
+  // Checkout desde un subdominio preview usa siempre APP_URL como origen canónico de retorno.
+  const sim = flowSim();
+  await withFlow(sim, async () => {
+    const mom = client(e);
+    await parent(mom, "Mamá", "mama@canonico.cl");
+    const res = await handle(
+      new Request("https://preview-abc.socatres.pages.dev/api/billing/checkout", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: "https://preview-abc.socatres.pages.dev",
+          cookie: mom.cookie,
+        },
+        body: JSON.stringify({ plan: "estudiante-mes" }),
+      }),
+      e,
+    );
+    assert.equal(res.status, 200);
+    const regCall = sim.calls.find((c) => c.service === "customer/register");
+    assert.equal(regCall.params.url_return, "https://socatres.cl/api/billing/card-return");
+  });
+
+  // ADMIN_IDS desactiva por completo ADMIN_EMAILS para evitar pre-registro de correos.
+  const lockedAdminEnv = env({ ADMIN_IDS: "id-unico-real", ADMIN_EMAILS: "admin@socatres.cl" });
+  const squatter = client(lockedAdminEnv);
+  await parent(squatter, "Intruso", "admin@socatres.cl");
+  assert.equal((await squatter.call("GET", "/api/me")).body.user.isAdmin, false);
+
+  // Canje atómico de fichas: peticiones simultáneas nunca gastan dos veces el mismo saldo.
+  const mom = client(e);
+  await parent(mom, "Mamá Fichas", "fichas@casa.cl");
+  await mom.call("POST", "/api/family/children", { name: "Leo", username: "leo.fichas", password: "clave-segura" });
+  const { reward } = (await mom.call("POST", "/api/rewards", { title: "Helado", cost: 2 })).body;
+  const kid = client(e);
+  await kid.call("POST", "/api/auth/login", { login: "leo.fichas", password: "clave-segura" });
+  // 1 lección completada => 2 fichas ganadas (alcanza para 1 solo canje de costo 2).
+  await kid.call("PUT", "/api/progress", {
+    state: state({ completed: ["equations"] }),
+  });
+  const parallel = await Promise.all(
+    Array.from({ length: 5 }, () => kid.call("POST", `/api/rewards/${reward.id}/claim`, {})),
+  );
+  assert.equal(parallel.filter((r) => r.status === 201).length, 1, "only 1 concurrent claim succeeds");
+  assert.equal(parallel.filter((r) => r.status === 400).length, 4);
 });

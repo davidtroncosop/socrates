@@ -211,7 +211,7 @@ export function exportCSV(catalog) {
   }
   const cell = (value) => {
     let s = String(value);
-    if (typeof value === "string" && /^[\s]*[=+\-@]/.test(s)) s = "'" + s;
+    if (typeof value === "string" && /^[\s]*[=+\-@\t\r]/.test(s)) s = "'" + s;
     return '"' + s.replace(/"/g, '""') + '"';
   };
   return "\uFEFF" + rows.map((row) => row.map(cell).join(";")).join("\r\n");

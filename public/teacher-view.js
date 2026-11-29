@@ -15,6 +15,7 @@ import {
   extractObjective,
   analyzeCohort,
   createDemoTeacherApi,
+  formatCredentialsCsv,
 } from "./teacher-analytics.js";
 
 const ICONS = {
@@ -47,15 +48,9 @@ function gradeOptionsHtml(selected = "7b") {
 }
 
 function downloadCredentialsCsv(courseName, credentials) {
-  const header = "Nombre,Usuario,Clave inicial,Acceso\n";
   const origin = globalThis.location?.origin || "https://socatres.pages.dev";
-  const rows = credentials
-    .map((c) => {
-      const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      return [q(c.name), q(c.username), q(c.password), q(origin)].join(",");
-    })
-    .join("\n");
-  const blob = new Blob(["\uFEFF" + header + rows + "\n"], { type: "text/csv;charset=utf-8" });
+  const csv = formatCredentialsCsv(credentials, origin);
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a");
   const slug = String(courseName || "curso")
     .toLowerCase()

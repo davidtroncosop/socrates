@@ -9,6 +9,7 @@ import {
   studentCurrentLevel,
   analyzeCohort,
   createDemoTeacherApi,
+  formatCredentialsCsv,
 } from "../public/teacher-analytics.js";
 
 const migrations = readdirSync(new URL("../migrations/", import.meta.url))
@@ -257,6 +258,17 @@ test("analyzeCohort ranks MINEDUC OA stumbles, maps neutral A-O levels, and demo
   assert.equal(updated.students.length, 10);
   assert.equal(updated.course.focusLesson, "equations");
   assert.equal(studentCurrentLevel(updated.students.at(-1), lessons).code, "—");
+
+  const csv = formatCredentialsCsv(
+    [
+      { name: '=HYPERLINK("https://evil.example","Click")', username: "alumno", password: "+cmd" },
+      { name: "Camila Rojas", username: "camila.rojas", password: "K7M2-QX9P" },
+    ],
+    "https://socatres.cl",
+  );
+  assert.match(csv, /"'=HYPERLINK\(""https:\/\/evil\.example"",""Click""\)"/);
+  assert.match(csv, /"'\+cmd"/);
+  assert.match(csv, /"Camila Rojas","camila\.rojas","K7M2-QX9P","https:\/\/socatres\.cl"/);
 });
 
 test("teacher UI renders #sala, hides student-only nav, and unlocks any lesson or Kumon sheet for projection/print", async () => {

@@ -82,16 +82,15 @@ function readCookie(request) {
   return match ? match[1] : null;
 }
 
-// Un formulario de otro sitio no puede enviar JSON sin preflight CORS; junto con
-// SameSite=Lax evita peticiones forjadas. Lee el cuerpo por fragmentos para no
-// desbordar la memoria del Worker si llega una petición gigante.
-async function readJson(request, max = MAX_BODY) {
-  const ct = (request.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
-  if (ct !== "application/json") fail(415, "Se espera JSON.");
+// Lee un cuerpo HTTP por fragmentos con tope estricto en memoria del Worker.
+async function readBytes(request, max, emptyMessage = "Petición vacía.") {
   const declared = Number(request.headers.get("content-length"));
   if (Number.isFinite(declared) && declared > max)
     fail(413, "La información enviada es demasiado grande.");
-  if (!request.body) fail(400, "JSON inválido.");
+  if (!request.body) {
+    if (emptyMessage) fail(400, emptyMessage);
+    return new Uint8Array(0);
+  }
   const reader = request.body.getReader();
   const chunks = [];
   let total = 0;
@@ -115,6 +114,16 @@ async function readJson(request, max = MAX_BODY) {
     bytes.set(chunk, offset);
     offset += chunk.byteLength;
   }
+  return bytes;
+}
+
+// Un formulario de otro sitio no puede enviar JSON sin preflight CORS; junto con
+// SameSite=Lax evita peticiones forjadas. Lee el cuerpo por fragmentos para no
+// desbordar la memoria del Worker si llega una petición gigante.
+async function readJson(request, max = MAX_BODY) {
+  const ct = (request.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+  if (ct !== "application/json") fail(415, "Se espera JSON.");
+  const bytes = await readBytes(request, max, "JSON inválido.");
   const text = new TextDecoder().decode(bytes);
   try {
     const value = JSON.parse(text);
@@ -158,14 +167,17 @@ const adminEmails = (env) =>
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean);
 // ADMIN_IDS (IDs de usuario) es lo más seguro: no depende de quién registre
-// un correo. ADMIN_EMAILS queda para compatibilidad.
+// un correo. Si ADMIN_IDS está configurado, ignora ADMIN_EMAILS por completo.
 const adminIds = (env) =>
   String(env.ADMIN_IDS || "")
     .split(",")
     .map((e) => e.trim())
     .filter(Boolean);
-const isAdmin = (env, user) =>
-  adminIds(env).includes(String(user.id)) || (Boolean(user.email) && adminEmails(env).includes(user.email));
+const isAdmin = (env, user) => {
+  const ids = adminIds(env);
+  if (ids.length > 0) return ids.includes(String(user.id));
+  return Boolean(user.email) && adminEmails(env).includes(user.email);
+};
 const publicUser = (env, u) => ({
   id: u.id,
   name: u.name,
@@ -318,13 +330,17 @@ const LIMITS = {
   // Cada intento de pago crea un registro de tarjeta en Flow.
   billing: [10, 60 * 60_000],
   billingReturn: [60, 15 * 60_000],
-  loginIp: [30, 15 * 60_000],
+  // Permite que una sala de computación escolar completa (NAT compartido) inicie
+  // sesión al mismo tiempo, pero frena ataques de fuerza bruta por IP y por cuenta.
+  loginIp: [150, 15 * 60_000],
+  loginIpFail: [35, 15 * 60_000],
   loginAccount: [10, 15 * 60_000],
-  register: [10, 60 * 60_000],
+  register: [50, 60 * 60_000],
   recover: [5, 60 * 60_000],
   passwordChange: [10, 60 * 60_000],
+  childPasswordReset: [30, 60 * 60_000],
   link: [10, 15 * 60_000],
-  metrics: [200, 15 * 60_000],
+  metrics: [60, 15 * 60_000],
   // Cada revisión de foto tiene costo: un tope generoso por cuenta.
   workReview: [120, 60 * 60_000],
   // Y un tope diario para toda la app: acota el gasto si algo sale mal.
@@ -361,11 +377,32 @@ async function limit(env, kind, who, message = "Demasiados intentos. Espera unos
     );
 }
 
+const MAX_FORM_BODY = 8 * 1024;
+
+function peekRateLimitCount(env, kind, who, windowMs, now = Date.now()) {
+  const key = `${kind}:${String(who).toLowerCase().slice(0, 200)}`;
+  return env.DB.prepare("SELECT count FROM rate_limits WHERE key = ? AND window_start > ?")
+    .bind(key, now - windowMs)
+    .first();
+}
+
+function canonicalOrigin(env, request) {
+  const configured = String(env?.APP_URL || "").trim();
+  if (configured) {
+    try {
+      const u = new URL(configured);
+      if (u.protocol === "https:" || u.protocol === "http:") return u.origin;
+    } catch {}
+  }
+  return new URL(request.url).origin;
+}
+
 // Lo que Flow manda de vuelta (navegador o aviso) es un formulario con un
 // solo dato: el token, que se verifica preguntándole a Flow.
 async function flowToken(request) {
   if (request.method === "GET") return new URL(request.url).searchParams.get("token");
-  const text = (await request.text()).slice(0, 4096);
+  const bytes = await readBytes(request, MAX_FORM_BODY, null);
+  const text = new TextDecoder().decode(bytes);
   return new URLSearchParams(text).get("token");
 }
 const redirect = (location) => new Response(null, { status: 303, headers: { location, "cache-control": "no-store" } });
@@ -401,12 +438,19 @@ const routes = {
 
   async "POST /api/auth/login"({ request, env, waitUntil }) {
     const body = await readJson(request);
-    await limit(env, "loginIp", clientIp(request), undefined, waitUntil);
+    const ip = clientIp(request);
+    await limit(env, "loginIp", ip, undefined, waitUntil);
+    const failRow = await peekRateLimitCount(env, "loginIpFail", ip, LIMITS.loginIpFail[1]);
+    if (failRow && failRow.count >= LIMITS.loginIpFail[0])
+      fail(429, "Demasiados intentos. Espera unos minutos y vuelve a probar.");
     await limit(env, "loginAccount", String(body.login ?? body.email ?? ""), undefined, waitUntil);
     const user = await findByLogin(env, body.login ?? body.email);
     // Mismo mensaje y mismo trabajo exista o no la cuenta.
     const valid = await verifyPassword(String(body.password || ""), user ? user.password_hash : DUMMY_HASH);
-    if (!user || !valid) fail(401, "Usuario o contraseña incorrectos.");
+    if (!user || !valid) {
+      await limit(env, "loginIpFail", ip, undefined, waitUntil);
+      fail(401, "Usuario o contraseña incorrectos.");
+    }
     return startSession(request, env, user, {}, waitUntil);
   },
 
@@ -580,8 +624,9 @@ const routes = {
 
   // Solo para cuentas que el apoderado creó: un estudiante con cuenta propia
   // la recupera con su código, y vincularse no da acceso a ella.
-  async "POST /api/family/children/:id/password"({ request, env, user, params }) {
+  async "POST /api/family/children/:id/password"({ request, env, user, params, waitUntil }) {
     requireRole(user, "parent", "Solo un apoderado puede cambiar esta contraseña.");
+    await limit(env, "childPasswordReset", user.id, undefined, waitUntil);
     const child = await childOf(env, user, params.id);
     if (child.consent_by !== user.id)
       fail(403, "Este estudiante tiene cuenta propia: recupera su contraseña con su código de recuperación.");
@@ -650,7 +695,8 @@ const routes = {
     );
   },
 
-  async "POST /api/classes/:id/students/:studentId/password"({ request, env, user, params }) {
+  async "POST /api/classes/:id/students/:studentId/password"({ request, env, user, params, waitUntil }) {
+    await limit(env, "childPasswordReset", user.id, undefined, waitUntil);
     const body = await readJson(request);
     return json(
       await resetClassStudentPassword(env, user, params.id, params.studentId, body, {
@@ -727,27 +773,57 @@ const routes = {
       .bind(params.id, user.id)
       .first();
     if (!reward) fail(404, "Ese premio ya no está disponible.");
-    const { pending } = await env.DB.prepare(
-      "SELECT COUNT(*) AS pending FROM reward_claims WHERE child_id = ? AND status = 'pending'",
-    )
+    const progressRow = await env.DB.prepare("SELECT state FROM progress WHERE user_id = ?")
       .bind(user.id)
       .first();
-    if (pending >= MAX_PENDING_CLAIMS) fail(400, "Ya tienes varios premios esperando respuesta. Espera a que tu apoderado los revise.");
-    const { balance } = await fichasOf(env, user.id);
-    if (balance < reward.cost)
-      fail(400, `Te faltan ${reward.cost - balance} fichas para este premio. ¡Sigue practicando!`);
-    const claim = { id: crypto.randomUUID(), title: reward.title, cost: reward.cost, status: "pending", createdAt: Date.now() };
-    await env.DB.prepare(
+    const earned = earnedFichas(progressRow ? JSON.parse(progressRow.state) : null).total;
+    const claim = {
+      id: crypto.randomUUID(),
+      title: reward.title,
+      cost: reward.cost,
+      status: "pending",
+      createdAt: Date.now(),
+    };
+    // Inserción atómica: verifica pendientes y saldo dentro de la misma sentencia
+    // para impedir doble gasto si llegan dos peticiones simultáneas.
+    const inserted = await env.DB.prepare(
       `INSERT INTO reward_claims (id, child_id, parent_id, reward_id, title, cost, status, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, 'pending', ?)`,
+       SELECT ?, ?, ?, ?, ?, ?, 'pending', ?
+       WHERE (SELECT COUNT(*) FROM reward_claims WHERE child_id = ? AND status = 'pending') < ?
+         AND (? - (SELECT COALESCE(SUM(cost), 0) FROM reward_claims WHERE child_id = ? AND status IN ('pending', 'approved'))) >= ?
+       RETURNING id`,
     )
-      .bind(claim.id, user.id, reward.parent_id, reward.id, reward.title, reward.cost, claim.createdAt)
-      .run();
+      .bind(
+        claim.id,
+        user.id,
+        reward.parent_id,
+        reward.id,
+        reward.title,
+        reward.cost,
+        claim.createdAt,
+        user.id,
+        MAX_PENDING_CLAIMS,
+        earned,
+        user.id,
+        reward.cost,
+      )
+      .first();
+    if (!inserted) {
+      const { pending } = await env.DB.prepare(
+        "SELECT COUNT(*) AS pending FROM reward_claims WHERE child_id = ? AND status = 'pending'",
+      )
+        .bind(user.id)
+        .first();
+      if (pending >= MAX_PENDING_CLAIMS)
+        fail(400, "Ya tienes varios premios esperando respuesta. Espera a que tu apoderado los revise.");
+      const { balance } = await fichasOf(env, user.id, earned);
+      fail(400, `Te faltan ${Math.max(1, reward.cost - balance)} fichas para este premio. ¡Sigue practicando!`);
+    }
     await runBackground(
       waitUntil,
       notifyParentRewardClaim(env, reward.parent_id, user.name, reward.title, reward.cost),
     );
-    return json({ claim, fichas: await fichasOf(env, user.id) }, 201);
+    return json({ claim, fichas: await fichasOf(env, user.id, earned) }, 201);
   },
 
   // Aprobar descuenta las fichas; «ahora no» las devuelve.
@@ -916,7 +992,7 @@ const routes = {
 
   async "POST /api/billing/checkout"({ request, env, user, waitUntil }) {
     await limit(env, "billing", user.id, "Hiciste muchos intentos de pago. Espera un rato y vuelve a probar.", waitUntil);
-    return json(await checkout(env, user, await readJson(request), new URL(request.url).origin));
+    return json(await checkout(env, user, await readJson(request), canonicalOrigin(env, request)));
   },
 
   async "POST /api/billing/cancel"({ request, env, user }) {

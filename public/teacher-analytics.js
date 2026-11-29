@@ -29,6 +29,23 @@ const startOfDay = (ms) => {
   return d.getTime();
 };
 
+// Escapa celdas de texto para Excel/Calc evitando inyección de fórmulas (=, +, -, @, tab, CR).
+export function safeCsvCell(value) {
+  let s = String(value ?? "");
+  if (/^[\s]*[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return `"${s.replace(/"/g, '""')}"`;
+}
+
+export function formatCredentialsCsv(credentials, origin = "https://socatres.pages.dev") {
+  const header = "Nombre,Usuario,Clave inicial,Acceso\n";
+  const rows = (credentials ?? [])
+    .map((c) =>
+      [safeCsvCell(c.name), safeCsvCell(c.username), safeCsvCell(c.password), safeCsvCell(origin)].join(","),
+    )
+    .join("\n");
+  return "\uFEFF" + header + rows + "\n";
+}
+
 // Extrae el código curricular MINEDUC (ej. «MA07 OA 09») de la descripción.
 export function extractObjective(lesson) {
   const raw = String(lesson?.description || "").trim();
