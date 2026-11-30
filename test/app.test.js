@@ -1331,3 +1331,52 @@ test("an older student in the last trial days sees a gentle notice and the plans
   h.click("go:planes");
   assert.match(h.node("#app").innerHTML, /Plan Familia/);
 });
+
+test("al trabarse se ofrece un repaso relámpago de la habilidad previa y se vuelve al mismo ejercicio", async () => {
+  const h = await harness({ version: 1, completed: [], mastered: [], attempts: [], notes: [], reviews: [] }, { subjects: ["matematica"] });
+  const shown = () => h.node("#app").innerHTML.match(/class="equation[^"]*">([^<]+)</)[1];
+  h.click("lesson:equations");
+  h.click("begin-exercises");
+  const stuckOn = shown();
+  h.answer("999");
+  assert.doesNotMatch(h.node("#next-area").innerHTML, /remedy:/, "un error no basta");
+  h.answer("998");
+  // «Encuentra x» necesita antes «El número escondido» (ecuaciones con cajitas).
+  assert.match(h.node("#next-area").innerHTML, /data-action="reveal"/);
+  assert.match(h.node("#next-area").innerHTML, /data-action="remedy:base-ecuaciones-cajitas"/);
+  h.click("remedy:base-ecuaciones-cajitas");
+  let html = h.node("#app").innerHTML;
+  assert.match(html, /REPASO RELÁMPAGO/);
+  assert.match(html, /PARA DESTRABARTE · 1 DE 3/);
+  assert.match(html, /data-action="boost-back"/, "se puede volver en cualquier momento");
+  const box = (expr) => {
+    const e = expr.replace(/−/g, "-");
+    let m;
+    if ((m = e.match(/^□ \+ (\d+) = (\d+)$/))) return m[2] - m[1];
+    if ((m = e.match(/^□ - (\d+) = (\d+)$/))) return Number(m[2]) + Number(m[1]);
+    if ((m = e.match(/^(\d+) · □ = (\d+)$/))) return m[2] / m[1];
+    if ((m = e.match(/^□ ÷ (\d+) = (\d+)$/))) return m[2] * m[1];
+    throw new Error(`sin cálculo para ${expr}`);
+  };
+  for (let i = 0; i < 3; i++) {
+    h.answer(String(box(shown())));
+    assert.match(h.node("#feedback").textContent, /sin ayuda/);
+    h.click("next");
+  }
+  html = h.node("#app").innerHTML;
+  assert.match(html, /¡Destrabado!/);
+  assert.match(html, /Resolviste 3 de 3 sin ayuda/);
+  h.click("boost-back");
+  html = h.node("#app").innerHTML;
+  assert.match(html, /TU SESIÓN DE HOY/);
+  assert.equal(shown(), stuckOn, "vuelve al mismo ejercicio");
+  assert.equal(h.read().attempts.filter((a) => a.lesson === "base-ecuaciones-cajitas" && a.correct).length, 3, "el repaso queda registrado");
+});
+
+test("el diagnóstico y el calentamiento no ofrecen repaso relámpago", async () => {
+  const h = await harness({ version: 1, completed: [], mastered: [], attempts: [], notes: [], reviews: [] }, { subjects: ["matematica"] });
+  h.click("warmup");
+  h.answer("1");
+  h.answer("2");
+  assert.doesNotMatch(h.node("#next-area").innerHTML, /remedy:/);
+});

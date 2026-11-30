@@ -7304,3 +7304,10 @@ textarea {
   }
 }
 
+.stuck-remedy {
+  margin-top: 6px;
+  font-weight: 600;
+}
+.stuck-help .actions {
+  margin-top: 10px;
+}

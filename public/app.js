@@ -28,6 +28,7 @@ import { hydrateReminderCard } from "./notify.js";
 import { readCatalog, seedCatalog, writeCatalog, withNewCurriculum } from "./content.js";
 import { createAdmin } from "./admin.js";
 import { freshQuestions, generateQuestions } from "./generators.js";
+import { remedyFor } from "./skills.js";
 import { videoFacade, videoPlayer, withLessonVideos } from "./video.js";
 import { ACTIVE_SUBJECTS } from "./subjects.js";
 import { WORK_PHOTO } from "./work-photo.js";
@@ -395,7 +396,7 @@ function demoRegisterTeacher() {
 }
 const PRACTICE_PAGES = new Set(["hoja", "repaso", "tarea"]);
 // Lo que empieza práctica nueva; con la prueba vencida muestra la pausa.
-const PRACTICE_ACTIONS = new Set(["lesson", "sheet", "daily", "diagnostic", "diagnostic-grade", "review", "warmup"]);
+const PRACTICE_ACTIONS = new Set(["lesson", "sheet", "daily", "diagnostic", "diagnostic-grade", "review", "warmup", "remedy"]);
 function navigate() {
   stopSpeaking();
   session = null;
@@ -1108,6 +1109,49 @@ function startDiagnostic(grade) {
 }
 // Sesiones con varias lecciones (diagnóstico, práctica del día) llevan un plan.
 const lessonAt = (s) => (s.plan ? s.plan[s.index] : s.lesson);
+const isMathLesson = (id) => lessons.some((l) => l.id === id && getSubject(l) === "matematica");
+// Repaso relámpago: 3 ejercicios cortos de una habilidad previa. La sesión en
+// curso queda guardada y se retoma en el mismo ejercicio al terminar.
+function startBoost(id) {
+  const l = lessons.find((x) => x.id === id);
+  if (!l || !session || session.mode === "boost") return;
+  const questions = generateQuestions(l.id, [0, 1, 2]) ?? l.questions.slice(0, 3);
+  session = {
+    mode: "boost",
+    lesson: l,
+    returnTo: session,
+    questions: prepare(freshQuestions(l, questions, [0, 1, 2])),
+    index: 0,
+    hints: 0,
+    wrong: 0,
+    results: [],
+    answered: false,
+    workPhoto: null,
+    lastPhoto: null,
+    lastWork: null,
+  };
+  renderExercise();
+}
+function finishBoost() {
+  const s = session;
+  const alone = s.results.filter((r) => r.independent).length;
+  save();
+  app.innerHTML = `<section class="card summary boost-done">
+    <div class="eyebrow">REPASO RELÁMPAGO</div>
+    <h1>${alone === s.questions.length ? "¡Destrabado! 💪" : "Buen repaso 🙌"}</h1>
+    <p class="intro">Resolviste ${alone} de ${s.questions.length} sin ayuda en «${escape(displayTitle(s.lesson))}». Ahora vuelve a intentar el ejercicio donde te trabaste.</p>
+    <div class="actions">${button(`Volver a «${escape(displayTitle(lessonAt(s.returnTo)))}» →`, "boost-back", "primary")}</div>
+  </section>`;
+}
+function backFromBoost() {
+  const back = session?.mode === "boost" ? session.returnTo : null;
+  if (!back) return;
+  // Las pistas se muestran de nuevo desde la primera; el intento sigue
+  // contando como «con ayuda» porque ya hubo errores.
+  back.hints = 0;
+  session = back;
+  renderExercise();
+}
 // Ejercicio 0–3 de una lección; 9 para repasos, práctica diaria y diagnóstico.
 const metricStep = (s) => (s.mode === "lesson" ? s.index : 9);
 const dailyGoal = () => state.dailyGoal ?? DEFAULT_GOAL;
@@ -1423,8 +1467,10 @@ function renderExercise() {
     l = lessonAt(s),
     isMath = getSubject(l) === "matematica",
     needsPhoto = photoRequired(s);
-  app.innerHTML = `${button("← Volver a mi ruta", "exit", "back")}${heading(
-    s.mode === "warmup"
+  app.innerHTML = `${s.mode === "boost" ? button("← Volver a mi ejercicio", "boost-back", "back") : button("← Volver a mi ruta", "exit", "back")}${heading(
+    s.mode === "boost"
+      ? "REPASO RELÁMPAGO"
+      : s.mode === "warmup"
       ? "TU PRIMER PASO"
       : s.mode === "diagnostic"
       ? "PUNTO DE PARTIDA"
@@ -1437,17 +1483,21 @@ function renderExercise() {
       ? "Para entrar en calor"
       : s.mode === "diagnostic"
       ? "Veamos desde dónde partimos."
-      : s.mode === "daily"
+      : s.mode === "daily" || s.mode === "boost"
         ? displayTitle(l)
         : s.lesson.title,
     s.mode === "diagnostic"
       ? "Prueba lo que sabes. Si aún no lo ves, puedes continuar sin responder."
-      : "Tómate tu tiempo.",
+      : s.mode === "boost"
+        ? `Tres ejercicios cortos para destrabarte. Después vuelves a «${displayTitle(lessonAt(s.returnTo))}».`
+        : "Tómate tu tiempo.",
   )}<div class="lesson-layout"><section class="card exercise-card"><div class="mini-label">${
     s.mode === "lesson"
       ? phases[s.index]
       : s.mode === "warmup"
         ? "CALENTAMIENTO"
+      : s.mode === "boost"
+        ? "PARA DESTRABARTE"
       : s.mode === "review"
         ? "RECUPERA LO APRENDIDO"
         : s.mode === "daily"
@@ -1703,9 +1753,15 @@ function check(e) {
       state.reviews.push({ lesson, due: Date.now() });
     // Trabarse no debe ser un callejón sin salida: tras dos intentos se puede
     // ver la solución y seguir (queda registrado como «con ayuda»).
-    if (s.wrong >= 2 && s.mode !== "diagnostic")
+    if (s.wrong >= 2 && s.mode !== "diagnostic") {
+      // Si el tropiezo viene de una habilidad previa (la que apunta el error o
+      // la que menos domina), se ofrece un repaso relámpago y se vuelve aquí.
+      const remedy = ["lesson", "review", "daily"].includes(s.mode) ? lessons.find((l) => l.id === remedyFor(lesson, why, state, isMathLesson)) : null;
       $("#next-area").innerHTML =
-        `<div class="stuck-help"><img class="owl-inline-sm" src="buho-duda.webp" alt="" width="64" height="58" /><div><p>¿Te trabaste? No pasa nada: mira cómo se resuelve y seguimos. Lo volveremos a practicar.</p>${button("Ver cómo se resuelve y seguir", "reveal")}</div></div>`;
+        `<div class="stuck-help"><img class="owl-inline-sm" src="buho-duda.webp" alt="" width="64" height="58" /><div><p>¿Te trabaste? No pasa nada: mira cómo se resuelve y seguimos. Lo volveremos a practicar.</p>${
+          remedy ? `<p class="stuck-remedy">¿O será «${escape(displayTitle(remedy))}»? Te propongo 3 ejercicios cortos de eso y vuelves a este mismo ejercicio.</p>` : ""
+        }<div class="actions">${button("Ver cómo se resuelve y seguir", "reveal")}${remedy ? button(`Repasar «${escape(displayTitle(remedy))}» →`, "remedy:" + remedy.id, "secondary") : ""}</div></div></div>`;
+    }
     save();
     return;
   }
@@ -1812,6 +1868,10 @@ function finish() {
   }
   if (session?.mode === "warmup") {
     finishWarmup();
+    return;
+  }
+  if (session?.mode === "boost") {
+    finishBoost();
     return;
   }
   const s = session,
@@ -2778,6 +2838,10 @@ app.addEventListener("click", (e) => {
     showPhotoModal(Number(id));
   } else if (action === "warmup") {
     startWarmup();
+  } else if (action === "remedy") {
+    startBoost(id);
+  } else if (action === "boost-back") {
+    backFromBoost();
   } else if (action === "reveal") {
     reveal();
   } else if (action === "key") {
