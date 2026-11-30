@@ -27,6 +27,11 @@ function baseAnswer(expr, id, prompt) {
     assert.notEqual(answer, null, `${id}: sin cálculo para «${expr}»`);
     return answer;
   }
+  if (LOTE17.includes(id)) {
+    const answer = lote17Answer(expr, id);
+    assert.ok(answer !== null && answer !== undefined, `${id}: sin cálculo para «${expr}»`);
+    return Math.round(answer * 1e9) / 1e9;
+  }
   if (LOTE16.includes(id)) {
     const answer = lote16Answer(expr, id);
     assert.ok(answer !== null && answer !== undefined, `${id}: sin cálculo para «${expr}»`);
@@ -426,6 +431,8 @@ function lote7Answer(expr, id) {
   if (id === "esfera") {
     if ((m = expr.match(/^\D+: radio (\d+) cm, volumen$/))) return (4 / 3) * 3.14 * m[1] ** 3;
     if ((m = expr.match(/^\D+: radio (\d+) cm, área$/))) return 4 * 3.14 * m[1] ** 2;
+    // Cono de radio r y altura r: (1/3 · π · r³) ÷ (4/3 · π · r³) = 1/4 de la esfera.
+    if ((m = expr.match(/^Esfera de ([\d.]+) cm³; cono de igual radio y altura igual al radio: volumen$/))) return (Number(m[1].replace(/\./g, "")) * (1 / 3)) / (4 / 3);
   }
   if (id === "trigonometria") {
     if ((m = expr.match(/^Triángulo (\d+)-(\d+)-(\d+): (seno|coseno|tangente)$/))) {
@@ -1096,6 +1103,98 @@ function lote14Answer(expr, id) {
   return null;
 }
 
+// Lote 17: profundización de 2° Medio (indicadores del Programa de Estudio).
+const LOTE17 = ["ecuacion-formula", "ecuacion-completar", "problemas-cuadraticas", "parabola-canonica", "inversa-formula", "vectores-trig", "angulos-razones", "cambio-recursivo", "logaritmos-propiedades"];
+function lote17Answer(expr, id) {
+  let m;
+  const n = (v) => Number(String(v).replace(/−/g, "-").replace(/\.(?=\d{3})/g, "").replace(",", "."));
+  const stem = expr.split("\n")[0];
+  // «2x² − 8x − 24» → [2, −8, −24].
+  const parseQuad = (s) => {
+    const t = s.replace(/−/g, "-").replace(/\s/g, "");
+    const a = t.match(/^([+-]?\d*)x²/);
+    const b = t.match(/([+-]\d*)x(?!²)/);
+    const c = t.match(/([+-]\d+)$/);
+    const k = (v) => (v === "" || v === "+" ? 1 : v === "-" ? -1 : Number(v));
+    return [a ? k(a[1]) : 0, b ? k(b[1]) : 0, c && !/x/.test(c[0]) ? Number(c[1]) : 0];
+  };
+  const roots = (a, b, c) => {
+    const d = b * b - 4 * a * c;
+    return [(-b + Math.sqrt(d)) / (2 * a), (-b - Math.sqrt(d)) / (2 * a)];
+  };
+  const SUBS = (s) => Number([...s].map((c) => "₀₁₂₃₄₅₆₇₈₉".indexOf(c)).join(""));
+  const SUPS = (s) => Number([...s].map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).join(""));
+  switch (id) {
+    case "ecuacion-formula": {
+      if ((m = stem.match(/^Δ de (.+) = 0$/))) { const [a, b, c] = parseQuad(m[1]); return b * b - 4 * a * c; }
+      if ((m = stem.match(/^(.+) = 0$/))) { const [a, b, c] = parseQuad(m[1]); const d = b * b - 4 * a * c; return d > 0 ? 1 : d === 0 ? 2 : 3; }
+      if ((m = stem.match(/^(.+) = 0: solución (mayor|menor)$/))) { const r = roots(...parseQuad(m[1])); return m[2] === "mayor" ? Math.max(...r) : Math.min(...r); }
+      break;
+    }
+    case "ecuacion-completar": {
+      if ((m = stem.match(/^\(x ([+−]) (\d+)\)² = (\d+): solución mayor$/))) return (m[1] === "+" ? -1 : 1) * m[2] + Math.sqrt(m[3]);
+      if ((m = stem.match(/^\((\d)x ([+−]) (\d+)\)² = (\d+): solución mayor$/))) { const b = (m[2] === "+" ? 1 : -1) * m[3]; return Math.max((Math.sqrt(m[4]) - b) / m[1], (-Math.sqrt(m[4]) - b) / m[1]); }
+      if ((m = stem.match(/^x² \+ (\d+)x = (.+): solución mayor$/))) return Math.max(...roots(1, Number(m[1]), -n(m[2])));
+      if ((m = stem.match(/^x² − (\d+)x ([+−]) (\d+) = 0 → \(x − (\d+)\)² = \?$/))) { const c = (m[2] === "+" ? 1 : -1) * m[3]; assert.equal(m[1] / 2, Number(m[4]), expr); return (m[1] / 2) ** 2 - c; }
+      break;
+    }
+    case "problemas-cuadraticas":
+      if ((m = stem.match(/^Rectángulo: largo = ancho \+ (\d+), área (\d+) cm²: ancho$/))) return Math.max(...roots(1, Number(m[1]), -m[2]));
+      if ((m = stem.match(/^Dos números consecutivos multiplicados dan (\d+): el menor \(positivo\)$/))) return Math.max(...roots(1, 1, -m[1]));
+      if ((m = stem.match(/^Cuadrado: si al lado le sumas (\d+), el área es (\d+): lado original$/))) return Math.sqrt(m[2]) - m[1];
+      if ((m = stem.match(/^Pelota: h\(t\) = −5t² \+ (\d+)t; ¿cuándo vuelve al suelo\?$/))) return m[1] / 5;
+      break;
+    case "parabola-canonica": {
+      if ((m = stem.match(/^y = (−?\d*)\(x ([+−]) (\d+)\)²(?: [+−] \d+)?: x del vértice$/))) return (m[2] === "+" ? -1 : 1) * m[3];
+      if ((m = stem.match(/^y = (.+): y del vértice$/))) { const [a, b, c] = parseQuad(m[1]); const x = -b / (2 * a); return a * x * x + b * x + c; }
+      if ((m = stem.match(/^y = (.+): ¿hacia dónde abre\?$/))) return parseQuad(m[1])[0] > 0 ? 1 : 2;
+      if ((m = stem.match(/^h\(t\) = −5t² \+ (\d+)t: altura máxima$/))) { const t = m[1] / 10; return -5 * t * t + m[1] * t; }
+      break;
+    }
+    case "inversa-formula":
+      if ((m = stem.match(/^f\(x\) = (\d+)x [+−] \d+: pendiente de f⁻¹$/))) return 1 / m[1];
+      if ((m = stem.match(/^f\(x\) = (\d+)x ([+−]) (\d+) → f⁻¹\(x\) = \(x ([+−]) (\d+)\) ÷ \?$/))) { assert.notEqual(m[2], m[4], expr); assert.equal(m[3], m[5], expr); return Number(m[1]); }
+      if ((m = stem.match(/^f\(x\) = x² ([+−]) (\d+), x ≥ 0: f⁻¹\((.+)\)$/))) return Math.sqrt(n(m[3]) - (m[1] === "+" ? 1 : -1) * m[2]);
+      if ((m = stem.match(/^\((.+), (.+)\) está en f: ¿x del punto en f⁻¹\?$/))) return n(m[2]);
+      break;
+    case "vectores-trig":
+      if ((m = stem.match(/^Vector de módulo (\d+) a 60° del eje x \(cos 60° = 0,5\): componente x$/))) return m[1] * Math.cos(Math.PI / 3);
+      if ((m = stem.match(/^Vector de módulo (\d+) a 30° del eje x \(sen 30° = 0,5\): componente y$/))) return m[1] * Math.sin(Math.PI / 6);
+      if ((m = stem.match(/^Componentes (\d+) y (\d+): módulo del vector$/))) return Math.hypot(m[1], m[2]);
+      if ((m = stem.match(/^Proyección de un vector de módulo (\d+) sobre una recta a (\d+)° \(cos \d+° = [\d,]+\)$/))) return Math.round(m[1] * Math.cos((m[2] * Math.PI) / 180) * 1e9) / 1e9;
+      break;
+    case "angulos-razones": {
+      const deg = (r) => Math.round((r * 180) / Math.PI);
+      const val = { "0,5": 0.5, "1": 1, "√3/2": Math.sqrt(3) / 2, "√2/2": Math.SQRT2 / 2 };
+      if ((m = stem.match(/^(sen|cos|tan) α = (.+), α agudo: ¿α\?$/))) return deg({ sen: Math.asin, cos: Math.acos, tan: Math.atan }[m[1]](val[m[2]]));
+      if ((m = stem.match(/^Triángulo rectángulo con cateto opuesto (\d+) e hipotenusa (\d+): ¿α\?$/))) return deg(Math.asin(m[1] / m[2]));
+      if ((m = stem.match(/^Triángulo rectángulo con cateto adyacente (\d+) e hipotenusa (\d+): ¿α\?$/))) return deg(Math.acos(m[1] / m[2]));
+      if ((m = stem.match(/^Triángulo rectángulo con los dos catetos de (\d+): ¿α\?$/))) return deg(Math.atan(1));
+      if ((m = stem.match(/^Triángulo rectángulo con un ángulo de (\d+)°: el otro agudo$/))) return 90 - m[1];
+      if ((m = stem.match(/^Ángulo de 60°, cateto adyacente (\d+) \(cos 60° = 0,5\): hipotenusa$/))) return Math.round(m[1] / Math.cos(Math.PI / 3));
+      break;
+    }
+    case "cambio-recursivo": {
+      if ((m = stem.match(/^f\(t \+ 1\) = f\(t\) ([+−]) (\d+) % · f\(t\); f\(0\) = ([\d.]+): f\((\d)\)$/))) {
+        let v = n(m[3]);
+        for (let t = 0; t < Number(m[4]); t++) v += (m[1] === "+" ? 1 : -1) * (Number(m[2]) / 100) * v;
+        return Math.round(v * 1e6) / 1e6;
+      }
+      if ((m = stem.match(/^f\(t \+ 1\) − f\(t\) = a · f\(t\); de ([\d.]+) pasa a ([\d.]+): ¿a en %\?$/))) return Math.round(((n(m[2]) - n(m[1])) / n(m[1])) * 100);
+      break;
+    }
+    case "logaritmos-propiedades": {
+      const log = (b, x) => Math.round((Math.log(x) / Math.log(b)) * 1e9) / 1e9;
+      if ((m = stem.match(/^log([₀-₉]+) (\d+) \+ log[₀-₉]+ (\d+)$/))) return log(SUBS(m[1]), m[2] * m[3]);
+      if ((m = stem.match(/^log([₀-₉]+) (\d+) − log[₀-₉]+ (\d+)$/))) return log(SUBS(m[1]), m[2] / m[3]);
+      if ((m = stem.match(/^log([₀-₉]+) \((\d+)\)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/))) return log(SUBS(m[1]), m[2] ** SUPS(m[3]));
+      if ((m = stem.match(/^√(\d+) ÷ √(\d+)$/))) return Math.sqrt(m[1] / m[2]);
+      break;
+    }
+  }
+  return null;
+}
+
 // Lote 16: profundización de 1° Medio (indicadores del Programa de Estudio).
 const LOTE16 = ["sistemas-metodos", "rectas-ax-by", "completar-cuadrado", "cono-area", "potencias-racionales", "racionales-propiedades", "segmentos-circulares", "homotecia-propiedades", "arboles-probabilidad"];
 function lote16Answer(expr, id) {
@@ -1325,7 +1424,7 @@ test("every generator yields valid, exact questions at every level", () => {
       for (const q of questions) {
         // Respuestas exactas: enteros, salvo la lección de decimales (hasta centésimas).
         // Respuestas exactas: enteros, salvo decimales (hasta centésimas) y fracciones.
-        if (id.startsWith("fracciones-") || ["base-fracciones-recta", "base-decimales-comparar", "potencias-racionales", "arboles-probabilidad", "potencias-negativas","probabilidad-teorica", "frecuencias", "racionales-mult", "racionales-operatoria", "sectores-circulares", "reglas-probabilidad", "galton", "trigonometria", "variable-aleatoria", "permutaciones", "ecuacion-cuadratica", "funcion-cuadratica", "vectores", "complejos", "complejos-mult", "probabilidad-condicional", "dispersion", "binomial", "funcion-potencia", "funciones-trigonometricas", "normal", "limites", "graficos-enganosos", "logaritmo-base", "numero-e", "base-longitud", "base-tiempo", "base-masa", "problemas-recetas"].includes(id)) assert.ok((q[1] > 0 || ["racionales-mult", "ecuacion-cuadratica", "funcion-cuadratica", "vectores", "complejos", "complejos-mult", "funcion-potencia", "funciones-trigonometricas", "normal", "limites", "graficos-enganosos", "logaritmo-base", "numero-e"].includes(id)) && Number.isFinite(q[1]), `${id}: ${q[0]} → ${q[1]}`);
+        if (id.startsWith("fracciones-") || ["base-fracciones-recta", "base-decimales-comparar", "inversa-formula", "potencias-racionales", "arboles-probabilidad", "potencias-negativas","probabilidad-teorica", "frecuencias", "racionales-mult", "racionales-operatoria", "sectores-circulares", "reglas-probabilidad", "galton", "trigonometria", "variable-aleatoria", "permutaciones", "ecuacion-cuadratica", "funcion-cuadratica", "vectores", "complejos", "complejos-mult", "probabilidad-condicional", "dispersion", "binomial", "funcion-potencia", "funciones-trigonometricas", "normal", "limites", "graficos-enganosos", "logaritmo-base", "numero-e", "base-longitud", "base-tiempo", "base-masa", "problemas-recetas"].includes(id)) assert.ok((q[1] > 0 || ["inversa-formula", "racionales-mult", "ecuacion-cuadratica", "funcion-cuadratica", "vectores", "complejos", "complejos-mult", "funcion-potencia", "funciones-trigonometricas", "normal", "limites", "graficos-enganosos", "logaritmo-base", "numero-e"].includes(id)) && Number.isFinite(q[1]), `${id}: ${q[0]} → ${q[1]}`);
         else assert.ok(Math.abs(q[1] * 100 - Math.round(q[1] * 100)) < 1e-6 && (["base-decimales", "volumen", "cono-area", "segmentos-circulares", "decimales-mult", "fracciones-mixtos", "crecimiento-exponencial", "cono", "homotecia", "cambio-porcentual", "esfera", "funcion-inversa"].includes(id) || Number.isInteger(q[1])), `${id}: ${q[0]} → ${q[1]}`);
         assert.doesNotMatch(q.join(" "), /NaN|undefined|\+ -|--/, id);
         checkAnswer(id, q);

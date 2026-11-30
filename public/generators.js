@@ -1871,6 +1871,14 @@ function esfera(rng, level) {
     return [`Esfera: radio ${r} cm, volumen`, v, "Calcula el volumen en cm³. Usa π = 3,14.", `⚽ 4/3 · 3,14 · ${r} · ${r} · ${r}.`,
       `${r}³ = ${r ** 3}; 4/3 · ${r ** 3} = ${(4 * r ** 3) / 3}; · 3,14 = ${dec(v)} cm³.`, [[cents(PI * r * r * 4), "Esa es el área (r²). El volumen usa r³."]]];
   }
+  // Relación de volúmenes: un cono con el mismo radio y altura igual al radio
+  // cabe cuatro veces en la esfera (1/3 · π · r³ frente a 4/3 · π · r³).
+  if (level === 3 && rng() < 0.5) {
+    const v = 4 * int(rng, 10, 300);
+    return [`Esfera de ${pesos(v)} cm³; cono de igual radio y altura igual al radio: volumen`, v / 4, `Una esfera tiene ${pesos(v)} cm³ de volumen. Un cono tiene el mismo radio y su altura es igual a ese radio. ¿Cuál es el volumen del cono?`,
+      "Compara las fórmulas: esfera 4/3 · π · r³ y cono 1/3 · π · r² · r.", `El cono es 1/3 · π · r³: la cuarta parte de la esfera. ${pesos(v)} ÷ 4 = ${pesos(v / 4)} cm³.`,
+      [[v / 3, "El cono es 1/3 del cilindro, pero 1/4 de la esfera."], [v / 2, "Compara bien: 1/3 frente a 4/3 es la cuarta parte."]]];
+  }
   const r = level === 1 ? int(rng, 1, 5) : pick(rng, [2, 3, 4, 5, 10, 15, 20]);
   const a = cents(4 * PI * r * r);
   return [`${level === 3 ? "Pelota" : "Esfera"}: radio ${r} cm, área`, a, level === 3 ? `¿Cuánto cuero se necesita para cubrir una pelota de radio ${r} cm? Usa π = 3,14.` : "Calcula el área de la superficie en cm². Usa π = 3,14.",
@@ -3932,6 +3940,211 @@ function arbolesProbabilidad(rng, level) {
     `1 − ${a}/${n} · ${a - 1}/${n - 1} = 1 − ${a * (a - 1)}/${all} = ${simplified(all - a * (a - 1), all)}.`, [[(a * (a - 1)) / all, "Esa es la de ninguna roja. Réstala de 1."]]];
 }
 
+// Lote 17: profundización de 2° Medio según los indicadores del Programa de Estudio.
+// «2x² − 6x + 4», sin términos en cero.
+const quad = (a, b, c) =>
+  [a === 1 ? "x²" : a === -1 ? "−x²" : `${num(a)}x²`, b ? `${b < 0 ? "−" : "+"} ${Math.abs(b) === 1 ? "" : Math.abs(b)}x` : "", c ? plus(c) : ""]
+    .filter(Boolean)
+    .join(" ");
+const COUNT_SOLUTIONS = "\n1. Dos soluciones\n2. Una solución\n3. Ninguna solución real";
+
+function ecuacionFormula(rng, level) {
+  const a = level === 3 ? 2 : pick(rng, [1, 1, 2]);
+  const [r1, r2] = shuffle(rng, [-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7]).slice(0, 2);
+  const [b, c] = [-a * (r1 + r2), a * r1 * r2];
+  const delta = b * b - 4 * a * c;
+  if (level === 0)
+    return [`Δ de ${quad(a, b, c)} = 0`, delta, "Calcula el discriminante Δ = b² − 4ac.", `Aquí a = ${a}, b = ${num(b)} y c = ${num(c)}.`,
+      `Δ = ${paren(b)}² − 4 · ${a} · ${paren(c)} = ${b * b} ${plus(-4 * a * c)} = ${delta}.`, [[b * b + 4 * a * c, "Revisa el signo: es b² MENOS 4ac."], [b - 4 * a * c, "b va al cuadrado."]]];
+  if (level === 1) {
+    const kind = int(rng, 1, 3);
+    const r = int(rng, 1, 6);
+    const [pa, pb, pc] = kind === 1 ? [a, b, c] : kind === 2 ? [1, -2 * r, r * r] : [1, pick(rng, [0, 2, -2]), r * r + 2];
+    const d = pb * pb - 4 * pa * pc;
+    return [`${quad(pa, pb, pc)} = 0${COUNT_SOLUTIONS}`, kind, "¿Cuántas soluciones reales tiene la ecuación?", "Calcula Δ = b² − 4ac: si es positivo hay dos, si es cero hay una y si es negativo, ninguna.",
+      `Δ = ${d}: ${d > 0 ? "positivo, dos soluciones" : d === 0 ? "cero, una sola solución" : "negativo, ninguna solución real"}.`, []];
+  }
+  const big = level === 2;
+  return [`${quad(a, b, c)} = 0: solución ${big ? "mayor" : "menor"}`, big ? Math.max(r1, r2) : Math.min(r1, r2), "Resuelve con la fórmula general.", `x = (−b ± √Δ) ÷ 2a, con Δ = ${delta}.`,
+    `√${delta} = ${Math.sqrt(delta)}; x = (${num(-b)} ± ${Math.sqrt(delta)}) ÷ ${2 * a}: ${num(Math.max(r1, r2))} y ${num(Math.min(r1, r2))}.`,
+    [[big ? Math.min(r1, r2) : Math.max(r1, r2), `Esa es la ${big ? "menor" : "mayor"}.`], [-(big ? Math.max(r1, r2) : Math.min(r1, r2)), "Revisa el signo de −b."]]];
+}
+
+function ecuacionCompletar(rng, level) {
+  if (level === 0) {
+    const [p, q] = [nonZero(rng, -6, 6), int(rng, 1, 9)];
+    return [`(x ${plus(-p)})² = ${q * q}: solución mayor`, p + q, "Resuelve sacando raíz en los dos lados.", "Si algo al cuadrado da un número, ese algo es la raíz positiva o la negativa.",
+      `x ${plus(-p)} = ±${q}: x = ${num(p + q)} o x = ${num(p - q)}.`, [[p - q, "Esa es la menor."], [q, `Falta despejar x: suma ${num(p)}.`]]];
+  }
+  if (level === 1) {
+    const [a, m, x1] = [int(rng, 2, 3), nonZero(rng, -3, 3), int(rng, 1, 6)];
+    const b = a * m;
+    const k = a * (x1 + m);
+    const x2 = -x1 - 2 * m;
+    if (k <= 0 || x1 === x2) return ecuacionCompletar(rng, level);
+    return [`(${a}x ${plus(b)})² = ${k * k}: solución mayor`, Math.max(x1, x2), "Resuelve sacando raíz en los dos lados.", `${a}x ${plus(b)} = ${k} o ${a}x ${plus(b)} = −${k}.`,
+      `x = (${k} ${plus(-b)}) ÷ ${a} = ${num(x1)} o x = (−${k} ${plus(-b)}) ÷ ${a} = ${num(x2)}.`, [[Math.min(x1, x2), "Esa es la menor."]]];
+  }
+  if (level === 2) {
+    const [p, s] = [int(rng, 1, 6), int(rng, 1, 9)];
+    if (s === p) return ecuacionCompletar(rng, level);
+    const c = s * s - p * p;
+    return [`x² + ${2 * p}x = ${num(c)}: solución mayor`, s - p, "Resuelve completando el cuadrado.", `Suma ${p * p} en los dos lados para formar (x + ${p})².`,
+      `(x + ${p})² = ${num(c)} + ${p * p} = ${s * s} → x + ${p} = ±${s} → x = ${num(s - p)} o x = ${num(-s - p)}.`, [[-s - p, "Esa es la menor."]]];
+  }
+  const [p, c] = [int(rng, 1, 8), nonZero(rng, -10, 20)];
+  return [`x² − ${2 * p}x ${plus(c)} = 0 → (x − ${p})² = ?`, p * p - c, "Completa el cuadrado: ¿qué número queda a la derecha?", `(x − ${p})² = x² − ${2 * p}x + ${p * p}: pasa lo que sobra al otro lado.`,
+    `x² − ${2 * p}x + ${p * p} = ${p * p} ${plus(-c)} → (x − ${p})² = ${num(p * p - c)}.`, [[p * p + c, `Al pasar ${num(c)} al otro lado cambia de signo.`]]];
+}
+
+function problemasCuadraticas(rng, level) {
+  if (level === 0) {
+    const [w, d] = [int(rng, 2, 12), int(rng, 1, 6)];
+    return [`Rectángulo: largo = ancho + ${d}, área ${w * (w + d)} cm²: ancho`, w, `El largo de un rectángulo mide ${d} cm más que su ancho y su área es ${w * (w + d)} cm². ¿Cuánto mide el ancho?`, `Con ancho x: x(x + ${d}) = ${w * (w + d)}, es decir x² + ${d}x − ${w * (w + d)} = 0.`,
+      `x² + ${d}x − ${w * (w + d)} = (x − ${w})(x + ${w + d}) = 0: el ancho es ${w} cm (la otra solución es negativa).`, [[w + d, "Ese es el largo."]]];
+  }
+  if (level === 1) {
+    const n = int(rng, 3, 20);
+    return [`Dos números consecutivos multiplicados dan ${n * (n + 1)}: el menor (positivo)`, n, `Dos números enteros positivos consecutivos multiplicados dan ${n * (n + 1)}. ¿Cuál es el menor?`, "Con el menor x, el siguiente es x + 1: x(x + 1) = el producto.",
+      `x² + x − ${n * (n + 1)} = 0 → (x − ${n})(x + ${n + 1}) = 0 → x = ${n}. Comprobación: ${n} · ${n + 1} = ${n * (n + 1)}.`, [[n + 1, "Ese es el mayor."]]];
+  }
+  if (level === 2) {
+    const [s, k] = [int(rng, 2, 10), int(rng, 1, 5)];
+    return [`Cuadrado: si al lado le sumas ${k}, el área es ${(s + k) ** 2}: lado original`, s, `Si al lado de un cuadrado le sumas ${k} cm, su área queda en ${(s + k) ** 2} cm². ¿Cuánto mide el lado original?`, `(x + ${k})² = ${(s + k) ** 2}: saca raíz.`,
+      `x + ${k} = ${s + k} → x = ${s} cm.`, [[s + k, `Ese es el lado nuevo: resta ${k}.`]]];
+  }
+  const v = 5 * int(rng, 2, 8);
+  return [`Pelota: h(t) = −5t² + ${v}t; ¿cuándo vuelve al suelo?`, v / 5, `Una pelota se lanza hacia arriba y su altura es h(t) = −5t² + ${v}t metros. ¿A los cuántos segundos vuelve al suelo?`, "Vuelve al suelo cuando h(t) = 0. Saca t como factor común.",
+    `−5t² + ${v}t = t(−5t + ${v}) = 0 → t = 0 (al lanzarla) o t = ${v} ÷ 5 = ${v / 5} s.`, [[v / 10, "Ese es el momento de la altura máxima: la mitad del vuelo."], [0, "En t = 0 recién se lanza."]]];
+}
+
+function parabolaCanonica(rng, level) {
+  if (level === 0) {
+    const [a, d, e] = [pick(rng, [1, 2, 3, -1, -2]), nonZero(rng, -6, 6), int(rng, -9, 9)];
+    return [`y = ${a === 1 ? "" : a === -1 ? "−" : num(a)}(x ${plus(-d)})²${e ? ` ${plus(e)}` : ""}: x del vértice`, d, "La parábola está en forma canónica. ¿Cuál es la coordenada x del vértice?", "En y = a(x − d)² + e, el vértice es (d, e).",
+      `x ${plus(-d)} = 0 cuando x = ${num(d)}: el vértice es ${pt(d, e)}.`, [[-d, "Cuidado con el signo: (x − d) se anula en x = d."]]];
+  }
+  if (level === 1) {
+    const [p, c] = [nonZero(rng, -6, 6), int(rng, -10, 20)];
+    return [`y = ${quad(1, -2 * p, c)}: y del vértice`, c - p * p, "¿Cuál es la coordenada y del vértice?", "Completa el cuadrado para llevarla a la forma y = (x − d)² + e.",
+      `y = (x ${plus(-p)})²${c - p * p ? ` ${plus(c - p * p)}` : ""}: el vértice es ${pt(p, c - p * p)}.`, [[c, "Ese es el corte con el eje y."], [p, "Esa es la x del vértice."]]];
+  }
+  if (level === 2) {
+    const a = pick(rng, [2, 1, 3, -1, -2, -3]);
+    return [`y = ${quad(a, int(rng, -6, 6), int(rng, -9, 9))}: ¿hacia dónde abre?\n1. Hacia arriba: tiene un mínimo\n2. Hacia abajo: tiene un máximo`, a > 0 ? 1 : 2,
+      "¿Hacia dónde abre la parábola?", "Mira el signo de a, el número que acompaña a x².", `a = ${num(a)} es ${a > 0 ? "positivo: abre hacia arriba y el vértice es un mínimo" : "negativo: abre hacia abajo y el vértice es un máximo"}.`, []];
+  }
+  const v = 10 * int(rng, 2, 6);
+  return [`h(t) = −5t² + ${v}t: altura máxima`, (v * v) / 20, `Una pelota sigue la altura h(t) = −5t² + ${v}t metros. ¿Cuál es su altura máxima?`, "La altura máxima está en el vértice: t = −b ÷ (2a).",
+    `t = ${v} ÷ 10 = ${v / 10} s; h(${v / 10}) = −5 · ${(v / 10) ** 2} + ${v} · ${v / 10} = ${(v * v) / 20} m.`, [[v / 10, "Ese es el tiempo, no la altura."]]];
+}
+
+function inversaFormula(rng, level) {
+  const [a, b] = [int(rng, 2, 6), nonZero(rng, -9, 9)];
+  if (level === 0)
+    return [`f(x) = ${a}x ${plus(b)}: pendiente de f⁻¹`, 1 / a, "¿Cuál es la pendiente de la función inversa? Responde como fracción.", "Despeja x en y = ax + b y fíjate qué número multiplica a y.",
+      `f⁻¹(x) = (x ${plus(-b)}) ÷ ${a}: su pendiente es 1/${a}.`, [[a, "Esa es la pendiente de f. La inversa la da vuelta."], [-a, "La inversa no cambia el signo: da vuelta la fracción."]]];
+  if (level === 1)
+    return [`f(x) = ${a}x ${plus(b)} → f⁻¹(x) = (x ${plus(-b)}) ÷ ?`, a, "Completa la fórmula de la inversa.", "Escribe y = ax + b y despeja x: primero lo que suma, después lo que multiplica.",
+      `y ${plus(-b)} = ${a}x → x = (y ${plus(-b)}) ÷ ${a}.`, [[b, "Lo que se suma ya pasó restando. Falta el número que multiplica."]]];
+  if (level === 2) {
+    const [c, r] = [nonZero(rng, -5, 9), int(rng, 1, 9)];
+    return [`f(x) = x² ${plus(c)}, x ≥ 0: f⁻¹(${num(r * r + c)})`, r, `La función f(x) = x² ${plus(c)} con x ≥ 0 tiene inversa. ¿Cuánto vale f⁻¹(${num(r * r + c)})?`, "Busca el x ≥ 0 tal que f(x) da ese valor: resta y saca raíz.",
+      `x² ${plus(c)} = ${num(r * r + c)} → x² = ${r * r} → x = ${r}.`, [[r * r, "Falta sacar la raíz."]]];
+  }
+  const [p, q] = [int(rng, -6, 8), int(rng, -6, 8)];
+  if (p === q) return inversaFormula(rng, level);
+  return [`${pt(p, q)} está en f: ¿x del punto en f⁻¹?`, q, `El punto ${pt(p, q)} pertenece al gráfico de f. Al reflejar en la recta y = x, ¿cuál es la coordenada x del punto correspondiente en f⁻¹?`, "La inversa intercambia las coordenadas: (a, b) pasa a (b, a).",
+    `${pt(p, q)} se refleja en ${pt(q, p)}: x = ${num(q)}.`, [[p, "Esa es la x original. Se intercambian."]]];
+}
+
+function vectoresTrig(rng, level) {
+  const m = 2 * int(rng, 2, 15);
+  if (level === 0)
+    return [`Vector de módulo ${m} a 60° del eje x (cos 60° = 0,5): componente x`, m / 2, "¿Cuánto mide la componente horizontal del vector?", "La componente x es módulo · cos(ángulo).",
+      `${m} · cos 60° = ${m} · 0,5 = ${m / 2}.`, [[m, "Ese es el módulo completo. Multiplica por el coseno."]]];
+  if (level === 1)
+    return [`Vector de módulo ${m} a 30° del eje x (sen 30° = 0,5): componente y`, m / 2, "¿Cuánto mide la componente vertical del vector?", "La componente y es módulo · sen(ángulo).",
+      `${m} · sen 30° = ${m} · 0,5 = ${m / 2}.`, [[m, "Ese es el módulo completo. Multiplica por el seno."]]];
+  if (level === 2) {
+    const [p, q, r] = pick(rng, TRIPLES);
+    return [`Componentes ${p} y ${q}: módulo del vector`, r, `Al componer un desplazamiento de ${p} hacia el este y ${q} hacia el norte, ¿cuánto mide el desplazamiento total?`, "Las componentes son los catetos: usa Pitágoras.",
+      `√(${p}² + ${q}²) = √${r * r} = ${r}.`, [[p + q, "Los vectores no se suman como números: usa Pitágoras."]]];
+  }
+  const [ang, cos, txt] = pick(rng, [[60, 0.5, "0,5"], [0, 1, "1"], [90, 0, "0"]]);
+  return [`Proyección de un vector de módulo ${m} sobre una recta a ${ang}° (cos ${ang}° = ${txt})`, m * cos, `Un vector de módulo ${m} forma un ángulo de ${ang}° con una recta. ¿Cuánto mide su proyección perpendicular sobre la recta?`, "La proyección mide módulo · cos(ángulo entre el vector y la recta).",
+    `${m} · ${txt} = ${m * cos}.`, [[ang === 90 ? m : 0, ang === 90 ? "A 90° la sombra sobre la recta es un punto: 0." : "Multiplica por el coseno."]].filter(([v]) => v !== m * cos)];
+}
+
+const NOTABLE_RATIOS = [["sen α = 0,5", 30], ["cos α = 0,5", 60], ["tan α = 1", 45], ["sen α = √3/2", 60], ["cos α = √3/2", 30], ["sen α = √2/2", 45]];
+function angulosRazones(rng, level) {
+  if (level === 0) {
+    const [ratio, angle] = pick(rng, NOTABLE_RATIOS);
+    return [`${ratio}, α agudo: ¿α?`, angle, "¿Cuántos grados mide el ángulo agudo α?", "Recuerda los ángulos notables: 30°, 45° y 60°.", `${ratio} corresponde a α = ${angle}°.`,
+      [[90 - angle, "Ese es el complemento: revisa si es seno o coseno."]].filter(([v]) => v !== angle)];
+  }
+  const k = int(rng, 2, 12);
+  if (level === 1) {
+    const [text, angle, why] = pick(rng, [
+      [`cateto opuesto ${k} e hipotenusa ${2 * k}`, 30, "sen α = 1/2"],
+      [`cateto adyacente ${k} e hipotenusa ${2 * k}`, 60, "cos α = 1/2"],
+      [`los dos catetos de ${k}`, 45, "tan α = 1"],
+    ]);
+    return [`Triángulo rectángulo con ${text}: ¿α?`, angle, "¿Cuánto mide el ángulo agudo α?", "Arma la razón con los lados que te dan y compárala con los ángulos notables.", `${why}, así que α = ${angle}°.`,
+      [[90 - angle, "Ese es el otro ángulo agudo."]].filter(([v]) => v !== angle)];
+  }
+  if (level === 2) {
+    const a = 5 * int(rng, 4, 14);
+    return [`Triángulo rectángulo con un ángulo de ${a}°: el otro agudo`, 90 - a, "¿Cuánto mide el otro ángulo agudo?", "En un triángulo rectángulo, los dos ángulos agudos suman 90°.",
+      `90 − ${a} = ${90 - a}°.`, [[180 - a, "El ángulo recto ya usa 90°: los agudos suman 90°."]]];
+  }
+  return [`Ángulo de 60°, cateto adyacente ${k} (cos 60° = 0,5): hipotenusa`, 2 * k, "¿Cuánto mide la hipotenusa?", "cos = adyacente ÷ hipotenusa: despeja la hipotenusa.",
+    `hipotenusa = ${k} ÷ 0,5 = ${2 * k}.`, [[k / 2, "Se divide por 0,5, no se multiplica."]]];
+}
+
+function cambioRecursivo(rng, level) {
+  if (level === 3) {
+    const [f0, p] = [100 * int(rng, 2, 30), pick(rng, [5, 10, 20, 25, 50])];
+    const up = rng() < 0.5;
+    const f1 = (f0 * (100 + (up ? p : -p))) / 100;
+    return [`f(t + 1) − f(t) = a · f(t); de ${pesos(f0)} pasa a ${pesos(f1)}: ¿a en %?`, up ? p : -p, "¿Qué porcentaje de cambio constante representa a? (negativo si baja)", "a = (f(1) − f(0)) ÷ f(0).",
+      `(${pesos(f1)} − ${pesos(f0)}) ÷ ${pesos(f0)} = ${num((up ? p : -p) / 100).replace(".", ",")} = ${num(up ? p : -p)} %.`, [[up ? -p : p, "Revisa el signo: ¿subió o bajó?"]]];
+  }
+  const [f0, p] = [1000 * int(rng, 1, 9), pick(rng, [10, 20, 50])];
+  const up = level !== 2;
+  const step = (v) => (v * (100 + (up ? p : -p))) / 100;
+  const f1 = step(f0),
+    f2 = step(f1);
+  const rule = `f(t + 1) = f(t) ${up ? "+" : "−"} ${p} % · f(t)`;
+  if (level === 0)
+    return [`${rule}; f(0) = ${pesos(f0)}: f(1)`, f1, "Usa la regla para calcular el siguiente valor.", `Calcula el ${p} % de ${pesos(f0)} y ${up ? "súmalo" : "réstalo"}.`,
+      `f(1) = ${pesos(f0)} + ${pesos((f0 * p) / 100)} = ${pesos(f1)}.`, [[(f0 * p) / 100, "Ese es solo el cambio: súmalo a f(0)."]]];
+  return [`${rule}; f(0) = ${pesos(f0)}: f(2)`, f2, "Aplica la regla dos veces.", "Cada paso usa el valor anterior, no el inicial.",
+    `f(1) = ${pesos(f1)}; f(2) = ${pesos(f1)} ${up ? "+" : "−"} ${pesos(Math.abs(f2 - f1))} = ${pesos(f2)}.`, [[up ? f0 + 2 * ((f0 * p) / 100) : f0 - 2 * ((f0 * p) / 100), "El porcentaje se calcula sobre el valor nuevo, no siempre sobre el inicial."]]];
+}
+
+function logaritmosPropiedades(rng, level) {
+  const base = pick(rng, [2, 3]);
+  if (level === 0) {
+    const [m, n] = base === 2 ? [int(rng, 1, 4), int(rng, 1, 4)] : [int(rng, 1, 3), int(rng, 1, 2)];
+    return [`log${SUB(base)} ${base ** m} + log${SUB(base)} ${base ** n}`, m + n, "Calcula usando las propiedades de los logaritmos.", "La suma de logaritmos de igual base es el logaritmo del producto.",
+      `log${SUB(base)} (${base ** m} · ${base ** n}) = log${SUB(base)} ${base ** (m + n)} = ${m + n}.`, [[m * n, "Se suman los exponentes, no se multiplican."]]];
+  }
+  if (level === 1) {
+    const n = base === 2 ? int(rng, 1, 3) : 1;
+    const m = n + int(rng, 1, base === 2 ? 4 : 3);
+    return [`log${SUB(base)} ${base ** m} − log${SUB(base)} ${base ** n}`, m - n, "Calcula usando las propiedades de los logaritmos.", "La resta de logaritmos de igual base es el logaritmo del cociente.",
+      `log${SUB(base)} (${base ** m} ÷ ${base ** n}) = log${SUB(base)} ${base ** (m - n)} = ${m - n}.`, [[m / n, "La resta de logaritmos viene del cociente: se restan los exponentes."]].filter(([v]) => Number.isFinite(v) && v !== m - n)];
+  }
+  if (level === 2) {
+    const [m, k] = [int(rng, 2, 3), int(rng, 2, 4)];
+    return [`log${SUB(base)} (${base ** m})${sup(k)}`, m * k, "Calcula usando las propiedades de los logaritmos.", "El exponente de adentro sale multiplicando: log(aᵏ) = k · log a.",
+      `${k} · log${SUB(base)} ${base ** m} = ${k} · ${m} = ${m * k}.`, [[m + k, "El exponente sale multiplicando, no sumando."]]];
+  }
+  const [a, k] = [pick(rng, [2, 3, 5, 6, 7]), int(rng, 2, 9)];
+  return [`√${a * k * k} ÷ √${a}`, k, "Calcula. El resultado es entero.", "√a ÷ √b = √(a ÷ b).", `√(${a * k * k} ÷ ${a}) = √${k * k} = ${k}.`, [[k * k, "Falta sacar la raíz."]]];
+}
+
 export const generators = {
   equations,
   enteros,
@@ -4101,6 +4314,15 @@ export const generators = {
   "segmentos-circulares": segmentosCirculares,
   "homotecia-propiedades": homoteciaPropiedades,
   "arboles-probabilidad": arbolesProbabilidad,
+  "ecuacion-formula": ecuacionFormula,
+  "ecuacion-completar": ecuacionCompletar,
+  "problemas-cuadraticas": problemasCuadraticas,
+  "parabola-canonica": parabolaCanonica,
+  "inversa-formula": inversaFormula,
+  "vectores-trig": vectoresTrig,
+  "angulos-razones": angulosRazones,
+  "cambio-recursivo": cambioRecursivo,
+  "logaritmos-propiedades": logaritmosPropiedades,
 };
 
 export const hasGenerator = (lessonId) => Object.hasOwn(generators, lessonId);

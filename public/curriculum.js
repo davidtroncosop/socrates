@@ -13485,5 +13485,719 @@ export const curriculumLessons = [
         ]
       ]
     ]
+  },
+  {
+    "id": "ecuacion-formula",
+    "since": "2026-11-30",
+    "title": "Fórmula general y discriminante",
+    "subject": "matematica",
+    "grade": "2m",
+    "description": "MA2M OA 04 · Resolver cualquier ecuación cuadrática",
+    "concept": "Toda ecuación ax² + bx + c = 0 se resuelve con la fórmula general x = (−b ± √Δ) ÷ 2a, donde Δ = b² − 4ac es el discriminante. Si Δ es positivo hay dos soluciones, si es cero hay una y si es negativo no hay soluciones reales.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 2° Medio, OA 4.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "En x² − 2x − 15 = 0: Δ = 4 + 60 = 64, √64 = 8, x = (2 ± 8) ÷ 2: x = 5 o x = −3.",
+    "status": "published",
+    "questions": [
+      [
+        "Δ de x² − 10x + 24 = 0",
+        4,
+        "Calcula el discriminante Δ = b² − 4ac.",
+        "Aquí a = 1, b = −10 y c = 24.",
+        "Δ = (−10)² − 4 · 1 · 24 = 100 − 96 = 4.",
+        [
+          [
+            196,
+            "Revisa el signo: es b² MENOS 4ac."
+          ],
+          [
+            -106,
+            "b va al cuadrado."
+          ]
+        ]
+      ],
+      [
+        "x² − 2x + 1 = 0\n1. Dos soluciones\n2. Una solución\n3. Ninguna solución real",
+        2,
+        "¿Cuántas soluciones reales tiene la ecuación?",
+        "Calcula Δ = b² − 4ac: si es positivo hay dos, si es cero hay una y si es negativo, ninguna.",
+        "Δ = 0: cero, una sola solución."
+      ],
+      [
+        "x² + x − 6 = 0: solución mayor",
+        2,
+        "Resuelve con la fórmula general.",
+        "x = (−b ± √Δ) ÷ 2a, con Δ = 25.",
+        "√25 = 5; x = (−1 ± 5) ÷ 2: 2 y −3.",
+        [
+          [
+            -3,
+            "Esa es la menor."
+          ],
+          [
+            -2,
+            "Revisa el signo de −b."
+          ]
+        ]
+      ],
+      [
+        "2x² − 32 = 0: solución menor",
+        -4,
+        "Resuelve con la fórmula general.",
+        "x = (−b ± √Δ) ÷ 2a, con Δ = 256.",
+        "√256 = 16; x = (0 ± 16) ÷ 4: 4 y −4.",
+        [
+          [
+            4,
+            "Esa es la mayor."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "2x² − 50 = 0: solución menor",
+      -5,
+      "Resuelve con la fórmula general.",
+      "x = (−b ± √Δ) ÷ 2a, con Δ = 400.",
+      "√400 = 20; x = (0 ± 20) ÷ 4: 5 y −5.",
+      [
+        [
+          5,
+          "Esa es la mayor."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "ecuacion-completar",
+    "since": "2026-11-30",
+    "title": "Completar el cuadrado para resolver",
+    "subject": "matematica",
+    "grade": "2m",
+    "description": "MA2M OA 04 · De (x + a)² = c a la solución",
+    "concept": "Si una expresión al cuadrado es igual a un número, se saca raíz en los dos lados sin olvidar el ±. Cuando la ecuación no viene así, se completa el cuadrado: se suma lo que falta para formar un cuadrado de binomio.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 2° Medio, OA 4.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "x² + 8x = 9 → x² + 8x + 16 = 25 → (x + 4)² = 25 → x + 4 = ±5 → x = 1 o x = −9.",
+    "status": "published",
+    "questions": [
+      [
+        "(x − 6)² = 49: solución mayor",
+        13,
+        "Resuelve sacando raíz en los dos lados.",
+        "Si algo al cuadrado da un número, ese algo es la raíz positiva o la negativa.",
+        "x − 6 = ±7: x = 13 o x = −1.",
+        [
+          [
+            -1,
+            "Esa es la menor."
+          ],
+          [
+            7,
+            "Falta despejar x: suma 6."
+          ]
+        ]
+      ],
+      [
+        "(3x + 9)² = 729: solución mayor",
+        6,
+        "Resuelve sacando raíz en los dos lados.",
+        "3x + 9 = 27 o 3x + 9 = −27.",
+        "x = (27 − 9) ÷ 3 = 6 o x = (−27 − 9) ÷ 3 = −12.",
+        [
+          [
+            -12,
+            "Esa es la menor."
+          ]
+        ]
+      ],
+      [
+        "x² + 6x = 72: solución mayor",
+        6,
+        "Resuelve completando el cuadrado.",
+        "Suma 9 en los dos lados para formar (x + 3)².",
+        "(x + 3)² = 72 + 9 = 81 → x + 3 = ±9 → x = 6 o x = −12.",
+        [
+          [
+            -12,
+            "Esa es la menor."
+          ]
+        ]
+      ],
+      [
+        "x² − 14x − 3 = 0 → (x − 7)² = ?",
+        52,
+        "Completa el cuadrado: ¿qué número queda a la derecha?",
+        "(x − 7)² = x² − 14x + 49: pasa lo que sobra al otro lado.",
+        "x² − 14x + 49 = 49 + 3 → (x − 7)² = 52.",
+        [
+          [
+            46,
+            "Al pasar −3 al otro lado cambia de signo."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "x² − 4x − 7 = 0 → (x − 2)² = ?",
+      11,
+      "Completa el cuadrado: ¿qué número queda a la derecha?",
+      "(x − 2)² = x² − 4x + 4: pasa lo que sobra al otro lado.",
+      "x² − 4x + 4 = 4 + 7 → (x − 2)² = 11.",
+      [
+        [
+          -3,
+          "Al pasar −7 al otro lado cambia de signo."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "problemas-cuadraticas",
+    "since": "2026-11-30",
+    "title": "Problemas con ecuaciones cuadráticas",
+    "subject": "matematica",
+    "grade": "2m",
+    "description": "MA2M OA 04 · Áreas, números y lanzamientos",
+    "concept": "Muchos problemas de áreas, de números o de lanzamientos llevan a una ecuación cuadrática. Se plantea con una incógnita, se resuelve y se revisa cuál solución tiene sentido: un largo o un tiempo no pueden ser negativos.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 2° Medio, OA 4.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Un terreno cuadrado al que se le suman 3 m por lado queda de 121 m²: (x + 3)² = 121 → x + 3 = 11 → x = 8 m.",
+    "status": "published",
+    "questions": [
+      [
+        "Rectángulo: largo = ancho + 3, área 70 cm²: ancho",
+        7,
+        "El largo de un rectángulo mide 3 cm más que su ancho y su área es 70 cm². ¿Cuánto mide el ancho?",
+        "Con ancho x: x(x + 3) = 70, es decir x² + 3x − 70 = 0.",
+        "x² + 3x − 70 = (x − 7)(x + 10) = 0: el ancho es 7 cm (la otra solución es negativa).",
+        [
+          [
+            10,
+            "Ese es el largo."
+          ]
+        ]
+      ],
+      [
+        "Dos números consecutivos multiplicados dan 380: el menor (positivo)",
+        19,
+        "Dos números enteros positivos consecutivos multiplicados dan 380. ¿Cuál es el menor?",
+        "Con el menor x, el siguiente es x + 1: x(x + 1) = el producto.",
+        "x² + x − 380 = 0 → (x − 19)(x + 20) = 0 → x = 19. Comprobación: 19 · 20 = 380.",
+        [
+          [
+            20,
+            "Ese es el mayor."
+          ]
+        ]
+      ],
+      [
+        "Cuadrado: si al lado le sumas 3, el área es 36: lado original",
+        3,
+        "Si al lado de un cuadrado le sumas 3 cm, su área queda en 36 cm². ¿Cuánto mide el lado original?",
+        "(x + 3)² = 36: saca raíz.",
+        "x + 3 = 6 → x = 3 cm.",
+        [
+          [
+            6,
+            "Ese es el lado nuevo: resta 3."
+          ]
+        ]
+      ],
+      [
+        "Pelota: h(t) = −5t² + 20t; ¿cuándo vuelve al suelo?",
+        4,
+        "Una pelota se lanza hacia arriba y su altura es h(t) = −5t² + 20t metros. ¿A los cuántos segundos vuelve al suelo?",
+        "Vuelve al suelo cuando h(t) = 0. Saca t como factor común.",
+        "−5t² + 20t = t(−5t + 20) = 0 → t = 0 (al lanzarla) o t = 20 ÷ 5 = 4 s.",
+        [
+          [
+            2,
+            "Ese es el momento de la altura máxima: la mitad del vuelo."
+          ],
+          [
+            0,
+            "En t = 0 recién se lanza."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "Pelota: h(t) = −5t² + 10t; ¿cuándo vuelve al suelo?",
+      2,
+      "Una pelota se lanza hacia arriba y su altura es h(t) = −5t² + 10t metros. ¿A los cuántos segundos vuelve al suelo?",
+      "Vuelve al suelo cuando h(t) = 0. Saca t como factor común.",
+      "−5t² + 10t = t(−5t + 10) = 0 → t = 0 (al lanzarla) o t = 10 ÷ 5 = 2 s.",
+      [
+        [
+          1,
+          "Ese es el momento de la altura máxima: la mitad del vuelo."
+        ],
+        [
+          0,
+          "En t = 0 recién se lanza."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "parabola-canonica",
+    "since": "2026-11-30",
+    "title": "Forma canónica de la parábola",
+    "subject": "matematica",
+    "grade": "2m",
+    "description": "MA2M OA 03 · Vértice, concavidad y máximos",
+    "concept": "La función y = a(x − d)² + e muestra el vértice (d, e) a la vista. Si a es positivo, la parábola abre hacia arriba y el vértice es un mínimo; si es negativo, abre hacia abajo y es un máximo. Completando el cuadrado se pasa de la forma general a la canónica.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 2° Medio, OA 3.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "y = x² − 10x + 30 = (x − 5)² + 5: el vértice es (5, 5) y, como a = 1 es positivo, es un mínimo.",
+    "status": "published",
+    "questions": [
+      [
+        "y = (x − 1)² + 6: x del vértice",
+        1,
+        "La parábola está en forma canónica. ¿Cuál es la coordenada x del vértice?",
+        "En y = a(x − d)² + e, el vértice es (d, e).",
+        "x − 1 = 0 cuando x = 1: el vértice es (1, 6).",
+        [
+          [
+            -1,
+            "Cuidado con el signo: (x − d) se anula en x = d."
+          ]
+        ]
+      ],
+      [
+        "y = x² + 12x − 6: y del vértice",
+        -42,
+        "¿Cuál es la coordenada y del vértice?",
+        "Completa el cuadrado para llevarla a la forma y = (x − d)² + e.",
+        "y = (x + 6)² − 42: el vértice es (−6, −42).",
+        [
+          [
+            -6,
+            "Ese es el corte con el eje y."
+          ]
+        ]
+      ],
+      [
+        "y = −2x² − x + 1: ¿hacia dónde abre?\n1. Hacia arriba: tiene un mínimo\n2. Hacia abajo: tiene un máximo",
+        2,
+        "¿Hacia dónde abre la parábola?",
+        "Mira el signo de a, el número que acompaña a x².",
+        "a = −2 es negativo: abre hacia abajo y el vértice es un máximo."
+      ],
+      [
+        "h(t) = −5t² + 20t: altura máxima",
+        20,
+        "Una pelota sigue la altura h(t) = −5t² + 20t metros. ¿Cuál es su altura máxima?",
+        "La altura máxima está en el vértice: t = −b ÷ (2a).",
+        "t = 20 ÷ 10 = 2 s; h(2) = −5 · 4 + 20 · 2 = 20 m.",
+        [
+          [
+            2,
+            "Ese es el tiempo, no la altura."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "h(t) = −5t² + 30t: altura máxima",
+      45,
+      "Una pelota sigue la altura h(t) = −5t² + 30t metros. ¿Cuál es su altura máxima?",
+      "La altura máxima está en el vértice: t = −b ÷ (2a).",
+      "t = 30 ÷ 10 = 3 s; h(3) = −5 · 9 + 30 · 3 = 45 m.",
+      [
+        [
+          3,
+          "Ese es el tiempo, no la altura."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "inversa-formula",
+    "since": "2026-11-30",
+    "title": "Fórmula de la función inversa",
+    "subject": "matematica",
+    "grade": "2m",
+    "description": "MA2M OA 05 · Despejar para deshacer",
+    "concept": "Para encontrar la inversa de una función se escribe y = f(x) y se despeja x. El gráfico de la inversa es el reflejo del de f en la recta y = x: cada punto (a, b) pasa a (b, a). Una función cuadrática tiene inversa si se restringe a x ≥ 0.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 2° Medio, OA 5.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Si f(x) = 4x − 7, entonces y + 7 = 4x y f⁻¹(x) = (x + 7) ÷ 4. Y si (2, 9) está en f, (9, 2) está en f⁻¹.",
+    "status": "published",
+    "questions": [
+      [
+        "f(x) = 3x − 4: pendiente de f⁻¹",
+        0.3333333333333333,
+        "¿Cuál es la pendiente de la función inversa? Responde como fracción.",
+        "Despeja x en y = ax + b y fíjate qué número multiplica a y.",
+        "f⁻¹(x) = (x + 4) ÷ 3: su pendiente es 1/3.",
+        [
+          [
+            3,
+            "Esa es la pendiente de f. La inversa la da vuelta."
+          ],
+          [
+            -3,
+            "La inversa no cambia el signo: da vuelta la fracción."
+          ]
+        ]
+      ],
+      [
+        "f(x) = 5x + 3 → f⁻¹(x) = (x − 3) ÷ ?",
+        5,
+        "Completa la fórmula de la inversa.",
+        "Escribe y = ax + b y despeja x: primero lo que suma, después lo que multiplica.",
+        "y − 3 = 5x → x = (y − 3) ÷ 5.",
+        [
+          [
+            3,
+            "Lo que se suma ya pasó restando. Falta el número que multiplica."
+          ]
+        ]
+      ],
+      [
+        "f(x) = x² + 1, x ≥ 0: f⁻¹(17)",
+        4,
+        "La función f(x) = x² + 1 con x ≥ 0 tiene inversa. ¿Cuánto vale f⁻¹(17)?",
+        "Busca el x ≥ 0 tal que f(x) da ese valor: resta y saca raíz.",
+        "x² + 1 = 17 → x² = 16 → x = 4.",
+        [
+          [
+            16,
+            "Falta sacar la raíz."
+          ]
+        ]
+      ],
+      [
+        "(4, 1) está en f: ¿x del punto en f⁻¹?",
+        1,
+        "El punto (4, 1) pertenece al gráfico de f. Al reflejar en la recta y = x, ¿cuál es la coordenada x del punto correspondiente en f⁻¹?",
+        "La inversa intercambia las coordenadas: (a, b) pasa a (b, a).",
+        "(4, 1) se refleja en (1, 4): x = 1.",
+        [
+          [
+            4,
+            "Esa es la x original. Se intercambian."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "(0, 7) está en f: ¿x del punto en f⁻¹?",
+      7,
+      "El punto (0, 7) pertenece al gráfico de f. Al reflejar en la recta y = x, ¿cuál es la coordenada x del punto correspondiente en f⁻¹?",
+      "La inversa intercambia las coordenadas: (a, b) pasa a (b, a).",
+      "(0, 7) se refleja en (7, 0): x = 7.",
+      [
+        [
+          0,
+          "Esa es la x original. Se intercambian."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "vectores-trig",
+    "since": "2026-11-30",
+    "title": "Vectores con trigonometría",
+    "subject": "matematica",
+    "grade": "2m",
+    "description": "MA2M OA 09 · Componentes y proyecciones",
+    "concept": "Un vector de módulo m que forma un ángulo α con el eje x tiene componentes m · cos α (horizontal) y m · sen α (vertical). Al revés, el módulo se obtiene con Pitágoras. La proyección sobre una recta mide m · cos del ángulo entre ambos.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 2° Medio, OA 9.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Un vector de módulo 50 a 60° del eje x tiene componente x = 50 · 0,5 = 25.",
+    "status": "published",
+    "questions": [
+      [
+        "Vector de módulo 24 a 60° del eje x (cos 60° = 0,5): componente x",
+        12,
+        "¿Cuánto mide la componente horizontal del vector?",
+        "La componente x es módulo · cos(ángulo).",
+        "24 · cos 60° = 24 · 0,5 = 12.",
+        [
+          [
+            24,
+            "Ese es el módulo completo. Multiplica por el coseno."
+          ]
+        ]
+      ],
+      [
+        "Vector de módulo 4 a 30° del eje x (sen 30° = 0,5): componente y",
+        2,
+        "¿Cuánto mide la componente vertical del vector?",
+        "La componente y es módulo · sen(ángulo).",
+        "4 · sen 30° = 4 · 0,5 = 2.",
+        [
+          [
+            4,
+            "Ese es el módulo completo. Multiplica por el seno."
+          ]
+        ]
+      ],
+      [
+        "Componentes 3 y 4: módulo del vector",
+        5,
+        "Al componer un desplazamiento de 3 hacia el este y 4 hacia el norte, ¿cuánto mide el desplazamiento total?",
+        "Las componentes son los catetos: usa Pitágoras.",
+        "√(3² + 4²) = √25 = 5.",
+        [
+          [
+            7,
+            "Los vectores no se suman como números: usa Pitágoras."
+          ]
+        ]
+      ],
+      [
+        "Proyección de un vector de módulo 18 sobre una recta a 90° (cos 90° = 0)",
+        0,
+        "Un vector de módulo 18 forma un ángulo de 90° con una recta. ¿Cuánto mide su proyección perpendicular sobre la recta?",
+        "La proyección mide módulo · cos(ángulo entre el vector y la recta).",
+        "18 · 0 = 0.",
+        [
+          [
+            18,
+            "A 90° la sombra sobre la recta es un punto: 0."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "Proyección de un vector de módulo 4 sobre una recta a 60° (cos 60° = 0,5)",
+      2,
+      "Un vector de módulo 4 forma un ángulo de 60° con una recta. ¿Cuánto mide su proyección perpendicular sobre la recta?",
+      "La proyección mide módulo · cos(ángulo entre el vector y la recta).",
+      "4 · 0,5 = 2.",
+      [
+        [
+          0,
+          "Multiplica por el coseno."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "angulos-razones",
+    "since": "2026-11-30",
+    "title": "Ángulos a partir de razones",
+    "subject": "matematica",
+    "grade": "2m",
+    "description": "MA2M OA 08 · De la razón al ángulo",
+    "concept": "Si conoces una razón trigonométrica, puedes encontrar el ángulo. Los ángulos notables: sen 30° = cos 60° = 0,5; tan 45° = 1; sen 60° = cos 30° = √3/2; sen 45° = cos 45° = √2/2. En un triángulo rectángulo, los dos ángulos agudos suman 90°.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 2° Medio, OA 8.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Si el cateto opuesto mide 7 y la hipotenusa 14, sen α = 0,5, así que α = 30° y el otro ángulo agudo mide 60°.",
+    "status": "published",
+    "questions": [
+      [
+        "cos α = 0,5, α agudo: ¿α?",
+        60,
+        "¿Cuántos grados mide el ángulo agudo α?",
+        "Recuerda los ángulos notables: 30°, 45° y 60°.",
+        "cos α = 0,5 corresponde a α = 60°.",
+        [
+          [
+            30,
+            "Ese es el complemento: revisa si es seno o coseno."
+          ]
+        ]
+      ],
+      [
+        "Triángulo rectángulo con cateto opuesto 9 e hipotenusa 18: ¿α?",
+        30,
+        "¿Cuánto mide el ángulo agudo α?",
+        "Arma la razón con los lados que te dan y compárala con los ángulos notables.",
+        "sen α = 1/2, así que α = 30°.",
+        [
+          [
+            60,
+            "Ese es el otro ángulo agudo."
+          ]
+        ]
+      ],
+      [
+        "Triángulo rectángulo con un ángulo de 25°: el otro agudo",
+        65,
+        "¿Cuánto mide el otro ángulo agudo?",
+        "En un triángulo rectángulo, los dos ángulos agudos suman 90°.",
+        "90 − 25 = 65°.",
+        [
+          [
+            155,
+            "El ángulo recto ya usa 90°: los agudos suman 90°."
+          ]
+        ]
+      ],
+      [
+        "Ángulo de 60°, cateto adyacente 2 (cos 60° = 0,5): hipotenusa",
+        4,
+        "¿Cuánto mide la hipotenusa?",
+        "cos = adyacente ÷ hipotenusa: despeja la hipotenusa.",
+        "hipotenusa = 2 ÷ 0,5 = 4.",
+        [
+          [
+            1,
+            "Se divide por 0,5, no se multiplica."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "Ángulo de 60°, cateto adyacente 11 (cos 60° = 0,5): hipotenusa",
+      22,
+      "¿Cuánto mide la hipotenusa?",
+      "cos = adyacente ÷ hipotenusa: despeja la hipotenusa.",
+      "hipotenusa = 11 ÷ 0,5 = 22.",
+      [
+        [
+          5.5,
+          "Se divide por 0,5, no se multiplica."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cambio-recursivo",
+    "since": "2026-11-30",
+    "title": "Cambio porcentual paso a paso",
+    "subject": "matematica",
+    "grade": "2m",
+    "description": "MA2M OA 06 · La forma recursiva",
+    "concept": "En un cambio porcentual constante, cada valor se calcula desde el anterior: f(t + 1) = f(t) + a · f(t). El porcentaje se aplica siempre al valor nuevo, por eso los aumentos crecen y los descuentos se achican paso a paso.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 2° Medio, OA 6.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Con f(0) = 2.000 y un aumento de 30 % por paso: f(1) = 2.000 + 600 = 2.600 y f(2) = 2.600 + 780 = 3.380.",
+    "status": "published",
+    "questions": [
+      [
+        "f(t + 1) = f(t) + 50 % · f(t); f(0) = 2.000: f(1)",
+        3000,
+        "Usa la regla para calcular el siguiente valor.",
+        "Calcula el 50 % de 2.000 y súmalo.",
+        "f(1) = 2.000 + 1.000 = 3.000.",
+        [
+          [
+            1000,
+            "Ese es solo el cambio: súmalo a f(0)."
+          ]
+        ]
+      ],
+      [
+        "f(t + 1) = f(t) + 10 % · f(t); f(0) = 2.000: f(2)",
+        2420,
+        "Aplica la regla dos veces.",
+        "Cada paso usa el valor anterior, no el inicial.",
+        "f(1) = 2.200; f(2) = 2.200 + 220 = 2.420.",
+        [
+          [
+            2400,
+            "El porcentaje se calcula sobre el valor nuevo, no siempre sobre el inicial."
+          ]
+        ]
+      ],
+      [
+        "f(t + 1) = f(t) − 20 % · f(t); f(0) = 8.000: f(2)",
+        5120,
+        "Aplica la regla dos veces.",
+        "Cada paso usa el valor anterior, no el inicial.",
+        "f(1) = 6.400; f(2) = 6.400 − 1.280 = 5.120.",
+        [
+          [
+            4800,
+            "El porcentaje se calcula sobre el valor nuevo, no siempre sobre el inicial."
+          ]
+        ]
+      ],
+      [
+        "f(t + 1) − f(t) = a · f(t); de 200 pasa a 180: ¿a en %?",
+        -10,
+        "¿Qué porcentaje de cambio constante representa a? (negativo si baja)",
+        "a = (f(1) − f(0)) ÷ f(0).",
+        "(180 − 200) ÷ 200 = −0,1 = −10 %.",
+        [
+          [
+            10,
+            "Revisa el signo: ¿subió o bajó?"
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "f(t + 1) − f(t) = a · f(t); de 1.200 pasa a 1.320: ¿a en %?",
+      10,
+      "¿Qué porcentaje de cambio constante representa a? (negativo si baja)",
+      "a = (f(1) − f(0)) ÷ f(0).",
+      "(1.320 − 1.200) ÷ 1.200 = 0,1 = 10 %.",
+      [
+        [
+          -10,
+          "Revisa el signo: ¿subió o bajó?"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "logaritmos-propiedades",
+    "since": "2026-11-30",
+    "title": "Propiedades de logaritmos y raíces",
+    "subject": "matematica",
+    "grade": "2m",
+    "description": "MA2M OA 02 · Sumar, restar y bajar exponentes",
+    "concept": "Los logaritmos convierten productos en sumas: log (a · b) = log a + log b; cocientes en restas: log (a ÷ b) = log a − log b; y potencias en multiplicaciones: log aᵏ = k · log a. Con las raíces pasa algo parecido: √a ÷ √b = √(a ÷ b).\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 2° Medio, OA 1 y OA 2.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "log₅ 25 + log₅ 125 = log₅ 3125 = 5. Y √98 ÷ √2 = √49 = 7.",
+    "status": "published",
+    "questions": [
+      [
+        "log₂ 2 + log₂ 4",
+        3,
+        "Calcula usando las propiedades de los logaritmos.",
+        "La suma de logaritmos de igual base es el logaritmo del producto.",
+        "log₂ (2 · 4) = log₂ 8 = 3.",
+        [
+          [
+            2,
+            "Se suman los exponentes, no se multiplican."
+          ]
+        ]
+      ],
+      [
+        "log₂ 64 − log₂ 8",
+        3,
+        "Calcula usando las propiedades de los logaritmos.",
+        "La resta de logaritmos de igual base es el logaritmo del cociente.",
+        "log₂ (64 ÷ 8) = log₂ 8 = 3.",
+        [
+          [
+            2,
+            "La resta de logaritmos viene del cociente: se restan los exponentes."
+          ]
+        ]
+      ],
+      [
+        "log₃ (27)⁴",
+        12,
+        "Calcula usando las propiedades de los logaritmos.",
+        "El exponente de adentro sale multiplicando: log(aᵏ) = k · log a.",
+        "4 · log₃ 27 = 4 · 3 = 12.",
+        [
+          [
+            7,
+            "El exponente sale multiplicando, no sumando."
+          ]
+        ]
+      ],
+      [
+        "√180 ÷ √5",
+        6,
+        "Calcula. El resultado es entero.",
+        "√a ÷ √b = √(a ÷ b).",
+        "√(180 ÷ 5) = √36 = 6.",
+        [
+          [
+            36,
+            "Falta sacar la raíz."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "√72 ÷ √2",
+      6,
+      "Calcula. El resultado es entero.",
+      "√a ÷ √b = √(a ÷ b).",
+      "√(72 ÷ 2) = √36 = 6.",
+      [
+        [
+          36,
+          "Falta sacar la raíz."
+        ]
+      ]
+    ]
   }
 ];

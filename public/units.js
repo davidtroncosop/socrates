@@ -129,7 +129,7 @@ export const UNIT_DEFINITIONS = [
     concepts: "Potencias, raíces y logaritmos son tres caras de lo mismo: 2³ = 8, ∛8 = 2 y log₂ 8 = 3. En la función cuadrática, la x al cuadrado dibuja una parábola.",
     rule: "🔁 Deshaz en orden contrario: la raíz deshace la potencia, el logaritmo encuentra el exponente y la función inversa recorre la máquina al revés.",
     notebookTip: "Escribe la misma relación de las tres formas: potencia, raíz y logaritmo.",
-    lessonIds: ["irracionales", "raices-simplificar", "raices-enesimas", "logaritmos", "logaritmo-base", "funcion-cuadratica", "ecuacion-cuadratica", "funcion-inversa", "cambio-porcentual"],
+    lessonIds: ["irracionales", "raices-simplificar", "raices-enesimas", "logaritmos", "logaritmo-base", "logaritmos-propiedades", "funcion-cuadratica", "parabola-canonica", "ecuacion-cuadratica", "ecuacion-completar", "ecuacion-formula", "problemas-cuadraticas", "funcion-inversa", "inversa-formula", "cambio-porcentual", "cambio-recursivo"],
   },
   {
     id: "unit-math-2m-geo",
@@ -142,7 +142,7 @@ export const UNIT_DEFINITIONS = [
     concepts: "En un triángulo rectángulo, las razones entre lados (seno, coseno, tangente) dependen solo del ángulo. Para contar órdenes, cada lugar tiene una opción menos.",
     rule: "📐 SOH-CAH-TOA: Seno = Opuesto ÷ Hipotenusa, Coseno = Adyacente ÷ Hipotenusa, Tangente = Opuesto ÷ Adyacente.",
     notebookTip: "Marca en el triángulo cuál es el lado opuesto, el adyacente y la hipotenusa antes de calcular.",
-    lessonIds: ["esfera", "trigonometria", "trigonometria-aplicada", "variable-aleatoria", "permutaciones", "probabilidad-sociedad"],
+    lessonIds: ["esfera", "trigonometria", "angulos-razones", "trigonometria-aplicada", "vectores-trig", "variable-aleatoria", "permutaciones", "probabilidad-sociedad"],
   },
   {
     id: "unit-math-3m",
