@@ -2394,9 +2394,12 @@ function graficosEnganosos(rng, level) {
 function euclides(rng, level) {
   const [p, q] = pick(rng, [[4, 9], [2, 8], [1, 9], [1, 4], [4, 16], [3, 12], [2, 18], [9, 16], [1, 16], [5, 20]]);
   const h = Math.sqrt(p * q);
-  if (level <= 1)
+  if (level === 0)
     return [`p = ${p}, q = ${q}: altura`, h, `La altura parte la hipotenusa en trozos de ${p} y ${q}. ¿Cuánto mide la altura?`, "📐 altura² = p · q.", `altura² = ${p * q}, altura = ${h}.`,
       [[p * q, "Ese es altura². Saca la raíz."], [p + q, "No se suman: se multiplican."]]];
+  if (level === 1)
+    return [`altura ${h}, p = ${p}: hipotenusa`, p + q, `La altura mide ${h} y uno de los trozos de la hipotenusa mide ${p}. ¿Cuánto mide la hipotenusa completa?`, "Primero encuentra el otro trozo con altura² = p · q; después súmalos.",
+      `${h}² = ${h * h} = ${p} · q → q = ${q}; hipotenusa = ${p} + ${q} = ${p + q}.`, [[q, "Ese es solo el otro trozo: falta sumar p."]]];
   if (level === 2) {
     const [p, q] = pick(rng, [[1, 3], [2, 6], [4, 5], [1, 8], [3, 9], [9, 7], [9, 16], [16, 9], [4, 12], [2, 16]]);
     const c = p + q;
@@ -3716,6 +3719,219 @@ function nubesComparar(rng, level) {
     `A: ${A.join(" + ")} = ${ma * 3}, ÷ 3 = ${ma}; B: ${B.join(" + ")} = ${mb * 3}, ÷ 3 = ${mb}; diferencia: ${Math.abs(ma - mb)}.`, [[Math.abs(ma - mb) * 3, "Falta dividir por la cantidad de datos."]]];
 }
 
+// Lote 16: profundización de 1° Medio según los indicadores del Programa de Estudio.
+const SOLUTIONS = "\n1. Una solución\n2. Ninguna solución\n3. Infinitas soluciones";
+
+function sistemasMetodos(rng, level) {
+  if (level === 0) {
+    const [m, b, a, x] = [int(rng, 2, 4), nonZero(rng, -5, 5), int(rng, 1, 4), int(rng, -3, 6)];
+    const y = m * x + b;
+    const c = a * x + y;
+    return [`y = ${linear(m, b)} ; ${coef(a)} + y = ${num(c)}`, x, "Resuelve por sustitución. ¿Cuánto vale x?", "La primera ecuación ya dice cuánto es y: reemplázala en la segunda.",
+      `${coef(a)} + ${linear(m, b)} = ${num(c)} → ${coef(a + m)} ${plus(b)} = ${num(c)} → x = ${num(x)}.`, [[y, "Ese es el valor de y. Se pide x."]]];
+  }
+  if (level === 1) {
+    const [m1, m2] = shuffle(rng, [-3, -2, -1, 1, 2, 3, 4]).slice(0, 2);
+    const [x, b1] = [int(rng, -4, 5), int(rng, -6, 6)];
+    const b2 = (m1 - m2) * x + b1;
+    return [`y = ${linear(m1, b1)} ; y = ${linear(m2, b2)}`, x, "Resuelve por igualación. ¿Cuánto vale x?", "Las dos ecuaciones dicen cuánto es y: iguálalas.",
+      `${linear(m1, b1)} = ${linear(m2, b2)} → ${coef(m1 - m2)} = ${num(b2 - b1)} → x = ${num(x)}.`, [[m1 * x + b1, "Ese es el valor de y. Se pide x."]]];
+  }
+  if (level === 2) {
+    const [a, b] = [int(rng, 1, 4), int(rng, 1, 4)];
+    const c = int(rng, 2, 12);
+    const k = int(rng, 2, 3);
+    const kind = int(rng, 1, 3);
+    const second = kind === 1 ? `${coef(a)} − ${b === 1 ? "" : b}y = ${c + 1}` : kind === 2 ? `${coef(k * a)} + ${k * b}y = ${k * c + 1}` : `${coef(k * a)} + ${k * b}y = ${k * c}`;
+    return [`${coef(a)} + ${b === 1 ? "" : b}y = ${c} ; ${second}${SOLUTIONS}`, kind, "¿Cuántas soluciones tiene el sistema?", "Compara las dos rectas: si la segunda es la primera multiplicada, son la misma recta; si solo los lados izquierdos son proporcionales, son paralelas.",
+      kind === 1 ? "Las rectas tienen pendientes distintas: se cortan en un solo punto." : kind === 2 ? `Los lados izquierdos son el doble o el triple, pero el derecho no: rectas paralelas, no se cortan.` : "La segunda ecuación es la primera multiplicada: es la misma recta, infinitas soluciones.", []];
+  }
+  const [p, q] = [500 * int(rng, 3, 8), 500 * int(rng, 1, 2)];
+  const [adults, kids] = [int(rng, 1, 5), int(rng, 1, 5)];
+  return [`Adultos $${pesos(p)}, niños $${pesos(q)}: ${adults + kids} personas pagan $${pesos(adults * p + kids * q)}; ¿adultos?`, adults, `Una entrada de adulto cuesta $${pesos(p)} y la de niño, $${pesos(q)}. Un grupo de ${adults + kids} personas pagó $${pesos(adults * p + kids * q)}. ¿Cuántos adultos había?`,
+    "Plantea: a + n = total de personas y a · precio adulto + n · precio niño = total pagado.", `a + n = ${adults + kids}; ${p}a + ${q}n = ${adults * p + kids * q} → ${p - q}a = ${adults * p + kids * q - q * (adults + kids)} → a = ${adults}.`, [[kids, "Esos son los niños."]]];
+}
+
+function rectasAxBy(rng, level) {
+  const b = int(rng, 1, 3);
+  const k = nonZero(rng, -3, 3);
+  const a = -k * b;
+  const n = int(rng, -5, 5);
+  const c = b * n;
+  const eq = `${coef(a)} + ${b === 1 ? "" : b}y = ${num(c)}`;
+  if (level === 0)
+    return [`${eq}: pendiente`, k, "¿Cuál es la pendiente de la recta?", `Despeja y: ${b === 1 ? "" : b}y = ${coef(-a)} ${plus(c)}${b > 1 ? `, y divide por ${b}` : ""}.`, `y = ${linear(k, n)}: la pendiente es ${num(k)} (= −a ÷ b).`,
+      [[a, "Ese es el coeficiente de x antes de despejar."], [-k, "Revisa el signo al pasar el término de x."]]];
+  if (level === 1)
+    return [`${eq}: corte con el eje y`, n, "¿En qué valor corta la recta al eje y?", "En el eje y, x = 0.", `Con x = 0: ${b === 1 ? "" : b}y = ${num(c)} → y = ${num(n)}.`, [[c, `Falta dividir por ${b}.`]].filter(() => b > 1)];
+  if (level === 2) {
+    const x = int(rng, -4, 4);
+    return [`${eq}: y cuando x = ${num(x)}`, k * x + n, `En la recta ${eq}, ¿cuánto vale y cuando x = ${num(x)}?`, "Reemplaza x y despeja y.", `${num(a * x)} + ${b === 1 ? "" : b}y = ${num(c)} → y = ${num(k * x + n)}.`,
+      [[c - a * x, `Falta dividir por ${b}.`]].filter(() => b > 1)];
+  }
+  const [x, y] = [int(rng, -4, 4), int(rng, -4, 4)];
+  return [`Paralela a ${eq} por ${pt(x, y)}: ¿nuevo c?`, a * x + b * y, `Las rectas ${coef(a)} + ${b === 1 ? "" : b}y = c forman un haz de paralelas. ¿Qué valor de c tiene la que pasa por ${pt(x, y)}?`, "Todas las del haz tienen los mismos a y b: reemplaza el punto para encontrar c.",
+    `${num(a)} · ${paren(x)} + ${b} · ${paren(y)} = ${num(a * x + b * y)}.`, [[c, "Esa es la c de la recta original."]]];
+}
+
+function completarCuadrado(rng, level) {
+  const a = int(rng, 2, 9);
+  if (level === 0)
+    return [`x² + ${2 * a}x + ? = (x + ${a})²`, a * a, "¿Qué número completa el cuadrado de binomio?", `El último término es el cuadrado de la mitad de ${2 * a}.`, `(${2 * a} ÷ 2)² = ${a}² = ${a * a}.`,
+      [[2 * a, "Ese es el término del medio."], [a, "Falta elevar al cuadrado."]]];
+  if (level === 1)
+    return [`x² − ${2 * a}x + ? = (x − ${a})²`, a * a, "¿Qué número completa el cuadrado de binomio?", "El signo del medio no cambia el último término: siempre es positivo.", `(${2 * a} ÷ 2)² = ${a * a}: x² − ${2 * a}x + ${a * a} = (x − ${a})².`,
+      [[-a * a, "El último término de un cuadrado de binomio es positivo."]]];
+  if (level === 2) {
+    const c = int(rng, -10, 30);
+    return [`x² + ${2 * a}x ${plus(c)} = (x + ${a})² + ?`, c - a * a, "Completa el cuadrado: ¿qué número va al final?", `(x + ${a})² = x² + ${2 * a}x + ${a * a}: lo que sobra o falta para llegar a ${num(c)}.`,
+      `${num(c)} − ${a * a} = ${num(c - a * a)}: x² + ${2 * a}x ${plus(c)} = (x + ${a})² ${plus(c - a * a)}.`, [[c + a * a, `Se resta ${a * a}, no se suma.`]]];
+  }
+  const b = int(rng, 1, 9);
+  return [`(x + ${a})² − (x − ${b})²: coeficiente de x`, 2 * a + 2 * b, "Desarrolla y reduce. ¿Cuál es el coeficiente de x?", "Desarrolla cada cuadrado de binomio y resta con cuidado: el signo menos afecta a todo el segundo paréntesis.",
+    `x² + ${2 * a}x + ${a * a} − (x² − ${2 * b}x + ${b * b}) = ${2 * a + 2 * b}x ${plus(a * a - b * b)}.`, [[2 * a - 2 * b, "El menos delante del paréntesis cambia el signo de −" + 2 * b + "x."]]];
+}
+
+const CONE = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 6, 10], [4, 3, 5]];
+function conoArea(rng, level) {
+  const [r, h, g] = pick(rng, CONE);
+  if (level === 0)
+    return [`Cono: radio ${r} cm, altura ${h} cm: generatriz`, g, `Un cono tiene radio ${r} cm y altura ${h} cm. ¿Cuánto mide su generatriz (el borde inclinado)?`, "Radio, altura y generatriz forman un triángulo rectángulo: usa Pitágoras.",
+      `g = √(${r}² + ${h}²) = √${g * g} = ${g} cm.`, [[r + h, "No se suman: se usa Pitágoras."]]];
+  if (level === 1)
+    return [`Cono: radio ${r} cm, generatriz ${g} cm: área lateral`, cents(PI * r * g), "Calcula el área lateral (el manto) en cm². Usa π = 3,14.", "Al desplegarlo, el manto es un sector circular: su área es π · r · g.",
+      `3,14 · ${r} · ${g} = ${dec(cents(PI * r * g))} cm².`, [[cents(PI * r * r), "Esa es la base. El manto usa la generatriz."]]];
+  if (level === 2)
+    return [`Cono: radio ${r} cm: área de la base`, cents(PI * r * r), "Calcula el área de la base del cono en cm². Usa π = 3,14.", "La base es un círculo.", `3,14 · ${r}² = 3,14 · ${r * r} = ${dec(cents(PI * r * r))} cm².`,
+      [[cents(2 * PI * r), "Ese es el perímetro de la base."]]];
+  return [`Cono: radio ${r} cm, altura ${h} cm: área total`, cents(PI * r * (g + r)), `Un cono tiene radio ${r} cm y altura ${h} cm. ¿Cuál es el área total de su superficie? Usa π = 3,14.`, "Primero la generatriz con Pitágoras; después suma el manto (π · r · g) y la base (π · r²).",
+    `g = ${g}; 3,14 · ${r} · ${g} + 3,14 · ${r * r} = ${dec(cents(PI * r * g))} + ${dec(cents(PI * r * r))} = ${dec(cents(PI * r * (g + r)))} cm².`, [[cents(PI * r * g), "Falta sumar la base."], [cents(PI * r * h + PI * r * r), "El manto usa la generatriz, no la altura."]]];
+}
+
+function potenciasRacionales(rng, level) {
+  const [a, b] = pick(rng, [[1, 2], [2, 3], [3, 4], [1, 3], [2, 5], [3, 2], [4, 3]]);
+  const f = `${a}/${b}`;
+  if (level === 0)
+    return [`(${f})²`, (a * a) / (b * b), "Calcula. Responde como fracción.", "Se eleva el numerador y también el denominador.", `(${f})² = ${a * a}/${b * b}.`, [[(2 * a) / b, "Elevar al cuadrado no es multiplicar por 2."]]];
+  if (level === 1)
+    return [`(${f})⁻¹`, b / a, "Calcula. Responde como fracción.", "Exponente −1: se da vuelta la fracción.", `(${f})⁻¹ = ${a === 1 ? b : `${b}/${a}`}.`, [[-a / b, "El exponente negativo no cambia el signo: da vuelta la fracción."]]];
+  if (level === 2) {
+    const [m, n] = pick(rng, [[3, -1], [2, 1], [4, -2], [-1, 3], [1, 1], [5, -3]]);
+    const e = m + n;
+    return [`(${f})${sup(m)} · (${f})${sup(n)}`, (a / b) ** e, "Calcula. Responde como fracción.", "Misma base: suma los exponentes.", `(${f})${sup(m)} · (${f})${sup(n)} = (${f})${sup(e)} = ${a ** e}/${b ** e}.`,
+      [[(a / b) ** (m * n), "Al multiplicar potencias de igual base, los exponentes se suman."]]];
+  }
+  const [m, n] = pick(rng, [[2, -1], [-1, 2], [-1, -1], [2, 1]]);
+  const e = m * n;
+  return [`((${f})${sup(m)})${sup(n)}`, (a / b) ** e, "Calcula. Responde como fracción.", "Potencia de potencia: multiplica los exponentes.", `(${f})${sup(e)} = ${e < 0 ? `(${b}/${a})${sup(-e)}` : `${a ** e}/${b ** e}`} = ${e < 0 ? `${b ** -e}/${a ** -e}` : `${a ** e}/${b ** e}`}.`,
+    [[(a / b) ** (m + n), "En potencia de potencia los exponentes se multiplican."]]];
+}
+
+const NUMBER_SETS = "\n1. Naturales\n2. Enteros\n3. Racionales";
+function racionalesPropiedades(rng, level) {
+  if (level === 0) {
+    const [text, set, why] = pick(rng, [
+      [String(int(rng, 2, 40)), 1, "es un número para contar: natural"],
+      [`−${int(rng, 2, 30)}`, 2, "es negativo y sin decimales: entero"],
+      [`${2 * int(rng, 2, 9)}/2`, 1, "al simplificar da un número natural"],
+      [`−${3 * int(rng, 2, 6)}/3`, 2, "al simplificar da un entero negativo"],
+      [`${dec((10 * int(rng, 1, 9) + int(rng, 1, 9)) / 10)}`, 3, "tiene decimales: es racional, no entero"],
+      [`${int(rng, 1, 4)}/${pick(rng, [5, 7, 9])}`, 3, "es una fracción que no da un entero: racional"],
+    ]);
+    return [`¿El conjunto más pequeño al que pertenece ${text}?${NUMBER_SETS}`, set, "¿Cuál es el conjunto numérico más pequeño al que pertenece el número?", "Primero simplifica si es fracción. Los naturales son 1, 2, 3…; los enteros agregan el 0 y los negativos; los racionales, las fracciones.",
+      `${text} ${why}.`, []];
+  }
+  if (level === 1) {
+    const b = pick(rng, [2, 3, 4, 5]);
+    // Fracción irreducible: nada de «2/4».
+    const a = pick(rng, [1, 2, 3, 4].filter((v) => v < b && gcd(v, b) === 1));
+    const total = b * int(rng, 2, 6);
+    const p = int(rng, 1, total - 1);
+    return [`${a}/${b} · ${p} + ${a}/${b} · ${total - p}`, (a * total) / b, "Calcula usando la propiedad distributiva.", `Saca ${a}/${b} como factor común: ${a}/${b} · (${p} + ${total - p}).`,
+      `${a}/${b} · ${total} = ${(a * total) / b}.`, [[(a * total) / (b * 2), "Revisa: el factor común multiplica a la suma completa."]]];
+  }
+  if (level === 2) {
+    const [x, y, d] = [int(rng, 2, 9), int(rng, 2, 9), pick(rng, [3, 5, 7])];
+    const u = int(rng, 1, d - 1);
+    return [`${x} + ${u}/${d} + ${y} + ${d - u}/${d}`, x + y + 1, "Calcula agrupando de forma conveniente (conmutativa y asociativa).", "Junta las fracciones que suman un entero.", `(${x} + ${y}) + (${u}/${d} + ${d - u}/${d}) = ${x + y} + 1 = ${x + y + 1}.`,
+      [[x + y, `Las fracciones también suman: ${u}/${d} + ${d - u}/${d} = 1.`]]];
+  }
+  const [name, k] = pick(rng, [["La mitad", 2], ["La tercera parte", 3], ["La cuarta parte", 4]]);
+  const nVal = k * int(rng, 2, 12);
+  const add = int(rng, 1, 9);
+  return [`${name} de un número, aumentada en ${add}, es ${nVal / k + add}`, nVal, "¿Cuál es el número?", `Escríbelo como ecuación: x/${k} + ${add} = ${nVal / k + add}.`, `x/${k} = ${nVal / k} → x = ${nVal}.`,
+    [[nVal / k, `Ese es x/${k}. Falta multiplicar por ${k}.`]]];
+}
+
+const SECTOR_SIZE = { 60: 6, 90: 4, 120: 3, 180: 2 };
+function segmentosCirculares(rng, level) {
+  if (level === 0) {
+    const angle = pick(rng, [60, 90, 120]);
+    const r = angle === 90 ? int(rng, 2, 10) : 3 * int(rng, 1, 4);
+    const arc = cents((2 * PI * r) / SECTOR_SIZE[angle]);
+    return [`Sector de ${angle}°, radio ${r} cm: perímetro`, cents(arc + 2 * r), "Calcula el perímetro del sector (el arco más los dos radios). Usa π = 3,14.", "El borde de un sector tiene tres partes: el arco y dos radios.",
+      `Arco: 2 · 3,14 · ${r} ÷ ${SECTOR_SIZE[angle]} = ${dec(arc)}; más 2 · ${r}: ${dec(cents(arc + 2 * r))} cm.`, [[arc, "Falta sumar los dos radios."]]];
+  }
+  if (level === 1) {
+    const r = int(rng, 2, 12);
+    return [`Semicírculo de radio ${r} cm: perímetro`, cents(PI * r + 2 * r), "Calcula el perímetro del semicírculo (la curva y el diámetro). Usa π = 3,14.", "La curva es la mitad del perímetro del círculo; el lado recto es el diámetro.",
+      `3,14 · ${r} + 2 · ${r} = ${dec(cents(PI * r))} + ${2 * r} = ${dec(cents(PI * r + 2 * r))} cm.`, [[cents(PI * r), "Falta el diámetro."]]];
+  }
+  if (level === 2) {
+    const r = 2 * int(rng, 1, 6);
+    return [`Segmento circular de 90°, radio ${r} cm: área`, cents((PI / 4 - 0.5) * r * r), "Calcula el área del segmento circular (el sector menos el triángulo). Usa π = 3,14.", "Sector de 90°: un cuarto del círculo. El triángulo tiene los dos radios como catetos.",
+      `Sector: 3,14 · ${r * r} ÷ 4 = ${dec(cents((PI * r * r) / 4))}; triángulo: ${r} · ${r} ÷ 2 = ${(r * r) / 2}; segmento: ${dec(cents((PI / 4 - 0.5) * r * r))} cm².`, [[cents((PI * r * r) / 4), "Falta restar el triángulo."]]];
+  }
+  const r = int(rng, 2, 10);
+  return [`Segmento circular de 180°, radio ${r} cm: área`, cents((PI / 2 - 1) * r * r), "Un semicírculo tiene inscrito el triángulo de base el diámetro y altura el radio. Calcula el área que queda entre los dos. Usa π = 3,14.", "Área del semicírculo menos área del triángulo (base 2r, altura r).",
+    `Semicírculo: 3,14 · ${r * r} ÷ 2 = ${dec(cents((PI * r * r) / 2))}; triángulo: ${2 * r} · ${r} ÷ 2 = ${r * r}; queda ${dec(cents((PI / 2 - 1) * r * r))} cm².`, [[cents((PI * r * r) / 2), "Falta restar el triángulo."]]];
+}
+
+function homoteciaPropiedades(rng, level) {
+  if (level === 0) {
+    const k = pick(rng, [2, 3, 0.5]);
+    const A = k === 0.5 ? 4 * int(rng, 2, 12) : int(rng, 2, 12);
+    return [`Área ${A} cm², homotecia k = ${dec(k)}: nueva área`, A * k * k, `Una figura de ${A} cm² se transforma con una homotecia de razón ${dec(k)}. ¿Cuál es el área de la imagen?`, "Los largos se multiplican por k; el área, por k².",
+      `${A} · ${dec(k)}² = ${A} · ${dec(k * k)} = ${dec(A * k * k)} cm².`, [[A * k, "Los largos se multiplican por k, pero el área por k²."]]];
+  }
+  if (level === 1) {
+    const [k, x, y] = [int(rng, 2, 3), nonZero(rng, -5, 5), nonZero(rng, -5, 5)];
+    return [`${pt(x, y)} con centro (0, 0) y k = −${k}: ¿x?`, -k * x, `Aplica una homotecia de centro (0, 0) y razón −${k} al punto ${pt(x, y)}. ¿Cuál es la coordenada x de la imagen?`, "Con k negativo, la imagen queda al otro lado del centro: multiplica cada coordenada por k.",
+      `x' = −${k} · ${paren(x)} = ${num(-k * x)}.`, [[k * x, "Con k negativo, la imagen queda al otro lado: cambia el signo."]]];
+  }
+  if (level === 2) {
+    const [k, A] = [int(rng, 2, 5), int(rng, 2, 9)];
+    return [`Área de ${A} a ${A * k * k} cm²: ¿k?`, k, `Con una homotecia, el área de una figura pasa de ${A} cm² a ${A * k * k} cm². ¿Cuál es la razón k (positiva)?`, "El área se multiplica por k²: busca k² y saca la raíz.",
+      `k² = ${A * k * k} ÷ ${A} = ${k * k}, así que k = ${k}.`, [[k * k, "Ese es k². Saca la raíz."]]];
+  }
+  const [k, P] = [pick(rng, [2, 3, 0.5]), 2 * int(rng, 4, 15)];
+  const A = int(rng, 5, 40);
+  return [`Perímetro ${P} cm y área ${A} cm²; k = ${dec(k)}: nuevo perímetro`, P * k, `Una figura tiene ${P} cm de perímetro y ${A} cm² de área. Se le aplica una homotecia de razón ${dec(k)}. ¿Cuál es el perímetro de la imagen?`, "El perímetro es un largo: se multiplica por k.",
+    `${P} · ${dec(k)} = ${dec(P * k)} cm.`, [[P * k * k, "El perímetro se multiplica por k, no por k²."]]];
+}
+
+// «20/110» → «20/110 = 2/11»; si no se simplifica, queda igual.
+const simplified = (p, q) => {
+  const g = gcd(p, q);
+  return g > 1 ? `${p}/${q} = ${p / g}/${q / g}` : `${p}/${q}`;
+};
+function arbolesProbabilidad(rng, level) {
+  const [r, a] = [int(rng, 2, 6), int(rng, 2, 6)];
+  const n = r + a;
+  const all = n * (n - 1);
+  if (level === 0)
+    return [`Bolsa: ${r} rojas y ${a} azules; saco 2 sin devolver: ambas rojas`, (r * (r - 1)) / all, "¿Cuál es la probabilidad? Responde como fracción.", "En el árbol, sigue la rama roja–roja y multiplica: la segunda vez queda una bolita menos.",
+      `${r}/${n} · ${r - 1}/${n - 1} = ${simplified(r * (r - 1), all)}.`, [[(r * r) / (n * n), "Sin devolver, la segunda vez quedan una roja y una bolita menos."]]];
+  if (level === 1)
+    return [`Bolsa: ${r} rojas y ${a} azules; saco 2 devolviendo: ambas rojas`, (r * r) / (n * n), "¿Cuál es la probabilidad? Responde como fracción.", "Devolviendo, la bolsa queda igual para la segunda extracción: multiplica por la rama.",
+      `${r}/${n} · ${r}/${n} = ${simplified(r * r, n * n)}.`, [[(r * (r - 1)) / all, "Como se devuelve, la bolsa no cambia."]]];
+  if (level === 2)
+    return [`Bolsa: ${r} rojas y ${a} azules; saco 2 sin devolver: una de cada color`, (2 * r * a) / all, "¿Cuál es la probabilidad? Responde como fracción.", "Hay dos ramas que sirven: roja–azul y azul–roja. Multiplica en cada una y suma.",
+      `${r}/${n} · ${a}/${n - 1} + ${a}/${n} · ${r}/${n - 1} = ${simplified(2 * r * a, all)}.`, [[(r * a) / all, "Falta la otra rama: azul primero y roja después."]]];
+  return [`Bolsa: ${r} rojas y ${a} azules; saco 2 sin devolver: al menos una roja`, 1 - (a * (a - 1)) / all, "¿Cuál es la probabilidad? Responde como fracción.", "«Al menos una roja» es todo menos «ninguna roja»: calcula azul–azul y réstalo de 1.",
+    `1 − ${a}/${n} · ${a - 1}/${n - 1} = 1 − ${a * (a - 1)}/${all} = ${simplified(all - a * (a - 1), all)}.`, [[(a * (a - 1)) / all, "Esa es la de ninguna roja. Réstala de 1."]]];
+}
+
 export const generators = {
   equations,
   enteros,
@@ -3876,6 +4092,15 @@ export const generators = {
   "base-rectangulos-disenar": baseRectangulosDisenar,
   "inecuaciones-racionales": inecuacionesRacionales,
   "nubes-comparar": nubesComparar,
+  "sistemas-metodos": sistemasMetodos,
+  "rectas-ax-by": rectasAxBy,
+  "completar-cuadrado": completarCuadrado,
+  "cono-area": conoArea,
+  "potencias-racionales": potenciasRacionales,
+  "racionales-propiedades": racionalesPropiedades,
+  "segmentos-circulares": segmentosCirculares,
+  "homotecia-propiedades": homoteciaPropiedades,
+  "arboles-probabilidad": arbolesProbabilidad,
 };
 
 export const hasGenerator = (lessonId) => Object.hasOwn(generators, lessonId);

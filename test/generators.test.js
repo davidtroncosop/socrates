@@ -27,6 +27,11 @@ function baseAnswer(expr, id, prompt) {
     assert.notEqual(answer, null, `${id}: sin cálculo para «${expr}»`);
     return answer;
   }
+  if (LOTE16.includes(id)) {
+    const answer = lote16Answer(expr, id);
+    assert.ok(answer !== null && answer !== undefined, `${id}: sin cálculo para «${expr}»`);
+    return Math.round(answer * 1e9) / 1e9;
+  }
   if (LOTE15.includes(id)) {
     const answer = lote15Answer(expr, id);
     assert.ok(answer !== null && answer !== undefined, `${id}: sin cálculo para «${expr}»`);
@@ -614,6 +619,7 @@ function lote10Answer(expr, id, prompt) {
     if ((m = expr.match(/^p = (\d+), q = (\d+): altura$/))) return Math.sqrt(m[1] * m[2]);
     if ((m = expr.match(/^p = (\d+), c = (\d+): cateto$/))) return Math.sqrt(m[1] * m[2]);
     if ((m = expr.match(/^altura (\d+), p = (\d+): q$/))) return m[1] ** 2 / m[2];
+    if ((m = expr.match(/^altura (\d+), p = (\d+): hipotenusa$/))) return Number(m[2]) + m[1] ** 2 / m[2];
   }
   if (id === "recta-ajuste") {
     if ((m = expr.match(/^y = (.+) con x = (\d+)$/))) return evaluate(m[1].replace(/(\d),(\d)/g, "$1.$2"), Number(m[2]));
@@ -1090,6 +1096,113 @@ function lote14Answer(expr, id) {
   return null;
 }
 
+// Lote 16: profundización de 1° Medio (indicadores del Programa de Estudio).
+const LOTE16 = ["sistemas-metodos", "rectas-ax-by", "completar-cuadrado", "cono-area", "potencias-racionales", "racionales-propiedades", "segmentos-circulares", "homotecia-propiedades", "arboles-probabilidad"];
+function lote16Answer(expr, id) {
+  let m;
+  const n = (v) => Number(String(v).replace(/−/g, "-").replace(/\$/g, "").replace(/\.(?=\d{3})/g, "").replace(",", "."));
+  const stem = expr.split("\n")[0];
+  const supd = (s) => Number(s.replace("⁻", "-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)));
+  const r2 = (v) => Math.round(v * 100) / 100;
+  // «−2x», «x», «3y»: coeficiente de una letra en un lado de la ecuación.
+  const coefOf = (side, letter) => {
+    const t = side.replace(/−/g, "-").replace(/\s/g, "");
+    const mm = t.match(new RegExp(`([+-]?\\d*)${letter}`));
+    if (!mm) return 0;
+    return mm[1] === "" || mm[1] === "+" ? 1 : mm[1] === "-" ? -1 : Number(mm[1]);
+  };
+  const constOf = (side) => {
+    const t = side.replace(/−/g, "-").replace(/\s/g, "").replace(/[+-]?\d*[xy]/g, "");
+    return t ? Number(t) : 0;
+  };
+  switch (id) {
+    case "sistemas-metodos": {
+      if ((m = stem.match(/^y = (.+) ; (.+) \+ y = (.+)$/))) {
+        const [mm, b, a, c] = [coefOf(m[1], "x"), constOf(m[1]), coefOf(m[2], "x"), n(m[3])];
+        return (c - b) / (a + mm);
+      }
+      if ((m = stem.match(/^y = (.+) ; y = (.+)$/))) return (constOf(m[2]) - constOf(m[1])) / (coefOf(m[1], "x") - coefOf(m[2], "x"));
+      if ((m = stem.match(/^(.+) = (\d+) ; (.+) = (\d+)$/))) {
+        const [a1, b1, c1, a2, b2, c2] = [coefOf(m[1], "x"), coefOf(m[1], "y"), Number(m[2]), coefOf(m[3], "x"), coefOf(m[3], "y"), Number(m[4])];
+        if (a1 * b2 - a2 * b1 !== 0) return 1;
+        return a1 * c2 === a2 * c1 ? 3 : 2;
+      }
+      if ((m = stem.match(/^Adultos \$([\d.]+), niños \$([\d.]+): (\d+) personas pagan \$([\d.]+); ¿adultos\?$/))) {
+        const [p, q, tot, pay] = [n(m[1]), n(m[2]), Number(m[3]), n(m[4])];
+        return (pay - q * tot) / (p - q);
+      }
+      break;
+    }
+    case "rectas-ax-by": {
+      const parse = (eq) => { const [l, r] = eq.split(" = "); return [coefOf(l, "x"), coefOf(l, "y"), n(r)]; };
+      if ((m = stem.match(/^(.+): pendiente$/))) { const [a, b] = parse(m[1]); return -a / b; }
+      if ((m = stem.match(/^(.+): corte con el eje y$/))) { const [, b, c] = parse(m[1]); return c / b; }
+      if ((m = stem.match(/^(.+): y cuando x = (.+)$/))) { const [a, b, c] = parse(m[1]); return (c - a * n(m[2])) / b; }
+      if ((m = stem.match(/^Paralela a (.+) por \((.+), (.+)\): ¿nuevo c\?$/))) { const [a, b] = parse(m[1]); return a * n(m[2]) + b * n(m[3]); }
+      break;
+    }
+    case "completar-cuadrado":
+      if ((m = stem.match(/^x² ([+−]) (\d+)x \+ \? = \(x [+−] (\d+)\)²$/))) { assert.equal(m[2] / 2, Number(m[3]), expr); return (m[2] / 2) ** 2; }
+      if ((m = stem.match(/^x² \+ (\d+)x ([+−]) (\d+) = \(x \+ (\d+)\)² \+ \?$/))) return (m[2] === "+" ? 1 : -1) * m[3] - (m[1] / 2) ** 2;
+      if ((m = stem.match(/^\(x \+ (\d+)\)² − \(x − (\d+)\)²: coeficiente de x$/))) return 2 * m[1] + 2 * m[2];
+      break;
+    case "cono-area": {
+      if ((m = stem.match(/^Cono: radio (\d+) cm, altura (\d+) cm: generatriz$/))) return Math.hypot(m[1], m[2]);
+      if ((m = stem.match(/^Cono: radio (\d+) cm, generatriz (\d+) cm: área lateral$/))) return r2(3.14 * m[1] * m[2]);
+      if ((m = stem.match(/^Cono: radio (\d+) cm: área de la base$/))) return r2(3.14 * m[1] ** 2);
+      if ((m = stem.match(/^Cono: radio (\d+) cm, altura (\d+) cm: área total$/))) { const g = Math.hypot(m[1], m[2]); return r2(3.14 * m[1] * g + 3.14 * m[1] ** 2); }
+      break;
+    }
+    case "potencias-racionales": {
+      if ((m = stem.match(/^\((\d+)\/(\d+)\)([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/))) return (m[1] / m[2]) ** supd(m[3]);
+      if ((m = stem.match(/^\((\d+)\/(\d+)\)([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+) · \((\d+)\/(\d+)\)([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/))) return (m[1] / m[2]) ** supd(m[3]) * (m[4] / m[5]) ** supd(m[6]);
+      if ((m = stem.match(/^\(\((\d+)\/(\d+)\)([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)\)([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/))) return ((m[1] / m[2]) ** supd(m[3])) ** supd(m[4]);
+      break;
+    }
+    case "racionales-propiedades": {
+      if ((m = stem.match(/^¿El conjunto más pequeño al que pertenece (.+)\?$/))) {
+        const t = m[1].replace(/−/g, "-");
+        const v = t.includes("/") ? t.split("/").reduce((a, b) => a / b) : n(t);
+        return Number.isInteger(v) ? (v > 0 ? 1 : 2) : 3;
+      }
+      if ((m = stem.match(/^(\d+)\/(\d+) · (\d+) \+ (\d+)\/(\d+) · (\d+)$/))) return (m[1] / m[2]) * m[3] + (m[4] / m[5]) * m[6];
+      if ((m = stem.match(/^(\d+) \+ (\d+)\/(\d+) \+ (\d+) \+ (\d+)\/(\d+)$/))) return Number(m[1]) + m[2] / m[3] + Number(m[4]) + m[5] / m[6];
+      if ((m = stem.match(/^La (mitad|tercera parte|cuarta parte) de un número, aumentada en (\d+), es (\d+)$/))) {
+        const k = { mitad: 2, "tercera parte": 3, "cuarta parte": 4 }[m[1]];
+        return (m[3] - m[2]) * k;
+      }
+      break;
+    }
+    case "segmentos-circulares": {
+      if ((m = stem.match(/^Sector de (\d+)°, radio (\d+) cm: perímetro$/))) return r2((2 * 3.14 * m[2] * m[1]) / 360 + 2 * m[2]);
+      if ((m = stem.match(/^Semicírculo de radio (\d+) cm: perímetro$/))) return r2(3.14 * m[1] + 2 * m[1]);
+      if ((m = stem.match(/^Segmento circular de 90°, radio (\d+) cm: área$/))) return r2((3.14 * m[1] ** 2) / 4 - m[1] ** 2 / 2);
+      if ((m = stem.match(/^Segmento circular de 180°, radio (\d+) cm: área$/))) return r2((3.14 * m[1] ** 2) / 2 - m[1] ** 2);
+      break;
+    }
+    case "homotecia-propiedades":
+      if ((m = stem.match(/^Área (\d+) cm², homotecia k = ([\d,]+): nueva área$/))) return m[1] * n(m[2]) ** 2;
+      if ((m = stem.match(/^\((.+), (.+)\) con centro \(0, 0\) y k = −(\d+): ¿x\?$/))) return -m[3] * n(m[1]);
+      if ((m = stem.match(/^Área de (\d+) a (\d+) cm²: ¿k\?$/))) return Math.sqrt(m[2] / m[1]);
+      if ((m = stem.match(/^Perímetro (\d+) cm y área (\d+) cm²; k = ([\d,]+): nuevo perímetro$/))) return m[1] * n(m[3]);
+      break;
+    case "arboles-probabilidad": {
+      if ((m = stem.match(/^Bolsa: (\d+) rojas y (\d+) azules; saco 2 (sin devolver|devolviendo): (.+)$/))) {
+        const [r, a] = [Number(m[1]), Number(m[2])];
+        const tot = r + a;
+        const back = m[3] === "devolviendo";
+        // Probabilidad de sacar dos del mismo color (rama doble del árbol).
+        const both = (k) => (k / tot) * ((back ? k : k - 1) / (back ? tot : tot - 1));
+        if (m[4] === "ambas rojas") return both(r);
+        if (m[4] === "una de cada color") return 1 - both(r) - both(a);
+        if (m[4] === "al menos una roja") return 1 - both(a);
+      }
+      break;
+    }
+  }
+  return null;
+}
+
 // Lote 15: objetivos que estaban cubiertos a medias.
 const LOTE15 = ["base-numeros-mil", "base-rectangulos-disenar", "inecuaciones-racionales", "nubes-comparar"];
 function lote15Answer(expr, id) {
@@ -1212,8 +1325,8 @@ test("every generator yields valid, exact questions at every level", () => {
       for (const q of questions) {
         // Respuestas exactas: enteros, salvo la lección de decimales (hasta centésimas).
         // Respuestas exactas: enteros, salvo decimales (hasta centésimas) y fracciones.
-        if (id.startsWith("fracciones-") || ["base-fracciones-recta", "base-decimales-comparar", "potencias-negativas","probabilidad-teorica", "frecuencias", "racionales-mult", "racionales-operatoria", "sectores-circulares", "reglas-probabilidad", "galton", "trigonometria", "variable-aleatoria", "permutaciones", "ecuacion-cuadratica", "funcion-cuadratica", "vectores", "complejos", "complejos-mult", "probabilidad-condicional", "dispersion", "binomial", "funcion-potencia", "funciones-trigonometricas", "normal", "limites", "graficos-enganosos", "logaritmo-base", "numero-e", "base-longitud", "base-tiempo", "base-masa", "problemas-recetas"].includes(id)) assert.ok((q[1] > 0 || ["racionales-mult", "ecuacion-cuadratica", "funcion-cuadratica", "vectores", "complejos", "complejos-mult", "funcion-potencia", "funciones-trigonometricas", "normal", "limites", "graficos-enganosos", "logaritmo-base", "numero-e"].includes(id)) && Number.isFinite(q[1]), `${id}: ${q[0]} → ${q[1]}`);
-        else assert.ok(Math.abs(q[1] * 100 - Math.round(q[1] * 100)) < 1e-6 && (["base-decimales", "volumen", "decimales-mult", "fracciones-mixtos", "crecimiento-exponencial", "cono", "homotecia", "cambio-porcentual", "esfera", "funcion-inversa"].includes(id) || Number.isInteger(q[1])), `${id}: ${q[0]} → ${q[1]}`);
+        if (id.startsWith("fracciones-") || ["base-fracciones-recta", "base-decimales-comparar", "potencias-racionales", "arboles-probabilidad", "potencias-negativas","probabilidad-teorica", "frecuencias", "racionales-mult", "racionales-operatoria", "sectores-circulares", "reglas-probabilidad", "galton", "trigonometria", "variable-aleatoria", "permutaciones", "ecuacion-cuadratica", "funcion-cuadratica", "vectores", "complejos", "complejos-mult", "probabilidad-condicional", "dispersion", "binomial", "funcion-potencia", "funciones-trigonometricas", "normal", "limites", "graficos-enganosos", "logaritmo-base", "numero-e", "base-longitud", "base-tiempo", "base-masa", "problemas-recetas"].includes(id)) assert.ok((q[1] > 0 || ["racionales-mult", "ecuacion-cuadratica", "funcion-cuadratica", "vectores", "complejos", "complejos-mult", "funcion-potencia", "funciones-trigonometricas", "normal", "limites", "graficos-enganosos", "logaritmo-base", "numero-e"].includes(id)) && Number.isFinite(q[1]), `${id}: ${q[0]} → ${q[1]}`);
+        else assert.ok(Math.abs(q[1] * 100 - Math.round(q[1] * 100)) < 1e-6 && (["base-decimales", "volumen", "cono-area", "segmentos-circulares", "decimales-mult", "fracciones-mixtos", "crecimiento-exponencial", "cono", "homotecia", "cambio-porcentual", "esfera", "funcion-inversa"].includes(id) || Number.isInteger(q[1])), `${id}: ${q[0]} → ${q[1]}`);
         assert.doesNotMatch(q.join(" "), /NaN|undefined|\+ -|--/, id);
         checkAnswer(id, q);
       }

@@ -103,7 +103,7 @@ export const UNIT_DEFINITIONS = [
     concepts: "Las potencias representan multiplicaciones reiteradas de una base. La función afín f(x) = mx + n modela fenómenos con tasa de cambio constante (m) y punto de partida (n).",
     rule: "📈 Modelamiento algebraico: Define con precisión la variable independiente (x) y la dependiente (y) antes de plantear la ecuación.",
     notebookTip: "Crea una pequeña tabla de valores (x versus y) en tu cuaderno para comprobar la tasa de variación antes de responder.",
-    lessonIds: ["potencias-10", "potencias", "raices", "potencias-negativas", "notacion-cientifica", "crecimiento-exponencial", "racionales-operatoria", "funcion", "recta-pendiente", "notables", "factorizacion", "despejar-formulas", "problemas", "sistemas", "funcion-dos-variables"],
+    lessonIds: ["potencias-10", "potencias", "raices", "potencias-negativas", "potencias-racionales", "notacion-cientifica", "crecimiento-exponencial", "racionales-propiedades", "racionales-operatoria", "funcion", "recta-pendiente", "notables", "factorizacion", "completar-cuadrado", "despejar-formulas", "problemas", "sistemas", "sistemas-metodos", "funcion-dos-variables", "rectas-ax-by"],
   },
   {
     id: "unit-math-1m-geo",
@@ -116,7 +116,7 @@ export const UNIT_DEFINITIONS = [
     concepts: "Dos figuras semejantes tienen la misma forma: todos sus lados se multiplican por el mismo número. En probabilidad, «o» suma y «y» multiplica.",
     rule: "🔍 Busca el factor: ¿por cuánto se multiplicó? Ese mismo número sirve para todos los lados.",
     notebookTip: "Dibuja las dos figuras una al lado de la otra y une con flechas los lados que se corresponden.",
-    lessonIds: ["sectores-circulares", "cono", "homotecia", "vectores", "tales", "semejanza", "euclides", "doble-entrada", "recta-ajuste", "nubes-comparar", "reglas-probabilidad", "galton"],
+    lessonIds: ["sectores-circulares", "segmentos-circulares", "cono", "cono-area", "homotecia", "homotecia-propiedades", "vectores", "tales", "semejanza", "euclides", "doble-entrada", "recta-ajuste", "nubes-comparar", "reglas-probabilidad", "arboles-probabilidad", "galton"],
   },
   {
     id: "unit-math-2m-alg",

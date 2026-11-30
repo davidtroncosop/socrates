@@ -12785,5 +12785,705 @@ export const curriculumLessons = [
         ]
       ]
     ]
+  },
+  {
+    "id": "sistemas-metodos",
+    "since": "2026-11-28",
+    "title": "Sistemas: métodos y cantidad de soluciones",
+    "subject": "matematica",
+    "grade": "1m",
+    "description": "MA1M OA 04 · Sustitución, igualación y rectas paralelas",
+    "concept": "Un sistema de dos ecuaciones se resuelve por sustitución (reemplazar una letra), por igualación (igualar dos expresiones de la misma letra) o por reducción. Cada ecuación es una recta: si se cortan hay una solución; si son paralelas, ninguna; si son la misma recta, infinitas.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 1° Medio, OA 4.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Con y = x + 1 y 3x + y = 13: 3x + x + 1 = 13 → x = 3. Y x + y = 5 con 2x + 2y = 7 no tiene solución: son rectas paralelas.",
+    "status": "published",
+    "questions": [
+      [
+        "y = 3x + 4 ; 2x + y = 14",
+        2,
+        "Resuelve por sustitución. ¿Cuánto vale x?",
+        "La primera ecuación ya dice cuánto es y: reemplázala en la segunda.",
+        "2x + 3x + 4 = 14 → 5x + 4 = 14 → x = 2.",
+        [
+          [
+            10,
+            "Ese es el valor de y. Se pide x."
+          ]
+        ]
+      ],
+      [
+        "y = −3x − 6 ; y = −2x − 3",
+        -3,
+        "Resuelve por igualación. ¿Cuánto vale x?",
+        "Las dos ecuaciones dicen cuánto es y: iguálalas.",
+        "−3x − 6 = −2x − 3 → −x = 3 → x = −3.",
+        [
+          [
+            3,
+            "Ese es el valor de y. Se pide x."
+          ]
+        ]
+      ],
+      [
+        "2x + y = 8 ; 6x + 3y = 24\n1. Una solución\n2. Ninguna solución\n3. Infinitas soluciones",
+        3,
+        "¿Cuántas soluciones tiene el sistema?",
+        "Compara las dos rectas: si la segunda es la primera multiplicada, son la misma recta; si solo los lados izquierdos son proporcionales, son paralelas.",
+        "La segunda ecuación es la primera multiplicada: es la misma recta, infinitas soluciones."
+      ],
+      [
+        "Adultos $4.000, niños $500: 6 personas pagan $6.500; ¿adultos?",
+        1,
+        "Una entrada de adulto cuesta $4.000 y la de niño, $500. Un grupo de 6 personas pagó $6.500. ¿Cuántos adultos había?",
+        "Plantea: a + n = total de personas y a · precio adulto + n · precio niño = total pagado.",
+        "a + n = 6; 4000a + 500n = 6500 → 3500a = 3500 → a = 1.",
+        [
+          [
+            5,
+            "Esos son los niños."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "Adultos $3.500, niños $1.000: 5 personas pagan $10.000; ¿adultos?",
+      2,
+      "Una entrada de adulto cuesta $3.500 y la de niño, $1.000. Un grupo de 5 personas pagó $10.000. ¿Cuántos adultos había?",
+      "Plantea: a + n = total de personas y a · precio adulto + n · precio niño = total pagado.",
+      "a + n = 5; 3500a + 1000n = 10000 → 2500a = 5000 → a = 2.",
+      [
+        [
+          3,
+          "Esos son los niños."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "rectas-ax-by",
+    "since": "2026-11-28",
+    "title": "La ecuación ax + by = c",
+    "subject": "matematica",
+    "grade": "1m",
+    "description": "MA1M OA 05 · Pendiente, cortes y rectas paralelas",
+    "concept": "Una ecuación ax + by = c es una recta. Al despejar y queda y = −(a/b)x + c/b: la pendiente es −a/b y corta al eje y en c/b. Si se cambia solo c, la recta se mueve paralela: se forma un haz de rectas paralelas.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 1° Medio, OA 4 y OA 5.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "En 4x + 2y = 10: 2y = −4x + 10 → y = −2x + 5. La pendiente es −2 y corta al eje y en 5.",
+    "status": "published",
+    "questions": [
+      [
+        "−6x + 2y = −4: pendiente",
+        3,
+        "¿Cuál es la pendiente de la recta?",
+        "Despeja y: 2y = 6x − 4, y divide por 2.",
+        "y = 3x − 2: la pendiente es 3 (= −a ÷ b).",
+        [
+          [
+            -6,
+            "Ese es el coeficiente de x antes de despejar."
+          ],
+          [
+            -3,
+            "Revisa el signo al pasar el término de x."
+          ]
+        ]
+      ],
+      [
+        "−6x + 2y = −4: corte con el eje y",
+        -2,
+        "¿En qué valor corta la recta al eje y?",
+        "En el eje y, x = 0.",
+        "Con x = 0: 2y = −4 → y = −2.",
+        [
+          [
+            -4,
+            "Falta dividir por 2."
+          ]
+        ]
+      ],
+      [
+        "2x + y = −4: y cuando x = −3",
+        2,
+        "En la recta 2x + y = −4, ¿cuánto vale y cuando x = −3?",
+        "Reemplaza x y despeja y.",
+        "−6 + y = −4 → y = 2."
+      ],
+      [
+        "Paralela a −x + y = 4 por (−2, 0): ¿nuevo c?",
+        2,
+        "Las rectas −x + y = c forman un haz de paralelas. ¿Qué valor de c tiene la que pasa por (−2, 0)?",
+        "Todas las del haz tienen los mismos a y b: reemplaza el punto para encontrar c.",
+        "−1 · (−2) + 1 · 0 = 2.",
+        [
+          [
+            4,
+            "Esa es la c de la recta original."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "Paralela a −3x + y = −5 por (4, 4): ¿nuevo c?",
+      -8,
+      "Las rectas −3x + y = c forman un haz de paralelas. ¿Qué valor de c tiene la que pasa por (4, 4)?",
+      "Todas las del haz tienen los mismos a y b: reemplaza el punto para encontrar c.",
+      "−3 · 4 + 1 · 4 = −8.",
+      [
+        [
+          -5,
+          "Esa es la c de la recta original."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "completar-cuadrado",
+    "since": "2026-11-28",
+    "title": "Completar el cuadrado y reducir",
+    "subject": "matematica",
+    "grade": "1m",
+    "description": "MA1M OA 03 · Productos notables al servicio del álgebra",
+    "concept": "Para completar el cuadrado de x² + bx se suma el cuadrado de la mitad de b: x² + bx + (b/2)² = (x + b/2)². Los productos notables también sirven para desarrollar y reducir expresiones sin multiplicar término a término.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 1° Medio, OA 3.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "x² + 10x + 25 = (x + 5)², porque (10 ÷ 2)² = 25. Y x² + 10x + 30 = (x + 5)² + 5.",
+    "status": "published",
+    "questions": [
+      [
+        "x² + 8x + ? = (x + 4)²",
+        16,
+        "¿Qué número completa el cuadrado de binomio?",
+        "El último término es el cuadrado de la mitad de 8.",
+        "(8 ÷ 2)² = 4² = 16.",
+        [
+          [
+            8,
+            "Ese es el término del medio."
+          ],
+          [
+            4,
+            "Falta elevar al cuadrado."
+          ]
+        ]
+      ],
+      [
+        "x² − 12x + ? = (x − 6)²",
+        36,
+        "¿Qué número completa el cuadrado de binomio?",
+        "El signo del medio no cambia el último término: siempre es positivo.",
+        "(12 ÷ 2)² = 36: x² − 12x + 36 = (x − 6)².",
+        [
+          [
+            -36,
+            "El último término de un cuadrado de binomio es positivo."
+          ]
+        ]
+      ],
+      [
+        "x² + 10x − 10 = (x + 5)² + ?",
+        -35,
+        "Completa el cuadrado: ¿qué número va al final?",
+        "(x + 5)² = x² + 10x + 25: lo que sobra o falta para llegar a −10.",
+        "−10 − 25 = −35: x² + 10x − 10 = (x + 5)² − 35.",
+        [
+          [
+            15,
+            "Se resta 25, no se suma."
+          ]
+        ]
+      ],
+      [
+        "(x + 8)² − (x − 5)²: coeficiente de x",
+        26,
+        "Desarrolla y reduce. ¿Cuál es el coeficiente de x?",
+        "Desarrolla cada cuadrado de binomio y resta con cuidado: el signo menos afecta a todo el segundo paréntesis.",
+        "x² + 16x + 64 − (x² − 10x + 25) = 26x + 39.",
+        [
+          [
+            6,
+            "El menos delante del paréntesis cambia el signo de −10x."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "(x + 3)² − (x − 5)²: coeficiente de x",
+      16,
+      "Desarrolla y reduce. ¿Cuál es el coeficiente de x?",
+      "Desarrolla cada cuadrado de binomio y resta con cuidado: el signo menos afecta a todo el segundo paréntesis.",
+      "x² + 6x + 9 − (x² − 10x + 25) = 16x − 16.",
+      [
+        [
+          -4,
+          "El menos delante del paréntesis cambia el signo de −10x."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cono-area",
+    "since": "2026-11-28",
+    "title": "Área de la superficie del cono",
+    "subject": "matematica",
+    "grade": "1m",
+    "description": "MA1M OA 07 · La red del cono",
+    "concept": "Al desplegar un cono quedan un círculo (la base) y un sector circular (el manto). El área del manto es π · r · g, donde g es la generatriz, que se calcula con Pitágoras a partir del radio y la altura. El área total es π · r · g + π · r².\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 1° Medio, OA 7.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Un cono de radio 9 y altura 12 tiene g = √(81 + 144) = 15. Su manto mide 3,14 · 9 · 15 = 423,9.",
+    "status": "published",
+    "questions": [
+      [
+        "Cono: radio 3 cm, altura 4 cm: generatriz",
+        5,
+        "Un cono tiene radio 3 cm y altura 4 cm. ¿Cuánto mide su generatriz (el borde inclinado)?",
+        "Radio, altura y generatriz forman un triángulo rectángulo: usa Pitágoras.",
+        "g = √(3² + 4²) = √25 = 5 cm.",
+        [
+          [
+            7,
+            "No se suman: se usa Pitágoras."
+          ]
+        ]
+      ],
+      [
+        "Cono: radio 4 cm, generatriz 5 cm: área lateral",
+        62.8,
+        "Calcula el área lateral (el manto) en cm². Usa π = 3,14.",
+        "Al desplegarlo, el manto es un sector circular: su área es π · r · g.",
+        "3,14 · 4 · 5 = 62,8 cm².",
+        [
+          [
+            50.24,
+            "Esa es la base. El manto usa la generatriz."
+          ]
+        ]
+      ],
+      [
+        "Cono: radio 3 cm: área de la base",
+        28.26,
+        "Calcula el área de la base del cono en cm². Usa π = 3,14.",
+        "La base es un círculo.",
+        "3,14 · 3² = 3,14 · 9 = 28,26 cm².",
+        [
+          [
+            18.84,
+            "Ese es el perímetro de la base."
+          ]
+        ]
+      ],
+      [
+        "Cono: radio 6 cm, altura 8 cm: área total",
+        301.44,
+        "Un cono tiene radio 6 cm y altura 8 cm. ¿Cuál es el área total de su superficie? Usa π = 3,14.",
+        "Primero la generatriz con Pitágoras; después suma el manto (π · r · g) y la base (π · r²).",
+        "g = 10; 3,14 · 6 · 10 + 3,14 · 36 = 188,4 + 113,04 = 301,44 cm².",
+        [
+          [
+            188.4,
+            "Falta sumar la base."
+          ],
+          [
+            263.76,
+            "El manto usa la generatriz, no la altura."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "Cono: radio 8 cm, altura 6 cm: área total",
+      452.16,
+      "Un cono tiene radio 8 cm y altura 6 cm. ¿Cuál es el área total de su superficie? Usa π = 3,14.",
+      "Primero la generatriz con Pitágoras; después suma el manto (π · r · g) y la base (π · r²).",
+      "g = 10; 3,14 · 8 · 10 + 3,14 · 64 = 251,2 + 200,96 = 452,16 cm².",
+      [
+        [
+          251.2,
+          "Falta sumar la base."
+        ],
+        [
+          351.68,
+          "El manto usa la generatriz, no la altura."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "potencias-racionales",
+    "since": "2026-11-28",
+    "title": "Potencias de base racional",
+    "subject": "matematica",
+    "grade": "1m",
+    "description": "MA1M OA 02 · Las propiedades también valen con fracciones",
+    "concept": "Las propiedades de las potencias valen igual con fracciones: se elevan numerador y denominador, al multiplicar con la misma base se suman los exponentes y en una potencia de potencia se multiplican. Un exponente negativo da vuelta la fracción.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 1° Medio, OA 2.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "(2/5)³ = 8/125. Y (5/4)⁻² = (4/5)² = 16/25.",
+    "status": "published",
+    "questions": [
+      [
+        "(2/5)²",
+        0.16,
+        "Calcula. Responde como fracción.",
+        "Se eleva el numerador y también el denominador.",
+        "(2/5)² = 4/25.",
+        [
+          [
+            0.8,
+            "Elevar al cuadrado no es multiplicar por 2."
+          ]
+        ]
+      ],
+      [
+        "(3/2)⁻¹",
+        0.6666666666666666,
+        "Calcula. Responde como fracción.",
+        "Exponente −1: se da vuelta la fracción.",
+        "(3/2)⁻¹ = 2/3.",
+        [
+          [
+            -1.5,
+            "El exponente negativo no cambia el signo: da vuelta la fracción."
+          ]
+        ]
+      ],
+      [
+        "(3/4)³ · (3/4)⁻¹",
+        0.5625,
+        "Calcula. Responde como fracción.",
+        "Misma base: suma los exponentes.",
+        "(3/4)³ · (3/4)⁻¹ = (3/4)² = 9/16.",
+        [
+          [
+            2.3703703703703702,
+            "Al multiplicar potencias de igual base, los exponentes se suman."
+          ]
+        ]
+      ],
+      [
+        "((3/2)⁻¹)⁻¹",
+        1.5,
+        "Calcula. Responde como fracción.",
+        "Potencia de potencia: multiplica los exponentes.",
+        "(3/2)¹ = 3/2 = 3/2.",
+        [
+          [
+            0.4444444444444444,
+            "En potencia de potencia los exponentes se multiplican."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "((2/3)²)⁻¹",
+      2.2500000000000004,
+      "Calcula. Responde como fracción.",
+      "Potencia de potencia: multiplica los exponentes.",
+      "(2/3)⁻² = (3/2)² = 9/4.",
+      [
+        [
+          0.6666666666666666,
+          "En potencia de potencia los exponentes se multiplican."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "racionales-propiedades",
+    "since": "2026-11-28",
+    "title": "Tipos de número y propiedades",
+    "subject": "matematica",
+    "grade": "1m",
+    "description": "MA1M OA 01 · Naturales, enteros y racionales",
+    "concept": "Los naturales sirven para contar; los enteros agregan el 0 y los negativos; los racionales, las fracciones. Las propiedades conmutativa, asociativa y distributiva permiten reordenar y agrupar para calcular más fácil.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 1° Medio, OA 1.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "−20/5 = −4 es entero. Y 2/3 · 7 + 2/3 · 5 = 2/3 · 12 = 8.",
+    "status": "published",
+    "questions": [
+      [
+        "¿El conjunto más pequeño al que pertenece −15/3?\n1. Naturales\n2. Enteros\n3. Racionales",
+        2,
+        "¿Cuál es el conjunto numérico más pequeño al que pertenece el número?",
+        "Primero simplifica si es fracción. Los naturales son 1, 2, 3…; los enteros agregan el 0 y los negativos; los racionales, las fracciones.",
+        "−15/3 al simplificar da un entero negativo."
+      ],
+      [
+        "1/2 · 20 + 1/2 · 4",
+        12,
+        "Calcula usando la propiedad distributiva.",
+        "Saca 1/2 como factor común: 1/2 · (20 + 4).",
+        "1/2 · 24 = 12.",
+        [
+          [
+            6,
+            "Revisa: el factor común multiplica a la suma completa."
+          ]
+        ]
+      ],
+      [
+        "9 + 1/3 + 5 + 2/3",
+        15,
+        "Calcula agrupando de forma conveniente (conmutativa y asociativa).",
+        "Junta las fracciones que suman un entero.",
+        "(9 + 5) + (1/3 + 2/3) = 14 + 1 = 15.",
+        [
+          [
+            14,
+            "Las fracciones también suman: 1/3 + 2/3 = 1."
+          ]
+        ]
+      ],
+      [
+        "La mitad de un número, aumentada en 3, es 8",
+        10,
+        "¿Cuál es el número?",
+        "Escríbelo como ecuación: x/2 + 3 = 8.",
+        "x/2 = 5 → x = 10.",
+        [
+          [
+            5,
+            "Ese es x/2. Falta multiplicar por 2."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "La cuarta parte de un número, aumentada en 4, es 13",
+      36,
+      "¿Cuál es el número?",
+      "Escríbelo como ecuación: x/4 + 4 = 13.",
+      "x/4 = 9 → x = 36.",
+      [
+        [
+          9,
+          "Ese es x/4. Falta multiplicar por 4."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "segmentos-circulares",
+    "since": "2026-11-28",
+    "title": "Perímetro de sectores y segmentos circulares",
+    "subject": "matematica",
+    "grade": "1m",
+    "description": "MA1M OA 06 · El borde completo y lo que queda",
+    "concept": "El perímetro de un sector es su arco más los dos radios. Un segmento circular es la parte entre una cuerda y el arco: su área es la del sector menos la del triángulo que forman los dos radios con la cuerda.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 1° Medio, OA 6.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Un sector de 180° y radio 10 es un semicírculo: su perímetro es 3,14 · 10 + 20 = 51,4.",
+    "status": "published",
+    "questions": [
+      [
+        "Sector de 60°, radio 3 cm: perímetro",
+        9.14,
+        "Calcula el perímetro del sector (el arco más los dos radios). Usa π = 3,14.",
+        "El borde de un sector tiene tres partes: el arco y dos radios.",
+        "Arco: 2 · 3,14 · 3 ÷ 6 = 3,14; más 2 · 3: 9,14 cm.",
+        [
+          [
+            3.14,
+            "Falta sumar los dos radios."
+          ]
+        ]
+      ],
+      [
+        "Semicírculo de radio 12 cm: perímetro",
+        61.68,
+        "Calcula el perímetro del semicírculo (la curva y el diámetro). Usa π = 3,14.",
+        "La curva es la mitad del perímetro del círculo; el lado recto es el diámetro.",
+        "3,14 · 12 + 2 · 12 = 37,68 + 24 = 61,68 cm.",
+        [
+          [
+            37.68,
+            "Falta el diámetro."
+          ]
+        ]
+      ],
+      [
+        "Segmento circular de 90°, radio 10 cm: área",
+        28.5,
+        "Calcula el área del segmento circular (el sector menos el triángulo). Usa π = 3,14.",
+        "Sector de 90°: un cuarto del círculo. El triángulo tiene los dos radios como catetos.",
+        "Sector: 3,14 · 100 ÷ 4 = 78,5; triángulo: 10 · 10 ÷ 2 = 50; segmento: 28,5 cm².",
+        [
+          [
+            78.5,
+            "Falta restar el triángulo."
+          ]
+        ]
+      ],
+      [
+        "Segmento circular de 180°, radio 5 cm: área",
+        14.25,
+        "Un semicírculo tiene inscrito el triángulo de base el diámetro y altura el radio. Calcula el área que queda entre los dos. Usa π = 3,14.",
+        "Área del semicírculo menos área del triángulo (base 2r, altura r).",
+        "Semicírculo: 3,14 · 25 ÷ 2 = 39,25; triángulo: 10 · 5 ÷ 2 = 25; queda 14,25 cm².",
+        [
+          [
+            39.25,
+            "Falta restar el triángulo."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "Segmento circular de 180°, radio 9 cm: área",
+      46.17,
+      "Un semicírculo tiene inscrito el triángulo de base el diámetro y altura el radio. Calcula el área que queda entre los dos. Usa π = 3,14.",
+      "Área del semicírculo menos área del triángulo (base 2r, altura r).",
+      "Semicírculo: 3,14 · 81 ÷ 2 = 127,17; triángulo: 18 · 9 ÷ 2 = 81; queda 46,17 cm².",
+      [
+        [
+          127.17,
+          "Falta restar el triángulo."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "homotecia-propiedades",
+    "since": "2026-11-28",
+    "title": "Propiedades de la homotecia",
+    "subject": "matematica",
+    "grade": "1m",
+    "description": "MA1M OA 08 · Largos por k, áreas por k²",
+    "concept": "En una homotecia de razón k, los largos y el perímetro se multiplican por k, pero el área se multiplica por k². Si k es negativo, la imagen queda al otro lado del centro, invertida. Los ángulos no cambian.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 1° Medio, OA 8.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Con k = 3, un triángulo de perímetro 10 y área 7 pasa a tener perímetro 30 y área 63.",
+    "status": "published",
+    "questions": [
+      [
+        "Área 11 cm², homotecia k = 2: nueva área",
+        44,
+        "Una figura de 11 cm² se transforma con una homotecia de razón 2. ¿Cuál es el área de la imagen?",
+        "Los largos se multiplican por k; el área, por k².",
+        "11 · 2² = 11 · 4 = 44 cm².",
+        [
+          [
+            22,
+            "Los largos se multiplican por k, pero el área por k²."
+          ]
+        ]
+      ],
+      [
+        "(−5, 5) con centro (0, 0) y k = −3: ¿x?",
+        15,
+        "Aplica una homotecia de centro (0, 0) y razón −3 al punto (−5, 5). ¿Cuál es la coordenada x de la imagen?",
+        "Con k negativo, la imagen queda al otro lado del centro: multiplica cada coordenada por k.",
+        "x' = −3 · (−5) = 15.",
+        [
+          [
+            -15,
+            "Con k negativo, la imagen queda al otro lado: cambia el signo."
+          ]
+        ]
+      ],
+      [
+        "Área de 4 a 36 cm²: ¿k?",
+        3,
+        "Con una homotecia, el área de una figura pasa de 4 cm² a 36 cm². ¿Cuál es la razón k (positiva)?",
+        "El área se multiplica por k²: busca k² y saca la raíz.",
+        "k² = 36 ÷ 4 = 9, así que k = 3.",
+        [
+          [
+            9,
+            "Ese es k². Saca la raíz."
+          ]
+        ]
+      ],
+      [
+        "Perímetro 16 cm y área 15 cm²; k = 0,5: nuevo perímetro",
+        8,
+        "Una figura tiene 16 cm de perímetro y 15 cm² de área. Se le aplica una homotecia de razón 0,5. ¿Cuál es el perímetro de la imagen?",
+        "El perímetro es un largo: se multiplica por k.",
+        "16 · 0,5 = 8 cm.",
+        [
+          [
+            4,
+            "El perímetro se multiplica por k, no por k²."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "Perímetro 30 cm y área 38 cm²; k = 3: nuevo perímetro",
+      90,
+      "Una figura tiene 30 cm de perímetro y 38 cm² de área. Se le aplica una homotecia de razón 3. ¿Cuál es el perímetro de la imagen?",
+      "El perímetro es un largo: se multiplica por k.",
+      "30 · 3 = 90 cm.",
+      [
+        [
+          270,
+          "El perímetro se multiplica por k, no por k²."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "arboles-probabilidad",
+    "since": "2026-11-28",
+    "title": "Diagramas de árbol",
+    "subject": "matematica",
+    "grade": "1m",
+    "description": "MA1M OA 14 · Multiplicar por la rama, sumar entre ramas",
+    "concept": "En un diagrama de árbol, la probabilidad de un camino se obtiene multiplicando a lo largo de la rama (regla multiplicativa) y la de varios caminos, sumándolos (regla aditiva). Sin devolución, cada extracción cambia la bolsa.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 1° Medio, OA 14.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Con 3 verdes y 7 negras, sacar 2 verdes sin devolver: 3/10 · 2/9 = 6/90 = 1/15.",
+    "status": "published",
+    "questions": [
+      [
+        "Bolsa: 3 rojas y 3 azules; saco 2 sin devolver: ambas rojas",
+        0.2,
+        "¿Cuál es la probabilidad? Responde como fracción.",
+        "En el árbol, sigue la rama roja–roja y multiplica: la segunda vez queda una bolita menos.",
+        "3/6 · 2/5 = 6/30 = 1/5.",
+        [
+          [
+            0.25,
+            "Sin devolver, la segunda vez quedan una roja y una bolita menos."
+          ]
+        ]
+      ],
+      [
+        "Bolsa: 6 rojas y 6 azules; saco 2 devolviendo: ambas rojas",
+        0.25,
+        "¿Cuál es la probabilidad? Responde como fracción.",
+        "Devolviendo, la bolsa queda igual para la segunda extracción: multiplica por la rama.",
+        "6/12 · 6/12 = 36/144 = 1/4.",
+        [
+          [
+            0.22727272727272727,
+            "Como se devuelve, la bolsa no cambia."
+          ]
+        ]
+      ],
+      [
+        "Bolsa: 4 rojas y 6 azules; saco 2 sin devolver: una de cada color",
+        0.5333333333333333,
+        "¿Cuál es la probabilidad? Responde como fracción.",
+        "Hay dos ramas que sirven: roja–azul y azul–roja. Multiplica en cada una y suma.",
+        "4/10 · 6/9 + 6/10 · 4/9 = 48/90 = 8/15.",
+        [
+          [
+            0.26666666666666666,
+            "Falta la otra rama: azul primero y roja después."
+          ]
+        ]
+      ],
+      [
+        "Bolsa: 5 rojas y 2 azules; saco 2 sin devolver: al menos una roja",
+        0.9523809523809523,
+        "¿Cuál es la probabilidad? Responde como fracción.",
+        "«Al menos una roja» es todo menos «ninguna roja»: calcula azul–azul y réstalo de 1.",
+        "1 − 2/7 · 1/6 = 1 − 2/42 = 40/42 = 20/21.",
+        [
+          [
+            0.047619047619047616,
+            "Esa es la de ninguna roja. Réstala de 1."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "Bolsa: 5 rojas y 3 azules; saco 2 sin devolver: al menos una roja",
+      0.8928571428571429,
+      "¿Cuál es la probabilidad? Responde como fracción.",
+      "«Al menos una roja» es todo menos «ninguna roja»: calcula azul–azul y réstalo de 1.",
+      "1 − 3/8 · 2/7 = 1 − 6/56 = 50/56 = 25/28.",
+      [
+        [
+          0.10714285714285714,
+          "Esa es la de ninguna roja. Réstala de 1."
+        ]
+      ]
+    ]
   }
 ];
