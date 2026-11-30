@@ -1262,7 +1262,9 @@ test("la ruta parte en la vista de lista: un paso siguiente, niveles con avance 
   assert.match(html, /Estás en el <strong>Nivel A<\/strong>/);
   // Lista: la unidad actual abierta, las siguientes cerradas y el resto tras un botón.
   assert.match(html, /<details class="route-list-unit theme-cyan" open>/);
-  assert.match(html, /route-cell-done[\s\S]*Hecha · practicar/);
+  // Lo completado muestra su nivel de dominio (●●○○ Familiar) y se puede practicar.
+  assert.match(html, /route-cell-done[\s\S]*mastery-familiar[^>]*>[\s\S]*●●○○[\s\S]*Familiar[\s\S]*>Practicar</);
+  assert.match(html, /class="mastery-legend"/);
   assert.match(html, /route-cell-next[\s\S]*data-action="lesson:base-suma-resta">Seguir/);
   assert.match(html, /<details class="route-list-unit [^"]+" hidden>/);
   assert.match(html, /data-action="more-units">Ver los \d+ niveles siguientes \(D – O\)/);
@@ -1379,4 +1381,50 @@ test("el diagnóstico y el calentamiento no ofrecen repaso relámpago", async ()
   h.answer("1");
   h.answer("2");
   assert.doesNotMatch(h.node("#next-area").innerHTML, /remedy:/);
+});
+
+test("la prueba de unidad salta lo que ya sabe y sigue en lo primero que falta", async () => {
+  const h = await harness({ version: 1, completed: [], mastered: [], attempts: [], notes: [], reviews: [] }, { subjects: ["matematica"], routeView: null });
+  assert.match(h.node("#app").innerHTML, /data-action="unit-test:unit-math-jerarquia"/);
+  h.click("unit-test:unit-math-jerarquia");
+  let html = h.node("#app").innerHTML;
+  assert.match(html, /PRUEBA DE UNIDAD · NIVEL B/);
+  assert.match(html, /data-action="skip"/, "se puede decir «Todavía no lo sé»");
+  // Calcula expresiones como «−8 + 2 · 6» o «2 + 3²».
+  const solve = (expr) => Function(`return (${expr.replace(/−/g, "-").replace(/·/g, "*").replace(/÷/g, "/").replace(/²/g, "**2").replace(/³/g, "**3").replace(/\^/g, "**").replace(/(^|[^\d)])-(\d+)\*\*/g, "$1-($2)**")})`)();
+  const shown = () => h.node("#app").innerHTML.match(/class="equation[^"]*">([^<]+)</)[1];
+  for (let i = 0; i < 2; i++) {
+    h.answer(String(solve(shown())));
+    assert.match(h.node("#feedback").textContent, /sin ayuda/, shown());
+    h.click("next");
+  }
+  // «Jerarquía con números enteros» está bloqueada (pide antes los enteros):
+  // no entra en la prueba, así que la tercera y última es la de potencias.
+  h.click("skip");
+  html = h.node("#app").innerHTML;
+  assert.match(html, /Ya sabes una parte/);
+  assert.match(html, /Resolviste 2 de 3 sin ayuda/);
+  assert.doesNotMatch(html, /Jerarquía con números enteros/);
+  assert.match(html, /data-action="lesson:jerarquia-potencias"/, "sigue con la primera que no salió");
+  const s = h.read();
+  assert.deepEqual(s.completed, ["jerarquia-mult", "jerarquia-parentesis"]);
+  assert.deepEqual(s.proficient, ["jerarquia-mult", "jerarquia-parentesis"]);
+  assert.equal(s.focus, "jerarquia-potencias");
+  assert.deepEqual(s.reviews.map((r) => r.lesson).sort(), ["jerarquia-mult", "jerarquia-parentesis"], "lo saltado se confirma después en un repaso");
+  // En la ruta quedan como competentes.
+  h.click("exit");
+  assert.match(h.node("#app").innerHTML, /mastery-proficient[^>]*>[\s\S]*●●●○[\s\S]*Competente/);
+});
+
+test("terminar una lección casi sin ayuda la deja competente", async () => {
+  const h = await harness({ version: 1, completed: [], mastered: [], attempts: [], notes: [], reviews: [] }, { subjects: ["matematica"] });
+  h.click("lesson:equations");
+  h.click("begin-exercises");
+  for (let i = 0; i < 4; i++) {
+    h.answer(h.shownAnswer());
+    h.click("next");
+  }
+  const s = h.read();
+  assert.ok(s.completed.includes("equations"));
+  assert.ok(s.proficient.includes("equations"));
 });

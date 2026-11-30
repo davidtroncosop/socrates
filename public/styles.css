@@ -7311,3 +7311,55 @@ textarea {
 .stuck-help .actions {
   margin-top: 10px;
 }
+
+/* Niveles de dominio y prueba de unidad */
+.mastery-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.mastery-tag {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.mastery-legend span[aria-hidden],
+.mastery-tag span[aria-hidden] {
+  letter-spacing: 1px;
+}
+.mastery-familiar {
+  color: #9a6b00;
+}
+.mastery-proficient {
+  color: var(--blue-deep);
+}
+.mastery-mastered {
+  color: #1f8a4c;
+}
+.mastery-summary {
+  font-size: 14px;
+}
+.unit-test-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 8px 0 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-tint);
+}
+.unit-test-offer .muted {
+  font-size: 13px;
+}
+.unit-test-list {
+  margin: 4px 0 12px;
+  padding-left: 20px;
+}

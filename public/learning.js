@@ -574,6 +574,7 @@ export function freshState() {
     notes: [],
     reviews: [],
     watched: [],
+    proficient: [],
   };
 }
 export function loadState(
@@ -644,6 +645,10 @@ export function loadState(
       // Lecciones cuyo video se reprodujo; informativo, no cuenta para el dominio.
       watched: Array.isArray(s.watched)
         ? [...new Set(s.watched.filter((id) => ids.has(id)))]
+        : [],
+      // Lecciones demostradas como competentes (ver mastery.js).
+      proficient: Array.isArray(s.proficient)
+        ? [...new Set(s.proficient.filter((id) => ids.has(id)))]
         : [],
       ...(cleanArchive(s.archive, ids) ? { archive: cleanArchive(s.archive, ids) } : {}),
     };
@@ -851,6 +856,8 @@ export function mergeStates(local, remote) {
       ...older.reviews.filter((r) => !reviewed.has(r.lesson)),
     ],
     watched: unique([...(local.watched ?? []), ...(remote.watched ?? [])], (id) => id),
+    // Puede bajar al fallar un repaso: manda el dispositivo más reciente.
+    proficient: [...(newer.proficient ?? [])],
   };
   const archive = mergeArchives(local.archive, remote.archive);
   return archive

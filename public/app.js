@@ -27,8 +27,9 @@ import { renderTeacherPage } from "./teacher-view.js";
 import { hydrateReminderCard } from "./notify.js";
 import { readCatalog, seedCatalog, writeCatalog, withNewCurriculum } from "./content.js";
 import { createAdmin } from "./admin.js";
-import { freshQuestions, generateQuestions } from "./generators.js";
+import { freshQuestions, generateQuestions, hasGenerator } from "./generators.js";
 import { remedyFor } from "./skills.js";
+import { MASTERY_LEVELS, PROFICIENT_AFTER, masteryOf, masteryCounts, setProficient, masteryDots } from "./mastery.js";
 import { videoFacade, videoPlayer, withLessonVideos } from "./video.js";
 import { ACTIVE_SUBJECTS } from "./subjects.js";
 import { WORK_PHOTO } from "./work-photo.js";
@@ -396,7 +397,7 @@ function demoRegisterTeacher() {
 }
 const PRACTICE_PAGES = new Set(["hoja", "repaso", "tarea"]);
 // Lo que empieza práctica nueva; con la prueba vencida muestra la pausa.
-const PRACTICE_ACTIONS = new Set(["lesson", "sheet", "daily", "diagnostic", "diagnostic-grade", "review", "warmup", "remedy"]);
+const PRACTICE_ACTIONS = new Set(["lesson", "sheet", "daily", "diagnostic", "diagnostic-grade", "review", "warmup", "remedy", "unit-test"]);
 function navigate() {
   stopSpeaking();
   session = null;
@@ -532,7 +533,10 @@ function routeList(units, next) {
   const shown = showAllUnits || currentKumonLevel !== "all" ? units.length : Math.max(current + 3, 3);
   const rest = units.slice(shown);
   const restCodes = rest.map((u) => unitLevel(u).code);
-  return `<div class="route-list">${units
+  const legend = MASTERY_LEVELS.slice(1)
+    .map((m) => `<span class="mastery-${m.key}"><span aria-hidden="true">${masteryDots(m.level)}</span> ${m.label}</span>`)
+    .join("");
+  return `<div class="route-list"><p class="mastery-legend" aria-label="Niveles de dominio">${legend}</p>${units
     .map((unit, i) => {
       const done = unit.lessons.filter((l) => state.completed.includes(l.id)).length;
       const total = unit.lessons.length;
@@ -542,33 +546,34 @@ function routeList(units, next) {
       const cells = unit.lessons
         .map((l, k) => {
           const blocker = lockedBy(l);
-          const mastered = state.mastered.includes(l.id);
-          const completed = state.completed.includes(l.id);
+          const m = masteryOf(state, l.id);
+          const completed = m.level >= 2;
           const isNext = next.id === l.id;
-          const [mark, status, cls] = mastered
-            ? ["👑", "Dominada", "done"]
-            : completed
-              ? ["✓", "Hecha", "done"]
-              : blocker
-                ? ["🔒", "", "locked"]
-                : isNext
-                  ? [String(k + 1), "", "next"]
-                  : [String(k + 1), "", "open"];
+          const [mark, cls] =
+            m.level === 4 ? ["👑", "done"] : completed ? ["✓", "done"] : blocker ? ["🔒", "locked"] : [String(k + 1), isNext ? "next" : "open"];
           const sub = blocker ? `Se abre al completar «${escape(displayTitle(blocker))}»` : escape(forStudent(l.description));
           const action = blocker
             ? `<span class="route-cell-state">Bloqueada</span>`
             : isNext
               ? `<button class="primary route-cell-btn" data-action="lesson:${l.id}">Seguir</button>`
               : completed
-                ? `<button class="route-cell-link" data-action="lesson:${l.id}" aria-label="Practicar de nuevo «${escape(displayTitle(l))}»">${status} · practicar</button>`
+                ? `<button class="route-cell-link" data-action="lesson:${l.id}" aria-label="Practicar de nuevo «${escape(displayTitle(l))}»">Practicar</button>`
                 : `<button class="route-cell-link" data-action="lesson:${l.id}">Empezar</button>`;
+          // Nivel de dominio: ●●○○ Familiar (desde que hay un intento).
+          const meter = m.level
+            ? `<span class="mastery-tag mastery-${m.key}" aria-label="Nivel de dominio: ${m.label}"><span aria-hidden="true">${masteryDots(m.level)}</span> ${m.label}</span>`
+            : "";
           return `<li class="route-cell route-cell-${cls}">
             <span class="route-cell-mark" aria-hidden="true">${mark}</span>
-            <div class="route-cell-text"><strong>${escape(displayTitle(l))}</strong><small>${sub}</small></div>
+            <div class="route-cell-text"><strong>${escape(displayTitle(l))}</strong><small>${sub}</small>${meter}</div>
             ${action}
           </li>`;
         })
         .join("");
+      const counts = masteryCounts(state, unit.lessons.map((l) => l.id));
+      // La prueba de unidad deja saltar lo que ya sabe: solo lecciones con
+      // generador, abiertas y todavía sin completar.
+      const testable = !isLang && unit.lessons.some((l) => !state.completed.includes(l.id) && hasGenerator(l.id) && !lockedBy(l));
       return `<details class="route-list-unit ${unit.theme}"${i === current ? " open" : ""}${i >= shown ? " hidden" : ""}>
         <summary>
           <span class="route-list-letter" aria-hidden="true">${escape(lvl.code)}</span>
@@ -581,6 +586,16 @@ function routeList(units, next) {
         <div class="route-list-info">
           <p>${escape(unit.description)}</p>
           <p class="muted">Cada lección: idea clave, ejemplo y ejercicios${isLang ? "" : ` · hoja de ${SHEET_SIZE} para practicar`}${videos ? ` · ${videos === total ? "todas" : videos} con video` : ""} · <button class="link-button" data-action="unit-guide:${unit.id}">Guía de unidad</button></p>
+          ${
+            counts[2] + counts[3] + counts[4]
+              ? `<p class="mastery-summary">Tu dominio: <strong>${counts[4]}</strong> ${counts[4] === 1 ? "dominada" : "dominadas"} · <strong>${counts[3]}</strong> ${counts[3] === 1 ? "competente" : "competentes"} · <strong>${counts[2]}</strong> ${counts[2] === 1 ? "familiar" : "familiares"}</p>`
+              : ""
+          }
+          ${
+            testable
+              ? `<div class="unit-test-offer"><button class="secondary" data-action="unit-test:${unit.id}">🎯 Prueba de unidad</button><span class="muted">¿Ya sabes esto? Hasta ${UNIT_TEST_SIZE} preguntas: lo que resuelvas sin ayuda queda como competente y te lo saltas.</span></div>`
+              : ""
+          }
         </div>
         <ul class="route-cells">${cells}</ul>
       </details>`;
@@ -688,10 +703,11 @@ function route() {
               : "";
             const subjectBadge = `<span class="subject-tag ${isLang ? "subject-lang" : "subject-math"}">${isLang ? "📖 Lenguaje" : "📐 Matemática"}</span>`;
             const beltBadge = fullRewards() ? `<span class="belt-tag ${belt.badgeClass}" title="${belt.desc}">${belt.icon} ${belt.name}</span>` : "";
+            const level = masteryOf(state, l.id);
             const statusText = mastered
-              ? "Dominio confirmado en un repaso"
+              ? `${masteryDots(4)} Dominada · confirmada en un repaso`
               : done
-                ? "Completada · por consolidar"
+                ? `${masteryDots(level.level)} ${level.label}${level.level === 3 ? " · falta confirmarla en un repaso" : " · por consolidar"}`
                 : locked
                   ? `🔒 Se abre al completar «${escape(displayTitle(blocker))}»`
                   : escape(forStudent(l.description));
@@ -1132,6 +1148,60 @@ function startBoost(id) {
   };
   renderExercise();
 }
+// Prueba de unidad: una pregunta por lección aún no completada (hasta 8). Lo
+// resuelto sin ayuda queda completado y competente; la ruta sigue en la
+// primera que no salió.
+const UNIT_TEST_SIZE = 8;
+function startUnitTest(unitId) {
+  const unit = getUnitsForLessons(lessons).find((u) => u.id === unitId);
+  if (!unit) return;
+  const plan = unit.lessons
+    .filter((l) => !state.completed.includes(l.id) && hasGenerator(l.id) && !lockedBy(l))
+    .slice(0, UNIT_TEST_SIZE);
+  if (!plan.length) return;
+  session = {
+    mode: "unit-test",
+    unit,
+    plan,
+    lesson: plan[0],
+    questions: prepare(plan.map((l) => generateQuestions(l.id, [2])[0])),
+    index: 0,
+    hints: 0,
+    wrong: 0,
+    results: [],
+    answered: false,
+    workPhoto: null,
+    lastPhoto: null,
+    lastWork: null,
+  };
+  renderExercise();
+}
+function finishUnitTest() {
+  const s = session;
+  const passed = s.plan.filter((l) => s.results.some((r) => r.lesson === l.id && r.independent));
+  const missing = s.plan.filter((l) => !passed.includes(l));
+  for (const l of passed) {
+    if (!state.completed.includes(l.id)) state.completed.push(l.id);
+    setProficient(state, l.id);
+    // Se confirma más adelante con un repaso, como lo demás.
+    if (!state.reviews.some((r) => r.lesson === l.id)) state.reviews.push({ lesson: l.id, due: Date.now() + 86400000 });
+  }
+  if (missing.length) state.focus = missing[0].id;
+  save();
+  const list = (ls) => ls.map((l) => `<li>${escape(displayTitle(l))}</li>`).join("");
+  app.innerHTML = `<section class="card summary unit-test-done">
+    <div class="eyebrow">PRUEBA DE UNIDAD · ${escape(unitLevel(s.unit).label.toUpperCase())}</div>
+    <h1>${missing.length ? (passed.length ? "Ya sabes una parte 💪" : "Mejor partir paso a paso 🙌") : "¡Te sabías todo! 🎉"}</h1>
+    <p class="intro">${
+      passed.length
+        ? `Resolviste ${passed.length} de ${s.plan.length} sin ayuda: ${passed.length === 1 ? "esa lección queda" : "esas lecciones quedan"} como competentes y te las saltas.`
+        : "Ninguna salió sin ayuda todavía: no pasa nada, para eso está la ruta."
+    }</p>
+    ${passed.length ? `<h3>Te saltas</h3><ul class="unit-test-list">${list(passed)}</ul>` : ""}
+    ${missing.length ? `<h3>Te conviene practicar</h3><ul class="unit-test-list">${list(missing)}</ul>` : ""}
+    <div class="actions">${missing.length ? button(`Seguir con «${escape(displayTitle(missing[0]))}» →`, "lesson:" + missing[0].id, "primary") : ""}${button("Volver a mi ruta", "exit", missing.length ? "" : "primary")}</div>
+  </section>`;
+}
 function finishBoost() {
   const s = session;
   const alone = s.results.filter((r) => r.independent).length;
@@ -1470,6 +1540,8 @@ function renderExercise() {
   app.innerHTML = `${s.mode === "boost" ? button("← Volver a mi ejercicio", "boost-back", "back") : button("← Volver a mi ruta", "exit", "back")}${heading(
     s.mode === "boost"
       ? "REPASO RELÁMPAGO"
+      : s.mode === "unit-test"
+      ? `PRUEBA DE UNIDAD · ${unitLevel(s.unit).label.toUpperCase()}`
       : s.mode === "warmup"
       ? "TU PRIMER PASO"
       : s.mode === "diagnostic"
@@ -1485,8 +1557,10 @@ function renderExercise() {
       ? "Veamos desde dónde partimos."
       : s.mode === "daily" || s.mode === "boost"
         ? displayTitle(l)
-        : s.lesson.title,
-    s.mode === "diagnostic"
+        : s.mode === "unit-test"
+          ? s.unit.title
+          : s.lesson.title,
+    s.mode === "diagnostic" || s.mode === "unit-test"
       ? "Prueba lo que sabes. Si aún no lo ves, puedes continuar sin responder."
       : s.mode === "boost"
         ? `Tres ejercicios cortos para destrabarte. Después vuelves a «${displayTitle(lessonAt(s.returnTo))}».`
@@ -1498,6 +1572,8 @@ function renderExercise() {
         ? "CALENTAMIENTO"
       : s.mode === "boost"
         ? "PARA DESTRABARTE"
+      : s.mode === "unit-test"
+        ? escape(displayTitle(l).toUpperCase())
       : s.mode === "review"
         ? "RECUPERA LO APRENDIDO"
         : s.mode === "daily"
@@ -1516,7 +1592,7 @@ function renderExercise() {
   }</label><input id="answer" autocomplete="off" placeholder="${
     q[0].includes("\n") ? "Alternativa: 1, 2 o 3" : touchKeypad() ? "Toca los números de abajo" : "Ej.: 7, x = 7 o 14/2"
   }" required${touchKeypad() ? ' inputmode="none"' : ""}>${keypad(q)}</div><div id="feedback" aria-live="polite" class="feedback"></div><div id="work-review" aria-live="polite" class="work-review" hidden></div><div class="actions"><button class="primary" id="check" type="submit">Comprobar respuesta →</button><button type="button" data-action="hint" id="hint-button">Necesito una pista</button>${
-    s.mode === "diagnostic"
+    s.mode === "diagnostic" || s.mode === "unit-test"
       ? '<button type="button" data-action="skip">Todavía no lo sé</button>'
       : ""
   }</div><div id="hints" class="hints-inline" aria-live="polite"></div></form><div id="next-area"></div><details class="handwritten-section"${!needsPhoto && (s.workPhoto || s.lastWork) ? " open" : ""}><summary class="handwritten-toggle">✍️ ${
@@ -1748,8 +1824,9 @@ function check(e) {
       ? `Todavía no. ${why} Inténtalo otra vez.`
       : "Todavía no coincide. Revisa el enunciado y tu respuesta; puedes probar otra vez o pedir una pista.";
     reviewPhoto(s, q, raw, false);
-    // El calentamiento no agenda repasos: esas lecciones aún no se ven.
-    if (s.mode !== "warmup" && !state.reviews.some((r) => r.lesson === lesson))
+    // El calentamiento y la prueba de unidad no agendan repasos: esas
+    // lecciones todavía no se ven.
+    if (s.mode !== "warmup" && s.mode !== "unit-test" && !state.reviews.some((r) => r.lesson === lesson))
       state.reviews.push({ lesson, due: Date.now() });
     // Trabarse no debe ser un callejón sin salida: tras dos intentos se puede
     // ver la solución y seguir (queda registrado como «con ayuda»).
@@ -1874,6 +1951,10 @@ function finish() {
     finishBoost();
     return;
   }
+  if (session?.mode === "unit-test") {
+    finishUnitTest();
+    return;
+  }
   const s = session,
     independent = s.results.filter((r) => r.independent).length;
   let title = "Cada paso cuenta.",
@@ -1930,6 +2011,7 @@ function finish() {
     )) {
       const mine = s.results.filter((r) => r.lesson === id && r.origin === "review");
       const mastered = s.confirmable.has(id) && mine.every((r) => r.independent);
+      setProficient(state, id, mine.every((r) => r.independent));
       state.mastered = state.mastered.filter((x) => x !== id);
       if (mastered) {
         state.mastered.push(id);
@@ -1954,6 +2036,10 @@ function finish() {
       s.mode === "review" && s.canConfirm && independent === s.questions.length;
     state.mastered = state.mastered.filter((id) => id !== s.lesson.id);
     if (mastered) state.mastered.push(s.lesson.id);
+    // Competente: terminar la lección casi sin ayuda o resolver un repaso sin
+    // ella. Un repaso con ayuda la devuelve a familiar.
+    if (s.mode === "lesson" && independent >= PROFICIENT_AFTER) setProficient(state, s.lesson.id);
+    if (s.mode === "review") setProficient(state, s.lesson.id, independent === s.questions.length);
     state.reviews.push({
       lesson: s.lesson.id,
       due: Date.now() + (mastered ? 7 : 1) * 86400000,
@@ -2840,6 +2926,8 @@ app.addEventListener("click", (e) => {
     startWarmup();
   } else if (action === "remedy") {
     startBoost(id);
+  } else if (action === "unit-test") {
+    startUnitTest(id);
   } else if (action === "boost-back") {
     backFromBoost();
   } else if (action === "reveal") {
