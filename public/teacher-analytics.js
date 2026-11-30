@@ -142,8 +142,15 @@ export function analyzeCohort({ course, students = [], lessons = [], now = Date.
   let focusCompletedCount = 0;
 
   const levelCounts = new Map();
+  // Brechas raíz del diagnóstico: cuántos estudiantes tiene cada una.
+  const gapCounts = new Map();
 
   const enrichedStudents = students.map((s) => {
+    const gaps = (Array.isArray(s.gaps) ? s.gaps : [])
+      .map((id) => lessonMap.get(id))
+      .filter(Boolean)
+      .map((lesson) => ({ id: lesson.id, title: displayTitle(lesson), oa: extractObjective(lesson).code }));
+    for (const g of gaps) gapCounts.set(g.id, [...(gapCounts.get(g.id) ?? []), s.name ?? s.username ?? ""]);
     const recent = Array.isArray(s.recent) ? s.recent : [];
     const weekAttempts = recent.filter((a) => a.at >= weekStart && a.at <= now);
     const days = daySlots.map((slot, idx) => {
@@ -245,8 +252,18 @@ export function analyzeCohort({ course, students = [], lessons = [], now = Date.
       focusDone,
       status,
       supportTopics: supportTopics.slice(0, 2),
+      gaps,
     };
   });
+
+  // Brechas más comunes del grupo, de la más compartida a la menos.
+  const order = routeOrder(lessons.filter((l) => getSubject(l) === "matematica")).map((l) => l.id);
+  const gapMap = [...gapCounts]
+    .map(([lessonId, names]) => {
+      const lesson = lessonMap.get(lessonId);
+      return { lessonId, title: displayTitle(lesson), oa: extractObjective(lesson).code, level: lessonLevel(lessonId), count: names.length, students: names.filter(Boolean) };
+    })
+    .sort((a, b) => b.count - a.count || order.indexOf(a.lessonId) - order.indexOf(b.lessonId));
 
   // Ordenar tropiezos grupales por impacto real (alumnos afectados + tasa de error/pistas).
   const stumbles = [];
@@ -307,6 +324,7 @@ export function analyzeCohort({ course, students = [], lessons = [], now = Date.
       focusCompletedCount,
     },
     stumbles: stumbles.slice(0, 6),
+    gapMap: gapMap.slice(0, 8),
     levelDistribution,
     students: enrichedStudents,
   };
@@ -360,6 +378,7 @@ export function createDemoSeed(now = Date.now()) {
       completed: ["jerarquia-mult", "equations"],
       mastered: ["jerarquia-mult"],
       kumonStart: "jerarquia-mult",
+      gaps: ["enteros"],
       sheetsCompleted: 4,
       sheetLessons: { "jerarquia-mult": { level: 2, count: 4 } },
       recent: makeAttempts(now, [
@@ -393,6 +412,7 @@ export function createDemoSeed(now = Date.now()) {
       completed: ["base-suma-resta", "base-multiplicar", "fracciones-suma"],
       mastered: ["base-suma-resta"],
       kumonStart: "base-multiplicar",
+      gaps: ["base-fracciones-equivalentes"],
       sheetsCompleted: 3,
       sheetLessons: { "base-multiplicar": { level: 2, count: 3 } },
       recent: makeAttempts(now, [
@@ -424,6 +444,7 @@ export function createDemoSeed(now = Date.now()) {
       completed: ["base-multiplicar", "jerarquia-mult"],
       mastered: [],
       kumonStart: "base-multiplicar",
+      gaps: ["enteros", "base-fracciones-equivalentes"],
       sheetsCompleted: 2,
       sheetLessons: { "base-multiplicar": { level: 1, count: 2 } },
       recent: makeAttempts(now, [["jerarquia-mult", 10, [1, 0, 1]]]),

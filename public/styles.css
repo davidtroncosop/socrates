@@ -7363,3 +7363,47 @@ textarea {
   margin: 4px 0 12px;
   padding-left: 20px;
 }
+
+/* Mapa de brechas del diagnóstico */
+.gap-map {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+  text-align: left;
+}
+.gap-map-col {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.gap-map-col h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+.gap-map-col ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.gap-map-col .muted {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+.gap-map-gaps {
+  border-color: #f9c3ad;
+  background: var(--coral-soft);
+}
+.gap-map-ok {
+  border-color: #b9e3c9;
+}
+.gaps-panel {
+  margin-top: 20px;
+}
+.gap-names {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+.gap-tag {
+  font-weight: 600;
+}

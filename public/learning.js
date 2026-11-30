@@ -564,6 +564,13 @@ export function solveLinear(raw) {
     ? { kind: Math.abs(b) < 1e-12 ? "infinite" : "none" }
     : { kind: "unique", answer: b / a, a, b, left: l, right: r };
 }
+// Diagnóstico guardado: fecha, curso y listas de lecciones que existen.
+export function cleanDiagnosis(d, ids) {
+  if (!d || typeof d !== "object" || typeof d.at !== "number") return null;
+  const list = (v) => (Array.isArray(v) ? [...new Set(v.filter((id) => ids.has(id)))] : []);
+  return { at: d.at, grade: d.grade in GRADES ? d.grade : undefined, passed: list(d.passed), failed: list(d.failed), gaps: list(d.gaps) };
+}
+const latestDiagnosis = (a, b) => (!a ? b : !b ? a : b.at > a.at ? b : a);
 export function freshState() {
   return {
     version: 1,
@@ -650,6 +657,8 @@ export function loadState(
       proficient: Array.isArray(s.proficient)
         ? [...new Set(s.proficient.filter((id) => ids.has(id)))]
         : [],
+      // Mapa de brechas del último diagnóstico de matemática.
+      ...(cleanDiagnosis(s.diagnosis, ids) ? { diagnosis: cleanDiagnosis(s.diagnosis, ids) } : {}),
       ...(cleanArchive(s.archive, ids) ? { archive: cleanArchive(s.archive, ids) } : {}),
     };
     return withStoredPhotos(state, storage, key);
@@ -858,6 +867,8 @@ export function mergeStates(local, remote) {
     watched: unique([...(local.watched ?? []), ...(remote.watched ?? [])], (id) => id),
     // Puede bajar al fallar un repaso: manda el dispositivo más reciente.
     proficient: [...(newer.proficient ?? [])],
+    // El diagnóstico más reciente, venga del dispositivo que venga.
+    ...(latestDiagnosis(local.diagnosis, remote.diagnosis) ? { diagnosis: latestDiagnosis(local.diagnosis, remote.diagnosis) } : {}),
   };
   const archive = mergeArchives(local.archive, remote.archive);
   return archive

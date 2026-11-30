@@ -28,7 +28,7 @@ import { hydrateReminderCard } from "./notify.js";
 import { readCatalog, seedCatalog, writeCatalog, withNewCurriculum } from "./content.js";
 import { createAdmin } from "./admin.js";
 import { freshQuestions, generateQuestions, hasGenerator } from "./generators.js";
-import { remedyFor } from "./skills.js";
+import { SKILL_GRAPH, prerequisitesOf, remedyFor } from "./skills.js";
 import { MASTERY_LEVELS, PROFICIENT_AFTER, masteryOf, masteryCounts, setProficient, masteryDots } from "./mastery.js";
 import { videoFacade, videoPlayer, withLessonVideos } from "./video.js";
 import { ACTIVE_SUBJECTS } from "./subjects.js";
@@ -1110,6 +1110,9 @@ function startDiagnostic(grade) {
     grade,
     plan,
     stopped: new Set(),
+    // Lecciones agregadas al bajar por el mapa tras un tropiezo.
+    probes: new Set(),
+    stopMath: false,
     lesson: plan[0],
     questions: prepare(plan.map((l) => l.questions[1])),
     index: 0,
@@ -1868,17 +1871,60 @@ function check(e) {
     `<div class="actions">${button(s.index === s.questions.length - 1 ? "Ver mi resumen →" : "Siguiente ejercicio →", "next", "primary")}</div>`;
   save();
 }
+// En matemática el diagnóstico no se detiene al tropezar: baja por el mapa de
+// habilidades para encontrar la brecha raíz (hasta este tope de preguntas).
+const MAX_MATH_DIAGNOSTIC = 10;
+const isMath = (l) => getSubject(l) === "matematica";
+// Mapa de brechas del diagnóstico: lo que ya sabe, la brecha por donde partir
+// y lo demás que costó (que suele resolverse al cerrar la brecha).
+function gapMapHtml(diagnosis) {
+  if (!diagnosis) return "";
+  const names = (ids) => ids.map((id) => lessons.find((l) => l.id === id)).filter(Boolean);
+  const list = (ls) => ls.map((l) => `<li>${escape(displayTitle(l))}</li>`).join("");
+  const gaps = names(diagnosis.gaps);
+  const passed = names(diagnosis.passed);
+  const also = names(diagnosis.failed.filter((id) => !diagnosis.gaps.includes(id)));
+  if (!gaps.length && !passed.length) return "";
+  return `<div class="gap-map">
+    ${gaps.length ? `<div class="gap-map-col gap-map-gaps"><h3>🎯 Por dónde partir</h3><ul>${list(gaps)}</ul></div>` : ""}
+    ${also.length ? `<div class="gap-map-col"><h3>Se resuelve después</h3><ul>${list(also)}</ul><p class="muted">Dependen de lo anterior: al cerrar la brecha, cuestan menos.</p></div>` : ""}
+    ${passed.length ? `<div class="gap-map-col gap-map-ok"><h3>✓ Ya lo sabes</h3><ul>${list(passed)}</ul></div>` : ""}
+  </div>`;
+}
+// Preguntas de matemática ya respondidas (o saltadas con «Todavía no lo sé»).
+const mathAsked = (s) => s.results.filter((r) => isMathLesson(r.lesson)).length;
+function probeBelow(s) {
+  const failed = s.plan[s.index];
+  const room = MAX_MATH_DIAGNOSTIC - mathAsked(s) - s.plan.slice(s.index + 1).filter((l) => isMath(l) && s.probes.has(l.id)).length;
+  const probes = (SKILL_GRAPH[failed.id] ?? [])
+    .map((id) => lessons.find((l) => l.id === id))
+    .filter((l) => l && isMath(l) && l.questions?.[1] && !s.plan.includes(l))
+    .slice(0, Math.max(0, Math.min(2, room)));
+  if (!probes.length) return;
+  s.plan.splice(s.index + 1, 0, ...probes);
+  s.questions.splice(s.index + 1, 0, ...prepare(probes.map((l) => l.questions[1])));
+  for (const l of probes) s.probes.add(l.id);
+}
 function next() {
   const s = session;
   if (!s?.answered) return;
-  if (s.mode === "diagnostic" && !s.results.at(-1).independent)
-    s.stopped.add(getSubject(s.plan[s.index]));
+  if (s.mode === "diagnostic" && !s.results.at(-1).independent) {
+    const failed = s.plan[s.index];
+    if (isMath(failed)) {
+      probeBelow(s);
+      // Un vacío en la base: lo demás de matemática (más difícil) ya no ubica.
+      if (failed.id.startsWith("base-")) s.stopMath = true;
+    } else s.stopped.add(getSubject(failed));
+  }
   s.index++;
-  // Diagnóstico adaptativo: una materia se detiene en su primer tropiezo.
+  // Diagnóstico adaptativo: lectura se detiene en su primer tropiezo; en
+  // matemática se siguen las sondas del mapa y se respeta el tope.
   if (s.mode === "diagnostic")
     while (
       s.index < s.questions.length &&
-      s.stopped.has(getSubject(s.plan[s.index]))
+      (s.stopped.has(getSubject(s.plan[s.index])) ||
+        (isMath(s.plan[s.index]) &&
+          ((s.stopMath && !s.probes.has(s.plan[s.index].id)) || mathAsked(s) >= MAX_MATH_DIAGNOSTIC)))
     )
       s.index++;
   if (s.index === s.questions.length) {
@@ -1973,6 +2019,38 @@ function finish() {
     ]) {
       const planned = s.plan.filter((l) => getSubject(l) === subject);
       if (!planned.length) continue;
+      if (subject === "matematica") {
+        // Mapa de brechas: lo que respondió sin ayuda, lo que no, y la brecha
+        // raíz (falló, pero ninguna de sus habilidades previas falló).
+        const asked = new Set(s.results.map((r) => r.lesson));
+        const passed = planned.filter((l) => asked.has(l.id) && solved.has(l.id));
+        const failed = planned.filter((l) => asked.has(l.id) && !solved.has(l.id));
+        const failedIds = new Set(failed.map((l) => l.id));
+        const order = routeOrder(lessons).map((l) => l.id);
+        const roots = failed
+          .filter((l) => !prerequisitesOf(l.id, 4).some((p) => failedIds.has(p)))
+          .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+        // Lo resuelto queda completado, pendiente de confirmar en un repaso.
+        for (const l of passed)
+          if (!state.completed.includes(l.id)) {
+            state.completed.push(l.id);
+            state.reviews.push({ lesson: l.id, due: Date.now() + 86400000 });
+          }
+        const start =
+          roots[0] ??
+          lessons.find((l) => inferGrade(l) === s.grade && getSubject(l) === subject && !state.completed.includes(l.id));
+        state.focus = start?.id;
+        state.kumonStart = comfortableStart(planned, solved, routeOrder(lessons))?.id;
+        state.diagnosis = { at: Date.now(), grade: s.grade, passed: passed.map((l) => l.id), failed: failed.map((l) => l.id), gaps: roots.map((l) => l.id) };
+        proposals.push(
+          start
+            ? roots.length
+              ? `En Matemática, tu brecha principal es «${displayTitle(start)}»: empieza por ahí.`
+              : `En Matemática, empieza por «${displayTitle(start)}».`
+            : "En Matemática respondiste todo: prueba lecciones del curso siguiente.",
+        );
+        continue;
+      }
       const gap = planned.findIndex((l) => !solved.has(l.id));
       // Lo resuelto antes del primer tropiezo se da por completado, pendiente
       // de confirmar en un repaso; nunca se certifica dominio aquí.
@@ -2082,7 +2160,7 @@ function finish() {
       <img class="summary-owl-img" src="buho-saluda.webp" alt="" width="102" height="126" />
       <h1>${heading}</h1>
       <p class="intro">${escape(s.mode === "diagnostic" ? desc : alone)}</p>
-      ${s.mode === "diagnostic" ? "" : `<p class="muted">${escape(desc)}</p>`}
+      ${s.mode === "diagnostic" ? gapMapHtml(state.diagnosis) : `<p class="muted">${escape(desc)}</p>`}
       ${
         comfy
           ? `<div class="callout kumon-comfy-callout"><strong>📄 Punto de partida cómodo (estilo Kumon):</strong> si quieres arrancar al 100 % y agarrar ritmo, empieza con una hoja corta de «${escape(displayTitle(comfy))}» (${escape(lessonLevel(comfy.id).label)}) antes de pasar a «${escape(displayTitle(upcoming))}».</div>`

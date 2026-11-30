@@ -338,3 +338,32 @@ test("teacher UI renders #sala, hides student-only nav, and unlocks any lesson o
   assert.match(getNode("#app").innerHTML, /HOJA .* PASO 1 DE 4/);
 });
 
+
+test("el panel docente agrupa las brechas raíz del diagnóstico por lección", async () => {
+  const { summarizeStudentForTeacher } = await import("../functions/_lib/classes.js");
+  const summary = summarizeStudentForTeacher({
+    completed: ["base-dividir"],
+    mastered: [],
+    proficient: ["base-dividir", 7],
+    attempts: [],
+    notes: [{ title: "privado", text: "no debe salir", at: 1 }],
+    diagnosis: { at: 123, grade: "7b", passed: ["base-dividir"], failed: ["base-fracciones"], gaps: ["base-fracciones", 5] },
+  });
+  assert.deepEqual(summary.gaps, ["base-fracciones"], "solo identificadores");
+  assert.deepEqual(summary.proficient, ["base-dividir"]);
+  assert.equal(summary.diagnosedAt, 123);
+  assert.ok(!JSON.stringify(summary).includes("no debe salir"), "nunca las notas");
+
+  const lessons = seedCatalog().lessons;
+  const students = [
+    { id: "a", name: "Ana", gaps: ["base-fracciones"], recent: [] },
+    { id: "b", name: "Beto", gaps: ["base-fracciones", "enteros"], recent: [] },
+    { id: "c", name: "Caro", gaps: [], recent: [] },
+  ];
+  const cohort = analyzeCohort({ course: { focusLesson: null }, students, lessons });
+  assert.deepEqual(cohort.gapMap.map((g) => [g.lessonId, g.count, g.students]), [
+    ["base-fracciones", 2, ["Ana", "Beto"]],
+    ["enteros", 1, ["Beto"]],
+  ]);
+  assert.equal(cohort.students.find((s) => s.id === "b").gaps[0].title, "Fracciones: partes iguales");
+});

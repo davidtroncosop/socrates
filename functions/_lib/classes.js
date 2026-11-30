@@ -130,6 +130,10 @@ export function summarizeStudentForTeacher(state, now = Date.now()) {
   return {
     completed: Array.isArray(state?.completed) ? state.completed : [],
     mastered: Array.isArray(state?.mastered) ? state.mastered : [],
+    proficient: Array.isArray(state?.proficient) ? state.proficient.filter((id) => typeof id === "string") : [],
+    // Brechas raíz del último diagnóstico de matemática (solo identificadores).
+    gaps: Array.isArray(state?.diagnosis?.gaps) ? state.diagnosis.gaps.filter((id) => typeof id === "string").slice(0, 12) : [],
+    diagnosedAt: Number.isFinite(state?.diagnosis?.at) ? state.diagnosis.at : null,
     kumonStart: typeof state?.kumonStart === "string" ? state.kumonStart : null,
     sheetsCompleted,
     sheetLessons,

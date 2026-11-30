@@ -625,42 +625,64 @@ test("lessons play their own animated video from our domain", { skip: !lessonVid
   assert.deepEqual(h.read().watched, ["equations"]);
 });
 
-test("diagnostic asks only the student's grade and stops a subject at its first stumble", async () => {
+test("the diagnostic follows a math stumble down the skill map to find the root gap", async () => {
   const h = await harness();
   h.click("diagnostic");
   h.click("diagnostic-grade:7b");
   // Primero tres preguntas de base, después las del curso.
   const base = ["base-suma-resta", "base-multiplicar", "base-fracciones"].map(lessonById);
-  const math = [
-    ...base,
-    ...catalogLessons.filter((l) => inferGrade(l) === "7b" && getSubject(l) === "matematica" && !l.id.startsWith("base-") && l.id !== "jerarquia-enteros").slice(0, 3),
-  ];
   const reading = catalogLessons.filter((l) => inferGrade(l) === "7b" && getSubject(l) === "lenguaje").slice(0, 3);
   assert.match(h.node("#app").innerHTML, /PREGUNTA 1 · HASTA 9/);
-  // Matemática: dos correctas y un tropiezo; la cuarta ya no se pregunta.
-  h.answer(String(math[0].questions[1][1]));
+  // Matemática: dos correctas y un tropiezo en fracciones…
+  h.answer(String(base[0].questions[1][1]));
   h.click("next");
-  h.answer(String(math[1].questions[1][1]));
+  h.answer(String(base[1].questions[1][1]));
   h.click("next");
   h.click("skip");
-  // Lectura: todo correcto.
+  // …así que baja por el mapa: pregunta lo que fracciones necesita antes.
+  const below = lessonById("base-dividir");
+  assert.match(h.node("#app").innerHTML, /PREGUNTA 4 · HASTA 10/, "agrega la sonda al plan");
+  h.answer(String(below.questions[1][1]));
+  h.click("next");
+  // Un vacío en la base detiene lo demás de matemática: sigue lectura.
   for (const l of reading) {
-    assert.match(h.node("#app").innerHTML, /reading-passage/, "math stopped after the stumble");
+    assert.match(h.node("#app").innerHTML, /reading-passage/, "math stopped after the base gap");
     h.answer(h.optionNumber(correctText(l.questions[1])));
     h.click("next");
   }
   const s = h.read();
   assert.equal(s.grade, "7b");
-  assert.equal(s.attempts.length, 5, "only 5 questions were needed");
-  assert.deepEqual(s.completed, [math[0].id, math[1].id, ...reading.map((l) => l.id)]);
+  assert.equal(s.attempts.length, 6, "only 6 questions were needed");
+  assert.deepEqual(s.completed, [base[0].id, base[1].id, below.id, ...reading.map((l) => l.id)]);
   assert.deepEqual(s.mastered, [], "the diagnostic never certifies mastery");
-  assert.equal(s.focus, math[2].id, "remembers where to start, even below the student's grade");
-  assert.match(h.node("#app").innerHTML, new RegExp(`empieza por «${math[2].title}»`));
+  // Brecha raíz: fracciones (falló, pero lo que va debajo salió bien).
+  assert.deepEqual(s.diagnosis.gaps, ["base-fracciones"]);
+  assert.deepEqual(s.diagnosis.failed, ["base-fracciones"]);
+  assert.deepEqual(s.diagnosis.passed, [base[0].id, base[1].id, below.id]);
+  assert.equal(s.focus, "base-fracciones", "remembers where to start, even below the student's grade");
+  const summary = h.node("#app").innerHTML;
+  assert.match(summary, /tu brecha principal es «Fracciones: partes iguales»/);
+  assert.match(summary, /class="gap-map"[\s\S]*Por dónde partir[\s\S]*Fracciones: partes iguales[\s\S]*Ya lo sabes[\s\S]*Dividir es repartir/);
   h.click("exit");
   const html = h.node("#app").innerHTML;
   assert.match(html, /data-action="filter:7b">/);
   assert.match(html, /class="filter-btn active" data-action="filter:7b"/, "route opens on the student's grade");
   assert.doesNotMatch(html, /data-action="lesson:signs"/);
+});
+
+test("a deep math gap: the diagnostic probes below each failure and reports only the root", async () => {
+  const h = await harness(undefined, { subjects: ["matematica"] });
+  h.click("diagnostic");
+  h.click("diagnostic-grade:7b");
+  // Falla «sumar y restar con canje» y también lo que va debajo (valor posicional).
+  h.click("skip");
+  assert.match(h.node("#app").innerHTML, /class="equation ">300 \+ 20 \+ 7</, "pregunta «Cada cifra vale según su lugar»");
+  h.click("skip");
+  const s = h.read();
+  assert.deepEqual(s.diagnosis.failed, ["base-suma-resta", "base-valor-posicional"]);
+  assert.deepEqual(s.diagnosis.gaps, ["base-valor-posicional"], "la raíz es lo más profundo que falló");
+  assert.equal(s.focus, "base-valor-posicional");
+  assert.deepEqual(s.completed, [], "skipping never unlocks unearned lessons");
 });
 
 test("the first lesson of each grade is open; later ones unlock within grade and subject", async () => {

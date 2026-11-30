@@ -564,6 +564,50 @@ export function renderTeacherPage({
     </section>`;
   }
 
+  // Brechas raíz del diagnóstico: lo que cada estudiante necesita cerrar antes
+  // de avanzar, agrupado por lección y ordenado por cuántos la comparten.
+  function gapsPanelHtml(course, gapMap, total) {
+    if (!gapMap.length) {
+      return `<section class="card teacher-panel gaps-panel">
+        <div class="teacher-panel-head"><h2>Brechas del diagnóstico</h2></div>
+        <p class="muted">Cuando tus estudiantes hagan el diagnóstico de matemática, verás aquí sus brechas de base: lo que conviene cerrar antes de avanzar con el curso.</p>
+      </section>`;
+    }
+    return `<section class="card teacher-panel gaps-panel">
+      <div class="teacher-panel-head">
+        <div>
+          <h2>Brechas del diagnóstico</h2>
+          <p class="muted">Lo que cada estudiante necesita cerrar antes de avanzar: falló esa habilidad, pero no lo que va debajo de ella.</p>
+        </div>
+      </div>
+      <div class="stumble-list">
+        ${gapMap
+          .map((g) => {
+            const isFocus = course.focusLesson === g.lessonId;
+            const names = g.students.slice(0, 4).map(escape).join(", ") + (g.students.length > 4 ? ` y ${g.students.length - 4} más` : "");
+            return `<article class="stumble-row">
+              <div class="stumble-main">
+                <div class="stumble-meta">
+                  <span class="oa-pill">${escape(g.oa)}</span>
+                  <span class="level-pill">${escape(g.level.label)}</span>
+                  <span class="muted tabular">${g.count} de ${total} ${total === 1 ? "estudiante" : "estudiantes"}</span>
+                </div>
+                <h3>${escape(g.title)}</h3>
+                ${names ? `<p class="muted gap-names">${names}</p>` : ""}
+              </div>
+              <div class="stumble-actions">
+                <button type="button" class="${isFocus ? "active-focus-btn" : ""}" data-quick-focus="${escape(g.lessonId)}" ${isFocus ? "disabled" : ""}>
+                  ${isFocus ? "Foco actual" : "Fijar foco"}
+                </button>
+                <button type="button" data-open-sheet="${escape(g.lessonId)}">Hoja imprimible</button>
+              </div>
+            </article>`;
+          })
+          .join("")}
+      </div>
+    </section>`;
+  }
+
   function stumblesPanelHtml(course, stumbles) {
     if (!stumbles.length) {
       return `<section class="card teacher-panel">
@@ -744,7 +788,13 @@ export function renderTeacherPage({
                             `<span class="day-dot${d.count ? " on" : ""}" title="${escape(d.label)}: ${d.count} ejercicios">${escape(d.label[0])}</span>`,
                         )
                         .join("");
-                      const supportText = s.supportTopics.length
+                      const gapText = s.gaps?.length
+                        ? `<span class="gap-tag" title="Brecha raíz del diagnóstico">Brecha: ${s.gaps
+                            .slice(0, 2)
+                            .map((g) => `<button type="button" class="topic-link" data-open-sheet="${escape(g.id)}" title="Abrir hoja imprimible de ${escape(g.title)}">${escape(g.oa)} · ${escape(g.title)}</button>`)
+                            .join(" ")}</span> `
+                        : "";
+                      const supportText = gapText + (s.supportTopics.length
                         ? s.supportTopics
                             .map(
                               (t) =>
@@ -753,7 +803,7 @@ export function renderTeacherPage({
                             .join(" ")
                         : s.status === "inactive"
                           ? `<span class="muted">Última vez: ${escape(shortDate(s.lastActivity))}</span>`
-                          : `<span class="steady-note">Avanza con autonomía (${s.masteredCount} dominadas)</span>`;
+                          : `<span class="steady-note">Avanza con autonomía (${s.masteredCount} dominadas)</span>`);
 
                       return `<tr class="student-row ${statusClass}">
                         <td>
@@ -834,7 +884,7 @@ export function renderTeacherPage({
 
     const { course, students } = ui.detail;
     const cohort = analyzeCohort({ course, students, lessons });
-    const { pulse, stumbles, levelDistribution } = cohort;
+    const { pulse, stumbles, gapMap, levelDistribution } = cohort;
     const hasSavedCreds = ui.credentialsByClass.get(course.id)?.length > 0;
 
     app.innerHTML = `<section class="teacher-shell">
@@ -899,6 +949,7 @@ export function renderTeacherPage({
               ${stumblesPanelHtml(course, stumbles)}
               ${levelsPanelHtml(levelDistribution, pulse.totalStudents)}
             </div>
+            <div class="no-print">${gapsPanelHtml(course, gapMap, pulse.totalStudents)}</div>
             ${studentsTableHtml(course, cohort)}`
           : ""
       }
