@@ -7407,3 +7407,88 @@ textarea {
 .gap-tag {
   font-weight: 600;
 }
+
+/* Dominio en el panel docente (mismos colores que la ruta del estudiante) */
+.mastery-bar {
+  display: flex;
+  height: 10px;
+  min-width: 90px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.mastery-bar span {
+  display: block;
+  height: 100%;
+}
+.mb-mastered {
+  background: #1f8a4c;
+}
+.mb-proficient {
+  background: var(--blue);
+}
+.mb-familiar {
+  background: #e0a400;
+}
+.mb-attempted {
+  background: #c9cfdc;
+}
+.mastery-cell .student-sub {
+  margin-top: 4px;
+  white-space: nowrap;
+}
+.mastery-panel {
+  margin-top: 20px;
+}
+.mastery-panel-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.mastery-panel-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+.mastery-unit-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+}
+.mastery-unit-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+.mastery-unit-main h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+.mastery-unit-avg {
+  display: grid;
+  justify-items: end;
+  font-size: 15px;
+  font-weight: 700;
+}
+.mastery-unit-avg small {
+  font-size: 11px;
+  font-weight: 400;
+}
+@media (max-width: 640px) {
+  .mastery-unit-row {
+    grid-template-columns: 1fr;
+  }
+  .mastery-unit-avg {
+    justify-items: start;
+  }
+}
+.mastery-cell {
+  margin-top: 8px;
+  max-width: 150px;
+}

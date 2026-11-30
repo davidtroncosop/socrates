@@ -564,6 +564,55 @@ export function renderTeacherPage({
     </section>`;
   }
 
+  // Niveles de dominio (los mismos que ve el estudiante): una barra apilada de
+  // dominadas, competentes, familiares e intentadas.
+  const MASTERY_PARTS = [
+    ["mastered", "dominadas", "dominada"],
+    ["proficient", "competentes", "competente"],
+    ["familiar", "familiares", "familiar"],
+    ["attempted", "intentadas", "intentada"],
+  ];
+  function masteryBarHtml(values, { asPercent = false } = {}) {
+    const total = MASTERY_PARTS.reduce((sum, [k]) => sum + (values[k] || 0), 0);
+    const scale = asPercent ? 100 : total;
+    const label = MASTERY_PARTS.map(([k, plural, one]) => `${values[k] || 0}${asPercent ? " %" : ""} ${asPercent || values[k] !== 1 ? plural : one}`).join(", ");
+    return `<div class="mastery-bar" role="img" aria-label="${escape(label)}">${
+      scale
+        ? MASTERY_PARTS.filter(([k]) => values[k]).map(([k]) => `<span class="mb-${k}" style="width:${(values[k] / scale) * 100}%"></span>`).join("")
+        : ""
+    }</div>`;
+  }
+  function masteryLegendHtml() {
+    return `<div class="mastery-panel-legend" aria-hidden="true">${MASTERY_PARTS.map(([k, plural]) => `<span><i class="mb-${k}"></i>${plural[0].toUpperCase() + plural.slice(1)}</span>`).join("")}</div>`;
+  }
+  // Dominio del grupo por unidad, solo en las unidades que el curso empezó.
+  function masteryPanelHtml(units) {
+    if (!units.length) return "";
+    return `<section class="card teacher-panel mastery-panel">
+      <div class="teacher-panel-head">
+        <div>
+          <h2>Dominio del grupo por unidad</h2>
+          <p class="muted">De todas las lecciones de cada unidad, en qué nivel está el grupo. Competente: la resolvió casi sin ayuda; dominada: lo confirmó en un repaso días después.</p>
+        </div>
+        ${masteryLegendHtml()}
+      </div>
+      <div class="mastery-unit-list">
+        ${units
+          .map(
+            (u) => `<article class="mastery-unit-row">
+              <span class="level-pill">${escape(u.level.label)}</span>
+              <div class="mastery-unit-main">
+                <h3>${escape(u.title)}</h3>
+                ${masteryBarHtml(u.percent, { asPercent: true })}
+              </div>
+              <span class="muted tabular mastery-unit-avg" title="Promedio por estudiante de lecciones competentes o dominadas">${String(u.solidPerStudent).replace(".", ",")} / ${u.lessons}<small>sólidas por estudiante</small></span>
+            </article>`,
+          )
+          .join("")}
+      </div>
+    </section>`;
+  }
+
   // Brechas raíz del diagnóstico: lo que cada estudiante necesita cerrar antes
   // de avanzar, agrupado por lección y ordenado por cuántos la comparten.
   function gapsPanelHtml(course, gapMap, total) {
@@ -766,7 +815,7 @@ export function renderTeacherPage({
                 <thead>
                   <tr>
                     <th scope="col">Estudiante</th>
-                    <th scope="col">Nivel neutro</th>
+                    <th scope="col">Nivel y dominio</th>
                     <th scope="col">Constancia (7d)</th>
                     <th scope="col" class="num-col">Precisión · Hojas</th>
                     ${course.focusLesson ? `<th scope="col">Foco</th>` : ""}
@@ -794,8 +843,10 @@ export function renderTeacherPage({
                             .map((g) => `<button type="button" class="topic-link" data-open-sheet="${escape(g.id)}" title="Abrir hoja imprimible de ${escape(g.title)}">${escape(g.oa)} · ${escape(g.title)}</button>`)
                             .join(" ")}</span> `
                         : "";
-                      const supportText = gapText + (s.supportTopics.length
-                        ? s.supportTopics
+                      // Lo que ya aparece como brecha no se repite como tropiezo.
+                      const topics = s.supportTopics.filter((t) => !s.gaps?.some((g) => g.id === t.id));
+                      const supportText = gapText + (topics.length
+                        ? topics
                             .map(
                               (t) =>
                                 `<button type="button" class="topic-link" data-open-sheet="${escape(t.id)}" title="Abrir hoja imprimible de ${escape(t.title)}">${escape(t.oa)} · ${escape(t.title)} (${t.accuracy} %)</button>`,
@@ -803,7 +854,7 @@ export function renderTeacherPage({
                             .join(" ")
                         : s.status === "inactive"
                           ? `<span class="muted">Última vez: ${escape(shortDate(s.lastActivity))}</span>`
-                          : `<span class="steady-note">Avanza con autonomía (${s.masteredCount} dominadas)</span>`);
+                          : `<span class="steady-note">Avanza con autonomía</span>`);
 
                       return `<tr class="student-row ${statusClass}">
                         <td>
@@ -818,6 +869,10 @@ export function renderTeacherPage({
                         <td>
                           <span class="level-pill">${escape(s.currentLevel.label)}</span>
                           <span class="student-sub">${escape(s.currentLevel.unitTitle)}</span>
+                          <div class="mastery-cell" title="Dominadas · competentes · familiares">
+                            ${masteryBarHtml(s.mastery)}
+                            <span class="student-sub tabular">👑 ${s.mastery.mastered} · ${s.mastery.proficient} comp. · ${s.mastery.familiar} fam.</span>
+                          </div>
                         </td>
                         <td>
                           <div class="days-strip" aria-label="Practicó ${s.practiceDays} de 7 días">${daysDots}</div>
@@ -884,7 +939,7 @@ export function renderTeacherPage({
 
     const { course, students } = ui.detail;
     const cohort = analyzeCohort({ course, students, lessons });
-    const { pulse, stumbles, gapMap, levelDistribution } = cohort;
+    const { pulse, stumbles, gapMap, masteryByUnit, levelDistribution } = cohort;
     const hasSavedCreds = ui.credentialsByClass.get(course.id)?.length > 0;
 
     app.innerHTML = `<section class="teacher-shell">
@@ -949,7 +1004,7 @@ export function renderTeacherPage({
               ${stumblesPanelHtml(course, stumbles)}
               ${levelsPanelHtml(levelDistribution, pulse.totalStudents)}
             </div>
-            <div class="no-print">${gapsPanelHtml(course, gapMap, pulse.totalStudents)}</div>
+            <div class="no-print">${masteryPanelHtml(masteryByUnit)}${gapsPanelHtml(course, gapMap, pulse.totalStudents)}</div>
             ${studentsTableHtml(course, cohort)}`
           : ""
       }

@@ -367,3 +367,28 @@ test("el panel docente agrupa las brechas raíz del diagnóstico por lección", 
   ]);
   assert.equal(cohort.students.find((s) => s.id === "b").gaps[0].title, "Fracciones: partes iguales");
 });
+
+test("el panel docente muestra los niveles de dominio por estudiante y por unidad", () => {
+  const lessons = seedCatalog().lessons;
+  const now = Date.now();
+  const students = [
+    {
+      id: "a",
+      name: "Ana",
+      completed: ["jerarquia-mult", "jerarquia-parentesis", "jerarquia-potencias"],
+      proficient: ["jerarquia-parentesis"],
+      mastered: ["jerarquia-mult"],
+      recent: [{ lesson: "jerarquia-enteros", correct: false, hints: 1, at: now - 1000 }],
+    },
+    { id: "b", name: "Beto", completed: [], proficient: [], mastered: [], recent: [] },
+  ];
+  const cohort = analyzeCohort({ course: { focusLesson: null }, students, lessons, now });
+  // Ana: 1 dominada, 1 competente, 1 familiar y 1 intentada (la de enteros).
+  assert.deepEqual(cohort.students.find((s) => s.id === "a").mastery, { attempted: 1, familiar: 1, proficient: 1, mastered: 1 });
+  assert.deepEqual(cohort.students.find((s) => s.id === "b").mastery, { attempted: 0, familiar: 0, proficient: 0, mastered: 0 });
+  // Unidad B (jerarquía, 4 lecciones × 2 estudiantes = 8): cada nivel es 1/8.
+  const unitB = cohort.masteryByUnit.find((u) => u.unitId === "unit-math-jerarquia");
+  assert.deepEqual(unitB.percent, { attempted: 13, familiar: 13, proficient: 13, mastered: 13 });
+  assert.equal(unitB.solidPerStudent, 1, "2 lecciones sólidas entre 2 estudiantes");
+  assert.ok(!cohort.masteryByUnit.some((u) => u.unitId === "unit-math-4m"), "solo unidades que el grupo empezó");
+});

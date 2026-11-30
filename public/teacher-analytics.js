@@ -3,6 +3,16 @@
 import { GRADES, displayTitle, getSubject } from "./learning.js";
 import { UNIT_DEFINITIONS, routeOrder } from "./units.js";
 import { unitLevel, lessonLevel } from "./sheets.js";
+import { masteryOf } from "./mastery.js";
+
+// Lo que el servidor envía de cada estudiante, con la forma que espera
+// mastery.js (los intentos son los de los últimos 14 días).
+const masteryState = (s) => ({
+  completed: s.completed ?? [],
+  mastered: s.mastered ?? [],
+  proficient: s.proficient ?? [],
+  attempts: Array.isArray(s.recent) ? s.recent : [],
+});
 
 const DAY = 86400000;
 export const DEMO_TEACHER_KEY = "socatres.teacher-demo.v1";
@@ -142,6 +152,7 @@ export function analyzeCohort({ course, students = [], lessons = [], now = Date.
   let focusCompletedCount = 0;
 
   const levelCounts = new Map();
+  const mathIds = lessons.filter((l) => getSubject(l) === "matematica").map((l) => l.id);
   // Brechas raíz del diagnóstico: cuántos estudiantes tiene cada una.
   const gapCounts = new Map();
 
@@ -209,6 +220,11 @@ export function analyzeCohort({ course, students = [], lessons = [], now = Date.
 
     const completedSet = new Set(s.completed ?? []);
     const masteredSet = new Set(s.mastered ?? []);
+    // Niveles de dominio en las lecciones de matemática: [sin empezar, intentada,
+    // familiar, competente, dominada].
+    const ms = masteryState(s);
+    const mastery = [0, 0, 0, 0, 0];
+    for (const id of mathIds) mastery[masteryOf(ms, id).level]++;
     const focusDone = Boolean(
       focusId &&
         (completedSet.has(focusId) ||
@@ -253,8 +269,35 @@ export function analyzeCohort({ course, students = [], lessons = [], now = Date.
       status,
       supportTopics: supportTopics.slice(0, 2),
       gaps,
+      mastery: { attempted: mastery[1], familiar: mastery[2], proficient: mastery[3], mastered: mastery[4] },
     };
   });
+
+  // Dominio del grupo por unidad: de todas las combinaciones estudiante ×
+  // lección de la unidad, qué parte está en cada nivel. Solo unidades que el
+  // grupo ya empezó.
+  const masteryByUnit = UNIT_DEFINITIONS.filter((u) => u.subject === "matematica")
+    .map((u) => {
+      const ids = u.lessonIds.filter((id) => lessonMap.has(id));
+      const counts = [0, 0, 0, 0, 0];
+      for (const s of students) {
+        const ms = masteryState(s);
+        for (const id of ids) counts[masteryOf(ms, id).level]++;
+      }
+      const total = ids.length * students.length;
+      const pct = (n) => (total ? Math.round((n / total) * 100) : 0);
+      return {
+        unitId: u.id,
+        level: unitLevel(u),
+        title: u.title,
+        lessons: ids.length,
+        started: total - counts[0],
+        percent: { attempted: pct(counts[1]), familiar: pct(counts[2]), proficient: pct(counts[3]), mastered: pct(counts[4]) },
+        // Promedio por estudiante de lecciones competentes o dominadas.
+        solidPerStudent: students.length ? Math.round(((counts[3] + counts[4]) / students.length) * 10) / 10 : 0,
+      };
+    })
+    .filter((u) => u.started > 0);
 
   // Brechas más comunes del grupo, de la más compartida a la menos.
   const order = routeOrder(lessons.filter((l) => getSubject(l) === "matematica")).map((l) => l.id);
@@ -325,6 +368,7 @@ export function analyzeCohort({ course, students = [], lessons = [], now = Date.
     },
     stumbles: stumbles.slice(0, 6),
     gapMap: gapMap.slice(0, 8),
+    masteryByUnit,
     levelDistribution,
     students: enrichedStudents,
   };
@@ -360,6 +404,7 @@ export function createDemoSeed(now = Date.now()) {
       managedByTeacher: true,
       completed: ["jerarquia-mult", "jerarquia-parentesis", "equations", "enteros", "semejantes"],
       mastered: ["jerarquia-mult", "equations"],
+      proficient: ["enteros"],
       kumonStart: "jerarquia-mult",
       sheetsCompleted: 9,
       sheetLessons: { equations: { level: 3, count: 4 }, enteros: { level: 2, count: 3 } },
@@ -394,6 +439,7 @@ export function createDemoSeed(now = Date.now()) {
       managedByTeacher: true,
       completed: ["base-multiplicar", "base-fracciones", "jerarquia-mult", "equations", "enteros"],
       mastered: ["base-multiplicar", "jerarquia-mult", "enteros"],
+      proficient: ["equations", "base-fracciones"],
       kumonStart: "base-multiplicar",
       sheetsCompleted: 11,
       sheetLessons: { enteros: { level: 4, count: 5 }, equations: { level: 3, count: 6 } },
@@ -411,6 +457,7 @@ export function createDemoSeed(now = Date.now()) {
       managedByTeacher: true,
       completed: ["base-suma-resta", "base-multiplicar", "fracciones-suma"],
       mastered: ["base-suma-resta"],
+      proficient: ["base-multiplicar"],
       kumonStart: "base-multiplicar",
       gaps: ["base-fracciones-equivalentes"],
       sheetsCompleted: 3,
@@ -428,6 +475,7 @@ export function createDemoSeed(now = Date.now()) {
       managedByTeacher: false,
       completed: ["jerarquia-mult", "jerarquia-parentesis", "equations", "enteros"],
       mastered: ["jerarquia-mult", "jerarquia-parentesis"],
+      proficient: ["equations"],
       kumonStart: "jerarquia-mult",
       sheetsCompleted: 7,
       sheetLessons: { equations: { level: 2, count: 4 }, enteros: { level: 2, count: 3 } },
