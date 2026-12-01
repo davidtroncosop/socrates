@@ -83,5 +83,5 @@ export function setAutoRead(on) {
 // Botón para activar o desactivar la lectura automática.
 export const autoReadButton = () =>
   canSpeak()
-    ? `<button type="button" class="speak-btn auto-read-btn" data-action="toggle-auto-read" aria-pressed="${autoRead()}">${autoRead() ? "🔁 Leer siempre: sí" : "🔁 Leer siempre: no"}</button>`
+    ? `<button type="button" class="auto-read-btn" role="switch" data-action="toggle-auto-read" aria-checked="${autoRead()}"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>Leer en voz alta automáticamente</button>`
     : "";

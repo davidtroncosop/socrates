@@ -1340,6 +1340,24 @@ function start(id, mode = "lesson") {
   }
 }
 
+// Dibujos de la idea clave: lo que dice el concepto, a la vista.
+const coin = (v) => `<span class="coin coin-${v}">$${v}</span>`;
+const coinRow = (v, n, label = `${n} × $${v} = ${(n * v).toLocaleString("es-CL")}`) =>
+  `<div class="coin-row coin-row-${v}"><span class="coin-stack">${coin(v).repeat(n)}</span><span class="coin-total">${label}</span></div>`;
+const IDEA_VISUALS = {
+  "base-valor-posicional": () => `<figure class="idea-visual" aria-label="482 en monedas: 4 de $100, 8 de $10 y 2 de $1">
+      <div class="idea-number" aria-hidden="true"><span class="d-100">4</span><span class="d-10">8</span><span class="d-1">2</span></div>
+      ${coinRow(100, 4)}${coinRow(10, 8)}${coinRow(1, 2)}
+      <figcaption>400 + 80 + 2 = 482</figcaption>
+    </figure>
+    <p class="idea-extra"><strong>Y además:</strong> multiplicar por 10 sube cada moneda un lugar: las de $1 pasan a $10 y las de $10 a $100. Por eso <span class="nowrap">482 · 10 = 4.820</span>.</p>`,
+  "base-suma-resta": () => `<figure class="idea-visual" aria-label="10 monedas de $1 se cambian por una de $10">
+      ${coinRow(1, 10, "10 × $1")}
+      <div class="idea-swap" aria-hidden="true">⇩ se cambian por</div>
+      ${coinRow(10, 1, "1 × $10")}
+      <figcaption>Eso es llevar. Al restar se hace al revés: una de $10 se cambia por 10 de $1.</figcaption>
+    </figure>`,
+};
 const STEP_NAMES = { idea: "La idea", video: "El video", game: "Juega", example: "Un ejemplo", practice: "A practicar" };
 // El minijuego de la lección: se toca, se arrastra o se aprieta un botón.
 function playGame(action) {
@@ -1366,6 +1384,8 @@ function renderIntroLesson(fromExercise = false) {
   const show = (name) => !stepped || steps[step] === name;
   const stepTargets = { idea: "concept", video: "hook", game: "game", example: "example", practice: "practice" };
   s.introSpeakTarget = stepped ? stepTargets[steps[step]] : "concept";
+  // Las fases de la práctica se muestran recién al llegar a practicar.
+  const asidePractice = stepped && steps[step] === "practice";
   const readNow = stepped && autoRead() ? { idea: "concept", video: "hook", example: "example", practice: "practice" }[steps[step]] : null;
 
   app.innerHTML = `
@@ -1378,38 +1398,29 @@ function renderIntroLesson(fromExercise = false) {
       fromExercise ? "return-exercise" : "exit",
       "back",
     )}
-    ${heading(
-      "LECCIÓN INICIAL · CONCEPTO CLAVE",
-      l.title,
-      forStudent(l.description),
-    )}
-    <div class="intro-lesson-layout">
+    <div class="intro-lesson-layout${asidePractice ? "" : " intro-lesson-solo"}">
       <article class="card intro-lesson-main">
-        <div class="intro-lesson-header">
-          <div class="intro-badge-row">
-            ${grade ? `<span class="oa-badge">${escape(grade)}</span>` : ""}
-            <span class="subject-tag ${isMath ? "subject-math" : "subject-lang"}">
-              ${isMath ? "📐 Matemática" : "📖 Lenguaje"}
-            </span>
-            <span class="intro-phase-badge">📖 Antes de practicar</span>
-          </div>
-          <h2>El concepto que necesitas comprender</h2>
-        </div>
+        <header class="intro-lesson-header">
+          <div class="eyebrow">LECCIÓN INICIAL${grade ? ` · ${escape(grade === "Base" ? "Nivelación" : grade)}` : ""}</div>
+          <h1>${escape(l.title)}</h1>
+          <p class="intro">${escape(forStudent(l.description))}</p>
+        </header>
 
         ${
           stepped
             ? `<ol class="intro-steps" aria-label="Paso ${step + 1} de ${steps.length}">${steps
-                .map((st, i) => `<li class="${i === step ? "current" : i < step ? "done" : ""}">${i + 1}. ${STEP_NAMES[st]}</li>`)
+                .map((st, i) => `<li class="${i === step ? "current" : i < step ? "done" : ""}"${i === step ? ' aria-current="step"' : ""}>${i < step ? "✓" : `${i + 1}.`} ${STEP_NAMES[st]}</li>`)
                 .join("")}</ol>`
             : ""
         }
         ${show("idea") ? `
         <div class="pedagogical-banner ${isMath ? "math-balance" : "lang-strategy"}">
-          <div class="pedagogical-banner-icon">${BALANCE_LESSONS.has(l.id) ? "⚖️" : isMath ? "🧠" : "💡"}</div>
+          ${BALANCE_LESSONS.has(l.id) ? `<div class="pedagogical-banner-icon">⚖️</div>` : isMath ? "" : `<div class="pedagogical-banner-icon">💡</div>`}
           <div class="pedagogical-banner-body">
             <h3>${BALANCE_LESSONS.has(l.id) ? "El Principio de la Balanza en Equilibrio" : isMath ? "La idea clave" : "Estrategia de Comprensión Lectora"}</h3>
             <p class="pedagogical-banner-text">${escape(forStudent(l.concept))}</p>
-            ${speakButton("concept", "Escuchar la explicación")} ${autoReadButton()}
+            ${IDEA_VISUALS[l.id]?.() ?? ""}
+            <div class="intro-listen">${speakButton("concept", "Escuchar la explicación")} ${autoReadButton()}</div>
             ${
               BALANCE_LESSONS.has(l.id)
                 ? `<div class="balance-rule-highlight">
@@ -1417,10 +1428,7 @@ function renderIntroLesson(fromExercise = false) {
                     <span>Una ecuación es una balanza. Cualquier operación que apliques al lado izquierdo, debes aplicarla <em>exactamente igual al lado derecho</em> para mantener el equilibrio y no alterar la igualdad.</span>
                   </div>`
                 : isMath
-                  ? `<div class="balance-rule-highlight">
-                    <strong>Regla de la unidad:</strong>
-                    <span>${escape(unitRule(l))}</span>
-                  </div>`
+                  ? ""
                   : `<div class="balance-rule-highlight">
                     <strong>🎯 Clave de comprensión:</strong>
                     <span>Lee con calma, identifica las pistas explícitas e implícitas en el texto y fundamenta tu respuesta antes de elegir una opción.</span>
@@ -1468,7 +1476,7 @@ function renderIntroLesson(fromExercise = false) {
           <img class="owl-inline-sm" src="buho-lee.webp" alt="" width="62" height="64" />
           <div>
             <strong>¡Ten listo tu cuaderno y lápiz!</strong>
-            <p>Ten papel y lápiz a mano. ${isMath && WORK_PHOTO.required === "challenge" ? "En el desafío final te pediremos una foto de tu desarrollo; en los demás es opcional." : "Podrás tomar una foto de tu desarrollo para guardarla en tu cuaderno."}${s.generated ? " Esta vez son ejercicios nuevos, distintos de los que ya resolviste." : ""}</p>
+            <p>Ten papel y lápiz a mano. ${isMath && !BALANCE_LESSONS.has(l.id) ? `<span class="practice-rule">${escape(unitRule(l))}</span> ` : ""}${isMath && WORK_PHOTO.required === "challenge" ? "En el desafío final te pediremos una foto de tu desarrollo; en los demás es opcional." : "Podrás tomar una foto de tu desarrollo para guardarla en tu cuaderno."}${s.generated ? " Esta vez son ejercicios nuevos, distintos de los que ya resolviste." : ""}</p>
           </div>
         </div>
 
@@ -1479,7 +1487,7 @@ function renderIntroLesson(fromExercise = false) {
           }
           ${
             stepped && step < steps.length - 1
-              ? button("Siguiente →", "intro-next", "primary btn-start-exercises") + button("Saltar a los ejercicios", "begin-exercises")
+              ? button("Siguiente →", "intro-next", "primary btn-start-exercises") + button("Saltar a los ejercicios", "begin-exercises", "link-button")
               : button(
                   fromExercise
                     ? s.mode === "sheet"
@@ -1490,11 +1498,10 @@ function renderIntroLesson(fromExercise = false) {
                   "primary btn-start-exercises",
                 )
           }
-          ${fromExercise ? "" : button("Volver a mi ruta", "exit")}
         </div>
       </article>
 
-      <aside class="stack">
+      ${asidePractice ? `<aside class="stack">
         <section class="card intro-summary-card">
           <div class="mini-label">TU SESIÓN DE APRENDIZAJE</div>
           <h3>4 fases de práctica</h3>
@@ -1508,7 +1515,7 @@ function renderIntroLesson(fromExercise = false) {
             <span>✧</span> ${BALANCE_LESSONS.has(l.id) ? "Las pistas explican el porqué pedagógico y te enseñan a mantener el equilibrio." : "Las pistas explican el porqué y te guían paso a paso."}
           </div>
         </section>
-      </aside>
+      </aside>` : ""}
     </div>
   `;
   if (readNow) speakTarget(readNow);
@@ -3012,8 +3019,7 @@ app.addEventListener("click", (e) => {
   } else if (action === "toggle-auto-read") {
     setAutoRead(!autoRead());
     for (const b of document.querySelectorAll(".auto-read-btn")) {
-      b.textContent = autoRead() ? "🔁 Leer siempre: sí" : "🔁 Leer siempre: no";
-      b.setAttribute("aria-pressed", String(autoRead()));
+      b.setAttribute("aria-checked", String(autoRead()));
     }
     if (autoRead()) speakTarget(session?.showingIntro ? (session.introSpeakTarget ?? "concept") : "question");
     else stopSpeaking();
