@@ -1467,3 +1467,19 @@ test("terminar una lección casi sin ayuda la deja competente", async () => {
   assert.ok(s.completed.includes("equations"));
   assert.ok(s.proficient.includes("equations"));
 });
+
+test("cada dibujo de la idea clave corresponde a una lección y se arma completo", async () => {
+  const h = await harness();
+  const { seedCatalog } = await import("../public/content.js");
+  const ids = new Set(seedCatalog().lessons.map((l) => l.id));
+  const visuals = Object.entries(h.mod.IDEA_VISUALS);
+  assert.ok(visuals.length >= 25);
+  for (const [id, draw] of visuals) {
+    assert.ok(ids.has(id), id);
+    const html = draw();
+    assert.doesNotMatch(html, /undefined|NaN|\[object/, id);
+    assert.match(html, /^<figure class="idea-visual" aria-label="[^"]+">[\s\S]*<figcaption>[^<]+<\/figcaption>\s*<\/figure>$/, id);
+  }
+  h.click("lesson:base-multiplicar");
+  assert.match(h.node("#app").innerHTML, /4 grupos de 3: 4 · 3 = 12/);
+});

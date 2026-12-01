@@ -1390,7 +1390,171 @@ const IDEA_VISUALS = {
       </div>
       <figcaption>(x + 4)² = x² + 4x + 4x + 16 = x² + 8x + 16.</figcaption>
     </figure>`,
+  "base-multiplicar": () => figure("4 grupos de 3 puntos: 12", groupsOfDots(4, 3), "4 grupos de 3: 4 · 3 = 12."),
+  "base-dividir": () => figure("12 puntos repartidos en 3 grupos de 4", groupsOfDots(3, 4), "12 repartidos entre 3: a cada grupo le tocan 4, porque 3 · 4 = 12."),
+  "base-perimetro": () =>
+    figure(
+      "Rectángulo de 5 por 3 con el borde marcado: 16",
+      svg("0 0 200 135", `<rect x="25" y="20" width="150" height="90" class="sv-soft sv-edge" />
+        <text x="100" y="12" class="sv-label">5</text><text x="100" y="130" class="sv-label">5</text>
+        <text x="12" y="70" class="sv-label">3</text><text x="188" y="70" class="sv-label">3</text>`),
+      "Una vuelta completa al borde: 5 + 3 + 5 + 3 = 16.",
+    ),
+  "base-angulos-tipos": () =>
+    figure(
+      "Ángulos agudo de 35°, recto de 90°, obtuso de 135° y llano de 180°",
+      `<div class="idea-angles">${[
+        [35, "agudo"],
+        [90, "recto"],
+        [135, "obtuso"],
+        [180, "llano"],
+      ]
+        .map(([deg, name]) => `<div>${angleSvg(deg)}<small><b>${deg}°</b> ${name}</small></div>`)
+        .join("")}</div>`,
+      "Menos de 90°, agudo; 90°, recto; entre 90° y 180°, obtuso; 180°, llano.",
+    ),
+  "jerarquia-mult": () =>
+    figure(
+      "En 3 + 4 · 2, la multiplicación va primero",
+      `<div class="idea-chips"><span>3 +</span><span class="chip-box">4 · 2</span><span>→</span><span>3 +</span><span class="chip-box">8</span><span>→</span><span class="chip-result">11</span></div>`,
+      "El paquete 4 · 2 se abre primero; después se suma.",
+    ),
+  enteros: () =>
+    figure(
+      "Ascensor: desde el piso −8 sube 15 pisos y llega al 7",
+      svg("0 0 210 185", `<line x1="70" y1="10" x2="70" y2="170" class="sv-axis" />
+        <rect x="70" y="90" width="120" height="80" class="sv-under" /><text x="150" y="134" class="sv-note">subterráneos</text>
+        ${[-8, 0, 7].map((v) => `<line x1="64" y1="${90 - v * 8}" x2="76" y2="${90 - v * 8}" class="sv-axis" /><text x="56" y="${94 - v * 8}" class="sv-label end">${v < 0 ? "−" + -v : v}</text>`).join("")}
+        <line x1="96" y1="154" x2="96" y2="40" class="sv-arrow" marker-end="url(#sv-ah-enteros)" /><text x="104" y="100" class="sv-label start accent">+15</text>
+        ${arrowHead("sv-ah-enteros")}`),
+      "Partir en −8 y subir 15 pisos deja en el piso 7: −8 + 15 = 7.",
+    ),
+  porcentajes: () =>
+    figure(
+      "Cuadrícula de 100 con 25 pintados: 25 %",
+      `<div class="idea-grid pct" style="--cols:10">${Array.from({ length: 100 }, (_, i) => `<span class="idea-cell${i < 25 ? " on" : ""}"></span>`).join("")}</div>`,
+      "25 de cada 100 cuadraditos: 25 %, que es un cuarto.",
+    ),
+  promedio: () =>
+    figure(
+      "Barras de 4, 5 y 6: al emparejarlas quedan todas en 5",
+      `<div class="idea-bars">${[4, 5, 6].map((n) => `<span style="height:${n * 20}px" data-v="${n}"></span>`).join("")}<i style="bottom:${5 * 20}px">promedio 5</i></div>`,
+      "Lo que le sobra al 6 se lo pasa al 4: las tres quedan en 5.",
+    ),
+  "probabilidad-teorica": () =>
+    figure(
+      "Caras de un dado del 1 al 6; las pares, 2, 4 y 6, marcadas",
+      `<div class="idea-chips dice">${[1, 2, 3, 4, 5, 6].map((n) => `<span class="${n % 2 ? "" : "chip-box"}">${n}</span>`).join("")}</div>`,
+      "Número par: 3 casos favorables de 6 posibles, 3/6 = 1/2.",
+    ),
+  combinatoria: () =>
+    figure(
+      "Tabla de 3 poleras por 2 pantalones: 6 tenidas",
+      `<table class="idea-table"><tr><th></th><th>Jeans</th><th>Buzo</th></tr>${["roja", "azul", "verde"]
+        .map((c) => `<tr><th>Polera ${c}</th><td>✓</td><td>✓</td></tr>`)
+        .join("")}</table>`,
+      "Cada polera va con los 2 pantalones: 3 · 2 = 6 tenidas.",
+    ),
+  "graficos-enganosos": () =>
+    figure(
+      "Las mismas barras de 98 y 100: con el eje desde 96 parecen el doble; desde 0, casi iguales",
+      `<div class="idea-charts">${[
+        ["Eje desde 96", 96],
+        ["Eje desde 0", 0],
+      ]
+        .map(
+          ([name, from]) =>
+            `<div><div class="idea-bars small">${[98, 100].map((v) => `<span style="height:${((v - from) / (100 - from)) * 90}px" data-v="${v}"></span>`).join("")}</div><small>${name}</small></div>`,
+        )
+        .join("")}</div>`,
+      "Los mismos datos: la diferencia real es solo 2.",
+    ),
+  angulos: () =>
+    figure(
+      "Triángulo con ángulos de 50°, 60° y 70°",
+      svg("0 0 240 175", `<polygon points="20,160 220,160 138.5,18.8" class="sv-soft" />
+        <text x="50" y="152" class="sv-label">50°</text><text x="192" y="152" class="sv-label">60°</text><text x="136" y="50" class="sv-label">70°</text>`),
+      "50° + 60° + 70° = 180°: los tres ángulos de un triángulo siempre suman 180°.",
+    ),
+  "plano-cartesiano": () =>
+    figure(
+      "Plano cartesiano: el punto (3, 2) se mueve con el vector (4, −1) hasta (7, 1)",
+      svg("0 0 280 165", `${Array.from({ length: 9 }, (_, i) => `<line x1="${20 + i * 30}" y1="20" x2="${20 + i * 30}" y2="140" class="sv-grid" />`).join("")}
+        ${Array.from({ length: 5 }, (_, j) => `<line x1="20" y1="${140 - j * 30}" x2="260" y2="${140 - j * 30}" class="sv-grid" />`).join("")}
+        <line x1="20" y1="140" x2="265" y2="140" class="sv-axis" /><line x1="20" y1="140" x2="20" y2="15" class="sv-axis" />
+        ${[0, 2, 4, 6, 8].map((x) => `<text x="${20 + x * 30}" y="156" class="sv-note">${x}</text>`).join("")}
+        <line x1="110" y1="80" x2="222" y2="108" class="sv-arrow" marker-end="url(#sv-ah-plano)" />
+        <circle cx="110" cy="80" r="5" class="sv-dot" /><circle cx="230" cy="110" r="5" class="sv-dot accent" />
+        <text x="104" y="70" class="sv-label end">(3, 2)</text><text x="236" y="100" class="sv-label start accent">(7, 1)</text>
+        ${arrowHead("sv-ah-plano")}`),
+      "Desde (3, 2): 4 a la derecha y 1 hacia abajo. Llega a (3 + 4, 2 − 1) = (7, 1).",
+    ),
+  circulos: () =>
+    figure(
+      "Círculo de radio 3 y diámetro 6",
+      svg("0 0 200 180", `<circle cx="90" cy="90" r="70" class="sv-soft" />
+        <line x1="90" y1="90" x2="160" y2="90" class="sv-edge" /><text x="125" y="82" class="sv-label accent">r = 3</text>
+        <line x1="90" y1="20" x2="90" y2="160" class="sv-dash" /><text x="84" y="50" class="sv-label end">d = 6</text>
+        <circle cx="90" cy="90" r="3.5" class="sv-dot" />`),
+      "La cuerda de la cabra es el radio, 3 cm; dos radios forman el diámetro, 6 cm.",
+    ),
+  "sectores-circulares": () =>
+    figure(
+      "Círculo con un sector de 90°: un cuarto",
+      svg("0 0 180 180", `<circle cx="90" cy="90" r="70" class="sv-soft" />
+        <path d="M90,90 L160,90 A70,70 0 0,0 90,20 Z" class="sv-fill" /><text x="112" y="76" class="sv-label">90°</text>`),
+      "90° de 360° es 1/4: el sector tiene un cuarto del área del círculo.",
+    ),
+  pitagoras: () =>
+    figure(
+      "Triángulo rectángulo de catetos 3 y 4 e hipotenusa 5, con un cuadrado sobre cada lado: 9, 16 y 25",
+      svg("-10 -100 320 350", `<polygon points="90,30 90,120 0,120 0,30" class="sv-sq a" /><text x="45" y="81" class="sv-big">9</text>
+        <polygon points="90,120 210,120 210,240 90,240" class="sv-sq b" /><text x="150" y="186" class="sv-big">16</text>
+        <polygon points="90,30 210,120 300,0 180,-90" class="sv-sq c" /><text x="195" y="21" class="sv-big">25</text>
+        <polygon points="90,30 90,120 210,120" class="sv-tri" />
+        <text x="98" y="82" class="sv-label lg start">3</text><text x="150" y="114" class="sv-label lg">4</text><text x="138" y="72" class="sv-label lg end">5</text>`),
+      "El cuadrado de la hipotenusa es igual a los otros dos juntos: 9 + 16 = 25.",
+    ),
+  trigonometria: () =>
+    figure(
+      "Triángulo rectángulo mirado desde el ángulo α: opuesto 3, adyacente 4, hipotenusa 5",
+      svg("0 0 300 165", `<polygon points="40,130 200,130 200,10" class="sv-tri" />
+        <polyline points="188,130 188,118 200,118" class="sv-axis" />
+        <text x="66" y="124" class="sv-label accent">α</text>
+        <text x="120" y="150" class="sv-label">adyacente 4</text>
+        <text x="208" y="75" class="sv-label start">opuesto 3</text>
+        <text x="110" y="60" class="sv-label end">hipotenusa 5</text>`),
+      "Desde α: seno = 3/5, coseno = 4/5 y tangente = 3/4.",
+    ),
+  tales: () =>
+    figure(
+      "Dos rectas cortadas por tres paralelas: trozos 2 y 4 en una, 3 y x en la otra",
+      svg("0 0 210 185", `${[50, 90, 170].map((x) => `<line x1="${x}" y1="0" x2="${x}" y2="185" class="sv-dash" />`).join("")}
+        <line x1="10" y1="175" x2="200" y2="127.5" class="sv-axis" /><line x1="10" y1="175" x2="200" y2="4" class="sv-axis" />
+        <text x="70" y="176" class="sv-label">2</text><text x="130" y="161" class="sv-label">4</text>
+        <text x="64" y="118" class="sv-label end">3</text><text x="124" y="64" class="sv-label end accent">x</text>`),
+      "Si 2 pasa a 4 (el doble), 3 pasa a 6: x = 6.",
+    ),
 };
+export { IDEA_VISUALS };
+// Marco común de los dibujos de la idea clave.
+const figure = (label, body, caption) =>
+  `<figure class="idea-visual" aria-label="${escape(label)}">${body}<figcaption>${escape(caption)}</figcaption></figure>`;
+const svg = (viewBox, inner) => `<svg class="idea-svg" viewBox="${viewBox}" aria-hidden="true">${inner}</svg>`;
+const arrowHead = (id) =>
+  `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" class="sv-head" /></marker></defs>`;
+function groupsOfDots(groups, each) {
+  return `<div class="idea-groups">${`<span class="idea-group">${'<i class="dot"></i>'.repeat(each)}</span>`.repeat(groups)}</div>`;
+}
+// Un ángulo con su arco, abierto desde una semirrecta horizontal.
+function angleSvg(deg) {
+  const rad = (deg * Math.PI) / 180;
+  const at = (r) => `${(55 + r * Math.cos(rad)).toFixed(1)},${(65 - r * Math.sin(rad)).toFixed(1)}`;
+  const len = deg === 180 ? 50 : 60;
+  return svg("0 0 130 75", `<line x1="55" y1="65" x2="125" y2="65" class="sv-axis" />
+    <line x1="55" y1="65" x2="${at(len).split(",")[0]}" y2="${at(len).split(",")[1]}" class="sv-axis" />
+    ${deg === 90 ? `<polyline points="67,65 67,53 55,53" class="sv-edge thin" />` : `<path d="M71,65 A16,16 0 0,0 ${at(16)}" class="sv-edge thin" />`}`);
+}
 // Barra de fracción: arriba las partes tomadas, abajo en cuántas se cortó.
 function fractionBar(taken, parts) {
   return `<div class="idea-bar" style="--parts:${parts}">${Array.from({ length: parts }, (_, i) =>

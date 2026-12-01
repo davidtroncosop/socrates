@@ -7857,3 +7857,173 @@ div.level-progress-diag,
 .sq-big { background: #dbe6fb; border: 2px solid #7da2e3; font-size: 24px; }
 .sq-strip { background: #fde9df; border: 2px solid #e5946b; font-size: 16px; }
 .sq-small { background: #fdf3d7; border: 2px solid #d4a73a; font-size: 15px; }
+/* Dibujos en SVG y otros apoyos visuales de la idea clave. */
+.idea-svg {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  overflow: visible;
+}
+.idea-svg .sv-soft { fill: #eef3fc; stroke: var(--ink); stroke-width: 2; }
+.idea-svg .sv-tri { fill: #eef3fc; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.idea-svg .sv-edge { fill: none; stroke: var(--coral); stroke-width: 4; }
+.idea-svg rect.sv-edge { fill: #eef3fc; }
+.idea-svg .sv-edge.thin { stroke-width: 2.5; }
+.idea-svg .sv-axis { fill: none; stroke: var(--ink); stroke-width: 2; }
+.idea-svg .sv-grid { stroke: var(--line); stroke-width: 1; }
+.idea-svg .sv-dash { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.idea-svg .sv-arrow { stroke: var(--coral); stroke-width: 3; }
+.idea-svg .sv-head { fill: var(--coral); }
+.idea-svg .sv-dot { fill: var(--ink); }
+.idea-svg .sv-dot.accent { fill: var(--coral); }
+.idea-svg .sv-fill { fill: #f9c9ae; stroke: var(--coral); stroke-width: 2; }
+.idea-svg .sv-under { fill: var(--surface-tint); }
+.idea-svg .sv-sq { stroke-width: 2; }
+.idea-svg .sv-sq.a { fill: #fde9df; stroke: #e5946b; }
+.idea-svg .sv-sq.b { fill: #dbe6fb; stroke: #7da2e3; }
+.idea-svg .sv-sq.c { fill: #fdf3d7; stroke: #d4a73a; }
+.idea-svg text { fill: var(--ink); font-family: var(--font-sans); }
+.idea-svg .sv-label { font-size: 15px; font-weight: 700; text-anchor: middle; }
+.idea-svg .sv-label.start { text-anchor: start; }
+.idea-svg .sv-label.end { text-anchor: end; }
+.idea-svg .accent { fill: var(--coral); }
+.idea-svg .sv-note { font-size: 12px; fill: var(--muted); text-anchor: middle; }
+.idea-svg .sv-big { font-size: 26px; font-weight: 800; text-anchor: middle; font-family: var(--font-math); }
+.idea-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.idea-group {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 2px dashed #7da2e3;
+  border-radius: 999px;
+}
+.idea-group .dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+.idea-angles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+}
+.idea-angles > div {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+.idea-angles .idea-svg {
+  max-width: 130px;
+}
+.idea-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-math);
+  font-size: 24px;
+  font-weight: 700;
+}
+.idea-chips .chip-box {
+  padding: 2px 10px;
+  border: 2.5px solid var(--coral);
+  border-radius: 10px;
+  background: #fde9df;
+}
+.idea-chips .chip-result {
+  color: var(--coral);
+}
+.idea-chips.dice span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.idea-chips.dice span.chip-box {
+  border-color: var(--coral);
+  background: #fde9df;
+}
+.idea-grid.pct {
+  grid-template-columns: repeat(10, 18px);
+  gap: 2px;
+}
+.idea-cell.on {
+  background: #f9c9ae;
+  border-color: var(--coral);
+}
+.idea-bars {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  width: max-content;
+  margin-bottom: 26px;
+  padding-top: 24px;
+}
+.idea-bars span {
+  position: relative;
+  width: 42px;
+  border-radius: 6px 6px 0 0;
+  background: #7da2e3;
+}
+.idea-bars span::after {
+  content: attr(data-v);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding-top: 4px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+.idea-bars i {
+  position: absolute;
+  left: -6px;
+  right: -90px;
+  border-bottom: 2.5px dashed var(--coral);
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--coral);
+  text-align: right;
+  line-height: 1.6;
+}
+.idea-bars.small span {
+  width: 30px;
+}
+.idea-charts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+.idea-charts > div {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+.idea-table {
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.idea-table th,
+.idea-table td {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.idea-table td {
+  color: var(--coral);
+  font-weight: 800;
+}
+.idea-svg .sv-label.lg { font-size: 22px; }
