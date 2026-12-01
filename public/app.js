@@ -29,7 +29,7 @@ import { readCatalog, seedCatalog, writeCatalog, withNewCurriculum } from "./con
 import { createAdmin } from "./admin.js";
 import { freshQuestions, generateQuestions, hasGenerator } from "./generators.js";
 import { SKILL_GRAPH, prerequisitesOf, remedyFor } from "./skills.js";
-import { MASTERY_LEVELS, PROFICIENT_AFTER, masteryOf, masteryCounts, setProficient, masteryDots } from "./mastery.js";
+import { MASTERY_LEVELS, PROFICIENT_AFTER, masteryOf, masteryCounts, setProficient, masteryDots, levelScore } from "./mastery.js";
 import { videoFacade, videoPlayer, withLessonVideos } from "./video.js";
 import { ACTIVE_SUBJECTS } from "./subjects.js";
 import { WORK_PHOTO } from "./work-photo.js";
@@ -523,6 +523,30 @@ function levelTrack(next) {
       currentKumonLevel !== "all" ? ` · Mostrando solo el ${escape(units.map(unitLevel).find((l) => l.code === currentKumonLevel)?.label ?? "nivel elegido")} <button class="link-button" data-action="kumon-level:all">Ver todos</button>` : ""
     }</p>`;
 }
+// Cabecera del inicio: el nivel en que va el estudiante con su puntaje de 0 a
+// 100 y la barra, como el avance de un curso. Debajo, el puntaje de toda la ruta.
+function levelProgress(next) {
+  const units = getUnitsForLessons(lessons).filter(
+    (u) => u.lessons.length > 0 && (currentSubject === "all" || u.subject === currentSubject || u.subject === "all"),
+  );
+  const here = units.find((u) => u.lessons.some((l) => l.id === next.id)) ?? units[0];
+  if (!here) return "";
+  const ids = here.lessons.map((l) => l.id);
+  const score = levelScore(state, ids);
+  const routeScore = levelScore(state, units.flatMap((u) => u.lessons.map((l) => l.id)));
+  const done = ids.filter((id) => state.completed.includes(id)).length;
+  return `<section class="level-progress" aria-label="Tu avance en el nivel">
+    <div class="level-progress-head">
+      <div>
+        <div class="mini-label">${escape(unitLevel(here).label)}</div>
+        <h2>${escape(here.title)}</h2>
+      </div>
+      <span class="level-progress-score${score >= 80 ? " high" : ""}" title="Puntaje del nivel según tu dominio">${score}/100</span>
+    </div>
+    <div class="level-progress-bar" role="progressbar" aria-label="Puntaje del nivel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${score}"><span style="width:${score}%"></span></div>
+    <p class="level-progress-foot">${done} de ${ids.length} lecciones del nivel · Ruta completa: <strong>${routeScore}/100</strong></p>
+  </section>`;
+}
 // Vista de lista: cada unidad se pliega y muestra su avance; se abre sola la
 // unidad de la lección que sigue. Pensada para quien ya sabe qué busca.
 function routeList(units, next) {
@@ -806,6 +830,7 @@ function route() {
     ${trialBanner(liveAccount())}
     <div class="dashboard">
       <div>
+        ${levelProgress(next)}
         ${classFocusCard()}
         ${nextStepCard(next)}
         ${state.diagnosed || state.completed.length ? dailyHero(next) : ""}

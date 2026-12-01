@@ -7492,3 +7492,55 @@ textarea {
   margin-top: 8px;
   max-width: 150px;
 }
+/* Avance del nivel al estilo de un curso: nombre, puntaje sobre 100 y barra. */
+.level-progress {
+  margin-bottom: 16px;
+  padding: 18px 22px 16px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.level-progress-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.level-progress-head h2 {
+  margin: 2px 0 0;
+  font-size: 22px;
+  line-height: 1.2;
+}
+.level-progress-score {
+  flex: none;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--ink);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.level-progress-score.high {
+  background: #3fcf5c;
+  color: #0d2a14;
+}
+.level-progress-bar {
+  position: relative;
+  height: 12px;
+  margin: 14px 0 10px;
+  border-radius: 999px;
+  background: var(--line);
+}
+.level-progress-bar span {
+  display: block;
+  height: 100%;
+  min-width: 12px;
+  border-radius: 999px;
+  background: var(--blue-display);
+  transition: width 0.4s ease;
+}
+.level-progress-foot {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}

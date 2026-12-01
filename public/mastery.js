@@ -41,3 +41,13 @@ export function setProficient(state, lessonId, on = true) {
 
 // Cuatro puntos que se llenan según el nivel: ●●○○ es Familiar.
 export const masteryDots = (level) => "●".repeat(Math.max(0, level)) + "○".repeat(4 - Math.max(0, level));
+
+// Puntaje de 0 a 100 de un grupo de lecciones, como el «93/100» de un curso:
+// cada lección suma según su nivel de dominio, así que terminar da avance y
+// afianzar lo terminado lo completa.
+export const SCORE_BY_LEVEL = [0, 10, 60, 85, 100];
+export function levelScore(state, lessonIds) {
+  if (!lessonIds.length) return 0;
+  const total = lessonIds.reduce((sum, id) => sum + SCORE_BY_LEVEL[masteryOf(state, id).level], 0);
+  return Math.round(total / lessonIds.length);
+}

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { masteryOf, masteryCounts, setProficient, masteryDots, MASTERY_LEVELS } from "../public/mastery.js";
+import { masteryOf, masteryCounts, setProficient, masteryDots, MASTERY_LEVELS, levelScore } from "../public/mastery.js";
 import { loadState, mergeStates, freshState } from "../public/learning.js";
 
 test("cada lección tiene uno de cinco niveles según lo que muestra el progreso", () => {
@@ -38,4 +38,12 @@ test("lo competente se guarda, se limpia y se sincroniza con el dispositivo más
   const older = { ...freshState(), proficient: ["a", "b"], attempts: [{ lesson: "a", correct: true, at: 1 }] };
   const newer = { ...freshState(), proficient: ["b"], attempts: [{ lesson: "a", correct: false, at: 2 }] };
   assert.deepEqual(mergeStates(older, newer).proficient, ["b"], "un repaso fallido en otro dispositivo baja el nivel");
+});
+
+test("el puntaje del nivel va de 0 a 100 según el dominio de sus lecciones", () => {
+  const state = { attempts: [{ lesson: "a", correct: false, at: 1 }], completed: ["b", "c", "d"], proficient: ["c", "d"], mastered: ["d"] };
+  assert.equal(levelScore(state, []), 0);
+  assert.equal(levelScore(state, ["z"]), 0);
+  assert.equal(levelScore(state, ["d"]), 100);
+  assert.equal(levelScore(state, ["a", "b", "c", "d"]), Math.round((10 + 60 + 85 + 100) / 4));
 });
