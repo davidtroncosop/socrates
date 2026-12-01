@@ -1228,3 +1228,57 @@ test("security audit fixes: school lab NAT logins succeed while IP password spra
   assert.equal(parallel.filter((r) => r.status === 201).length, 1, "only 1 concurrent claim succeeds");
   assert.equal(parallel.filter((r) => r.status === 400).length, 4);
 });
+
+test("account deletion cancels active Flow subscriptions first, aborts if Flow fails, blocks managed minors, and card-return is atomic under concurrency", async () => {
+  const e = env(FLOW_ENV);
+  const sim = flowSim();
+
+  await withFlow(sim, async () => {
+    const mom = client(e);
+    const kid = client(e);
+    const teacher = client(e);
+    const rosterKid = client(e);
+
+    await parent(mom, "Mamá", "mama@borrado.cl");
+    await mom.call("POST", "/api/family/children", { name: "Hijo", username: "hijo.borrado", password: "clave-segura" });
+    await kid.call("POST", "/api/auth/login", { login: "hijo.borrado", password: "clave-segura" });
+
+    await teacher.call("POST", "/api/auth/register", { name: "Profe", email: "profe@borrado.cl", role: "teacher", password: "clave-segura" });
+    const cls = await teacher.call("POST", "/api/classes", { name: "6° Básico", grade: "6b" });
+    const { created } = (await teacher.call("POST", `/api/classes/${cls.body.course.id}/roster`, { namesText: "Martina Soto" })).body;
+    await rosterKid.call("POST", "/api/auth/login", { login: created[0].username, password: created[0].password });
+
+    // 1) Menores gestionados por apoderado o docente no pueden borrar su propia cuenta.
+    assert.equal((await kid.call("DELETE", "/api/me")).status, 403);
+    assert.equal((await rosterKid.call("DELETE", "/api/me")).status, 403);
+
+    // 2) Concurrencia en card-return: 5 retornos simultáneos crean exactamente 1 suscripción en Flow.
+    const out = await mom.call("POST", "/api/billing/checkout", { plan: "familia-mes" });
+    const token = out.body.redirect.split("token=")[1];
+    const returns = await Promise.all(
+      Array.from({ length: 5 }, () => fromFlow(e, "/api/billing/card-return", token)),
+    );
+    for (const r of returns) {
+      assert.equal(r.status, 303);
+      assert.equal(r.headers.get("location"), "/aprender?pago=ok#planes");
+    }
+    assert.equal(Object.keys(sim.subscriptions).length, 1, "atomic plan_pending claim prevents duplicate subscriptions");
+
+    // 3) Si Flow falla al cancelar, DELETE /api/me aborta con 502/504 y NO deja al usuario borrado con cobro activo.
+    const realSimFetch = sim.fetch;
+    globalThis.fetch = async () => new Response(JSON.stringify({ code: 500, message: "caído" }), { status: 500 });
+    const failedDel = await mom.call("DELETE", "/api/me");
+    assert.equal(failedDel.status, 502);
+    assert.equal((await mom.call("GET", "/api/me")).status, 200, "account stays intact if Flow cancel fails");
+
+    // 4) Cuando Flow responde, DELETE /api/me cancela de inmediato (at_period_end = 0) y borra cuenta + hijos creados.
+    globalThis.fetch = realSimFetch;
+    const okDel = await mom.call("DELETE", "/api/me");
+    assert.equal(okDel.status, 200);
+    const cancelCall = sim.calls.findLast((c) => c.service === "subscription/cancel");
+    assert.ok(cancelCall, "subscription/cancel was called before deleting user");
+    assert.equal(cancelCall.params.at_period_end, "0", "immediate cancellation on account deletion");
+    assert.equal((await mom.call("GET", "/api/me")).status, 401);
+    assert.equal((await kid.call("GET", "/api/me")).status, 401);
+  });
+});

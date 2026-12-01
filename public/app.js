@@ -3105,9 +3105,10 @@ if (isTeacher) {
 if (synced) {
   $("#privacy-summary").textContent =
     "Tu progreso se guarda en este navegador y en tu cuenta, para continuar en otros dispositivos. Tus fotos quedan solo en este dispositivo. Si vinculaste a tu apoderado, ve cuántas lecciones completas y dominas, cuánto practicas y cuántos videos viste, no tus notas ni fotos. Para mejorar las lecciones se cuentan, sin tu nombre ni tu cuenta, los aciertos, errores y pistas de cada ejercicio.";
-  $("#privacy-delete-note").textContent =
-    "Borrar el progreso lo elimina aquí y en tu cuenta. Eliminar la cuenta borra además tus datos personales y tus vínculos familiares. Si eres apoderado, también se eliminan las cuentas de estudiantes que creaste.";
-  $("#delete-account").hidden = false;
+  $("#privacy-delete-note").textContent = account.managedByParent
+    ? "Borrar el progreso lo elimina aquí y en tu cuenta. Tu cuenta la administra tu apoderado o establecimiento."
+    : "Borrar el progreso lo elimina aquí y en tu cuenta. Eliminar la cuenta cancela tu suscripción activa si tenías una y borra tus datos personales y tus vínculos familiares. Si eres apoderado o docente, también se eliminan las cuentas de estudiantes que creaste.";
+  $("#delete-account").hidden = Boolean(account.managedByParent);
   const pwSection = $("#password-section");
   if (pwSection) pwSection.hidden = Boolean(account.managedByParent);
   // Identificador de la cuenta, para configurar administradores (ADMIN_IDS).
@@ -3152,7 +3153,7 @@ if (pwForm) {
 $("#delete-account").onclick = async () => {
   if (
     !window.confirm(
-      "¿Eliminar tu cuenta? Se borran tu nombre, correo, progreso y vínculos familiares (y las cuentas de estudiantes que creaste). No se puede deshacer.",
+      "¿Eliminar tu cuenta? Se cancelará tu plan activo si tenías uno y se borrarán tu nombre, correo, progreso y vínculos (incluidas las cuentas de estudiantes que creaste). No se puede deshacer.",
     )
   )
     return;

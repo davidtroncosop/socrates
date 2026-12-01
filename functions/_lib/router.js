@@ -23,7 +23,14 @@ import { readReviewRequest, reviewWork, ReviewError, MAX_IMAGE } from "./work-re
 import { readReflectionRequest, reflect, readEncouragementRequest, encourage } from "./coach.js";
 import { accessFor, hasAccess } from "./access.js";
 import { FlowError } from "./flow.js";
-import { checkout, cardReturn, billingStatus, cancelSubscription, paymentCallback } from "./billing.js";
+import {
+  checkout,
+  cardReturn,
+  billingStatus,
+  cancelSubscription,
+  cancelSubscriptionOnAccountDelete,
+  paymentCallback,
+} from "./billing.js";
 import {
   ClassError,
   listClasses,
@@ -508,8 +515,11 @@ const routes = {
   },
 
   async "DELETE /api/me"({ request, env, user }) {
+    if (user.consent_by)
+      fail(403, "Tu cuenta la administra tu apoderado o establecimiento.");
+    await cancelSubscriptionOnAccountDelete(env, user);
     // ON DELETE CASCADE elimina sesiones, progreso, vínculos y las cuentas de
-    // menores que este apoderado creó.
+    // menores que este apoderado o docente creó.
     await env.DB.prepare("DELETE FROM users WHERE id = ?").bind(user.id).run();
     return json({ ok: true }, 200, { "set-cookie": sessionCookie(request, "", 0) });
   },

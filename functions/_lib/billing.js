@@ -72,17 +72,44 @@ export async function cardReturn(env, token) {
     : null;
   if (!user) return back("error");
   if (String(reg.status) !== "1") return back("tarjeta");
-  const key = user.plan_pending;
-  if (!PLANS[key]) return back("error");
-  // Volver a cargar esta página no crea otra suscripción.
-  if (!(user.flow_subscription_id && Number(user.paid_until) > Date.now())) {
-    const sub = await flow(env, "POST", "subscription/create", { planId: flowPlanId(key), customerId: user.flow_customer_id });
-    if (!sub.subscriptionId) return back("error");
-    await env.DB.prepare("UPDATE users SET flow_subscription_id = ?, plan = ?, plan_pending = NULL WHERE id = ?")
-      .bind(String(sub.subscriptionId), PLANS[key].plan, user.id)
-      .run();
-    user.flow_subscription_id = String(sub.subscriptionId);
+  // Si ya quedó activa una suscripción vigente (p. ej. recarga tras activar), limpia pendiente y confirma.
+  if (user.flow_subscription_id && Number(user.paid_until) > Date.now()) {
+    if (user.plan_pending)
+      await env.DB.prepare("UPDATE users SET plan_pending = NULL WHERE id = ?").bind(user.id).run();
+    return back("ok");
   }
+  const key = user.plan_pending;
+  if (!PLANS[key]) {
+    return user.flow_subscription_id || key === "activating" ? back("ok") : back("error");
+  }
+  // Reclamo atómico de plan_pending -> 'activating': en SQLite/D1 RETURNING
+  // devuelve el valor posterior al UPDATE, así que conservamos `key` antes y
+  // verificamos que esta petición haya ganado la transición.
+  const claimed = await env.DB.prepare(
+    "UPDATE users SET plan_pending = 'activating' WHERE id = ? AND plan_pending = ? RETURNING id",
+  )
+    .bind(user.id, key)
+    .first();
+  if (!claimed) return back("ok");
+  let sub;
+  try {
+    sub = await flow(env, "POST", "subscription/create", { planId: flowPlanId(key), customerId: user.flow_customer_id });
+  } catch (err) {
+    await env.DB.prepare("UPDATE users SET plan_pending = ? WHERE id = ? AND plan_pending = 'activating'")
+      .bind(key, user.id)
+      .run();
+    throw err;
+  }
+  if (!sub.subscriptionId) {
+    await env.DB.prepare("UPDATE users SET plan_pending = ? WHERE id = ? AND plan_pending = 'activating'")
+      .bind(key, user.id)
+      .run();
+    return back("error");
+  }
+  await env.DB.prepare("UPDATE users SET flow_subscription_id = ?, plan = ?, plan_pending = NULL WHERE id = ?")
+    .bind(String(sub.subscriptionId), PLANS[key].plan, user.id)
+    .run();
+  user.flow_subscription_id = String(sub.subscriptionId);
   // El primer cobro puede tardar unos segundos: si aún no está, la página de
   // planes lo vuelve a consultar.
   await refreshSubscription(env, user, { force: true }).catch(() => {});
@@ -148,6 +175,22 @@ export async function cancelSubscription(env, user) {
   // Se cancela al final del período: lo ya pagado se usa completo.
   await flow(env, "POST", "subscription/cancel", { subscriptionId: user.flow_subscription_id, at_period_end: 1 });
   return billingStatus(env, user);
+}
+
+// Antes de borrar una cuenta con suscripción en Flow se cancela de inmediato
+// (at_period_end = 0) para no dejar cobros recurrentes huérfanos en la tarjeta.
+export async function cancelSubscriptionOnAccountDelete(env, user) {
+  if (!user.flow_subscription_id) return;
+  if (!flowConfigured(env)) {
+    fail(503, "No pudimos cancelar tu suscripción activa antes de eliminar la cuenta. Inténtalo más tarde.");
+  }
+  const sub = await flow(env, "GET", "subscription/get", { subscriptionId: user.flow_subscription_id });
+  if (Number(sub?.status) !== 4) {
+    await flow(env, "POST", "subscription/cancel", {
+      subscriptionId: user.flow_subscription_id,
+      at_period_end: 0,
+    });
+  }
 }
 
 // Aviso de Flow tras un cobro (urlCallback del plan): solo trae un token. Se
