@@ -8027,3 +8027,61 @@ div.level-progress-diag,
   font-weight: 800;
 }
 .idea-svg .sv-label.lg { font-size: 22px; }
+/* Más apoyos visuales: valor posicional por grupos, unidades, razones. */
+.idea-table.places td {
+  font-family: var(--font-math);
+  font-size: 26px;
+  font-weight: 700;
+  padding: 6px 18px;
+}
+.idea-table.places .p-m { color: #7a5410; }
+.idea-table.places .p-k { color: #1f4ea6; }
+.idea-table.places .p-u { color: #9a3412; }
+.idea-chips.units {
+  font-size: 20px;
+}
+.idea-chips.units small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--muted);
+}
+.idea-chips.units small::after {
+  content: " →";
+}
+.idea-under {
+  margin: 4px 0 0;
+  color: var(--coral);
+  font-weight: 800;
+}
+.idea-ratio {
+  display: grid;
+  gap: 10px;
+}
+.idea-ratio > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.idea-ratio .dot,
+.idea-group .dot {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+.idea-ratio .dot.blue {
+  background: #2c64c8;
+}
+.idea-ratio b {
+  margin: 0 4px;
+  font-size: 20px;
+}
+.idea-ratio small {
+  margin-left: 10px;
+  font-weight: 700;
+}
+/* La alineación indicada en el propio texto del dibujo manda sobre la de su clase. */
+.idea-svg [text-anchor="start"] { text-anchor: start; }
+.idea-svg [text-anchor="end"] { text-anchor: end; }
