@@ -128,7 +128,7 @@ export const lessons = [
     description: "MA08 OA 08 · Ecuaciones con números con coma",
     concept:
       "0,5x es la mitad de x: media bolsa. Si la coma te complica, multiplica todo por 10. Así 0,5 se convierte en 5. Multiplica todos los números, no solo uno.",
-    examples: "0.5x + 3 = 7 → 0.5x = 4 → x = 4 ÷ 0.5 = 8.",
+    examples: "0,5x + 3 = 7 → 0,5x = 4 → x = 4 ÷ 0,5 = 8.",
     questions: [
       [
         "0.5x + 2 = 6",
@@ -327,8 +327,8 @@ export const lessons = [
     grade: "7b",
     description: "MA07 OA 08 · Buscar el valor de uno",
     concept:
-      "Dos cantidades son proporcionales si crecen al mismo ritmo. El truco es buscar el valor de uno. Si 2 cuadernos cuestan $6 000, uno cuesta $3 000. Para 5 cuadernos: 5 · 3 000 = 15 000.",
-    examples: "Si 2 cuadernos cuestan $6, cada uno cuesta $3 (k = 3). 5 cuadernos costarán 5 · 3 = $15.",
+      "Dos cantidades son proporcionales si crecen al mismo ritmo. El truco es buscar el valor de uno. Si 2 cuadernos cuestan $6.000, uno cuesta $3.000. Para 5 cuadernos: 5 · 3.000 = $15.000.",
+    examples: "Si 4 lápices cuestan $2.000, cada uno cuesta $500 (k = 500). 7 lápices costarán 7 · 500 = $3.500.",
     questions: [
       [
         "x / 4 = 6",
@@ -408,7 +408,7 @@ export const lessons = [
     grade: "8b",
     description: "MA08 OA 07 · La entrada y lo que sube en cada paso",
     concept:
-      "Una función es como pagar en un parque de diversiones. n es la entrada: lo que pagas al empezar. m es lo que sube por cada juego. Para calcular f(3), cambia la x por 3 y haz la cuenta.",
+      "Una función afín, f(x) = mx + n, es como pagar en un parque de diversiones: n es lo que pagas por entrar y m lo que sube por cada juego, y x es la cantidad de juegos. Para calcular f(3), cambia la x por 3 y haz la cuenta.",
     examples: "Si f(x) = 2x + 5, para x = 3 la imagen es f(3) = 2(3) + 5 = 11.",
     questions: [
       [

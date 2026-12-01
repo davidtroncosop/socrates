@@ -24,7 +24,7 @@ const SHELL = [
   ...[
     "access", "admin", "api", "app", "auth", "coach", "content", "csv", "curriculum", "daily",
     "dialogs", "family-view", "generators", "landing", "learning", "lesson-videos", "mistakes", "sheets", "subjects",
-    "metrics", "minigames", "notify", "mastery", "session", "skills", "speak", "stats", "teacher-analytics", "teacher-view", "ui", "units", "video", "weekly", "work-photo",
+    "metrics", "minigames", "notify", "lesson-notes", "mastery", "session", "skills", "speak", "stats", "teacher-analytics", "teacher-view", "ui", "units", "video", "weekly", "work-photo",
   ].map((name) => `/${name}.js`),
 ];
 

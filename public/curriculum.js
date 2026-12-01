@@ -54,7 +54,7 @@ export const curriculumLessons = [
     "grade": "7b",
     "description": "MA07 OA 11 · La cabra, la cuerda y el pasto",
     "concept": "Imagina una cabra amarrada a una estaca. La cuerda es el radio. El diámetro son dos radios. El camino alrededor es el perímetro: 2 · π · r. El pasto de adentro es el área: π · r². Usa π ≈ 3,14.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-11\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Con radio 2 cm: diámetro 4 cm, perímetro 12,56 cm y área 12,56 cm².",
+    "examples": "Con radio 3 cm: diámetro 6 cm, perímetro 2 · 3,14 · 3 = 18,84 cm y área 3,14 · 9 = 28,26 cm².",
     "status": "published",
     "questions": [
       [
@@ -665,7 +665,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "5b",
     "description": "MA05 OA 05 · Primero multiplicar y dividir",
-    "concept": "Cuando hay varias operaciones, hay un orden. Primero multiplica y divide. Después suma y resta. Piensa en la multiplicación como una bolsa cerrada: primero cuentas lo que trae.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/5-basico/ma05-oa-05\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Cuando hay varias operaciones, hay un orden. Primero multiplica y divide. Después suma y resta. Piensa en la multiplicación como un paquete cerrado: primero cuentas lo que trae.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/5-basico/ma05-oa-05\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "3 + 4 · 2: primero el paquete, 4 · 2 = 8, y después 3 + 8 = 11. No es 14.",
     "status": "published",
     "questions": [
@@ -4061,7 +4061,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "8b",
     "description": "MA08 OA 06 · Rectángulos de área",
-    "concept": "Para multiplicar (x + 3)(x + 2), piensa en un rectángulo de lados x + 3 y x + 2. Se divide en 4 partes: x · x = x², x · 2 = 2x, 3 · x = 3x y 3 · 2 = 6. Juntas: x² + 5x + 6. Al revés, factorizar es buscar el número que se repite: 6x + 9 = 3(2x + 3).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-06\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Para multiplicar (x + 3)(x + 2), piensa en un rectángulo de lados x + 3 y x + 2. Se divide en 4 partes: x · x = x², x · 2 = 2x, 3 · x = 3x y 3 · 2 = 6. Juntas: x² + 5x + 6.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-06\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "2(x + 4) = 2x + 8. (x + 1)(x + 4) = x² + 4x + x + 4 = x² + 5x + 4.",
     "status": "published",
     "questions": [
@@ -4249,7 +4249,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "8b",
     "description": "MA08 OA 15 · Partir la fila en cuatro",
-    "concept": "Ordena los datos de menor a mayor y pártelos en cuatro grupos iguales. Los cortes son los cuartiles: Q1 deja abajo un cuarto de los datos, Q2 es la mediana y Q3 deja abajo tres cuartos. Un percentil hace lo mismo con 100 partes: estar en el percentil 80 es superar al 80 % del grupo.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-15\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Ordena los datos de menor a mayor y pártelos en cuatro grupos iguales. Los cortes son los cuartiles: Q1 deja abajo un cuarto de los datos, Q2 es la mediana y Q3 deja abajo tres cuartos.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-15\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "Datos 2, 4, 5, 7, 8, 9, 11: la mediana Q2 es 7; Q1 es la mediana de 2, 4, 5 (4) y Q3 la de 8, 9, 11 (9).",
     "status": "published",
     "questions": [
@@ -5495,7 +5495,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "2m",
     "description": "MA2M OA 02 · El número que se repite",
-    "concept": "La base es el número que se multiplica una y otra vez. En log₂ 8 la base es 2: ¿cuántos 2 multiplico para llegar a 8? Tres. La base puede ser cualquier número positivo distinto de 1 (con 1 siempre da 1). La base 10 es la más usada porque es la de nuestro sistema de numeración: log 1.000 = 3 cuenta los ceros. Si tu calculadora solo tiene log (base 10), cambia de base así: log₂ 8 = log 8 ÷ log 2.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "La base es el número que se multiplica una y otra vez. En log₂ 8 la base es 2: ¿cuántos 2 multiplico para llegar a 8? Tres. La base puede ser cualquier número positivo distinto de 1 (con 1 siempre da 1). La base 10 es la más usada porque es la de nuestro sistema de numeración: log 1.000 = 3 cuenta los ceros.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "log 100.000 = 5 (cinco ceros). log₄ 64 = 3, porque 4 · 4 · 4 = 64. log 0,01 = −2, porque 0,01 = 1/100 = 10⁻².",
     "status": "published",
     "questions": [
@@ -5922,7 +5922,7 @@ export const curriculumLessons = [
     "grade": "2m",
     "description": "MA2M OA 07 · La pelota",
     "concept": "Una esfera es una pelota. Su volumen es 4/3 · π · r³ y su superficie es 4 · π · r². Usa π ≈ 3,14. El radio va al cubo en el volumen (es espacio) y al cuadrado en el área (es superficie).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-07\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Esfera de radio 3: volumen 4/3 · 3,14 · 27 = 113,04; área 4 · 3,14 · 9 = 113,04.",
+    "examples": "Esfera de radio 6: volumen 4/3 · 3,14 · 216 = 904,32 cm³; área 4 · 3,14 · 36 = 452,16 cm².",
     "status": "published",
     "questions": [
       [
@@ -6171,7 +6171,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "2m",
     "description": "MA2M OA 10 · Ponerle números al azar",
-    "concept": "Una variable aleatoria le pone un número a cada resultado de un experimento. Por ejemplo, X = número de caras al lanzar 2 monedas puede valer 0, 1 o 2. Su probabilidad se calcula contando: X = 1 pasa en CS y SC, 2 de 4 casos. El valor esperado es el promedio a la larga: en un dado, 3,5.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-10\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Una variable aleatoria le pone un número a cada resultado de un experimento. Por ejemplo, X = número de caras al lanzar 2 monedas puede valer 0, 1 o 2. Su probabilidad se calcula contando: X = 1 pasa en CS y SC, 2 de 4 casos.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-10\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "Lanzar dos dados y X = la suma: X = 7 pasa de 6 maneras de 36, P(X = 7) = 6/36 = 1/6.",
     "status": "published",
     "questions": [
@@ -6433,7 +6433,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "3m",
     "description": "FG-3M OA 1 · Cada parte con cada parte",
-    "concept": "Para multiplicar (2 + i)(3 + i), multiplica cada parte por cada parte, como en álgebra: 2 · 3 + 2 · i + i · 3 + i · i = 6 + 5i + i². Como i² = −1, queda 6 + 5i − 1 = 5 + 5i. El conjugado de 3 + 4i es 3 − 4i: se cambia el signo de la parte imaginaria.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Para multiplicar (2 + i)(3 + i), multiplica cada parte por cada parte, como en álgebra: 2 · 3 + 2 · i + i · 3 + i · i = 6 + 5i + i². Como i² = −1, queda 6 + 5i − 1 = 5 + 5i.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "(1 + 2i)(1 − 2i) = 1 − 4i² = 1 + 4 = 5. Un número por su conjugado da un número real.",
     "status": "published",
     "questions": [
@@ -6684,7 +6684,7 @@ export const curriculumLessons = [
     "grade": "3m",
     "description": "FG-3M OA 3 · Cuántas veces y cuánto tiempo",
     "concept": "Un modelo exponencial multiplica por el mismo número cada vez: f(t) = a · bᵗ. El logaritmo responde la pregunta al revés: ¿cuántos pasos faltan? Escalas como la de Richter o el pH son logarítmicas: subir 1 punto es multiplicar por 10.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Algo que se duplica cada hora pasa de 100 a 800 en log₂ 8 = 3 horas. Un sismo de magnitud 7 libera 10 veces más amplitud que uno de 6.",
+    "examples": "Algo que se duplica cada hora pasa de 100 a 800 en log₂ 8 = 3 horas. Un sismo de magnitud 7 tiene una amplitud 10 veces mayor que uno de 6.",
     "status": "published",
     "questions": [
       [
@@ -7195,7 +7195,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "4m",
     "description": "FG-4M OA 1 · Del bruto al líquido",
-    "concept": "El sueldo bruto es lo pactado. A él se le descuentan cotizaciones: AFP (cerca del 10 % más comisión) y salud (7 %). Lo que llega a tu cuenta es el sueldo líquido. En las compras, el IVA es el 19 % del precio neto: precio final = neto · 1,19.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "El sueldo bruto es lo pactado. A él se le descuentan cotizaciones: AFP (cerca del 10 % más comisión) y salud (7 %). Lo que llega a tu cuenta es el sueldo líquido.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "Sueldo bruto $600.000: salud 7 % = 42.000. Un producto de neto $10.000 cuesta 10.000 · 1,19 = $11.900 con IVA.",
     "status": "published",
     "questions": [
@@ -7785,7 +7785,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "7b",
     "description": "MA07 OA 12 · Rectas especiales",
-    "concept": "Algunas rectas tienen nombre. La simetral corta un segmento justo por la mitad, en ángulo recto. La bisectriz parte un ángulo en dos iguales. La transversal de gravedad va de un vértice al punto medio del lado opuesto; las tres se juntan en el centro de gravedad, que queda a 2/3 desde el vértice.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-12\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Algunas rectas tienen nombre. La simetral corta un segmento justo por la mitad, en ángulo recto. La bisectriz parte un ángulo en dos iguales. La transversal de gravedad va de un vértice al punto medio del lado opuesto.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-12\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "Bisectriz de un ángulo de 80°: dos ángulos de 40°. Simetral de un segmento de 10 cm: lo corta en dos de 5 cm.",
     "status": "published",
     "questions": [
@@ -8035,7 +8035,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "1m",
     "description": "1° Medio · Alturas en el triángulo rectángulo",
-    "concept": "En un triángulo rectángulo, la altura desde el ángulo recto parte la hipotenusa en dos trozos, p y q. El teorema de Euclides dice: altura² = p · q. Y cada cateto² = su trozo · hipotenusa: a² = p · c.\nReferencia curricular: tema complementario, sin un objetivo de aprendizaje vigente asociado.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "En un triángulo rectángulo, la altura desde el ángulo recto parte la hipotenusa en dos trozos, p y q. El teorema de Euclides dice: altura² = p · q. Y cada cateto² = el trozo de hipotenusa que tiene al lado · la hipotenusa completa: a² = p · c, si p es el trozo junto al cateto a.\nReferencia curricular: tema complementario, sin un objetivo de aprendizaje vigente asociado.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "Si p = 4 y q = 9, la altura es √(4 · 9) = √36 = 6.",
     "status": "published",
     "questions": [
@@ -8875,7 +8875,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA04 OA 03 · ¿Más cerca de cuál?",
-    "concept": "Redondear es buscar el número «redondo» más cercano. Para redondear a la decena: mira la unidad. Si es 5 o más, sube; si es menos de 5, se queda. 47 → 50 y 43 → 40. Estimar es calcular con números redondeados para saber si un resultado tiene sentido: 198 + 304 ≈ 200 + 300 = 500.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/4-basico/ma04-oa-03\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Redondear es buscar el número «redondo» más cercano. Para redondear a la decena: mira la unidad. Si es 5 o más, sube; si es menos de 5, se queda. 47 → 50 y 43 → 40.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/4-basico/ma04-oa-03\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "362 redondeado a la centena: mira la decena (6), es 5 o más, sube: 400.",
     "status": "published",
     "questions": [
@@ -9043,7 +9043,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA04 OA 21 · Horas, minutos y relojes",
-    "concept": "1 hora = 60 minutos y 1 minuto = 60 segundos. El tiempo no va de 10 en 10, va de 60 en 60. Para calcular cuánto dura algo: cuenta desde el inicio hasta la hora en punto, y después hasta el final. En formato de 24 horas, después de las 12 se suma 12: las 3 de la tarde son las 15:00.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/4-basico/ma04-oa-21\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "1 hora = 60 minutos y 1 minuto = 60 segundos. El tiempo no va de 10 en 10, va de 60 en 60. Para calcular cuánto dura algo: cuenta desde el inicio hasta la hora en punto, y después hasta el final.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/4-basico/ma04-oa-21\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "De 9:40 a 10:15: hasta las 10:00 son 20 minutos y después 15 más: 35 minutos.",
     "status": "published",
     "questions": [
@@ -11477,7 +11477,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA05 OA 11 · Décimos primero, después centésimos",
-    "concept": "Para comparar decimales, compara primero la parte entera y después cifra por cifra desde la coma: décimos, centésimos, milésimos. Tener más cifras no hace mayor a un número. Una fracción se pasa a decimal dividiendo.\nReferencia curricular (MINEDUC): Bases Curriculares de Matemática, 5° Básico, OA 10 y OA 11.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Para comparar decimales, compara primero la parte entera y después cifra por cifra desde la coma: décimos, centésimos, milésimos. Tener más cifras no hace mayor a un número.\nReferencia curricular (MINEDUC): Bases Curriculares de Matemática, 5° Básico, OA 10 y OA 11.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "0,6 es mayor que 0,58 porque 6 décimos son más que 5. Y 1/4 = 1 ÷ 4 = 0,25.",
     "status": "published",
     "questions": [
@@ -12303,7 +12303,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "3m",
     "description": "FG-3M OA 4 · Arcos, cuerdas y secantes",
-    "concept": "Desde un punto exterior, los productos de las secantes son iguales (PA · PB = PC · PD) y con una tangente, PT² = PA · PB. Un ángulo interior mide la semisuma de sus arcos y uno exterior, la semidiferencia. En un cuadrilátero inscrito, los ángulos opuestos suman 180°.\nReferencia curricular (MINEDUC): Bases Curriculares de Matemática, 3° Medio, OA 4.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Desde un punto exterior, los productos de las secantes son iguales (PA · PB = PC · PD) y con una tangente, PT² = PA · PB. Un ángulo interior mide la semisuma de sus arcos y uno exterior, la semidiferencia.\nReferencia curricular (MINEDUC): Bases Curriculares de Matemática, 3° Medio, OA 4.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "Si PA = 3 y PB = 12, la tangente mide √36 = 6. Dos cuerdas que encierran arcos de 100° y 40° forman un ángulo de 70°.",
     "status": "published",
     "questions": [
@@ -12793,7 +12793,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "1m",
     "description": "MA1M OA 04 · Sustitución, igualación y rectas paralelas",
-    "concept": "Un sistema de dos ecuaciones se resuelve por sustitución (reemplazar una letra), por igualación (igualar dos expresiones de la misma letra) o por reducción. Cada ecuación es una recta: si se cortan hay una solución; si son paralelas, ninguna; si son la misma recta, infinitas.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 1° Medio, OA 4.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Un sistema de dos ecuaciones se resuelve por sustitución (reemplazar una letra), por igualación (igualar dos expresiones de la misma letra) o por reducción.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 1° Medio, OA 4.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "Con y = x + 1 y 3x + y = 13: 3x + x + 1 = 13 → x = 3. Y x + y = 5 con 2x + 2y = 7 no tiene solución: son rectas paralelas.",
     "status": "published",
     "questions": [
@@ -12941,7 +12941,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "1m",
     "description": "MA1M OA 03 · Productos notables al servicio del álgebra",
-    "concept": "Para completar el cuadrado de x² + bx se suma el cuadrado de la mitad de b: x² + bx + (b/2)² = (x + b/2)². Los productos notables también sirven para desarrollar y reducir expresiones sin multiplicar término a término.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 1° Medio, OA 3.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Para completar el cuadrado de x² + bx se suma el cuadrado de la mitad de b: x² + bx + (b/2)² = (x + b/2)².\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 1° Medio, OA 3.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "x² + 10x + 25 = (x + 5)², porque (10 ÷ 2)² = 25. Y x² + 10x + 30 = (x + 5)² + 5.",
     "status": "published",
     "questions": [

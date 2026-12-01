@@ -60,6 +60,7 @@ import {
   pickDailySheet,
 } from "./sheets.js";
 import { $, escape, button, heading } from "./ui.js";
+import { lessonRule, IDEA_EXTRAS } from "./lesson-notes.js";
 import { practiceBlocked, trialBanner, paywallView, plansView, showsPlans } from "./access.js";
 import { getUnitsForLessons, routeOrder, PREREQUISITES, UNIT_DEFINITIONS, ALL_GRADES_LESSONS } from "./units.js";
 import { getStreakInfo, getXpAndFichas, getBeltInfo, FICHAS_RULE } from "./stats.js";
@@ -264,9 +265,9 @@ function nextLesson() {
 // Lecciones que se resuelven con el principio de la balanza; las demás de
 // matemática muestran la regla de su unidad.
 const BALANCE_LESSONS = new Set(["equations", "both", "racionales", "combinadas", "problemas"]);
-const unitRule = (l) =>
-  UNIT_DEFINITIONS.find((u) => u.lessonIds.includes(l.id))?.rule ??
-  "🧠 Paso a paso: escribe cada operación en una línea y revisa tu resultado al final.";
+// La regla de cada lección sale de lesson-notes.js: no todas las lecciones de
+// una unidad comparten la misma regla, y algunas no necesitan ninguna.
+const unitRule = (l) => lessonRule(l.id);
 // Mezcla las alternativas de lectura en cada sesión.
 const prepare = (questions) => questions.map((q) => shuffleAlternatives(q));
 const activeReviews = () =>
@@ -1349,15 +1350,66 @@ const IDEA_VISUALS = {
       <div class="idea-number" aria-hidden="true"><span class="d-100">4</span><span class="d-10">8</span><span class="d-1">2</span></div>
       ${coinRow(100, 4)}${coinRow(10, 8)}${coinRow(1, 2)}
       <figcaption>400 + 80 + 2 = 482</figcaption>
-    </figure>
-    <p class="idea-extra"><strong>Y además:</strong> multiplicar por 10 sube cada moneda un lugar: las de $1 pasan a $10 y las de $10 a $100. Por eso <span class="nowrap">482 · 10 = 4.820</span>.</p>`,
+    </figure>`,
   "base-suma-resta": () => `<figure class="idea-visual" aria-label="10 monedas de $1 se cambian por una de $10">
       ${coinRow(1, 10, "10 × $1")}
       <div class="idea-swap" aria-hidden="true">⇩ se cambian por</div>
       ${coinRow(10, 1, "1 × $10")}
       <figcaption>Eso es llevar. Al restar se hace al revés: una de $10 se cambia por 10 de $1.</figcaption>
     </figure>`,
+  "base-fracciones": () => `<figure class="idea-visual" aria-label="Una barra cortada en 4 partes iguales con 3 pintadas: 3/4">
+      ${fractionBar(3, 4)}
+      <figcaption>Cortada en 4 partes iguales (abajo), se toman 3 (arriba): 3/4.</figcaption>
+    </figure>`,
+  "base-fracciones-equivalentes": () => `<figure class="idea-visual" aria-label="1/2, 2/4 y 4/8 pintan el mismo largo">
+      ${fractionBar(1, 2)}${fractionBar(2, 4)}${fractionBar(4, 8)}
+      <figcaption>1/2 = 2/4 = 4/8: la misma cantidad, cortada distinto.</figcaption>
+    </figure>`,
+  "base-fracciones-recta": () => `<figure class="idea-visual" aria-label="Recta del 0 al 1 dividida en 7 partes, con 3/7 marcado">
+      <div class="idea-line" style="--parts:7">${Array.from({ length: 8 }, (_, i) =>
+        `<span class="idea-tick${i === 3 ? " mark" : ""}" style="left:${(i / 7) * 100}%"></span>${
+          i === 0 || i === 3 || i === 7 ? `<span class="idea-tick-label${i === 3 ? " mark" : ""}" style="left:${(i / 7) * 100}%">${i === 0 ? "0" : i === 7 ? "1" : "3/7"}</span>` : ""
+        }`,
+      ).join("")}<span class="idea-line-fill" style="width:${(3 / 7) * 100}%"></span></div>
+      <figcaption>Del 0 al 1 en 7 partes iguales; se avanzan 3.</figcaption>
+    </figure>`,
+  "base-area": () => `<figure class="idea-visual" aria-label="Rectángulo de 5 por 3 cuadraditos: 15">
+      <div class="idea-grid" style="--cols:5">${'<span class="idea-cell"></span>'.repeat(15)}</div>
+      <figcaption>3 filas de 5 cuadraditos: 5 · 3 = 15.</figcaption>
+    </figure>`,
+  "base-volumen-cubitos": () => `<figure class="idea-visual" aria-label="Piso de 6 por 2 cubitos, repetido en 4 capas: 48">
+      <div class="idea-layers">${Array.from({ length: 4 }, (_, i) =>
+        `<div class="idea-layer"><div class="idea-grid small" style="--cols:6">${'<span class="idea-cell"></span>'.repeat(12)}</div><small>capa ${i + 1}</small></div>`,
+      ).join("")}</div>
+      <figcaption>12 cubitos por capa y 4 capas: 12 · 4 = 48.</figcaption>
+    </figure>`,
+  notables: () => `<figure class="idea-visual" aria-label="Cuadrado de lado x + 4 dividido en x², dos franjas de 4x y un cuadradito de 16">
+      <div class="idea-square">
+        <span class="sq-big">x²</span><span class="sq-strip">4x</span>
+        <span class="sq-strip">4x</span><span class="sq-small">16</span>
+      </div>
+      <figcaption>(x + 4)² = x² + 4x + 4x + 16 = x² + 8x + 16.</figcaption>
+    </figure>`,
 };
+// Barra de fracción: arriba las partes tomadas, abajo en cuántas se cortó.
+function fractionBar(taken, parts) {
+  return `<div class="idea-bar" style="--parts:${parts}">${Array.from({ length: parts }, (_, i) =>
+    `<span class="${i < taken ? "on" : ""}"></span>`,
+  ).join("")}<b>${taken}/${parts}</b></div>`;
+}
+// El ejemplo, en pasos: cada oración en su línea y las cadenas «a → b → c»
+// como una lista (las flechas dentro de paréntesis, como en un límite, no cortan).
+function exampleSteps(text) {
+  const sentences = text.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«(√∫−\d])/);
+  return sentences
+    .map((p) => {
+      const steps = p.split(/ → (?![^(]*\))/);
+      return steps.length > 1
+        ? `<ol class="example-steps">${steps.map((x) => `<li>${escape(x.replace(/\.$/, ""))}</li>`).join("")}</ol>`
+        : `<p class="intro-example-text">${escape(p)}</p>`;
+    })
+    .join("");
+}
 const STEP_NAMES = { idea: "La idea", video: "El video", game: "Juega", example: "Un ejemplo", practice: "A practicar" };
 // El minijuego de la lección: se toca, se arrastra o se aprieta un botón.
 function playGame(action) {
@@ -1420,6 +1472,7 @@ function renderIntroLesson(fromExercise = false) {
             <h3>${BALANCE_LESSONS.has(l.id) ? "El Principio de la Balanza en Equilibrio" : isMath ? "La idea clave" : "Estrategia de Comprensión Lectora"}</h3>
             <p class="pedagogical-banner-text">${escape(forStudent(l.concept))}</p>
             ${IDEA_VISUALS[l.id]?.() ?? ""}
+            ${IDEA_EXTRAS[l.id] ? `<p class="idea-extra"><strong>Y además:</strong> ${escape(IDEA_EXTRAS[l.id])}</p>` : ""}
             <div class="intro-listen">${speakButton("concept", "Escuchar la explicación")} ${autoReadButton()}</div>
             ${
               BALANCE_LESSONS.has(l.id)
@@ -1452,11 +1505,11 @@ function renderIntroLesson(fromExercise = false) {
         ${show("example") ? `
         <div class="intro-example-card">
           <div class="intro-example-header">
-            <span class="example-pill">Ejemplo modelo guiado</span>
-            <h3>¿Cómo se resuelve paso a paso?</h3>
+            <span class="example-pill">Un ejemplo</span>
+            <h3>${/ → (?![^(]*\))/.test(l.examples) ? "Paso a paso" : "Míralo con un caso concreto"}</h3>
           </div>
           <div class="intro-example-content">
-            <p class="intro-example-text">${escape(l.examples)}</p>
+            ${exampleSteps(l.examples)}
             ${speakButton("example", "Escuchar el ejemplo")}
             ${
               BALANCE_LESSONS.has(l.id)
@@ -1476,7 +1529,7 @@ function renderIntroLesson(fromExercise = false) {
           <img class="owl-inline-sm" src="buho-lee.webp" alt="" width="62" height="64" />
           <div>
             <strong>¡Ten listo tu cuaderno y lápiz!</strong>
-            <p>Ten papel y lápiz a mano. ${isMath && !BALANCE_LESSONS.has(l.id) ? `<span class="practice-rule">${escape(unitRule(l))}</span> ` : ""}${isMath && WORK_PHOTO.required === "challenge" ? "En el desafío final te pediremos una foto de tu desarrollo; en los demás es opcional." : "Podrás tomar una foto de tu desarrollo para guardarla en tu cuaderno."}${s.generated ? " Esta vez son ejercicios nuevos, distintos de los que ya resolviste." : ""}</p>
+            <p>Ten papel y lápiz a mano. ${isMath && unitRule(l) && !BALANCE_LESSONS.has(l.id) ? `<span class="practice-rule">${escape(unitRule(l))}</span> ` : ""}${isMath && WORK_PHOTO.required === "challenge" ? "En el desafío final te pediremos una foto de tu desarrollo; en los demás es opcional." : "Podrás tomar una foto de tu desarrollo para guardarla en tu cuaderno."}${s.generated ? " Esta vez son ejercicios nuevos, distintos de los que ya resolviste." : ""}</p>
           </div>
         </div>
 
@@ -1762,7 +1815,7 @@ function hint() {
     const balanceAdvice = balance
       ? `<div class="hint-pedagogy-tip"><strong>⚖️ Mantén el equilibrio:</strong> Recuerda que una ecuación es una balanza. La operación que apliques a un lado debes aplicarla exactamente igual al otro para no romper la igualdad.</div>`
       : isMath
-        ? `<div class="hint-pedagogy-tip">${escape(unitRule(l))}</div>`
+        ? unitRule(l) ? `<div class="hint-pedagogy-tip">${escape(unitRule(l))}</div>` : ""
         : `<div class="hint-pedagogy-tip"><strong>📖 Clave de lectura:</strong> Localiza las palabras clave o ideas principales en el texto antes de deducir tu respuesta.</div>`;
     body = `<p>${escape(q[3])}</p>${balanceAdvice}`;
   } else if (s.hints === 1) {
