@@ -707,7 +707,7 @@ export function renderTeacherPage({
                   ${isFocus ? "Foco actual" : "Fijar foco"}
                 </button>
                 <button type="button" data-open-lesson="${escape(s.lessonId)}" title="Proyectar video y minijuego">${ICONS.play}<span>Lección</span></button>
-                <button type="button" data-open-sheet="${escape(s.lessonId)}" title="Abrir hoja Kumon imprimible">${ICONS.sheet}<span>Hoja</span></button>
+                <button type="button" data-open-sheet="${escape(s.lessonId)}" title="Abrir hoja progresiva imprimible">${ICONS.sheet}<span>Hoja</span></button>
               </div>
             </article>`;
           })

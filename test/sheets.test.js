@@ -206,20 +206,25 @@ test("sheets progress and kumonStart survive loadState and merge cleanly across 
   assert.ok(lessons.filter((l) => getSubject(l) === "matematica").length >= 120);
 });
 
-test("landing page reflects current Kumon + tutor value proposition, CLP pricing and strict CSP", () => {
+test("landing page reflects progressive fluency + tutor value proposition, audience selector, CLP pricing, zero Kumon trademark and strict CSP", () => {
   const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
   assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)/i, "no inline scripts (CSP script-src 'self')");
   assert.doesNotMatch(html, /\son[a-z]+\s*=/i, "no inline event handlers");
+  assert.doesNotMatch(html, /kumon/i, "avoids third-party Kumon trademark in marketing copy");
+  assert.doesNotMatch(html, /foto-estudio|foto-familia/i, "no stock-style photos on landing");
   for (const id of ["login-dialog", "panel-login", "panel-register", "panel-demo", "panel-recover", "panel-code"])
     assert.match(html, new RegExp(`id="${id}"`), `keeps #${id}`);
   assert.match(html, /14 días gratis sin tarjeta/i);
   assert.match(html, /\$9\.990/);
   assert.match(html, /\$18\.990/);
-  assert.match(html, /Kumon/i);
+  assert.match(html, /Soy apoderado/);
+  assert.match(html, /Soy estudiante/);
+  assert.match(html, /Soy colegio o PIE/);
   assert.match(html, /Niveles neutros \(A–O\)/);
-  assert.match(html, /125 minijuegos/);
+  assert.match(html, /180 minijuegos/);
   assert.match(html, /id="colegios"/);
   assert.match(html, /id="school-form"/);
+  assert.match(html, /buho-lee\.webp/);
   assert.match(html, /buho-saluda\.webp/);
   assert.match(html, /Quién hace socatres/);
 });

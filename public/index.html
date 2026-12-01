@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#3572db" />
     <meta
       name="description"
-      content="socatres combina comprensión visual (125 videos y minijuegos) con hojas diarias estilo Kumon al 100 %, en papel y con búho tutor IA. 14 días gratis sin tarjeta."
+      content="socatres combina videos cortos y minijuegos con hojas cortas y progresivas en papel al 100 % y un búho tutor IA. 14 días gratis sin tarjeta."
     />
     <title>socatres · Entiende la matemática y domínala en 10 min al día</title>
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2" />
@@ -32,8 +32,8 @@
         >socatres <span class="beta">Chile</span></a
       >
       <nav aria-label="Principal">
-        <a href="#por-que">Por qué socatres</a
-        ><a href="#soporte">Soporte</a
+        <a href="#por-que">Método</a
+        ><a href="#soporte">Apoyo</a
         ><a href="#planes">Planes</a
         ><a href="#colegios">Colegios y PIE</a
         ><a href="#preguntas">Preguntas</a>
@@ -42,45 +42,72 @@
     </header>
 
     <main id="principal">
-      <!-- HERO: aireado, blanco limpio, titular en índigo + azul editorial, hoja Kumon con rayitas coral -->
+      <!-- HERO: mucho aire, selector de público claro y vista real de la hoja + búho -->
       <section class="hero wrap">
         <div class="hero-copy">
           <p class="hero-scope">
             <span class="status-dot" aria-hidden="true"></span>
-            3° Básico a 4° Medio · 10 minutos al día
+            5° Básico a 2° Medio · Nivelación desde la base · 10 min al día
           </p>
           <h1>
             Entiende primero.<br /><span>Domina de verdad.</span>
           </h1>
           <p class="lead">
-            socatres es una app tutora de matemáticas basada en el método Kumon,
-            pensada para que aprender no sea una tortura: videos interactivos,
-            minijuegos y rutas de aprendizaje basadas en el currículum chileno.
+            Videos cortos, minijuegos y hojas progresivas en papel hasta
+            dominarlo, con un búho tutor que revisa cada paso.
           </p>
-          <div class="cost-box">
-            <div class="cost-now">
-              <span>Empezar cuesta</span>
-              <strong class="tabular">$0</strong>
-              <small>14 días gratis sin tarjeta</small>
+
+          <div class="audience-box" role="group" aria-label="Elige cómo empezar">
+            <p class="audience-label">Empieza tus 14 días gratis sin tarjeta:</p>
+            <div class="audience-buttons">
+              <button
+                type="button"
+                class="audience-btn audience-primary"
+                data-signup
+                data-signup-role="parent"
+              >
+                <span>Soy apoderado</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <button
+                type="button"
+                class="audience-btn"
+                data-signup
+                data-signup-role="student"
+              >
+                <span>Soy estudiante</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <a class="audience-btn" href="#colegios">
+                <span>Soy colegio o PIE</span>
+                <span aria-hidden="true">↓</span>
+              </a>
             </div>
-            <div class="cost-later">
-              <span>Si decides seguir</span>
-              <strong class="tabular">Desde $9.990/mes</strong>
-              <small>Precio fundador · Sin matrícula · Cancelas cuando quieras</small>
-            </div>
-          </div>
-          <div class="hero-actions">
-            <button class="primary" data-signup>
-              Empezar 14 días gratis <span aria-hidden="true">↗</span>
-            </button>
-            <a class="pill-outline" href="#planes">Ver planes</a>
+            <p class="hero-meta tabular">
+              $0 hoy · Después desde $9.990/mes · Cancelas cuando quieras
+            </p>
           </div>
         </div>
 
         <div
           class="hero-visual"
-          aria-label="Ejemplo de hoja estilo Kumon y revisión del búho tutor"
+          aria-label="Ejemplo real de hoja progresiva y revisión del búho tutor"
         >
+          <svg
+            class="organic-blob blob-hero"
+            viewBox="0 0 560 500"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M78 96C146 28 292 10 398 54C504 98 556 206 532 316C508 426 402 486 276 484C150 482 40 426 20 318C0 210 10 164 78 96Z"
+              fill="#eef3fc"
+            />
+            <path
+              d="M362 34C438 20 516 66 534 138C552 210 494 268 420 264C346 260 296 196 312 122C324 68 318 42 362 34Z"
+              fill="#fff3cf"
+            />
+          </svg>
           <svg
             class="doodle doodle-hero-top"
             width="54"
@@ -111,8 +138,7 @@
                 <span class="lesson-tag tabular">Paso 1 / 4</span>
               </div>
               <p class="exercise-question">
-                Resuelve en tu hoja y sube una foto.<br />Si hay un desvío, el
-                búho te guía.
+                Resuelve en tu cuaderno y sube una foto.
               </p>
               <div class="equation">2<var>x</var> + 5 = 19</div>
               <div class="hint">
@@ -137,13 +163,9 @@
                 <strong><var>x</var> = 7 <span class="check">✓</span></strong>
               </div>
               <div class="paper-bottom">
-                <span>Sin cronómetro estresante · Imprimible</span
+                <span>Sin reloj visible · Imprimible</span
                 ><span class="progress-dots" aria-hidden="true">● ● ● ●</span>
               </div>
-            </div>
-            <div class="board-note">
-              ↳ &nbsp; Primero el porqué (video + minijuego). Después la fluidez
-              al 100 %.
             </div>
             <div class="sticker">
               10 min al día.<br /><strong>Al 100 %.</strong>
@@ -155,19 +177,37 @@
       <!-- FRANJA CURRÍCULUM -->
       <div class="subject-strip">
         <div class="wrap">
-          <span class="strip-label">Todo el currículum MINEDUC</span>
-          <span class="tabular">125 lecciones <b class="accent-blue">A–O</b></span>
-          <span class="tabular">125 minijuegos <b class="accent-coral">✦</b></span>
+          <span class="strip-label">Currículum MINEDUC</span>
+          <span class="tabular">180 lecciones <b class="accent-blue">A–O</b></span>
+          <span class="tabular">180 minijuegos <b class="accent-coral">✦</b></span>
           <span class="tabular">Hojas de 8 <b class="accent-indigo">100 %</b></span>
-          <span>Imprimible en papel <b class="accent-gold">✎</b></span>
+          <span>En papel y sin conexión <b class="accent-gold">✎</b></span>
         </div>
       </div>
 
-      <!-- 1. CÓMO FUNCIONA: split editorial 50/50 con foto cálida + rayitas coral + 3 medallones ilustrados -->
+      <!-- 1. MÉTODO: escena ilustrada propia + vista real de la app + 1 titular, 1 frase y 3 puntos -->
       <section class="method-band" id="por-que">
         <div class="method-shell">
           <div class="method-media">
-            <div class="media-stage">
+            <div
+              class="brand-scene scene-method"
+              aria-label="Vista de minijuego de balanza y hoja progresiva junto al búho lector"
+            >
+              <svg
+                class="organic-blob blob-method"
+                viewBox="0 0 560 460"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M54 114C108 34 258 12 378 44C498 76 554 176 528 286C502 396 378 448 242 442C106 436 18 372 14 260C10 176 18 168 54 114Z"
+                  fill="#eef3fc"
+                />
+                <path
+                  d="M44 298C26 232 76 174 148 182C220 190 258 258 232 326C206 394 118 424 68 378C44 356 54 334 44 298Z"
+                  fill="#fff3cf"
+                />
+              </svg>
               <svg
                 class="doodle doodle-top"
                 width="62"
@@ -180,64 +220,80 @@
                 <path d="M31 38C33 25 35 13 36 4" stroke="#e67247" stroke-width="2.4" stroke-linecap="round" />
                 <path d="M46 41C51 35 55 29 59 25" stroke="#e67247" stroke-width="2.4" stroke-linecap="round" />
               </svg>
-              <figure class="editorial-photo">
-                <img
-                  src="foto-estudio.webp"
-                  alt="Dos estudiantes resolviendo ejercicios de matemática con lápiz en un cuaderno cuadriculado junto a una tablet sobre una mesa de madera"
-                  width="1040"
-                  height="777"
-                  loading="lazy"
-                />
-              </figure>
-              <svg
-                class="doodle doodle-bottom"
-                width="64"
-                height="50"
-                viewBox="0 0 64 50"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path d="M18 6C13 10 8 14 4 19" stroke="#e67247" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M34 10C30 22 26 34 22 45" stroke="#e67247" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M48 11C52 17 56 23 60 28" stroke="#e67247" stroke-width="2.4" stroke-linecap="round" />
-              </svg>
+
+              <div class="app-mock">
+                <div class="mock-steps" aria-hidden="true">
+                  <span class="mock-step done">✓ 1. La idea</span>
+                  <span class="mock-step current">2. Juega</span>
+                  <span class="mock-step">3. Hoja de 8</span>
+                </div>
+                <div class="mock-title">Minijuego · Mantén la balanza igual</div>
+                <svg
+                  class="balance-svg"
+                  viewBox="0 0 360 128"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <line x1="56" y1="68" x2="304" y2="68" stroke="#252354" stroke-width="4" stroke-linecap="round" />
+                  <polygon points="180,70 162,114 198,114" fill="#252354" />
+                  <rect x="64" y="34" width="38" height="30" rx="7" fill="#3572db" />
+                  <text x="83" y="54" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">x</text>
+                  <rect x="106" y="34" width="38" height="30" rx="7" fill="#3572db" />
+                  <text x="125" y="54" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">x</text>
+                  <circle cx="158" cy="51" r="13" fill="#f6c445" />
+                  <text x="158" y="56" text-anchor="middle" fill="#252354" font-size="12" font-weight="800">+5</text>
+                  <rect x="224" y="30" width="66" height="34" rx="9" fill="#f26c3d" />
+                  <text x="257" y="52" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">19</text>
+                </svg>
+                <div class="mock-footer">
+                  <span class="mock-chip">●●●○ Dominado</span>
+                  <span class="muted-sm">Sin puntaje · Solo entender</span>
+                </div>
+              </div>
+
+              <img
+                class="scene-owl owl-method"
+                src="buho-lee.webp"
+                alt=""
+                width="148"
+                height="152"
+                loading="lazy"
+              />
             </div>
           </div>
 
           <div class="method-content">
-            <p class="section-context">¿Por qué socatres?</p>
+            <p class="section-context">Cómo funciona</p>
             <h2 class="display-blue">
               Entender primero,<br />practicar después.
             </h2>
-            <p class="method-intro">
-              Diseñado especialmente para estudiantes con rezago o dificultades
-              de aprendizaje. Así funciona cada tema.
+            <p class="section-lead">
+              Hojas cortas y progresivas hasta dominarlo, sin aprender recetas
+              de memoria.
             </p>
 
             <div class="pillar-list">
               <article class="pillar-item">
                 <span class="medallion" aria-hidden="true">
-                  <svg width="58" height="58" viewBox="0 0 58 58" fill="none">
+                  <svg width="52" height="52" viewBox="0 0 58 58" fill="none">
                     <circle cx="29" cy="29" r="29" fill="#f26c3d" />
                     <path d="M11 29C15.5 21.5 21.8 18 29 18C36.2 18 42.5 21.5 47 29C42.5 36.5 36.2 40 29 40C21.8 40 15.5 36.5 11 29Z" fill="#fff7ec" />
                     <circle cx="29" cy="29" r="7.5" fill="#252354" />
                     <polygon points="27,25.5 33,29 27,32.5" fill="#f6c445" />
-                    <path d="M29 10V13.5M19 13L21 15.8M39 13L37 15.8" stroke="#fff7ec" stroke-width="2.2" stroke-linecap="round" />
                   </svg>
                 </span>
                 <div>
-                  <h3>Un video y un minijuego para captar la idea.</h3>
+                  <h3>Un video corto y un minijuego.</h3>
                   <p>
-                    Cada tema abre con un video animado y un minijuego sin
-                    puntaje. Con la idea clara, vienen hojas cortas de 8
-                    ejercicios estilo Kumon hasta dejarlas al 100 %.
+                    Cada tema parte mostrando el porqué de forma visual antes de
+                    pedir cálculos.
                   </p>
                 </div>
               </article>
 
               <article class="pillar-item">
                 <span class="medallion" aria-hidden="true">
-                  <svg width="58" height="58" viewBox="0 0 58 58" fill="none">
+                  <svg width="52" height="52" viewBox="0 0 58 58" fill="none">
                     <circle cx="29" cy="29" r="29" fill="#f6c445" />
                     <path d="M29 45V20" stroke="#252354" stroke-width="3.2" stroke-linecap="round" />
                     <path d="M29 37C21 37 16 32.5 16 25C23.5 25 29 29.5 29 37Z" fill="#4a86e8" />
@@ -246,108 +302,110 @@
                   </svg>
                 </span>
                 <div>
-                  <h3>Lápiz, papel y un tutor que revisa el desarrollo.</h3>
+                  <h3>Hojas de 8 en papel y revisión con foto.</h3>
                   <p>
-                    El estudiante resuelve en su cuaderno y sube una foto. El
-                    búho tutor revisa cada paso, señala dónde se desvió y lo
-                    guía con una pista para que llegue solo al resultado.
+                    Se corrigen hasta llegar al 100 % y el búho marca el paso
+                    donde hubo un desvío.
                   </p>
                 </div>
               </article>
 
               <article class="pillar-item">
                 <span class="medallion" aria-hidden="true">
-                  <svg width="58" height="58" viewBox="0 0 58 58" fill="none">
+                  <svg width="52" height="52" viewBox="0 0 58 58" fill="none">
                     <circle cx="29" cy="29" r="29" fill="#252354" />
                     <path d="M38.5 19.5L32.8 32.8L19.5 38.5L25.2 25.2L38.5 19.5Z" fill="#f6c445" />
                     <circle cx="29" cy="29" r="3.4" fill="#252354" />
-                    <circle cx="17.5" cy="18.5" r="2" fill="#4a86e8" />
-                    <circle cx="41.5" cy="39" r="2" fill="#f26c3d" />
                   </svg>
                 </span>
                 <div>
-                  <h3>Devolver la confianza, sin vergüenza ni reloj.</h3>
+                  <h3>Sin vergüenza ni reloj en pantalla.</h3>
                   <p>
-                    Muchos niños llegan convencidos de que «no sirven para
-                    matemática» por vacíos acumulados. Un diagnóstico breve los
-                    ubica en Niveles neutros (A–O) sin etiquetas de curso, con
-                    sesiones de 10 minutos, sin cronómetro visible y por menos
-                    de lo que cuesta una clase particular al mes.
+                    El diagnóstico ubica en Niveles neutros (A–O) según lo que
+                    ya domina, no por su curso.
                   </p>
                 </div>
               </article>
-            </div>
-
-            <div class="method-cta">
-              <button class="pill-outline" data-signup>
-                Empezar 14 días gratis ↗
-              </button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 2. SOPORTE Y ECOSISTEMA: flujo invertido con foto familiar luminosa -->
+      <!-- 2. APOYO: 1 titular, 1 frase y 3 puntos + escena propia de reporte familiar y búho -->
       <section class="support wrap" id="soporte">
         <div class="support-split">
           <div class="support-copy">
-            <p class="section-context">¿Y si se queda atascado?</p>
+            <p class="section-context">Acompañamiento diario</p>
             <h2 class="display-blue">
               Nunca queda solo<br />frente al ejercicio.
             </h2>
+            <p class="section-lead">
+              Ayuda paso a paso cuando se traba y visibilidad tranquila en casa,
+              sin peleas por la tarea.
+            </p>
 
-            <h3 class="sub-eyebrow">Cuando se traba</h3>
-            <ul class="support-list">
-              <li>
+            <div class="pillar-list">
+              <article class="pillar-item">
                 <span class="mini-medallion med-coral" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
                 </span>
                 <div>
-                  <strong>Pistas escalonadas.</strong> Explican el porqué paso a
-                  paso, y pedir una no se cuenta como error.
+                  <h3>Pistas que enseñan y voz alta.</h3>
+                  <p>
+                    Explican el porqué sin contar como error y leen enunciados y
+                    símbolos matemáticos.
+                  </p>
                 </div>
-              </li>
-              <li>
+              </article>
+
+              <article class="pillar-item">
                 <span class="mini-medallion med-gold" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
                 </span>
                 <div>
-                  <strong>Mis repasos.</strong> Lo que falló vuelve en los días
-                  siguientes hasta que salga solo.
+                  <h3>Repasos e impresión sin internet.</h3>
+                  <p>
+                    Lo que costó vuelve en los días siguientes, en el celular
+                    sin conexión o impreso en papel.
+                  </p>
                 </div>
-              </li>
-              <li>
+              </article>
+
+              <article class="pillar-item">
                 <span class="mini-medallion med-blue" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 </span>
                 <div>
-                  <strong>El video siempre a mano.</strong> Puede volver a ver
-                  la explicación del tema y su minijuego cuando lo necesite.
+                  <h3>Resumen semanal para su familia.</h3>
+                  <p>
+                    Recibe el avance claro en la app o por Telegram y acuerda
+                    premios en casa por constancia.
+                  </p>
                 </div>
-              </li>
-              <li>
-                <span class="mini-medallion med-indigo" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                </span>
-                <div>
-                  <strong>Lectura en voz alta.</strong> Enunciados y símbolos
-                  matemáticos leídos con palabras.
-                </div>
-              </li>
-              <li>
-                <span class="mini-medallion med-coral" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                </span>
-                <div>
-                  <strong>Una persona al otro lado.</strong> Si algo no
-                  funciona, nos escribes y te responde quien hace socatres.
-                </div>
-              </li>
-            </ul>
+              </article>
+            </div>
           </div>
 
           <div class="support-visual">
-            <div class="family-stage">
+            <div
+              class="brand-scene scene-family"
+              aria-label="Vista del resumen semanal para apoderados junto al búho saludando"
+            >
+              <svg
+                class="organic-blob blob-family"
+                viewBox="0 0 560 460"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M88 64C188 14 358 18 456 84C554 150 562 282 490 368C418 454 256 462 138 418C20 374 -6 254 24 160C44 98 48 84 88 64Z"
+                  fill="#fff0ea"
+                />
+                <path
+                  d="M350 310C418 286 498 318 514 374C530 430 462 458 392 448C322 438 282 334 350 310Z"
+                  fill="#eef3fc"
+                />
+              </svg>
               <svg
                 class="doodle doodle-family"
                 width="54"
@@ -360,100 +418,67 @@
                 <path d="M25 32C26.5 21 28 11 29 3" stroke="#e67247" stroke-width="2.4" stroke-linecap="round" />
                 <path d="M40 36C44 30 48 25 51 22" stroke="#e67247" stroke-width="2.4" stroke-linecap="round" />
               </svg>
-              <figure class="editorial-photo">
-                <img
-                  src="foto-familia.webp"
-                  alt="Madre acompañando con calma a su hijo mientras resuelve geometría en un cuaderno de papel junto a una tablet en casa"
-                  width="1040"
-                  height="777"
-                  loading="lazy"
-                />
-              </figure>
-            </div>
-          </div>
-        </div>
 
-        <div class="eco-band">
-          <h3 class="sub-eyebrow eco-eyebrow">Para cada necesidad</h3>
-          <div class="eco-grid">
-            <article>
-              <div class="eco-head">
-                <span class="eco-dot dot-coral" aria-hidden="true"></span>
-                <strong>Familias</strong>
+              <div class="app-mock family-mock">
+                <div class="mock-head-row">
+                  <span class="mock-badge-coral">Resumen semanal · Mi familia</span>
+                  <span class="tabular muted-sm">Dom 19:00</span>
+                </div>
+                <div class="mock-title">Semana de Martín · Nivel C</div>
+                <div class="mock-stats">
+                  <div>
+                    <strong class="tabular">5 / 7</strong>
+                    <small>días activos</small>
+                  </div>
+                  <div>
+                    <strong class="tabular">92 %</strong>
+                    <small>al 1.er intento</small>
+                  </div>
+                  <div>
+                    <strong class="tabular">+6 🪙</strong>
+                    <small>fichas ganadas</small>
+                  </div>
+                </div>
+                <div class="mock-note">
+                  <strong>Avance autónomo:</strong> dominó «Fracciones
+                  equivalentes» y dejó su hoja en 100 %.
+                </div>
               </div>
-              <p>
-                Resumen semanal claro en la app o por Telegram, premios en casa
-                por constancia y hasta 3 hijos con rutas propias.
-              </p>
-            </article>
-            <article>
-              <div class="eco-head">
-                <span class="eco-dot dot-blue" aria-hidden="true"></span>
-                <strong>Celular y sin conexión</strong>
-              </div>
-              <p>
-                Se instala como app, funciona sin internet y avisa a la hora
-                que elijan.
-              </p>
-            </article>
-            <article>
-              <div class="eco-head">
-                <span class="eco-dot dot-gold" aria-hidden="true"></span>
-                <strong>Imprimible</strong>
-              </div>
-              <p>
-                Cada hoja se imprime para resolver en papel, lejos de la
-                pantalla.
-              </p>
-            </article>
-            <article>
-              <div class="eco-head">
-                <span class="eco-dot dot-indigo" aria-hidden="true"></span>
-                <strong>Trae tu ejercicio</strong>
-              </div>
-              <p>
-                Practica una ecuación lineal del colegio con la misma revisión
-                del búho.
-              </p>
-            </article>
+
+              <img
+                class="scene-owl owl-family"
+                src="buho-saluda.webp"
+                alt=""
+                width="138"
+                height="170"
+                loading="lazy"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 3. CONFIANZA: abierto y aireado con 4 medallones circulares (incluye búho real) -->
+      <!-- 3. CONFIANZA: 1 titular, 1 frase y 3 puntos -->
       <section class="trust wrap" id="confianza">
         <div class="section-heading">
-          <p class="section-context">¿Es confiable?</p>
+          <p class="section-context">Confianza y privacidad</p>
           <h2 class="display-blue">Reglas claras,<br />sin letra chica.</h2>
           <p>
-            Antes de entregarle la matemática de tu hijo a una app, conviene
-            saber qué enseña, qué datos guarda y cuánto te va a cobrar.
+            Sabes qué datos guarda y cuánto cuesta desde el primer día. Revisa
+            nuestra <a href="/privacidad">política de privacidad</a>.
           </p>
-          <p class="trust-note">
-            Lee cómo tratamos los datos en nuestra
-            <a href="/privacidad">política de privacidad</a>.
-          </p>
+          <img
+            class="trust-branch-owl"
+            src="buho-rama.webp"
+            alt=""
+            width="144"
+            height="152"
+            loading="lazy"
+          />
         </div>
 
-        <div class="trust-grid">
-          <article>
-            <span class="trust-medallion" aria-hidden="true">
-              <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
-                <circle cx="23" cy="23" r="23" fill="#4a86e8" />
-                <path d="M13 16.5C16.5 15.2 20 15.5 23 17.5C26 15.5 29.5 15.2 33 16.5V30.5C29.5 29.2 26 29.5 23 31.5C20 29.5 16.5 29.2 13 30.5V16.5Z" fill="#ffffff" />
-                <path d="M23 17.5V31.5" stroke="#252354" stroke-width="2" />
-              </svg>
-            </span>
-            <div>
-              <h3>Alineado al currículum MINEDUC.</h3>
-              <p>
-                125 lecciones basadas en los objetivos de aprendizaje del
-                currículum nacional, de 3° Básico a 4° Medio.
-              </p>
-            </div>
-          </article>
-
-          <article>
+        <div class="trust-list">
+          <article class="pillar-item">
             <span class="trust-medallion" aria-hidden="true">
               <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
                 <circle cx="23" cy="23" r="23" fill="#f26c3d" />
@@ -463,16 +488,15 @@
               </svg>
             </span>
             <div>
-              <h3>Privacidad pensada para menores.</h3>
+              <h3>Privacidad para menores (Ley 21.719).</h3>
               <p>
-                Cuentas bajo 14 años creadas por el apoderado y sin correo. Las
-                fotos del cuaderno no se guardan en el servidor. Cero
-                publicidad. Conforme a la Ley 21.719.
+                Cuentas bajo 14 años sin correo, cero publicidad y fotos del
+                cuaderno que nunca se guardan en el servidor.
               </p>
             </div>
           </article>
 
-          <article>
+          <article class="pillar-item">
             <span class="trust-medallion" aria-hidden="true">
               <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
                 <circle cx="23" cy="23" r="23" fill="#f6c445" />
@@ -483,16 +507,15 @@
               </svg>
             </span>
             <div>
-              <h3>Sin tarjeta, sin cobros sorpresa.</h3>
+              <h3>Sin tarjeta ni cobros sorpresa.</h3>
               <p>
-                No pedimos tarjeta para la prueba, así que nunca hay un cobro
-                automático. Puedes borrar tu cuenta y todos tus datos cuando
-                quieras.
+                Pruebas 14 días gratis sin ingresar medio de pago y puedes
+                borrar tu cuenta cuando quieras.
               </p>
             </div>
           </article>
 
-          <article>
+          <article class="pillar-item">
             <span class="trust-medallion trust-medallion-owl">
               <img
                 class="trust-owl"
@@ -503,56 +526,27 @@
               />
             </span>
             <div>
-              <h3>Un tutor que no hace la tarea.</h3>
+              <h3>Quién hace socatres.</h3>
               <p>
-                El búho comenta el primer paso con error y da pistas, pero nunca
-                entrega la respuesta. Lo que se aprende, lo resuelve el
-                estudiante.
+                Proyecto independiente hecho en Chile sobre el currículum
+                MINEDUC: el búho guía con pistas, nunca hace la tarea.
               </p>
             </div>
           </article>
         </div>
-
-        <aside class="maker-strip" aria-labelledby="maker-title">
-          <img
-            class="maker-owl"
-            src="buho-saluda.webp"
-            alt=""
-            width="92"
-            height="114"
-            loading="lazy"
-          />
-          <div class="maker-copy">
-            <p class="section-context">Quién hace socatres · Hecho en Chile</p>
-            <h3 id="maker-title">
-              Un proyecto independiente, sin letra chica ni respuestas automáticas.
-            </h3>
-            <p>
-              socatres fue creado en Chile por David Troncoso pensando en
-              estudiantes de 3° Básico a 4° Medio que arrastran vacíos en
-              matemática y necesitan recuperar confianza paso a paso. Cuando nos
-              escribes, te responde directamente quien construye la plataforma.
-            </p>
-          </div>
-          <div class="maker-meta">
-            <span>De Arica a Punta Arenas</span>
-            <span>Currículum MINEDUC · Ley 21.719</span>
-            <a href="#colegios">Escríbenos aquí →</a>
-          </div>
-        </aside>
       </section>
 
-      <!-- 4. PLANES EN CLP + BLOQUE COLEGIOS/PIE -->
+      <!-- 4. PLANES EN CLP + BLOQUE COLEGIOS/PIE (3 puntos por plan) -->
       <section class="pricing-band" id="planes">
         <div class="wrap">
           <div class="pricing-head">
-            <p class="section-context">Planes claros en Chile · IVA incluido</p>
+            <p class="section-context">Planes en Chile · IVA incluido</p>
             <h2 class="display-blue">
               Lo que cuesta una clase particular.<br />Todo el mes.
             </h2>
             <p>
-              Empieza con <strong>14 días gratis sin tarjeta</strong>. Comprueba
-              en casa que el hábito funciona y recién ahí eliges tu plan.
+              Empieza con <strong>14 días gratis sin tarjeta</strong> y elige
+              recién cuando veas el hábito en casa.
             </p>
           </div>
 
@@ -568,36 +562,35 @@
                   <strong class="tabular">$9.990</strong><span>/ mes</span>
                 </div>
                 <p class="plan-anchor tabular">
-                  <s>$12.990/mes</s> · Precio congelado · o
-                  <strong>$99.900/año</strong>
+                  <s>$12.990/mes</s> · o <strong>$99.900/año</strong>
                 </p>
               </div>
               <ul class="plan-features">
                 <li>
                   <span aria-hidden="true">✓</span>
                   <div>
-                    <strong>14 días gratis sin tarjeta</strong> para probar todo
+                    180 lecciones, videos y minijuegos en Niveles neutros (A–O)
                   </div>
                 </li>
                 <li>
-                  <span aria-hidden="true">✓</span> 125 lecciones (Niveles A–O),
-                  videos animados y 125 minijuegos
+                  <span aria-hidden="true">✓</span>
+                  <div>
+                    Hojas cortas y progresivas al 100 % + búho tutor en papel
+                  </div>
                 </li>
                 <li>
-                  <span aria-hidden="true">✓</span> Hojas diarias estilo Kumon (8
-                  ejercicios, 100 % autocorrección e imprimibles)
-                </li>
-                <li>
-                  <span aria-hidden="true">✓</span> Búho tutor IA: revisión de
-                  fotos a mano, resúmenes y preguntas
-                </li>
-                <li>
-                  <span aria-hidden="true">✓</span> Resumen semanal para
-                  apoderados, premios en casa y modo offline
+                  <span aria-hidden="true">✓</span>
+                  <div>
+                    Resumen semanal familiar, premios en casa y modo sin conexión
+                  </div>
                 </li>
               </ul>
               <div class="plan-foot">
-                <button class="primary" data-signup>
+                <button
+                  class="primary"
+                  data-signup
+                  data-signup-role="parent"
+                >
                   Empezar 14 días gratis <span aria-hidden="true">↗</span>
                 </button>
                 <p class="plan-fine">Sin matrícula · Cancela cuando quieras</p>
@@ -609,7 +602,7 @@
                 <span class="plan-badge plan-badge-soft">Hasta 3 hijos</span>
                 <h3>Plan Familia</h3>
                 <p class="plan-desc">
-                  Hasta 3 estudiantes con rutas independientes y un solo pago.
+                  Hasta 3 estudiantes con rutas independientes en un solo pago.
                 </p>
                 <div class="plan-price">
                   <strong class="tabular">$18.990</strong><span>/ mes</span>
@@ -622,29 +615,28 @@
                 <li>
                   <span aria-hidden="true">✓</span>
                   <div>
-                    <strong>14 días gratis sin tarjeta</strong> para toda la
-                    familia
+                    Todo lo del Plan Estudiante para hasta 3 hijos
                   </div>
                 </li>
                 <li>
-                  <span aria-hidden="true">✓</span> Todo lo del Plan Estudiante
-                  para hasta 3 hijos
+                  <span aria-hidden="true">✓</span>
+                  <div>
+                    Cuentas de menores de 14 años sin correo (creadas por ti)
+                  </div>
                 </li>
                 <li>
-                  <span aria-hidden="true">✓</span> Cuentas de menores de 14 años
-                  sin correo (consentimiento parental)
-                </li>
-                <li>
-                  <span aria-hidden="true">✓</span> Resumen semanal individual y
-                  premios en casa compartidos
-                </li>
-                <li>
-                  <span aria-hidden="true">✓</span> Progreso sincronizado en
-                  celulares, tablets y computadores
+                  <span aria-hidden="true">✓</span>
+                  <div>
+                    Avance sincronizado en celulares, tablets y computadores
+                  </div>
                 </li>
               </ul>
               <div class="plan-foot">
-                <button class="plan-secondary" data-signup>
+                <button
+                  class="plan-secondary"
+                  data-signup
+                  data-signup-role="parent"
+                >
                   Probar Plan Familia gratis <span aria-hidden="true">↗</span>
                 </button>
                 <p class="plan-fine">
@@ -670,7 +662,7 @@
                   </svg>
                 </span>
                 <p class="school-eyebrow">
-                  Colegios, sostenedores y equipos PIE · Todo Chile
+                  Colegios, sostenedores y equipos PIE
                 </p>
               </div>
               <h3 id="colegios-title">
@@ -681,45 +673,43 @@
                 <strong class="school-price tabular"
                   >$1.500/alumno al mes</strong
                 >
-                (financiables vía SEP/PIE). Complementa el aula y el apoyo PIE
-                con 10 minutos diarios, sin sumar carga administrativa.
+                (financiables vía SEP/PIE), con 10 minutos diarios sin carga
+                administrativa.
               </p>
               <ul class="school-points">
                 <li>
                   <span aria-hidden="true">✓</span>
                   <div>
-                    <strong>Panel anónimo de tropiezos.</strong> Muestra en qué
-                    objetivos MINEDUC se traba el grupo, sin exponer datos
-                    personales.
+                    <strong>Mapa grupal de brechas</strong> alineado a objetivos
+                    MINEDUC, sin exponer notas ni fotos.
                   </div>
                 </li>
                 <li>
                   <span aria-hidden="true">✓</span>
                   <div>
-                    <strong>Niveles neutros (A–O) para aula y PIE.</strong>
-                    Cada estudiante parte donde domina, sin etiquetas de curso.
+                    <strong>Nómina escolar sin correo</strong> y Niveles neutros
+                    (A–O) ideales para aula y PIE.
                   </div>
                 </li>
                 <li>
                   <span aria-hidden="true">✓</span>
                   <div>
-                    <strong>Imprimible y sin conexión.</strong> Sirve en sala
-                    de computación, tablet, celular o en guías de papel.
+                    <strong>Imprimible y offline</strong> para sala de enlaces,
+                    tablets o guías en papel.
                   </div>
                 </li>
               </ul>
               <div class="school-demo-row">
                 <button type="button" class="pill-outline school-demo-btn" data-teacher-demo>
-                  Explorar panel docente y PIE en vivo <span aria-hidden="true">↗</span>
+                  Explorar panel docente en vivo <span aria-hidden="true">↗</span>
                 </button>
               </div>
             </div>
 
             <div class="school-form-card">
-              <h4>Solicita un piloto para tu establecimiento</h4>
+              <h4>Solicita un piloto o escríbenos</h4>
               <p class="school-form-sub">
-                Cuéntanos de tu colegio o equipo PIE y te respondemos en menos
-                de 48 horas hábiles.
+                Te respondemos en menos de 48 horas hábiles.
               </p>
               <form id="school-form" class="school-form" novalidate>
                 <div class="hp-field" aria-hidden="true">
@@ -762,14 +752,14 @@
                   required
                 />
                 <label for="school-message"
-                  >Cursos o necesidad <span class="opt">(opcional)</span></label
+                  >Cursos o consulta <span class="opt">(opcional)</span></label
                 >
                 <textarea
                   id="school-message"
                   name="message"
                   rows="2"
                   maxlength="800"
-                  placeholder="Ej. Piloto para 5° y 6° básico o apoyo a estudiantes PIE…"
+                  placeholder="Ej. Piloto para 7° y 8° básico o apoyo PIE…"
                 ></textarea>
                 <button class="primary school-submit" type="submit">
                   Solicitar piloto <span aria-hidden="true">↗</span>
@@ -786,22 +776,20 @@
         </div>
       </section>
 
-      <!-- 5. PREGUNTAS FRECUENTES -->
+      <!-- 5. PREGUNTAS FRECUENTES (5 esenciales y breves) -->
       <section class="faq wrap" id="preguntas">
         <div class="section-heading">
           <p class="section-context">Preguntas frecuentes</p>
-          <h2 class="display-blue">Lo que más nos<br />preguntan.</h2>
+          <h2 class="display-blue">Respuestas cortas<br />a dudas reales.</h2>
           <p>
-            ¿No está tu duda?
-            <a href="#colegios">Escríbenos por el formulario</a> y te
-            respondemos pronto.
+            ¿Otra consulta? <a href="#colegios">Escríbenos en el formulario</a>.
           </p>
           <img
             class="faq-owl"
             src="buho-duda.webp"
             alt=""
-            width="176"
-            height="159"
+            width="164"
+            height="148"
             loading="lazy"
           />
         </div>
@@ -809,66 +797,37 @@
           <details>
             <summary>¿Para qué cursos sirve?</summary>
             <p>
-              De 3° Básico a 4° Medio. El diagnóstico inicial ubica a cada
-              estudiante en Niveles neutros (A–O) según lo que ya domina, no
-              según su curso, para que parta desde un punto cómodo.
+              El foco principal va de 5° Básico a 2° Medio, e incluye nivelación
+              desde 3° Básico y unidades hasta 4° Medio (180 lecciones en
+              Niveles neutros A–O).
             </p>
           </details>
           <details>
-            <summary>¿Necesito tarjeta para la prueba gratis?</summary>
+            <summary>¿Necesito tarjeta para los 14 días gratis?</summary>
             <p>
-              No. Los 14 días gratis son sin tarjeta y sin matrícula. Como no
-              tenemos tus datos de pago, nunca hay un cobro automático.
+              No. Empiezas sin tarjeta ni matrícula, por lo que jamás hay un
+              cobro automático al terminar la prueba.
             </p>
           </details>
           <details>
-            <summary>¿Qué pasa cuando terminan los 14 días?</summary>
+            <summary>Mi hijo tiene menos de 14 años, ¿cómo entra?</summary>
             <p>
-              Si te sirvió, eliges el Plan Estudiante ($9.990/mes) o el Plan
-              Familia ($18.990/mes). Si no, no pagas nada. Puedes borrar tu
-              cuenta y tus datos cuando quieras desde «Mis datos».
-            </p>
-          </details>
-          <details>
-            <summary>Mi hijo tiene menos de 14 años, ¿puede usarlo?</summary>
-            <p>
-              Sí. El apoderado crea su propia cuenta y, desde «Mi familia», crea
-              la del estudiante. La cuenta del menor no necesita correo.
+              Creas tu cuenta de apoderado y desde «Mi familia» creas su usuario
+              sin necesidad de correo electrónico.
             </p>
           </details>
           <details>
             <summary>¿Qué pasa con las fotos del cuaderno?</summary>
             <p>
-              Las fotos quedan en tu dispositivo. Cuando pides una revisión, una
-              IA mira la foto para comentar los pasos y no se guarda en el
-              servidor.
+              Quedan en tu dispositivo. Al pedir revisión, la IA comenta los
+              pasos y la foto se descarta sin guardarse en nuestro servidor.
             </p>
           </details>
           <details>
-            <summary>
-              ¿Sirve si mi hijo va muy atrasado o tiene dificultades de
-              aprendizaje?
-            </summary>
+            <summary>¿Funciona sin internet y en papel?</summary>
             <p>
-              Está pensado justamente para eso: parte un peldaño antes del
-              primer tropiezo, sin reloj visible, con sesiones de 10 minutos,
-              lectura en voz alta y pistas que no penalizan.
-            </p>
-          </details>
-          <details>
-            <summary>¿Funciona en celular y sin internet?</summary>
-            <p>
-              Sí. Funciona en celular, tablet y computador, se puede instalar
-              como app y sigue funcionando sin conexión. El progreso se
-              sincroniza cuando vuelve internet.
-            </p>
-          </details>
-          <details>
-            <summary>¿Sirve para colegios o equipos PIE?</summary>
-            <p>
-              Sí. Hay licencias anuales desde $1.500 por alumno al mes,
-              financiables vía SEP/PIE, con un panel anónimo de dónde se traban
-              los estudiantes. Escríbenos y lo conversamos.
+              Sí. Se instala en celular, tablet o computador, sigue funcionando
+              offline y todas las hojas de 8 ejercicios son imprimibles.
             </p>
           </details>
         </div>

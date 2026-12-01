@@ -783,7 +783,7 @@ function route() {
                     <p class="duo-node-desc">${statusText}</p>
                     <div class="duo-node-actions">
                       <button class="duo-card-btn ${isNext ? "primary" : ""}" data-action="lesson:${l.id}" ${locked ? "disabled" : ""}>${locked ? "Bloqueada" : done ? "Practicar" : "Empezar →"}</button>
-                      ${!locked && !isLang ? `<button class="duo-card-btn sheet-card-btn" data-action="sheet:${l.id}" title="Hoja de fluidez estilo Kumon (${SHEET_SIZE} ejercicios)">📄 Hoja (${SHEET_SIZE})</button>` : ""}
+                      ${!locked && !isLang ? `<button class="duo-card-btn sheet-card-btn" data-action="sheet:${l.id}" title="Hoja corta y progresiva (${SHEET_SIZE} ejercicios)">📄 Hoja (${SHEET_SIZE})</button>` : ""}
                     </div>
                   </div>
                 </div>
@@ -2211,7 +2211,7 @@ function finish() {
       ${s.mode === "diagnostic" ? gapMapHtml(state.diagnosis) : `<p class="muted">${escape(desc)}</p>`}
       ${
         comfy
-          ? `<div class="callout kumon-comfy-callout"><strong>📄 Punto de partida cómodo (estilo Kumon):</strong> si quieres arrancar al 100 % y agarrar ritmo, empieza con una hoja corta de «${escape(displayTitle(comfy))}» (${escape(lessonLevel(comfy.id).label)}) antes de pasar a «${escape(displayTitle(upcoming))}».</div>`
+          ? `<div class="callout kumon-comfy-callout"><strong>📄 Punto de partida cómodo:</strong> si quieres arrancar al 100 % y agarrar ritmo, empieza con una hoja corta de «${escape(displayTitle(comfy))}» (${escape(lessonLevel(comfy.id).label)}) antes de pasar a «${escape(displayTitle(upcoming))}».</div>`
           : ""
       }
       <p class="summary-stats"><span>⭐ +${gained} XP</span><span>🔥 ${streak} día${streak !== 1 ? "s" : ""} seguido${streak !== 1 ? "s" : ""}</span></p>

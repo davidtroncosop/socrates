@@ -65,10 +65,18 @@ syncRole();
 
 document.querySelectorAll("[data-login], [data-signup]").forEach((button) => {
   const isSignup = button.hasAttribute("data-signup");
-  if (getSession()) button.textContent = "Volver a mi ruta ↗";
+  const presetRole = button.dataset.signupRole;
+  if (getSession() && !presetRole) button.textContent = "Volver a mi ruta ↗";
   button.onclick = () => {
     if (getSession()) location.assign(destination());
     else {
+      if (isSignup && presetRole) {
+        const radio = register.querySelector(`input[name="role"][value="${presetRole}"]`);
+        if (radio) {
+          radio.checked = true;
+          syncRole();
+        }
+      }
       show(isSignup ? "panel-register" : "panel-login");
       dialog.showModal();
     }
