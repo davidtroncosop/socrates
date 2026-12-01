@@ -7544,3 +7544,44 @@ textarea {
   color: var(--muted);
   font-size: 14px;
 }
+/* Diagnóstico dentro de la tarjeta de avance: invitación o resultado plegable. */
+div.level-progress-diag,
+.level-progress-diag > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  font-size: 14px;
+}
+.level-progress-diag {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.level-progress-diag > summary {
+  justify-content: flex-start;
+  gap: 4px;
+  cursor: pointer;
+  list-style: none;
+}
+.level-progress-diag > summary::-webkit-details-marker {
+  display: none;
+}
+.level-progress-diag .link-like {
+  color: var(--blue);
+  font-weight: 700;
+}
+.level-progress-diag[open] .link-like {
+  display: none;
+}
+.level-progress-diag .link-button {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.level-progress-diag .gap-map {
+  margin-top: 12px;
+}

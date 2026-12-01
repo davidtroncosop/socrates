@@ -1311,7 +1311,18 @@ test("tras el calentamiento la tarjeta propone el diagnóstico; con avance, lo d
   const going = await harness({ version: 1, completed: ["base-valor-posicional"], mastered: [], attempts: [], notes: [], reviews: [] }, { routeView: null });
   html = going.node("#app").innerHTML;
   assert.match(html, /Continuar lección →/);
-  assert.match(html, /next-step-foot[\s\S]*Hacer diagnóstico →/);
+  assert.match(html, /level-progress-diag[\s\S]*Hacer diagnóstico →/);
+  // Tras el calentamiento lo propone el búho: no se repite en la tarjeta de avance.
+  assert.doesNotMatch(warmed.node("#app").innerHTML, /level-progress-diag/);
+});
+
+test("el inicio muestra el resultado del diagnóstico y permite repetirlo", async () => {
+  const diagnosis = { at: Date.UTC(2026, 10, 20, 15), grade: "7b", passed: ["base-suma-resta"], failed: ["base-fracciones"], gaps: ["base-fracciones"] };
+  const h = await harness({ version: 1, diagnosed: true, diagnosis, completed: ["base-suma-resta"], mastered: [], attempts: [], notes: [], reviews: [] }, { routeView: null });
+  const html = h.node("#app").innerHTML;
+  assert.match(html, /Tu diagnóstico del 20 de noviembre: 1 brecha por cerrar/);
+  assert.match(html, /level-progress-diag[\s\S]*Por dónde partir[\s\S]*Ya lo sabes/);
+  assert.match(html, /level-progress-diag[\s\S]*Repetir diagnóstico/);
 });
 
 test("when the trial ends a student can look at everything but starting practice shows the pause", async () => {

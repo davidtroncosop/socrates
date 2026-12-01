@@ -545,7 +545,29 @@ function levelProgress(next) {
     </div>
     <div class="level-progress-bar" role="progressbar" aria-label="Puntaje del nivel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${score}"><span style="width:${score}%"></span></div>
     <p class="level-progress-foot">${done} de ${ids.length} lecciones del nivel · Ruta completa: <strong>${routeScore}/100</strong></p>
+    ${diagnosisStatus()}
   </section>`;
+}
+// El diagnóstico siempre a mano: su resultado si ya se hizo, o la invitación a
+// hacerlo. Nunca antes del primer acierto, y no cuando el búho ya lo propone
+// como paso principal (justo después del calentamiento).
+function diagnosisStatus() {
+  const d = state.diagnosis;
+  const size = DIAGNOSTIC_BASE.length + MAX_PER_SUBJECT * ACTIVE_SUBJECTS.length;
+  if (d) {
+    const date = new Date(d.at).toLocaleDateString("es-CL", { day: "numeric", month: "long" });
+    const gaps = d.gaps.filter((id) => lessons.some((l) => l.id === id)).length;
+    const map = gapMapHtml(d);
+    return `<details class="level-progress-diag">
+      <summary>📍 Tu diagnóstico del ${escape(date)}: ${
+        gaps ? `${gaps} ${gaps === 1 ? "brecha" : "brechas"} por cerrar` : "sin brechas en lo que revisó"
+      } · <span class="link-like">Ver resultado</span></summary>
+      ${map || `<p class="muted">Respondiste ${d.passed.length + d.failed.length} preguntas.</p>`}
+      <div class="actions">${button("Repetir diagnóstico", "diagnostic", "link-button")}</div>
+    </details>`;
+  }
+  if (!state.completed.length) return "";
+  return `<div class="level-progress-diag"><span>📍 ¿Ya sabes algo de matemática? <strong>Busca tu punto de partida</strong> · ${size} preguntas, 5 min</span>${button("Hacer diagnóstico →", "diagnostic", "link-button")}</div>`;
 }
 // Vista de lista: cada unidad se pliega y muestra su avance; se abre sola la
 // unidad de la lección que sigue. Pensada para quien ya sabe qué busca.
@@ -1057,11 +1079,6 @@ function nextStepCard(next) {
         </div>
       </div>
     </div>
-    ${
-      fresh || placeFirst || state.diagnosed
-        ? ""
-        : `<div class="next-step-foot"><span>¿No sabes por dónde seguir? <strong>Busca tu punto de partida</strong> · ${diagnosticSize} preguntas, 5 min</span>${button("Hacer diagnóstico →", "diagnostic", "link-button")}</div>`
-    }
   </section>`;
 }
 let coachAsking = false;
