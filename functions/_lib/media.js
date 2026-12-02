@@ -1,8 +1,8 @@
-// Videos de las lecciones guardados en R2 (binding MEDIA), servidos desde el
+// Videos de las lecciones (y el demo de la portada) guardados en R2 (binding MEDIA), servidos desde el
 // mismo dominio: no dependen de YouTube ni cargan nada de terceros.
 // Admite peticiones por rango, que Safari exige para reproducir video, y
 // caché permanente: cada archivo lleva su huella en el nombre.
-const KEY = /^lessons\/[a-z0-9-]+\.mp4$/;
+const KEY = /^(lessons|landing)\/[a-z0-9-]+\.mp4$/;
 
 const notFound = () => new Response("No encontrado", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
 

@@ -1,8 +1,10 @@
 """Monta el demo de la portada a partir de lo que grabó grabar.mjs.
 
 Cada cuadro dura lo que duró en la grabación real; las esperas largas (por
-ejemplo, mientras responde la IA) se acortan a MAX_PAUSA. Salen un MP4 y un
-WebM mudos, en bucle, y una imagen fija (para quien prefiere menos movimiento).
+ejemplo, mientras responde la IA) se acortan a MAX_PAUSA. Salen un MP4 mudo
+para el bucle y una imagen fija (para quien prefiere menos movimiento).
+El MP4 se sube a R2 y se sirve por /media/landing/ (ver video/README.md):
+Safari exige pedir el video por partes y los archivos de Pages no lo permiten.
 
     python3 video/demo-portada/montar.py <carpeta-de-grabacion> public/demo
 """
@@ -44,9 +46,8 @@ base = os.path.join(dst, "demo-socatres")
 vf = f"scale={ANCHO}:-2:flags=lanczos"
 run = lambda *a: subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(seq, "%05d.jpg"), *a], check=True)
 run("-vf", vf + ",format=yuv420p", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-movflags", "+faststart", base + ".mp4")
-run("-vf", vf, "-an", "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "40", "-row-mt", "1", base + ".webm")
 # Imagen fija: la revisión del búho, que resume el flujo completo.
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", os.path.join(src, "cuadros", frames[-1]["name"]),
                 "-vf", f"scale={ANCHO}:-2", "-q:v", "4", base + ".jpg"], check=True)
-for ext in ("mp4", "webm", "jpg"):
+for ext in ("mp4", "jpg"):
     print(f"{base}.{ext}: {os.path.getsize(base + '.' + ext) / 1024:.0f} KB")

@@ -236,6 +236,8 @@ test("landing page reflects progressive fluency + tutor value proposition, audie
   const demo = html.match(/<video[^>]*class="demo-video"[^>]*>[\s\S]*?<\/video>/)?.[0] ?? "";
   for (const attr of ["muted", "loop", "playsinline", 'preload="none"', 'poster="demo/demo-socatres.jpg"']) assert.ok(demo.includes(attr), `demo video: ${attr}`);
   assert.doesNotMatch(demo, /\sautoplay/, "plays only while visible (landing.js), never for reduced motion");
-  for (const f of ["demo/demo-socatres.webm", "demo/demo-socatres.mp4", "demo/demo-socatres.jpg"])
-    assert.ok(statSync(new URL(`../public/${f}`, import.meta.url)).size < 900_000, `${f} exists and stays light`);
+  // El video va por /media/ (R2, admite pedir por partes, como exige Safari); la imagen fija, en public/.
+  assert.match(demo, /<source src="\/media\/landing\/demo-socatres-[0-9a-f]+\.mp4" type="video\/mp4"/);
+  assert.doesNotMatch(demo, /webm|src="demo\//, "never a static video: Pages ignores Range and the iPhone would not play it");
+  assert.ok(statSync(new URL("../public/demo/demo-socatres.jpg", import.meta.url)).size < 200_000);
 });
