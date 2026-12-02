@@ -194,26 +194,3 @@ test("read-aloud says math symbols in words and keeps parentheses meaningful", a
   assert.equal(toSpeech("📦 Primero el paquete"), "Primero el paquete", "emojis are not read");
   assert.equal(toSpeech("Explica tu respuesta: x vale 7"), "Explica tu respuesta: equis vale 7", "words with x stay intact");
 });
-
-test("the landing demo is served from R2 with byte ranges, like the lessons; other folders are not", async () => {
-  const { serveMedia } = await import("../functions/_lib/media.js");
-  const bytes = new TextEncoder().encode("0123456789");
-  const keys = [];
-  const MEDIA = {
-    async get(key, { range }) {
-      keys.push(key);
-      const m = (range.get("range") ?? "").match(/bytes=(\d+)-(\d*)/);
-      const offset = m ? Number(m[1]) : 0;
-      const end = m && m[2] ? Number(m[2]) + 1 : 10;
-      return { size: 10, httpEtag: '"d1"', range: m ? { offset, length: end - offset } : undefined, body: bytes.slice(offset, end) };
-    },
-  };
-  const get = (path, headers = {}) =>
-    serveMedia(new Request("https://socatres.pages.dev/media/" + path, { headers }), { MEDIA }, path.split("/"));
-  const part = await get("landing/demo-socatres-354da088e3.mp4", { range: "bytes=0-3" });
-  assert.equal(part.status, 206, "Safari needs partial responses to play video");
-  assert.equal(part.headers.get("content-range"), "bytes 0-3/10");
-  for (const bad of ["otra/x.mp4", "landing/../lessons/x.mp4", "landing/x.webm", "landing/X.mp4"])
-    assert.equal((await get(bad)).status, 404, bad);
-  assert.deepEqual(keys, ["landing/demo-socatres-354da088e3.mp4"], "nothing else reaches R2");
-});

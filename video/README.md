@@ -86,12 +86,7 @@ Video mudo de ~15 s, en bucle, que se ve en la portada (sección «Míralo funci
 ```sh
 npm run dev -- --port 8789          # la app local con la API (necesita OPENROUTER_API_KEY en .dev.vars)
 node video/demo-portada/grabar.mjs /tmp/demo                    # graba (Chrome sin ventana)
-python3 video/demo-portada/montar.py /tmp/demo public/demo      # MP4 e imagen fija
-H=$(shasum -a 256 public/demo/demo-socatres.mp4 | cut -c1-10)
-npx wrangler r2 object put socatres-videos/landing/demo-socatres-$H.mp4 --file public/demo/demo-socatres.mp4 --content-type video/mp4 --remote
-rm public/demo/demo-socatres.mp4   # y cambia el src del <video> en public/index.html
+python3 video/demo-portada/montar.py /tmp/demo public/demo      # MP4, WebM e imagen fija
 ```
-
-El MP4 va en R2 y se sirve por `/media/landing/` porque Safari solo reproduce video si el servidor lo entrega por partes (peticiones con `Range`), y los archivos estáticos de Pages no lo hacen. La imagen fija sí queda en `public/demo/`.
 
 Las partes 1 y 2 se graban en el sitio publicado en modo demo (ahí están los videos); la 3 y la 4 en la app local con una cuenta de prueba, así que **el comentario del búho es la respuesta real de la IA** a `cuaderno.jpg` (un desarrollo con el error «x = 12 + 5»). Para mostrar la foto como primer paso se activa `WORK_PHOTO.required` solo en ese navegador. Vuelve a grabarlo cuando cambie la lección de ecuaciones o la pantalla del ejercicio.
