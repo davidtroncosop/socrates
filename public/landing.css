@@ -201,7 +201,7 @@ a:focus-visible {
 }
 
 h1 {
-  font-size: clamp(46px, 4.9vw, 66px);
+  font-size: clamp(40px, 4.3vw, 58px);
   line-height: 1.03;
   letter-spacing: -0.03em;
   margin: 0 0 18px;
@@ -532,7 +532,8 @@ h1 span {
 
 /* Parallax del hero: al hacer scroll cada capa va a su ritmo (el fondo más
    lento, la pegatina y los trazos más rápido) y, con mouse, siguen un poco
-   al puntero. landing.js escribe --sy (scroll en px) y --mx/--my (-1 a 1);
+   al puntero. landing.js escribe --sy (scroll en px), --py (posición del
+   dibujo en pantalla en una columna) y --mx/--my (-1 a 1);
    sin JavaScript o con «reducir movimiento» no hay data-parallax y todo
    queda quieto. */
 .hero[data-parallax] .hero-visual {
@@ -540,27 +541,38 @@ h1 span {
 }
 .hero[data-parallax] .blob-hero,
 .hero[data-parallax] .doodle-hero-top,
-.hero[data-parallax] .hero-board,
 .hero[data-parallax] .sticker,
-.hero[data-parallax] .hero-copy {
+.hero[data-parallax="wide"] .hero-board,
+.hero[data-parallax="wide"] .hero-copy {
   will-change: transform;
 }
-.hero[data-parallax] .blob-hero {
+.hero[data-parallax="wide"] .blob-hero {
   transform: translate3d(calc(var(--mx, 0) * -14px), calc(var(--sy, 0) * 0.22px + var(--my, 0) * -10px), 0) scale(1.02);
 }
-.hero[data-parallax] .hero-board {
+.hero[data-parallax="wide"] .hero-board {
   transform: translate3d(calc(var(--mx, 0) * 8px), calc(var(--sy, 0) * -0.06px + var(--my, 0) * 6px), 0)
     rotateX(calc(var(--my, 0) * -2.5deg)) rotateY(calc(var(--mx, 0) * 3.5deg));
 }
-.hero[data-parallax] .sticker {
+.hero[data-parallax="wide"] .sticker {
   transform: translate3d(calc(var(--mx, 0) * 18px), calc(var(--sy, 0) * -0.16px + var(--my, 0) * 14px), 0);
 }
-.hero[data-parallax] .doodle-hero-top {
+.hero[data-parallax="wide"] .doodle-hero-top {
   transform: translate3d(calc(var(--mx, 0) * 22px), calc(var(--sy, 0) * -0.3px + var(--my, 0) * 16px), 0);
 }
-.hero[data-parallax] .hero-copy {
+.hero[data-parallax="wide"] .hero-copy {
   transform: translate3d(0, calc(var(--sy, 0) * 0.08px), 0);
   opacity: calc(1 - var(--sy, 0) / 900);
+}
+/* En una columna el texto y el pizarrón no se mueven (los botones quedan
+   firmes) y solo el fondo, los trazos y la pegatina se desplazan unos px. */
+.hero[data-parallax="mobile"] .blob-hero {
+  transform: translate3d(0, calc(var(--py, 0) * 16px), 0) scale(1.02);
+}
+.hero[data-parallax="mobile"] .doodle-hero-top {
+  transform: translate3d(0, calc(var(--py, 0) * -22px), 0);
+}
+.hero[data-parallax="mobile"] .sticker {
+  transform: translate3d(0, calc(var(--py, 0) * -10px), 0);
 }
 
 /* Franja currículum */
@@ -953,6 +965,29 @@ h3 {
   align-items: start;
 }
 
+/* Sin medallones: el método y el apoyo ya usan círculos de color, así que aquí
+   la lista va con líneas finas para cortar la repetición. */
+.trust-item {
+  padding-top: 22px;
+  border-top: 1.5px solid var(--line);
+}
+.trust-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.trust-item h3 {
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+.trust-item p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.56;
+  color: var(--muted);
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+
 .trust-medallion {
   display: inline-flex;
   width: 46px;
@@ -1180,8 +1215,9 @@ h3 {
   scroll-margin-top: 28px;
   padding: 40px;
   border-radius: 24px;
-  background: var(--ink);
-  color: #ffffff;
+  background: #e9f0fc;
+  border: 1px solid #d3e0f5;
+  color: var(--ink);
   display: grid;
   grid-template-columns: 1.04fr 0.96fr;
   gap: 40px;
@@ -1210,14 +1246,14 @@ h3 {
   margin: 0;
   font-size: 14px;
   font-weight: 700;
-  color: var(--gold);
+  color: var(--blue-deep);
 }
 
 .school-pitch h3 {
   font-size: clamp(28px, 3vw, 38px);
   line-height: 1.1;
   letter-spacing: -0.025em;
-  color: #ffffff;
+  color: var(--ink);
   margin: 0 0 16px;
   text-wrap: balance;
 }
@@ -1226,13 +1262,13 @@ h3 {
   margin: 0 0 26px;
   font-size: 16px;
   line-height: 1.62;
-  color: #dcdfee;
+  color: var(--muted);
   max-width: 48ch;
   text-wrap: pretty;
 }
 
 .school-price {
-  color: var(--gold);
+  color: var(--blue-deep);
 }
 
 .school-points {
@@ -1249,17 +1285,17 @@ h3 {
   gap: 12px;
   font-size: 16px;
   line-height: 1.55;
-  color: #dcdfee;
+  color: var(--muted);
 }
 
 .school-points li span {
-  color: var(--gold);
+  color: var(--blue-ui);
   font-weight: 800;
   flex-shrink: 0;
 }
 
 .school-points strong {
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .school-form-card {
@@ -1267,7 +1303,7 @@ h3 {
   color: var(--ink);
   border-radius: 18px;
   padding: 28px;
-  box-shadow: 0 20px 44px rgba(13, 12, 34, 0.28);
+  box-shadow: 0 16px 36px rgba(37, 35, 84, 0.1);
 }
 
 .school-form-card h4 {
@@ -1439,8 +1475,8 @@ h3 {
 
 /* 6. Bloque final con captura de correo */
 .closing {
-  background: var(--ink);
-  color: #ffffff;
+  background: var(--gold-soft);
+  color: var(--ink);
   border-radius: 24px;
   display: flex;
   align-items: center;
@@ -1458,14 +1494,14 @@ h3 {
 .closing h2 {
   font-size: clamp(30px, 3vw, 38px);
   margin: 0 0 8px;
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .closing-meta {
   margin: 0;
   font-size: 14px;
   font-weight: 600;
-  color: #dcdfee;
+  color: var(--muted);
 }
 
 .closing-form {
@@ -1477,7 +1513,7 @@ h3 {
   display: block;
   font-size: 13px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--ink);
   margin-bottom: 8px;
 }
 
@@ -1494,7 +1530,7 @@ h3 {
   padding: 0 20px;
   min-height: 52px;
   border-radius: 999px;
-  border: 1.5px solid #ffffff;
+  border: 1.5px solid #ecd9a0;
   background: #ffffff;
   color: var(--ink);
 }
@@ -1504,7 +1540,7 @@ h3 {
 }
 
 .closing-row input:focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 3px solid var(--blue-ui);
   outline-offset: 2px;
 }
 
@@ -1512,8 +1548,8 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  background: var(--gold);
-  color: var(--gold-ink);
+  background: var(--blue-ui);
+  color: #ffffff;
   border-radius: 999px;
   padding: 14px 22px;
   min-height: 52px;
@@ -1523,7 +1559,7 @@ h3 {
 }
 
 .light-button:hover {
-  background: #f9d166;
+  background: var(--blue-deep);
 }
 
 .closing-error {
@@ -1531,7 +1567,7 @@ h3 {
   min-height: 1em;
   font-size: 13px;
   font-weight: 700;
-  color: var(--gold);
+  color: #b23c12;
 }
 
 /* Pie de página */
@@ -1819,17 +1855,6 @@ dialog .auth-disclaimer {
   margin-top: 22px;
 }
 
-.pill-outline.school-demo-btn {
-  border-color: rgba(255, 255, 255, 0.42);
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.pill-outline.school-demo-btn:hover {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: #ffffff;
-  color: #ffffff;
-}
 
 .demo-account small {
   display: block;

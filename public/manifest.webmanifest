@@ -1,16 +1,77 @@
 {
+  "id": "/aprender",
   "name": "socatres · Matemática",
   "short_name": "socatres",
   "description": "Practica matemática a tu ritmo, con la práctica del día y repasos.",
   "lang": "es-CL",
+  "dir": "ltr",
   "start_url": "/aprender#ruta",
   "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#ffffff",
-  "theme_color": "#145ce6",
+  "theme_color": "#3572db",
+  "categories": [
+    "education",
+    "kids"
+  ],
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mi ruta",
+      "short_name": "Mi ruta",
+      "description": "La práctica del día",
+      "url": "/aprender#ruta",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Mis repasos",
+      "short_name": "Repasos",
+      "description": "Repasa lo que toca hoy",
+      "url": "/aprender#repaso",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Trae tu ejercicio",
+      "short_name": "Ejercicio",
+      "description": "Sube una foto del ejercicio de tu cuaderno",
+      "url": "/aprender#tarea",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

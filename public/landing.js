@@ -282,14 +282,19 @@ if (destinations.includes(location.hash)) {
   }
 }
 
-// Parallax del hero (ver landing.css): solo mientras el hero está a la vista,
-// con un cuadro de animación por cambio y el mouse suavizado para que no salte.
-// Con «reducir movimiento» no se activa.
+// Parallax del hero (ver landing.css), con un cuadro de animación por cambio y
+// el mouse suavizado para que no salte. Con «reducir movimiento» no se activa.
+// - Dos columnas («wide»): cada capa sigue el scroll a su ritmo y el mouse.
+// - Una columna («mobile»): el pizarrón queda bajo el texto, así que el
+//   desplazamiento depende de dónde está el dibujo en la pantalla (--py, de -1
+//   a 1) y no del scroll total; el fondo y los trazos se mueven unos pocos px.
 const hero = document.querySelector(".hero");
-if (hero && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  hero.dataset.parallax = "";
+const visual = hero?.querySelector(".hero-visual");
+const wide = matchMedia("(min-width: 721px)");
+if (hero && visual && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
   let sy = 0,
+    py = 0,
     mx = 0,
     my = 0,
     tx = 0,
@@ -300,6 +305,7 @@ if (hero && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     mx += (tx - mx) * 0.12;
     my += (ty - my) * 0.12;
     hero.style.setProperty("--sy", sy.toFixed(1));
+    hero.style.setProperty("--py", py.toFixed(3));
     hero.style.setProperty("--mx", mx.toFixed(3));
     hero.style.setProperty("--my", my.toFixed(3));
     if (Math.abs(tx - mx) > 0.002 || Math.abs(ty - my) > 0.002) frame = requestAnimationFrame(draw);
@@ -308,16 +314,29 @@ if (hero && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     if (!frame) frame = requestAnimationFrame(draw);
   };
   const onScroll = () => {
-    const next = Math.min(Math.max(scrollY, 0), hero.offsetHeight);
-    if (next !== sy) {
+    if (wide.matches) {
+      const next = Math.min(Math.max(scrollY, 0), hero.offsetHeight);
+      if (next === sy) return;
       sy = next;
-      request();
+    } else {
+      const r = visual.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      py = Math.min(Math.max((r.top + r.height / 2 - innerHeight / 2) / innerHeight, -1), 1);
     }
+    request();
   };
+  const sync = () => {
+    hero.dataset.parallax = wide.matches ? "wide" : "mobile";
+    sy = py = 0;
+    onScroll();
+    request();
+  };
+  wide.addEventListener("change", sync);
   addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  sync();
   if (mouse) {
     hero.addEventListener("pointermove", (e) => {
+      if (!wide.matches) return;
       const r = hero.getBoundingClientRect();
       tx = ((e.clientX - r.left) / r.width) * 2 - 1;
       ty = ((e.clientY - r.top) / r.height) * 2 - 1;

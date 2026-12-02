@@ -5,7 +5,7 @@
 //   mezclaba código viejo y nuevo); sin conexión, la copia guardada.
 // - /api/*: siempre la red (el progreso se sincroniza desde la app).
 // - /media/*: siempre la red; los videos se piden por rangos y no se guardan.
-const CACHE = "socatres-v4";
+const CACHE = "socatres-v5";
 const SHELL = [
   "/",
   "/aprender",
