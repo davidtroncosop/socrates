@@ -1,37 +1,59 @@
-// Metáfora: «o» abre más puertas (suma); «y» exige pasar por dos (multiplica).
+// Metáfora: el árbol de caminos; «O» suma ramas alternativas, «Y» multiplica pasos a lo largo de una misma rama.
 export default {
   id: "reglas-probabilidad",
   title: "Reglas de la probabilidad",
   grade: "1° Medio",
   beats: [
     {
-      say: "Lanzas un dado. ¿Qué probabilidad hay de sacar un uno o un dos?",
-      visual: { type: "lines", lines: ["🎲  [[1]]  [[2]]  3  4  5  6"] },
+      say: "Imagina un árbol de caminos al azar. Si lanzas un dado y te sirve sacar un uno o un dos, tienes dos ramas ganadoras distintas.",
+      visual: {
+        type: "probspace",
+        kind: "tree",
+        root: "Dado",
+        branches: [
+          { label: "Sale 1", p1: "1/6", highlight: true },
+          { label: "Sale 2", p1: "1/6", highlight: true },
+          { label: "3, 4, 5 o 6", p1: "4/6", highlight: false },
+        ],
+        footer: "«O» abre más caminos → suma las ramas: 1/6 + 1/6 = 2/6 = 1/3",
+      },
+      eq: "P(1 o 2) = 1/6 + 1/6 = {{1/3}}",
     },
     {
-      say: "Con la palabra o, se suman: un sexto más un sexto, dos sextos, que es un tercio. Hay más maneras de ganar.",
-      eq: "1/6 + 1/6 = 2/6 = 1/3",
+      say: "Ahora cambia la palabra a «y»: lanzas una moneda y un dado. Para ganar con cara y un seis debes recorrer dos tramos seguidos en la misma rama.",
+      visual: {
+        type: "probspace",
+        kind: "tree",
+        root: "Inicio",
+        branches: [
+          { label: "Cara", p1: "1/2", p2: "1/6", end: "Cara y 6 = 1/12", highlight: true },
+          { label: "Cara", p1: "1/2", p2: "5/6", end: "Cara y otro", highlight: false },
+          { label: "Sello", p1: "1/2", p2: "1", end: "Ya no sirve", highlight: false },
+        ],
+        footer: "«Y» exige pasar dos filtros → multiplica: 1/2 · 1/6 = 1/12",
+      },
+      eq: "P(Cara y 6) = 1/2 · 1/6 = {{1/12}}",
     },
     {
-      say: "Ahora lanzas una moneda y un dado. ¿Qué probabilidad hay de cara y un seis?",
-      visual: { type: "cards", items: [{ icon: "🪙", title: "Cara: 1/2", text: "" }, { icon: "🎲", title: "Un 6: 1/6", text: "" }] },
-      eq: "",
+      say: "Lo mismo con dos lanzamientos de una ruleta dividida en tres colores iguales: sacar verde dos veces seguidas es un tercio por un tercio, un noveno.",
+      visual: {
+        type: "probspace",
+        kind: "tree",
+        root: "Ruleta",
+        branches: [
+          { label: "Verde", p1: "1/3", p2: "1/3", end: "Verde y Verde = 1/9", highlight: true },
+          { label: "Otro", p1: "2/3", p2: "—", end: "Descartado", highlight: false },
+        ],
+        footer: "Eventos independientes: P(A y B) = P(A) · P(B)",
+      },
+      eq: "1/3 · 1/3 = {{1/9}}",
     },
     {
-      say: "Con la palabra y, se multiplican: un medio por un sexto, un doceavo. Es más difícil que pasen las dos cosas.",
-      eq: "1/2 · 1/6 = 1/12",
-    },
-    {
-      say: "Dos monedas, dos caras: un medio por un medio, un cuarto.",
-      visual: { type: "lines", lines: ["CC  CS  SC  SS", "1 de 4 = {{1/4}}"] },
-      eq: "1/2 · 1/2 = 1/4",
-    },
-    {
-      say: "Recuerda: o, suma. Y, multiplica. La suma sirve si las dos cosas no pueden pasar a la vez; la multiplicación, si una no afecta a la otra.",
+      say: "Recuerda el árbol: «o» entre casos que no ocurren juntos suma ramas; «y» entre eventos independientes multiplica a lo largo de la rama.",
       visual: {
         type: "list",
-        title: "Reglas de la probabilidad",
-        items: ["➕ «O»: se suman.", "✖️ «Y»: se multiplican.", "🔍 Revisa si pueden pasar a la vez."],
+        title: "Reglas de probabilidad",
+        items: ["➕ «O» (excluyentes): suma probabilidades.", "✖️ «Y» (independientes): multiplica probabilidades.", "🌳 Si dudas, dibuja el árbol de caminos."],
       },
       eq: "",
     },

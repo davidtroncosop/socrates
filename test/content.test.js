@@ -188,3 +188,68 @@ test("central catalogs published before new curriculum lessons receive them", as
   const full = seedCatalog();
   assert.equal(withNewCurriculum(full, before).lessons.length, full.lessons.length, "never duplicates");
 });
+
+test("redesigned high-school lessons never duplicate their examples or video worked examples", async () => {
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const { pathToFileURL } = await import("node:url");
+
+  const audited = [
+    "esfera",
+    "cono",
+    "euclides",
+    "homotecia",
+    "potencias-negativas",
+    "sistemas",
+    "logaritmos",
+    "logaritmo-base",
+    "cambio-porcentual",
+    "normal",
+    "funcion-potencia",
+    "integrales",
+  ];
+  const catalog = seedCatalog();
+  const norm = (s) => String(s || "").toLowerCase().replace(/[−–—]/g, "-").replace(/\./g, "").replace(/\s+/g, " ").trim();
+
+  for (const id of audited) {
+    const lesson = catalog.lessons.find((l) => l.id === id);
+    assert.ok(lesson, `missing lesson ${id}`);
+    const exText = norm(lesson.examples);
+    const vidFile = path.resolve("video/lessons", `${id}.mjs`);
+    let vidText = "";
+    if (fs.existsSync(vidFile)) {
+      const mod = (await import(pathToFileURL(vidFile).href)).default;
+      assert.ok(Array.isArray(mod.beats) && mod.beats.length >= 4, `video ${id} has beats`);
+      vidText = norm(mod.beats.map((b) => `${b.say || ""} ${b.eq || ""}`).join(" "));
+    }
+    for (const q of [...lesson.questions, lesson.review]) {
+      const expr = norm(q[0]);
+      if (expr.length >= 5) {
+        assert.equal(exText.includes(expr), false, `${id}: question "${q[0]}" repeats examples`);
+        assert.equal(vidText.includes(expr), false, `${id}: question "${q[0]}" repeats video`);
+      }
+    }
+  }
+});
+
+test("all video lesson visual types exist in Lesson.jsx VISUALS registry", async () => {
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const { pathToFileURL } = await import("node:url");
+
+  const lessonJsx = fs.readFileSync(path.resolve("video/src/Lesson.jsx"), "utf8");
+  const regMatch = lessonJsx.match(/export const VISUALS = \{([\s\S]*?)\};/);
+  assert.ok(regMatch, "VISUALS map found in Lesson.jsx");
+  const registered = new Set([...regMatch[1].matchAll(/^\s*([a-zA-Z0-9_]+)\s*:/gm)].map((m) => m[1]));
+
+  const dir = path.resolve("video/lessons");
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".mjs") && f !== "index.mjs");
+  for (const f of files) {
+    const mod = (await import(pathToFileURL(path.join(dir, f)).href)).default;
+    for (const b of mod.beats || []) {
+      if (b.visual?.type) {
+        assert.ok(registered.has(b.visual.type), `${f}: unknown visual type "${b.visual.type}"`);
+      }
+    }
+  }
+});

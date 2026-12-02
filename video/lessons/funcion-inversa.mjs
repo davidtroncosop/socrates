@@ -1,39 +1,60 @@
-// Metáfora: la máquina que funciona al revés.
+// Metáfora: una cinta transportadora que corre hacia atrás deshaciendo cada operación en orden inverso.
 export default {
   id: "funcion-inversa",
   title: "Función inversa",
   grade: "2° Medio",
   beats: [
     {
-      say: "Una función es una máquina. En efe de equis igual dos equis más tres, entra un número, se multiplica por dos y se le suma tres.",
-      visual: { type: "lines", lines: ["entra 4", "→ · 2 → 8", "→ + 3 → {{11}}"] },
+      say: "Imagina una función como una cinta transportadora con dos máquinas. En f de x igual a dos x más tres, entra un cuatro: primero se multiplica por dos y sale ocho; luego se le suma tres y sale once.",
+      visual: {
+        type: "machine",
+        input: "4",
+        ops: [
+          { tag: "Paso 1", name: "× 2", out: "8" },
+          { tag: "Paso 2", name: "+ 3", out: "11" },
+        ],
+        label: "f(4) = 2 · 4 + 3 = 11",
+      },
       eq: "f(x) = 2x + 3",
     },
     {
-      say: "La función inversa es la máquina al revés: entra el resultado y sale el número original.",
-      visual: { type: "cards", items: [{ icon: "⚙️", title: "f⁻¹: la máquina al revés", text: "Entra 11 y sale 4" }] },
+      say: "La función inversa hace correr la cinta al revés: entra el resultado once y tiene que devolverte el cuatro original.",
+      visual: {
+        type: "machine",
+        reverse: true,
+        input: "11",
+        ops: [
+          { tag: "Deshace paso 2", name: "− 3", out: "8" },
+          { tag: "Deshace paso 1", name: "÷ 2", out: "4" },
+        ],
+        label: "f⁻¹(11) = (11 − 3) ÷ 2 = 4",
+      },
+      eq: "f⁻¹(11) = {{4}}",
     },
     {
-      say: "Para deshacer, se va en orden contrario, como sacarse los zapatos antes que los calcetines. Primero se deshace el más tres: once menos tres, ocho.",
-      visual: { type: "lines", lines: ["entra 11", "→ − 3 → 8"] },
-    },
-    {
-      say: "Después se deshace el por dos: ocho dividido en dos, cuatro. Volvimos al número original.",
-      visual: { type: "lines", lines: ["entra 11", "→ − 3 → 8", "→ ÷ 2 → {{4}}"] },
-      eq: "f⁻¹(11) = 4",
-    },
-    {
-      say: "Cada operación tiene su contraria: sumar se deshace restando, y multiplicar se deshace dividiendo.",
-      visual: { type: "lines", lines: ["+ ↔ −", "· ↔ ÷"] },
+      say: "Fíjate en el orden: igual que al llegar a casa te sacas primero los zapatos y después los calcetines, lo último que hizo la función es lo primero que deshaces.",
+      visual: {
+        type: "cards",
+        items: [
+          { icon: "🧦➡️👟", title: "Ida: f(x)", text: "Primero × 2, después + 3" },
+          { icon: "👟➡️🧦", title: "Vuelta: f⁻¹(y)", text: "Primero − 3, después ÷ 2" },
+        ],
+      },
       eq: "",
     },
     {
-      say: "Recuerda: la inversa deshace la función. Usa las operaciones contrarias, en orden inverso.",
+      say: "Si lo escribes con fórmula: parte de y igual dos x más tres, resta tres y divide por dos. Así obtienes f inversa de x igual a x menos tres, dividido en dos.",
+      visual: { type: "lines", lines: ["y = 2x + 3", "y − 3 = 2x", "x = (y − 3) ÷ 2  ⇒  {{f⁻¹(x) = (x − 3) / 2}}"] },
+      eq: "f⁻¹(x) = {{(x − 3) / 2}}",
+    },
+    {
+      say: "Recuerda la cinta en reversa: la función inversa aplica las operaciones contrarias en el orden exacto opuesto.",
       visual: {
         type: "list",
         title: "Función inversa",
-        items: ["⚙️ La máquina al revés.", "🔁 Operaciones contrarias.", "👟 En orden inverso."],
+        items: ["⚙️ Invierte cada operación (+ ↔ −, × ↔ ÷).", "👟 Deshace en orden inverso (de lo último a lo primero).", "🔁 Comprobación: f⁻¹(f(x)) = x."],
       },
+      eq: "",
     },
   ],
 };

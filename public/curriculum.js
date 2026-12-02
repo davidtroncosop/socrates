@@ -2204,7 +2204,7 @@ export const curriculumLessons = [
     "grade": "1m",
     "description": "MA1M OA 02 · Seguir el patrón hacia abajo",
     "concept": "Mira el patrón: 2³ = 8, 2² = 4, 2¹ = 2. Cada vez que el exponente baja 1, se divide por 2. Si sigues: 2⁰ = 1 y 2⁻¹ = 1/2. Un número elevado a 0 da 1. Un exponente negativo da una fracción, no un número negativo: 2⁻³ = 1/2³ = 1/8.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "5⁰ = 1. 3⁻² = 1/3² = 1/9. 10⁻² = 1/100 = 0,01.",
+    "examples": "7⁰ = 1. 4⁻² = 1/16. 10⁻³ = 1/1.000 = 0,001.",
     "status": "published",
     "questions": [
       [
@@ -2225,15 +2225,15 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "2⁻¹",
-        0.5,
-        "Calcula la potencia. Puedes responder como fracción, por ejemplo 1/3.",
-        "Sigue el patrón: 2¹ = 2, 2⁰ = 1, 2⁻¹ = 1 ÷ 2.",
-        "2⁻¹ = 1/2.",
+        "3⁻¹",
+        0.3333333333333333,
+        "Calcula la potencia. Responde como fracción (por ejemplo 1/3).",
+        "Sigue la escalera: 3¹ = 3, 3⁰ = 1, 3⁻¹ = 1 ÷ 3.",
+        "3⁻¹ = 1/3.",
         [
           [
-            -2,
-            "El exponente negativo no da un número negativo: da una fracción. 2⁻¹ = 1/2."
+            -3,
+            "El exponente negativo no vuelve negativo al número: 3⁻¹ = 1/3."
           ]
         ]
       ],
@@ -2255,19 +2255,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "10⁻²",
-        0.01,
-        "Un grano de arena mide 10⁻² metros. ¿Cuántos metros son? Responde como fracción o decimal.",
-        "10⁻² = 1/10².",
-        "10² = 100, así que 10⁻² = 1/100 = 0,01 m.",
+        "2⁻³ · 16",
+        2,
+        "Calcula combinando exponente negativo y multiplicación.",
+        "Primero convierte 2⁻³ = 1/2³ = 1/8; luego multiplica por 16.",
+        "2⁻³ = 1/8, y (1/8) · 16 = 16 ÷ 8 = 2.",
         [
           [
-            -100,
-            "El exponente negativo da una fracción, no un negativo: 1/100 = 0,01."
+            -128,
+            "2⁻³ no es −8: es 1/8. Luego (1/8) · 16 = 2."
           ],
           [
-            -20,
-            "No se multiplica la base por el exponente. 10⁻² = 1/100 = 0,01."
+            128,
+            "El exponente es negativo (divide por 8, no multiplica por 8): 16 ÷ 8 = 2."
           ]
         ]
       ]
@@ -2294,23 +2294,23 @@ export const curriculumLessons = [
     "grade": "1m",
     "description": "MA1M OA 04 · Dos pistas a la vez",
     "concept": "Un sistema son dos pistas al mismo tiempo. Con x + y = 10 y x − y = 4, si sumas las dos ecuaciones, la y desaparece: 2x = 14, así que x = 7. Después reemplazas: 7 + y = 10, y = 3. Comprueba siempre en las dos.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-04\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "1 completo y 1 jugo cuestan $3.000. 2 completos y 1 jugo cuestan $5.000. La diferencia es 1 completo: $2.000. El jugo cuesta $1.000.",
+    "examples": "1 cuaderno y 1 lápiz cuestan $1.800. 2 cuadernos y 1 lápiz cuestan $3.000. La diferencia es 1 cuaderno: $1.200.",
     "status": "published",
     "questions": [
       [
-        "x + y = 10 ; x − y = 4",
-        7,
+        "x + y = 14 ; x − y = 6",
+        10,
         "Encuentra x.",
         "🧩 Suma las dos ecuaciones: la y desaparece.",
-        "2x = 10 + 4 = 14, así que x = 7. Comprobación: y = 3; 7 + 3 = 10 y 7 − 3 = 4.",
+        "2x = 14 + 6 = 20, así que x = 10. Comprobación: y = 4; 10 + 4 = 14 y 10 − 4 = 6.",
         [
           [
-            3,
-            "Ese es el valor de y. Se pide x: 2x = 14, x = 7."
+            4,
+            "Ese es el valor de y. Se pide x: 2x = 20, x = 10."
           ],
           [
-            14,
-            "Falta dividir por 2: 2x = 14, x = 7."
+            20,
+            "Falta dividir por 2: 2x = 20, x = 10."
           ]
         ]
       ],
@@ -2341,19 +2341,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "c + j = 3000 ; 2c + j = 5000",
-        2000,
-        "1 completo (c) y 1 jugo (j) cuestan $3.000. 2 completos y 1 jugo cuestan $5.000. ¿Cuánto cuesta un completo?",
-        "Compara: la segunda compra tiene 1 completo más.",
-        "(2c + j) − (c + j) = 5000 − 3000, así que c = 2000. El completo cuesta $2.000.",
+        "2x + 3y = 19 ; x − y = 2",
+        5,
+        "Encuentra x.",
+        "Multiplica la segunda ecuación por 3 (3x − 3y = 6) y súmala con la primera para eliminar y.",
+        "5x = 25 → x = 5. Comprobación: y = 3; 2(5) + 3(3) = 19 y 5 − 3 = 2.",
         [
           [
-            1000,
-            "Ese es el precio del jugo. El completo es la diferencia: $2.000."
+            3,
+            "Ese es el valor de y. Se pide x = 5."
           ],
           [
-            8000,
-            "Sumaste las compras. Réstalas: la diferencia es 1 completo, $2.000."
+            7,
+            "Revisa: al multiplicar x − y = 2 por 3 obtienes 3x − 3y = 6; sumando con 2x + 3y = 19 resulta 5x = 25 → x = 5."
           ]
         ]
       ]
@@ -4676,7 +4676,7 @@ export const curriculumLessons = [
     "grade": "1m",
     "description": "MA1M OA 07 · Tres conos llenan un cilindro",
     "concept": "Un cono con la misma base y altura que un cilindro cabe 3 veces en él. Por eso su volumen es el del cilindro dividido en 3: π · r² · h ÷ 3. Usa π ≈ 3,14.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-07\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Cono de radio 3 y altura 4: cilindro 3,14 · 9 · 4 = 113,04; cono 113,04 ÷ 3 = 37,68.",
+    "examples": "Cono de radio 3 y altura 7: cilindro 3,14 · 9 · 7 = 197,82; cono 197,82 ÷ 3 = 65,94 cm³.",
     "status": "published",
     "questions": [
       [
@@ -4710,28 +4710,28 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Cono: radio 1 cm, altura 6 cm",
-        6.28,
+        "Cono: radio 5 cm, altura 6 cm",
+        157,
         "Calcula el volumen en cm³. Usa π = 3,14.",
-        "3,14 · 1 · 1 · 6 ÷ 3.",
-        "3,14 · 6 = 18,84; 18,84 ÷ 3 = 6,28 cm³.",
+        "Cilindro: 3,14 · 5² · 6 = 471; luego divide en 3.",
+        "3,14 · 25 · 6 = 471; 471 ÷ 3 = 157 cm³.",
         [
           [
-            18.84,
-            "Falta dividir por 3: 6,28."
+            471,
+            "Ese es el cilindro entero. Falta dividir en 3: 157."
           ]
         ]
       ],
       [
-        "Cono: radio 2 cm, altura 9 cm",
-        37.68,
-        "Un cono de helado tiene radio 2 cm y altura 9 cm. ¿Cuántos cm³ de helado caben (sin el copete)? Usa π = 3,14.",
-        "Cilindro: 3,14 · 4 · 9. Después ÷ 3.",
-        "3,14 · 4 · 9 = 113,04; ÷ 3 = 37,68 cm³.",
+        "Cono de 100π cm³ y radio 5 cm: ¿altura?",
+        12,
+        "Un cono tiene volumen 100π cm³ y radio basal 5 cm. ¿Cuánto mide su altura h en cm?",
+        "Usa (π · r² · h) ÷ 3 = 100π → 25 · h = 300.",
+        "Multiplicando por 3: 25h = 300, luego h = 300 ÷ 25 = 12 cm.",
         [
           [
-            113.04,
-            "Falta dividir por 3: 37,68."
+            4,
+            "Olvidaste multiplicar por 3 (ese sería el cilindro). Para el cono: h = 12 cm."
           ]
         ]
       ]
@@ -4758,7 +4758,7 @@ export const curriculumLessons = [
     "grade": "1m",
     "description": "MA1M OA 08 · Agrandar o achicar desde un punto",
     "concept": "Una homotecia agranda o achica una figura desde un punto, como una linterna que proyecta una sombra. La razón k dice cuántas veces: con k = 2 todo mide el doble; con k = 1/2, la mitad. Desde el origen, el punto (x, y) llega a (k · x, k · y).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-08\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Un segmento de 4 cm con k = 3 mide 12 cm. El punto (2, 3) con k = 2 desde el origen llega a (4, 6).",
+    "examples": "Un segmento de 5 cm con k = 4 mide 20 cm. El punto (1, 4) con k = 3 desde el origen llega a (3, 12).",
     "status": "published",
     "questions": [
       [
@@ -4805,15 +4805,15 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "De 3 cm a 15 cm: ¿k?",
-        5,
-        "Un dibujo de 3 cm se proyecta y mide 15 cm. ¿Cuál es la razón k?",
-        "¿Por cuánto se multiplicó 3 para llegar a 15?",
-        "15 ÷ 3 = 5.",
+        "Triángulo de área 6 cm², k = 3: ¿nueva área?",
+        54,
+        "Un triángulo tiene área 6 cm² y se le aplica una homotecia de razón k = 3. ¿Cuál es el área de la figura imagen en cm²?",
+        "El área se multiplica por k² (no por k): 6 · 3².",
+        "k² = 3² = 9; nueva área = 6 · 9 = 54 cm².",
         [
           [
-            12,
-            "Restaste. k es cuántas veces: 15 ÷ 3 = 5."
+            18,
+            "Multiplicaste por k = 3 (eso vale para lados). El área crece como k²: 6 · 9 = 54 cm²."
           ]
         ]
       ]
@@ -5414,32 +5414,32 @@ export const curriculumLessons = [
     "grade": "2m",
     "description": "MA2M OA 02 · ¿Cuántas veces se multiplica?",
     "concept": "El logaritmo pregunta por el exponente: log₂ 8 pregunta «¿cuántas veces multiplico 2 para llegar a 8?». 2 · 2 · 2 = 8, así que log₂ 8 = 3. Si no se escribe la base, es 10: log 1.000 = 3, porque 10³ = 1.000.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "log₃ 81 = 4, porque 3⁴ = 81. log₅ 1 = 0, porque 5⁰ = 1.",
+    "examples": "log₃ 27 = 3, porque 3³ = 27. log₇ 1 = 0, porque 7⁰ = 1.",
     "status": "published",
     "questions": [
       [
-        "log₂ 8",
-        3,
+        "log₂ 16",
+        4,
         "Calcula.",
-        "🔁 ¿Cuántas veces multiplicas 2 para llegar a 8?",
-        "2 · 2 · 2 = 8: tres veces. log₂ 8 = 3.",
+        "🔁 ¿Cuántas veces multiplicas 2 para llegar a 16?",
+        "2 · 2 · 2 · 2 = 16: cuatro veces. log₂ 16 = 4.",
         [
           [
-            4,
-            "Dividiste 8 ÷ 2. El logaritmo cuenta cuántas veces se multiplica: 3."
+            8,
+            "Dividiste 16 ÷ 2. El logaritmo cuenta cuántas veces se multiplica: 4."
           ]
         ]
       ],
       [
-        "log 1000",
-        3,
+        "log 10000",
+        4,
         "Calcula. Sin base escrita, la base es 10.",
-        "1.000 = 10 · 10 · 10.",
-        "10³ = 1.000, así que log 1.000 = 3.",
+        "10.000 = 10 · 10 · 10 · 10.",
+        "10⁴ = 10.000, así que log 10.000 = 4.",
         [
           [
-            100,
-            "Dividiste por 10. Cuenta los ceros: 3."
+            1000,
+            "Dividiste por 10. Cuenta los ceros: 4."
           ]
         ]
       ],
@@ -5457,33 +5457,33 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "log₅ 1",
-        0,
-        "Calcula.",
-        "¿A qué exponente hay que elevar 5 para obtener 1?",
-        "5⁰ = 1, así que log₅ 1 = 0.",
+        "log₂ 8 + log₃ 9",
+        5,
+        "Calcula cada logaritmo por separado y suma los resultados.",
+        "2³ = 8 y 3² = 9.",
+        "log₂ 8 = 3 y log₃ 9 = 2; 3 + 2 = 5.",
         [
           [
-            1,
-            "5¹ = 5, no 1. Todo número elevado a 0 da 1: log₅ 1 = 0."
+            6,
+            "Multiplicaste los resultados en vez de sumarlos: 3 + 2 = 5."
           ],
           [
-            5,
-            "El logaritmo es el exponente, no la base: 0."
+            7,
+            "Revisa: 2³ = 8 (es 3) y 3² = 9 (es 2). Suma: 5."
           ]
         ]
       ]
     ],
     "review": [
-      "log₂ 32",
-      5,
+      "log₂ 64",
+      6,
       "Calcula.",
-      "2 → 4 → 8 → 16 → 32.",
-      "2⁵ = 32, así que log₂ 32 = 5.",
+      "2 → 4 → 8 → 16 → 32 → 64.",
+      "2⁶ = 64, así que log₂ 64 = 6.",
       [
         [
-          16,
-          "Dividiste por 2. Cuenta las veces: 5."
+          32,
+          "Dividiste por 2. Cuenta las veces: 6."
         ]
       ]
     ]
@@ -5496,7 +5496,7 @@ export const curriculumLessons = [
     "grade": "2m",
     "description": "MA2M OA 02 · El número que se repite",
     "concept": "La base es el número que se multiplica una y otra vez. En log₂ 8 la base es 2: ¿cuántos 2 multiplico para llegar a 8? Tres. La base puede ser cualquier número positivo distinto de 1 (con 1 siempre da 1). La base 10 es la más usada porque es la de nuestro sistema de numeración: log 1.000 = 3 cuenta los ceros.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "log 100.000 = 5 (cinco ceros). log₄ 64 = 3, porque 4 · 4 · 4 = 64. log 0,01 = −2, porque 0,01 = 1/100 = 10⁻².",
+    "examples": "log 10.000 = 4 (cuatro ceros). log₆ 36 = 2, porque 6 · 6 = 36. log 0,1 = −1, porque 0,1 = 10⁻¹.",
     "status": "published",
     "questions": [
       [
@@ -5547,33 +5547,33 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "log₂ 8 = log 8 ÷ log 2",
-        3,
-        "Tu calculadora dice log 8 ≈ 0,903 y log 2 ≈ 0,301. Calcula log₂ 8 con el cambio de base.",
-        "Divide: log 8 ÷ log 2.",
-        "0,903 ÷ 0,301 = 3. Comprueba: 2³ = 8.",
+        "log₂ 32 = log 32 ÷ log 2",
+        5,
+        "Tu calculadora dice log 32 ≈ 1,505 y log 2 ≈ 0,301. Calcula log₂ 32 usando el cambio de base.",
+        "Divide: log 32 ÷ log 2.",
+        "1,505 ÷ 0,301 = 5. Comprueba: 2⁵ = 32.",
         [
           [
-            0.602,
-            "Restaste. El cambio de base divide: 0,903 ÷ 0,301 = 3."
+            1.204,
+            "Restaste. El cambio de base divide: 1,505 ÷ 0,301 = 5."
           ],
           [
-            0.333,
-            "Dividiste al revés: log 8 ÷ log 2 = 3."
+            0.2,
+            "Dividiste al revés: log 32 ÷ log 2 = 5."
           ]
         ]
       ]
     ],
     "review": [
-      "log₅ 125",
-      3,
-      "Calcula. Aquí la base es 5.",
-      "¿Cuántos 5 multiplico para llegar a 125?",
-      "5 · 5 · 5 = 125: log₅ 125 = 3.",
+      "log₇ 49",
+      2,
+      "Calcula. Aquí la base es 7.",
+      "¿Cuántos 7 multiplico para llegar a 49?",
+      "7 · 7 = 49: log₇ 49 = 2.",
       [
         [
-          25,
-          "Dividiste 125 ÷ 5. Cuenta las veces: 3."
+          7,
+          "Dividiste 49 ÷ 7. Cuenta las veces: 2."
         ]
       ]
     ]
@@ -5887,15 +5887,15 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "500 · 2³",
-        4000,
-        "Un video tiene 500 visitas y cada día se duplican (crecen 100 %). ¿Cuántas tiene después de 3 días?",
-        "Duplicar es multiplicar por 2, tres veces.",
-        "500 → 1.000 → 2.000 → 4.000.",
+        "10000 · 1,2 · 0,8",
+        9600,
+        "Una chaqueta de $10.000 sube un 20 % y luego se rebaja un 20 % sobre el nuevo precio. ¿Cuánto cuesta al final?",
+        "Multiplica por 1,2 y luego por 0,8: el 20 % de rebaja se aplica sobre $12.000.",
+        "10.000 · 1,2 = 12.000; luego 12.000 · 0,8 = $9.600 (baja un 4 % neto).",
         [
           [
-            3000,
-            "Se duplica: se multiplica por 2, no se suma 500 cada vez. 4.000."
+            10000,
+            "No vuelve al precio inicial: el 20 % de $12.000 ($2.400) es mayor que el 20 % de $10.000 ($2.000). Queda en $9.600."
           ]
         ]
       ]
@@ -5921,33 +5921,24 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "2m",
     "description": "MA2M OA 07 · La pelota",
-    "concept": "Una esfera es una pelota. Su volumen es 4/3 · π · r³ y su superficie es 4 · π · r². Usa π ≈ 3,14. El radio va al cubo en el volumen (es espacio) y al cuadrado en el área (es superficie).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-07\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Esfera de radio 6: volumen 4/3 · 3,14 · 216 = 904,32 cm³; área 4 · 3,14 · 36 = 452,16 cm².",
+    "concept": "Por el principio de Arquímedes, una esfera y dos conos llenan justo un cilindro de igual radio r y altura 2r (volumen 2πr³). Como los dos conos ocupan 1/3, la esfera ocupa 2/3 del cilindro: V = 4/3 · π · r³. Al desenrollar la etiqueta lateral de ese mismo cilindro (2πr · 2r), se obtiene el área de la esfera: 4 · π · r² (= 4 círculos). Usa π ≈ 3,14.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-07\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Esfera de radio 2: área 4 · 3,14 · 4 = 50,24 cm²; volumen 4/3 · 3,14 · 8 ≈ 33,49 cm³.",
     "status": "published",
     "questions": [
       [
-        "Esfera: radio 3 cm, volumen",
-        113.04,
-        "Calcula el volumen en cm³. Usa π = 3,14.",
-        "⚽ 4/3 · 3,14 · 3 · 3 · 3.",
-        "3³ = 27; 4/3 · 27 = 36; 36 · 3,14 = 113,04 cm³.",
-        [
-          [
-            28.26,
-            "Usaste r², que es para el área. El volumen usa r³: 113,04."
-          ]
-        ]
-      ],
-      [
-        "Esfera: radio 2 cm, área",
-        50.24,
+        "Esfera: radio 4 cm, área",
+        200.96,
         "Calcula el área de la superficie en cm². Usa π = 3,14.",
-        "4 · 3,14 · 2 · 2.",
-        "4 · 3,14 · 4 = 50,24 cm².",
+        "🟠 Área = 4 círculos = 4 · 3,14 · r².",
+        "4 · 3,14 · 4² = 4 · 3,14 · 16 = 200,96 cm².",
         [
           [
-            25.12,
-            "Usaste r · 2. Es r · r = 4: 4 · 3,14 · 4 = 50,24."
+            50.24,
+            "Calculaste 1 solo círculo (π · r²). La esfera equivale a 4 círculos: 200,96."
+          ],
+          [
+            100.48,
+            "Multiplicaste por 2 en vez de 4 (o usaste 4·2 en vez de 4²): 200,96."
           ]
         ]
       ],
@@ -5955,25 +5946,42 @@ export const curriculumLessons = [
         "Esfera: radio 6 cm, volumen",
         904.32,
         "Calcula el volumen en cm³. Usa π = 3,14.",
-        "6³ = 216; 4/3 · 216 = 288.",
-        "288 · 3,14 = 904,32 cm³.",
+        "🔵 V = 4/3 · 3,14 · 6³. Primero 6³ = 216; luego 4/3 · 216 = 288.",
+        "6³ = 216; 4/3 · 216 = 288; 288 · 3,14 = 904,32 cm³.",
         [
           [
             452.16,
-            "Revisa: 4/3 · 216 = 288; 288 · 3,14 = 904,32."
+            "Ese es el área (4 · 3,14 · 36). El volumen usa 4/3 · r³: 904,32."
           ]
         ]
       ],
       [
-        "Pelota: radio 10 cm, área",
-        1256,
-        "¿Cuánto cuero se necesita para cubrir una pelota de radio 10 cm? Usa π = 3,14.",
-        "4 · 3,14 · 10 · 10.",
-        "4 · 3,14 · 100 = 1.256 cm².",
+        "Semiesfera: radio 6 cm, volumen",
+        452.16,
+        "Un bol tiene forma de media esfera (semiesfera) de radio 6 cm. ¿Cuál es su volumen en cm³? Usa π = 3,14.",
+        "Calcula la esfera completa (4/3 · 3,14 · 6³) y divide por 2.",
+        "Esfera completa: 904,32 cm³. Semiesfera: 904,32 ÷ 2 = 452,16 cm³.",
         [
           [
-            125.6,
-            "r² es 100, no 10: 1.256."
+            904.32,
+            "Ese es el volumen de la esfera entera. Una semiesfera es la mitad: 452,16."
+          ]
+        ]
+      ],
+      [
+        "Esfera de área 1.256 cm²: ¿radio?",
+        10,
+        "La superficie de una pelota mide 1.256 cm². ¿Cuánto mide su radio en cm? Usa π = 3,14.",
+        "Despeja r de 4 · 3,14 · r² = 1.256 → 12,56 · r² = 1.256.",
+        "r² = 1.256 ÷ 12,56 = 100, por lo tanto r = √100 = 10 cm.",
+        [
+          [
+            100,
+            "Ese es r². Falta sacar la raíz cuadrada: √100 = 10 cm."
+          ],
+          [
+            20,
+            "Ese es el diámetro (2r). El radio es 10 cm."
           ]
         ]
       ]
@@ -7360,7 +7368,7 @@ export const curriculumLessons = [
     "grade": "4m",
     "description": "FG-4M OA 2 · La campana",
     "concept": "Muchas medidas (estaturas, notas) forman una campana: la mayoría cerca del promedio y pocos en los extremos. Regla útil: el 68 % está a menos de 1 desviación estándar del promedio, y el 95 %, a menos de 2. El valor z dice a cuántas desviaciones está un dato: z = (dato − promedio) ÷ desviación.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Estaturas con promedio 170 cm y desviación 10: el 68 % mide entre 160 y 180. Alguien de 190 tiene z = (190 − 170) ÷ 10 = 2.",
+    "examples": "Notas con promedio 50 y desviación 5: el 68 % está entre 45 y 55. Una nota 65 tiene z = (65 − 50) ÷ 5 = 3.",
     "status": "published",
     "questions": [
       [
@@ -7407,15 +7415,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "% sobre el promedio",
-        50,
-        "En una distribución normal, ¿qué porcentaje de los datos está sobre el promedio?",
-        "La campana es simétrica.",
-        "La mitad: 50 %.",
+        "Promedio 170, desv. 10: % entre 170 y 190",
+        47.5,
+        "Con promedio 170 y desviación 10, ¿qué porcentaje está entre 170 y 190 (solo la mitad derecha de ±2 desviaciones)?",
+        "Entre 150 y 190 hay 95 %, y la campana es simétrica respecto a 170.",
+        "La mitad derecha de 95 % es 95 ÷ 2 = 47,5 %.",
         [
           [
-            68,
-            "La campana es simétrica: la mitad está sobre el promedio, 50 %."
+            95,
+            "95 % abarca ambos lados (150 a 190). De 170 a 190 es solo la mitad: 47,5 %."
+          ],
+          [
+            34,
+            "34 % corresponde a 1 desviación (170 a 180). Hasta 190 son 2 desviaciones: 47,5 %."
           ]
         ]
       ]
@@ -7442,7 +7454,7 @@ export const curriculumLessons = [
     "grade": "4m",
     "description": "FG-4M OA 3 · x elevado a un número",
     "concept": "Una función potencia es f(x) = a · xⁿ. Si n es par (x², x⁴), f(−x) = f(x): la curva es simétrica, como un espejo en el eje y. Si n es impar (x³), f(−x) = −f(x). Con exponente negativo, como x⁻¹ = 1/x, la curva se acerca a los ejes sin tocarlos.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "f(x) = 2x³: f(2) = 2 · 8 = 16 y f(−2) = −16. g(x) = x²: g(3) = g(−3) = 9.",
+    "examples": "f(x) = 3x³: f(2) = 3 · 8 = 24 y f(−2) = −24. g(x) = x⁴: g(2) = g(−2) = 16.",
     "status": "published",
     "questions": [
       [
@@ -7493,19 +7505,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "f(4) con f(x) = 8/x",
-        2,
-        "Calcula f(4) para f(x) = 8 · x⁻¹ = 8/x.",
-        "x⁻¹ = 1/x.",
-        "8 ÷ 4 = 2.",
+        "f(x) = 2x³ = 54: ¿x?",
+        3,
+        "Si f(x) = 2x³ y la imagen vale 54, ¿cuál es el valor de x?",
+        "Divide 54 entre 2 para despejar x³ = 27 y luego saca raíz cúbica.",
+        "2x³ = 54 → x³ = 27 → x = ³√27 = 3.",
         [
           [
-            32,
-            "x⁻¹ es 1/x: 8 ÷ 4 = 2."
+            27,
+            "Ese es x³. Falta extraer la raíz cúbica: ³√27 = 3."
           ],
           [
-            -32,
-            "El exponente negativo da una fracción: 8 ÷ 4 = 2."
+            9,
+            "Dividiste 27 ÷ 3. Busca el número que multiplicado tres veces dé 27: 3."
           ]
         ]
       ]
@@ -8036,7 +8048,7 @@ export const curriculumLessons = [
     "grade": "1m",
     "description": "1° Medio · Alturas en el triángulo rectángulo",
     "concept": "En un triángulo rectángulo, la altura desde el ángulo recto parte la hipotenusa en dos trozos, p y q. El teorema de Euclides dice: altura² = p · q. Y cada cateto² = el trozo de hipotenusa que tiene al lado · la hipotenusa completa: a² = p · c, si p es el trozo junto al cateto a.\nReferencia curricular: tema complementario, sin un objetivo de aprendizaje vigente asociado.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Si p = 4 y q = 9, la altura es √(4 · 9) = √36 = 6.",
+    "examples": "Si p = 3 y q = 12, la altura es √(3 · 12) = √36 = 6.",
     "status": "published",
     "questions": [
       [
@@ -8083,15 +8095,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "altura 6, p = 3: q",
-        12,
-        "La altura mide 6 y un trozo de la hipotenusa mide 3. ¿Cuánto mide el otro trozo?",
-        "6² = 3 · q.",
-        "36 = 3q, q = 12.",
+        "altura 6, p = 3: hipotenusa",
+        15,
+        "La altura mide 6 y uno de los trozos de la hipotenusa mide 3. ¿Cuánto mide la hipotenusa completa c?",
+        "Primero halla q con 6² = 3 · q → q = 12. Luego suma c = p + q.",
+        "36 = 3q → q = 12; la hipotenusa completa es c = 3 + 12 = 15.",
         [
           [
+            12,
+            "Ese es solo el otro trozo q. La hipotenusa completa es p + q = 3 + 12 = 15."
+          ],
+          [
             2,
-            "altura² = 36, no 6: 36 ÷ 3 = 12."
+            "altura² = 36, no 6: q = 12 y c = 3 + 12 = 15."
           ]
         ]
       ]
@@ -8626,19 +8642,19 @@ export const curriculumLessons = [
     "grade": "4m",
     "description": "Electivo · El área bajo la curva",
     "concept": "La integral entre dos valores mide el área bajo la curva. Si la función es constante, f(x) = 2 entre 0 y 4, el área es un rectángulo: 2 · 4 = 8. Si es f(x) = x entre 0 y 2, es un triángulo: 2 · 2 ÷ 2 = 2. Si la función es velocidad, la integral es la distancia recorrida.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación Diferenciada Humanista-Científica, electivo «Límites, derivadas e integrales» (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "∫ de 0 a 3 de 4 dx = 4 · 3 = 12. ∫ de 0 a 4 de x dx = 4 · 4 ÷ 2 = 8.",
+    "examples": "∫ de 0 a 3 de 5 dx = 5 · 3 = 15. ∫ de 0 a 6 de x dx = 6 · 6 ÷ 2 = 18.",
     "status": "published",
     "questions": [
       [
-        "∫₀⁴ 2 dx",
-        8,
-        "Calcula el área bajo f(x) = 2 entre x = 0 y x = 4.",
-        "🟦 Es un rectángulo de alto 2 y ancho 4.",
-        "2 · 4 = 8.",
+        "∫₀⁵ 2 dx",
+        10,
+        "Calcula el área bajo f(x) = 2 entre x = 0 y x = 5.",
+        "🟦 Es un rectángulo de alto 2 y ancho 5.",
+        "2 · 5 = 10.",
         [
           [
-            6,
-            "Es un rectángulo: alto por ancho, 2 · 4 = 8."
+            7,
+            "Es un rectángulo: alto por ancho, 2 · 5 = 10."
           ]
         ]
       ],
@@ -8656,32 +8672,28 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "∫₀⁴ x dx",
-        8,
-        "Calcula el área bajo f(x) = x entre 0 y 4.",
-        "Triángulo de base 4 y altura 4.",
-        "4 · 4 ÷ 2 = 8.",
+        "∫₀⁸ x dx",
+        32,
+        "Calcula el área bajo f(x) = x entre 0 y 8.",
+        "Triángulo de base 8 y altura 8.",
+        "8 · 8 ÷ 2 = 32.",
         [
           [
-            16,
-            "Es un triángulo: 16 ÷ 2 = 8."
+            64,
+            "Es un triángulo: 64 ÷ 2 = 32."
           ]
         ]
       ],
       [
-        "Velocidad 60 km/h por 3 h",
-        180,
-        "Un auto va a 60 km/h constante durante 3 horas. ¿Qué distancia recorre? (Es el área bajo la velocidad.)",
-        "Rectángulo de alto 60 y ancho 3.",
-        "60 · 3 = 180 km.",
+        "Velocidad de 0 a 20 m/s en 6 s",
+        60,
+        "Un ciclista acelera en línea recta desde 0 hasta 20 m/s en 6 segundos. ¿Cuántos metros recorre en total? (Área bajo la gráfica de velocidad.)",
+        "La gráfica forma un triángulo de base 6 s y altura 20 m/s.",
+        "Área del triángulo: (6 · 20) ÷ 2 = 60 metros.",
         [
           [
-            63,
-            "Es un área: 60 · 3 = 180."
-          ],
-          [
-            20,
-            "Multiplica: 60 · 3 = 180."
+            120,
+            "Calculaste un rectángulo (6 · 20). Como la velocidad parte desde 0, el área es un triángulo: 120 ÷ 2 = 60 m."
           ]
         ]
       ]

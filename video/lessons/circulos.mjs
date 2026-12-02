@@ -1,61 +1,53 @@
-// Metáfora: la cabra amarrada a una estaca — estaca = centro, cuerda = radio,
-// el camino alrededor = perímetro, el pasto que alcanza = área.
-const circle = (show) => ({ type: "circle", goat: true, show, labels: { r: "r = 3 m", d: "d = 6 m" } });
-
+// Metáfora: la rueda desenrollada revela π·d (2πr) y las cuñas intercaladas forman un rectángulo πr × r.
 export default {
   id: "circulos",
   title: "Radio, perímetro y área",
   grade: "7° Básico",
   beats: [
     {
-      say: "Una cabra está amarrada a una estaca con una cuerda de tres metros. La estaca es el centro del círculo.",
-      visual: circle(["center"]),
+      say: "En un círculo, el radio va desde el centro hasta el borde, y el diámetro cruza de lado a lado pasando por el centro: siempre vale dos radios.",
+      visual: { type: "circle", r: 5, show: "diameter" },
+      eq: "diámetro = {{2 · r}}",
     },
     {
-      say: "La cuerda es el radio: la distancia del centro a cualquier punto del borde. Aquí, tres metros.",
-      visual: circle(["center", "radius"]),
+      say: "¿De dónde sale el número pi? Si haces rodar una rueda una vuelta completa sobre una regla, avanza justo tres coma catorce diámetros. Ese largo es el perímetro.",
+      visual: { type: "geoproof", kind: "circle_proof", stage: "unroll" },
+      eq: "Perímetro = π · d = {{2 · π · r}}",
     },
     {
-      say: "Si estiras la cuerda hacia los dos lados de la estaca, cubres el diámetro: dos radios. Seis metros.",
-      visual: circle(["center", "radius", "diameter"]),
-      eq: "d = 2 · r = 6 m",
+      say: "Con una rueda de radio cinco metros: dos por tres coma catorce por cinco da treinta y uno coma cuatro metros en cada vuelta.",
+      visual: { type: "circle", r: 5, show: "perimeter" },
+      eq: "2 · 3,14 · 5 = {{31,4 m}}",
     },
     {
-      say: "Si la cabra camina con la cuerda tensa, da una vuelta completa. Ese camino es la circunferencia, y su largo es el perímetro: dos por pi por el radio.",
-      visual: circle(["center", "radius", "diameter", "perimeter"]),
-      eq: "P = 2 · π · r",
+      say: "¿Y por qué el área es pi por radio al cuadrado? Corta el círculo en doce cuñas como una pizza e intercálalas: forman un rectángulo de alto r y base mitad del borde, o sea pi por r.",
+      visual: { type: "geoproof", kind: "circle_proof", stage: "pizza_rect" },
+      eq: "Área = (π · r) · r = {{π · r²}}",
     },
     {
-      say: "Pi es aproximadamente tres coma catorce: una vuelta mide un poco más de tres diámetros. Dos por tres coma catorce por tres: dieciocho coma ochenta y cuatro metros.",
-      eq: "P = 2 · 3,14 · 3 = 18,84 m",
+      say: "Con radio cinco metros: primero eleva el radio al cuadrado, cinco por cinco veinticinco; luego multiplica por tres coma catorce: setenta y ocho coma cinco metros cuadrados.",
+      visual: { type: "circle", r: 5, show: "area" },
+      eq: "3,14 · 5² = 3,14 · 25 = {{78,5 m²}}",
     },
     {
-      say: "Y todo el pasto que la cabra alcanza a comer es el área del círculo: pi por el radio al cuadrado.",
-      visual: circle(["center", "radius", "perimeter", "area"]),
-      eq: "A = π · r²",
-    },
-    {
-      say: "Tres coma catorce, por tres al cuadrado, que es nueve: veintiocho coma veintiséis metros cuadrados. Ojo: primero elevas el radio al cuadrado, y después multiplicas por pi.",
-      eq: "A = 3,14 · 3² = 3,14 · 9 = 28,26 m²",
-    },
-    {
-      say: "Para no confundirlos: el perímetro es el camino alrededor, y se mide en metros. El área es todo el pasto de adentro, y se mide en metros cuadrados.",
+      say: "Para no confundirlos: el perímetro es la huella de la rueda al girar y se mide en metros; el área es la pizza entera y se mide en metros cuadrados.",
       visual: {
         type: "cards",
         items: [
-          { icon: "🚶", title: "Perímetro", text: "El camino alrededor · en metros" },
-          { icon: "🌿", title: "Área", text: "El pasto de adentro · en metros cuadrados" },
+          { icon: "🛞", title: "Perímetro = 2 · π · r", text: "Una vuelta desenrollada (metros)" },
+          { icon: "🍕", title: "Área = π · r²", text: "Cuñas en rectángulo πr × r (m²)" },
         ],
       },
       eq: "",
     },
     {
-      say: "Recuerda: el diámetro son dos radios. El perímetro es dos pi erre. Y el área es pi erre al cuadrado.",
+      say: "Recuerda: diámetro es dos radios, perímetro es dos pi erre y área es pi erre al cuadrado, siempre elevando primero el radio.",
       visual: {
         type: "list",
-        title: "El círculo de la cabra",
-        items: ["📏 d = 2 · r", "🚶 P = 2 · π · r", "🌿 A = π · r²", "🥧 π ≈ 3,14"],
+        title: "Círculos",
+        items: ["📏 Diámetro = 2 · r.", "🛞 Perímetro = 2 · π · r.", "🍕 Área = π · r² (primero r · r)."],
       },
+      eq: "",
     },
   ],
 };

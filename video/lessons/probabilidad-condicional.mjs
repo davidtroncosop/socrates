@@ -1,36 +1,59 @@
-// Metáfora: «sabiendo que…» achica el total.
+// Metáfora: «sabiendo que…» apaga los casos imposibles y hace zoom sobre el nuevo universo.
 export default {
   id: "probabilidad-condicional",
   title: "Probabilidad condicional",
   grade: "3° Medio",
   beats: [
     {
-      say: "Lanzas un dado. La probabilidad de un seis es un sexto.",
-      visual: { type: "lines", lines: ["🎲  1  2  3  4  5  [[6]]", "P(6) = 1/6"] },
+      say: "Lanzas un dado común. Antes de saber nada, las seis caras son posibles, así que la probabilidad de sacar un seis es uno de seis.",
+      visual: {
+        type: "probspace",
+        kind: "filter",
+        heading: "Universo completo: 6 caras posibles",
+        items: ["1", "2", "3", "4", "5", "6"],
+        keep: [0, 1, 2, 3, 4, 5],
+        target: [5],
+        result: "P(6) = 1 / 6",
+      },
+      eq: "P(6) = 1/6",
     },
     {
-      say: "Pero alguien mira y te dice: salió par. Ahora solo pueden ser el dos, el cuatro o el seis. La probabilidad de seis es un tercio.",
-      visual: { type: "lines", lines: ["🎲  ~~1~~  2  ~~3~~  4  ~~5~~  [[6]]", "P(6 | par) = {{1/3}}"] },
+      say: "Pero alguien mira el dado y te avisa: salió par. Al instante se apagan el uno, el tres y el cinco. Tu universo se achicó a solo tres caras: dos, cuatro y seis.",
+      visual: {
+        type: "probspace",
+        kind: "filter",
+        heading: "Sabiendo que salió PAR (se apagan los impares)",
+        items: ["1", "2", "3", "4", "5", "6"],
+        keep: [1, 3, 5],
+        target: [5],
+        result: "P(6 | par) = 1 / 3",
+      },
+      eq: "P(6 | par) = {{1/3}}",
     },
     {
-      say: "Eso es probabilidad condicional: saber algo cambia el total. Se lee: probabilidad de seis, sabiendo que salió par.",
-      visual: { type: "cards", items: [{ icon: "🔍", title: "P(A | B)", text: "Probabilidad de A sabiendo que pasó B" }] },
+      say: "Eso es probabilidad condicional: la información nueva cambia el denominador. Ya no divides por el total general, sino solo por los casos que cumplen la condición.",
+      visual: { type: "lines", lines: ["P(A | B) = casos con A y B ÷ {{casos con B}}", "El total se achica a B"] },
+      eq: "P(A | B) = {{n(A ∩ B) / n(B)}}",
     },
     {
-      say: "Con una tabla: en un curso de treinta, doce juegan fútbol, y ocho de ellos son mujeres.",
-      visual: { type: "table", headers: ["", "Mujeres", "Hombres", "Total"], rows: [["Fútbol", "8", "4", "12"], ["No juega", "10", "8", "18"], ["Total", "18", "12", "30"]] },
+      say: "En una tabla funciona igual: en un taller de treinta estudiantes, quince juegan básquetbol y nueve de ellos son mujeres. Sabiendo que juega básquetbol, miras solo esos quince: nueve de quince, tres quintos.",
+      visual: {
+        type: "table",
+        headers: ["Deporte", "Mujeres", "Hombres", "Total"],
+        rows: [
+          ["Básquetbol", "9", "6", "15"],
+          ["Otros", "7", "8", "15"],
+        ],
+        highlightRow: 0,
+      },
+      eq: "9 / 15 = {{3/5}}",
     },
     {
-      say: "Sabiendo que juega fútbol, mira solo esa fila: ocho mujeres de doce. La probabilidad es ocho doceavos, dos tercios.",
-      visual: { type: "table", headers: ["", "Mujeres", "Hombres", "Total"], rows: [["Fútbol", "{{8}}", "4", "[[12]]"], ["No juega", "10", "8", "18"], ["Total", "18", "12", "30"]] },
-      eq: "8/12 = 2/3",
-    },
-    {
-      say: "Recuerda: con «sabiendo que», el total son solo los casos que cumplen lo que sabes.",
+      say: "Recuerda la lupa: cada vez que leas «sabiendo que» o «dado que», apaga el resto del universo y usa solo la condición como nuevo denominador.",
       visual: {
         type: "list",
         title: "Probabilidad condicional",
-        items: ["🔍 «Sabiendo que» achica el total.", "📋 Mira solo la fila o columna que sabes.", "➗ Casos con las dos ÷ casos que sabes."],
+        items: ["🔦 Apaga los casos que no cumplen la condición.", "➗ El nuevo denominador es solo el grupo conocido.", "📐 P(A | B) = P(A ∩ B) ÷ P(B)."],
       },
       eq: "",
     },

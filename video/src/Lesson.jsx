@@ -7,6 +7,8 @@ import { Screen } from "./visuals/Screen.jsx";
 import { Cards, List, Lines, Marked, Passage, Steps, Table } from "./visuals/Text.jsx";
 import { Angles, Bars, Bell, Curve, Galton, Inscribed, Parabola, Pie, Plane, Poly, Sector, Tales, Trapezoid } from "./visuals/Geo.jsx";
 import { Area, Bar, Chart, Circle, Freq, Grid100, NumberLine, Shape, Tokens, Triangle } from "./visuals/Math.jsx";
+import { GeometryProof, Pouring3D } from "./visuals/Proofs.jsx";
+import { FunctionMachine, PowerLadder, ProbSpace } from "./visuals/Concepts.jsx";
 
 const { fontFamily } = loadFont("normal", { weights: ["500", "600", "700", "800"], subsets: ["latin"] });
 
@@ -42,6 +44,11 @@ export const VISUALS = {
   bell: Bell,
   curve: Curve,
   screen: Screen,
+  pouring3d: Pouring3D,
+  geoproof: GeometryProof,
+  powerladder: PowerLadder,
+  machine: FunctionMachine,
+  probspace: ProbSpace,
 };
 
 // Zona disponible para la visualización: bajo la ecuación (si hay) y sobre

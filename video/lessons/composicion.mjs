@@ -1,36 +1,61 @@
-// Metáfora: dos máquinas en fila.
+// Metáfora: dos máquinas conectadas en serie sobre una cinta; cambiar el orden cambia el resultado.
 export default {
   id: "composicion",
   title: "Composición de funciones",
   grade: "Electivo",
   beats: [
     {
-      say: "Imagina dos máquinas en fila. La máquina g duplica el número. La máquina f le suma uno.",
-      visual: { type: "cards", items: [{ icon: "⚙️", title: "g(x) = 2x", text: "Duplica" }, { icon: "⚙️", title: "f(x) = x + 1", text: "Suma 1" }] },
+      say: "Componer dos funciones es conectar dos máquinas en fila: lo que sale de la primera entra directo a la segunda.",
+      visual: {
+        type: "machine",
+        input: "3",
+        ops: [
+          { tag: "Máquina g", name: "× 2", out: "6" },
+          { tag: "Máquina f", name: "+ 1", out: "7" },
+        ],
+        label: "f(g(3)): primero g(3) = 6, luego f(6) = 7",
+      },
+      eq: "f(g(3)) = {{7}}",
     },
     {
-      say: "Efe de ge de tres se lee de adentro hacia afuera: primero ge, después efe. Ge de tres es seis, y efe de seis es siete.",
-      visual: { type: "lines", lines: ["f(g(3))", "g(3) = [[6]]", "f(6) = {{7}}"] },
+      say: "Atención al orden: f de g de tres se lee de adentro hacia afuera. La máquina más cercana al número actúa primero.",
+      visual: { type: "cards", items: [{ icon: "🎯", title: "De adentro hacia afuera", text: "En f(g(x)), primero entra a g y su resultado entra a f" }] },
+      eq: "f( [[g(3)]] ) = f(6) = 7",
     },
     {
-      say: "Si cambias el orden, cambia el resultado. Ge de efe de tres: efe de tres es cuatro, y ge de cuatro es ocho.",
-      visual: { type: "lines", lines: ["g(f(3))", "f(3) = [[4]]", "g(4) = {{8}}"] },
+      say: "¿Qué pasa si inviertes el orden de las máquinas? En g de f de tres, primero f suma uno y da cuatro; luego g duplica cuatro y sale ocho. ¡No es lo mismo!",
+      visual: {
+        type: "machine",
+        input: "3",
+        ops: [
+          { tag: "Máquina f", name: "+ 1", out: "4" },
+          { tag: "Máquina g", name: "× 2", out: "8" },
+        ],
+        label: "g(f(3)) = 8  ≠  f(g(3)) = 7",
+      },
+      eq: "g(f(3)) = {{8}}  ≠  7",
     },
     {
-      say: "Ojo: siempre se empieza por la función de adentro, la que está más cerca del número.",
-      visual: { type: "cards", items: [{ icon: "⚠️", title: "De adentro hacia afuera", text: "f(g(x)): primero g, después f" }] },
+      say: "Probemos con f de x igual a x al cuadrado y g de x igual a x menos dos. Para f de g de cinco: primero g resta dos y da tres; después f eleva tres al cuadrado y da nueve.",
+      visual: {
+        type: "machine",
+        input: "5",
+        ops: [
+          { tag: "g(x) = x − 2", name: "− 2", out: "3" },
+          { tag: "f(x) = x²", name: "( )²", out: "9" },
+        ],
+        label: "f(g(5)) = (5 − 2)² = 9",
+      },
+      eq: "f(g(5)) = {{9}}",
     },
     {
-      say: "Otro ejemplo: efe de equis igual equis al cuadrado y ge de equis igual equis menos dos. Efe de ge de cinco: ge de cinco es tres, y tres al cuadrado, nueve.",
-      visual: { type: "lines", lines: ["g(5) = 5 − 2 = 3", "f(3) = 3² = {{9}}"] },
-    },
-    {
-      say: "Recuerda: componer es pasar el número por una máquina y el resultado por otra. Empieza por la de adentro.",
+      say: "Recuerda la cinta de dos máquinas: evalúa siempre primero la función de adentro y ten presente que cambiar el orden suele cambiar el resultado.",
       visual: {
         type: "list",
-        title: "Composición",
-        items: ["⚙️ Una máquina después de otra.", "↩️ De adentro hacia afuera.", "🔄 El orden cambia el resultado."],
+        title: "Composición de funciones",
+        items: ["⚙️ Conecta dos máquinas en serie.", "🎯 Empieza por la de adentro: g en f(g(x)).", "🚫 En general, f(g(x)) ≠ g(f(x))."],
       },
+      eq: "",
     },
   ],
 };

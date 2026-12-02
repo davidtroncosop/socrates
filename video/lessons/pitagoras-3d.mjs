@@ -1,39 +1,41 @@
-// Metáfora: una varilla que cabe de esquina a esquina en una caja.
+// Metáfora: Pitágoras dos veces dentro de una caja transparente (primero en el piso, luego en diagonal hacia el techo).
 export default {
   id: "pitagoras-3d",
   title: "Pitágoras en tres dimensiones",
   grade: "8° Básico",
   beats: [
     {
-      say: "¿Cabe una varilla de trece centímetros en una caja de tres por cuatro por doce? Hay que calcular la diagonal, de una esquina a la opuesta.",
-      visual: { type: "cards", items: [{ icon: "📦", title: "Caja de 3 × 4 × 12", text: "¿Cuánto mide la diagonal?" }] },
+      say: "¿Cabe una varilla de veintiséis centímetros dentro de una caja de seis por ocho por veinticuatro? Necesitamos la diagonal espacial, de una esquina del piso a la esquina opuesta del techo.",
+      visual: { type: "geoproof", kind: "box3d", stage: "floor", aLabel: "8", bLabel: "6", cLabel: "24", floorLabel: "?" },
     },
     {
-      say: "Primero, la diagonal del piso. El piso es un rectángulo de tres por cuatro: por Pitágoras, cinco.",
-      visual: { type: "triangle", a: 3, b: 4, c: 5, show: ["tri"], labels: { a: "3", b: "4", c: "5" } },
-      eq: "√(9 + 16) = 5",
+      say: "Primer paso: mira solo el triángulo azul del piso. Con catetos seis y ocho, Pitágoras nos da seis al cuadrado más ocho al cuadrado, cien; su raíz es diez.",
+      visual: { type: "geoproof", kind: "box3d", stage: "floor", aLabel: "8", bLabel: "6", cLabel: "24", floorLabel: "10" },
+      eq: "d_piso = √(6² + 8²) = {{10}}",
     },
     {
-      say: "Después, esa diagonal y la altura forman otro triángulo rectángulo: cinco y doce. La diagonal de la caja es trece.",
-      visual: { type: "triangle", a: 5, b: 12, c: 13, show: ["tri"], labels: { a: "5", b: "12", c: "13" } },
-      eq: "√(25 + 144) = 13",
+      say: "Segundo paso: ahora levantamos un triángulo rojo vertical adentro de la caja. Su base es la diagonal del piso, diez, y su altura es veinticuatro.",
+      visual: { type: "geoproof", kind: "box3d", stage: "space", aLabel: "8", bLabel: "6", cLabel: "24", floorLabel: "10", diagLabel: "26" },
+      eq: "D = √(10² + 24²) = √676 = {{26}}",
     },
     {
-      say: "Atajo: suma los tres cuadrados y saca la raíz. Tres al cuadrado más cuatro al cuadrado más doce al cuadrado es ciento sesenta y nueve, y su raíz es trece.",
-      visual: { type: "lines", lines: ["d = √(a² + b² + c²)", "= √(9 + 16 + 144)", "= √169 = {{13}}"] },
+      say: "Como diez al cuadrado ya era seis al cuadrado más ocho al cuadrado, todo se resume en un atajo directo: suma los tres cuadrados y saca la raíz.",
+      visual: { type: "lines", lines: ["D² = a² + b² + c²", "D = √(6² + 8² + 24²) = {{26}}"] },
+      eq: "D = {{√(a² + b² + c²)}}",
+    },
+    {
+      say: "Ojo: nunca sumes los lados directamente. Seis más ocho más veinticuatro es treinta y ocho, y eso sería recorrer los bordes, no cruzar por dentro.",
+      visual: { type: "cards", items: [{ icon: "⚠️", title: "Suma de cuadrados, no de lados", text: "6 + 8 + 24 = 38 (borde) ≠ 26 (diagonal interna)" }] },
       eq: "",
     },
     {
-      say: "Ojo: no se suman los lados. Tres más cuatro más doce es diecinueve, y eso no es la diagonal.",
-      visual: { type: "cards", items: [{ icon: "⚠️", title: "No se suman los lados", text: "Se suman los cuadrados y se saca la raíz" }] },
-    },
-    {
-      say: "Recuerda: la diagonal de una caja es la raíz de la suma de los tres cuadrados. Es Pitágoras dos veces.",
+      say: "Recuerda la caja transparente: Pitágoras primero en el piso y luego hacia el techo equivale a la raíz de la suma de los tres cuadrados.",
       visual: {
         type: "list",
         title: "Pitágoras en 3D",
-        items: ["📦 Diagonal del piso: Pitágoras.", "📐 Con la altura: Pitágoras otra vez.", "✨ Atajo: √(a² + b² + c²)."],
+        items: ["🟦 Triángulo del piso: a² + b².", "🟥 Triángulo vertical: suma c².", "📦 Atajo: D = √(a² + b² + c²)."],
       },
+      eq: "",
     },
   ],
 };

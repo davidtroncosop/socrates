@@ -4,14 +4,14 @@ import { generators, generateQuestions, freshQuestions, polish, solvedIn } from 
 import { validateCatalog } from "../public/content.js";
 
 // Solo para pruebas: convierte la notación escolar a JavaScript y evalúa.
+const SUP_MAP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };
 const js = (expr) =>
   expr
+    .replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)/g, (s) => `**(${[...s].map((c) => SUP_MAP[c]).join("")})`)
     .replace(/−/g, "-")
     .replace(/[·×]/g, "*")
     .replace(/÷/g, "/")
     .replace(/\^/g, "**")
-    .replace(/²/g, "**2")
-    .replace(/³/g, "**3")
     .replace(/\[/g, "(")
     .replace(/\]/g, ")")
     .replace(/(\d)\s*(x|\()/g, "$1*$2")
@@ -339,11 +339,13 @@ function lote6Answer(expr, id) {
   if (id === "cono") {
     if ((m = expr.match(/^Cono: radio (\d+) cm, altura (\d+) cm$/))) return (3.14 * m[1] ** 2 * m[2]) / 3;
     if ((m = expr.match(/^Cilindro de (\d+) cm³$/))) return m[1] / 3;
+    if ((m = expr.match(/^Cono de (\d+)π cm³ y radio (\d+) cm: ¿altura\?$/))) return (3 * m[1]) / m[2] ** 2;
   }
   if (id === "homotecia") {
     if ((m = expr.match(/^(?:Segmento|Lado) de (\d+) cm, k = (.+)$/))) return m[1] * calc(m[2]);
     if ((m = expr.match(/^\((\d+), (\d+)\) con k = (\d+): ¿y\?$/))) return m[2] * m[3];
     if ((m = expr.match(/^De (\d+) cm a (\d+) cm: ¿k\?$/))) return m[2] / m[1];
+    if ((m = expr.match(/^Triángulo de área (\d+) cm², k = (\d+): ¿nueva área\?$/))) return m[1] * m[2] ** 2;
   }
   if (id === "tales") {
     if ((m = expr.match(/^(\d+)\/(\d+) = (\d+)\/x$/))) return (m[3] * m[2]) / m[1];
@@ -400,6 +402,8 @@ function lote7Answer(expr, id) {
   if (id === "logaritmos") {
     if ((m = expr.match(/^log (\d+)$/))) return Math.round(Math.log10(m[1]));
     if ((m = expr.match(/^log([₀-₉]+) (\d+)$/))) return Math.round(Math.log(m[2]) / Math.log(subd(m[1])));
+    if ((m = expr.match(/^log([₀-₉]+) (\d+) \+ log([₀-₉]+) (\d+)$/)))
+      return Math.round(Math.log(m[2]) / Math.log(subd(m[1]))) + Math.round(Math.log(m[4]) / Math.log(subd(m[3])));
   }
   if (id === "funcion-cuadratica") {
     if ((m = expr.match(/^f\((−?\d+)\) con f\(x\) = (.+)$/))) return evaluate(m[2], val(m[1]));
@@ -427,8 +431,11 @@ function lote7Answer(expr, id) {
   }
   if (id === "cambio-porcentual") {
     if ((m = expr.match(/^(\d+) · ([\d,]+)([²³⁴]?)$/))) return Math.round(Number(m[1]) * n(m[2]) ** (m[3] ? supd(m[3]) : 1) * 100) / 100;
+    if ((m = expr.match(/^(\d+) · ([\d,]+) · ([\d,]+)$/))) return Math.round(Number(m[1]) * n(m[2]) * n(m[3]) * 100) / 100;
   }
   if (id === "esfera") {
+    if ((m = expr.match(/^Semiesfera: radio (\d+) cm, volumen$/))) return ((4 / 3) * 3.14 * m[1] ** 3) / 2;
+    if ((m = expr.match(/^Esfera de área ([\d.,]+) cm²: ¿radio\?$/))) return Math.round(Math.sqrt(n(m[1]) / (4 * 3.14)) * 100) / 100;
     if ((m = expr.match(/^\D+: radio (\d+) cm, volumen$/))) return (4 / 3) * 3.14 * m[1] ** 3;
     if ((m = expr.match(/^\D+: radio (\d+) cm, área$/))) return 4 * 3.14 * m[1] ** 2;
     // Cono de radio r y altura r: (1/3 · π · r³) ÷ (4/3 · π · r³) = 1/4 de la esfera.
@@ -565,6 +572,7 @@ function lote9Answer(expr, id) {
   if (id === "normal") {
     if ((m = expr.match(/^Promedio (\d+), desv\. (\d+): % entre (\d+) y (\d+)$/))) {
       const k = (m[4] - m[1]) / m[2];
+      if (Number(m[3]) === Number(m[1])) return { 1: 34, 2: 47.5 }[k];
       assert.equal((m[1] - m[3]) / m[2], k, expr);
       return { 1: 68, 2: 95 }[k];
     }
@@ -573,6 +581,7 @@ function lote9Answer(expr, id) {
   }
   if (id === "funcion-potencia") {
     if ((m = expr.match(/^f\((−?\d+)\) con f\(x\) = (.+)$/))) return evaluate(m[2].replace(/(\d+)\/x/, "$1/(x)"), val(m[1]));
+    if ((m = expr.match(/^f\(x\) = (\d+)x³ = (\d+): ¿x\?$/))) return Math.round((m[2] / m[1]) ** (1 / 3));
   }
   if (id === "funciones-trigonometricas") {
     const rad = (d) => (d * Math.PI) / 180;
@@ -673,6 +682,7 @@ function lote10Answer(expr, id, prompt) {
       return Math.round(area * 1000) / 1000;
     }
     if ((m = expr.match(/^Velocidad (\d+) km\/h por (\d+) h$/))) return m[1] * m[2];
+    if ((m = expr.match(/^Velocidad de 0 a (\d+) m\/s en (\d+) s$/))) return (m[1] * m[2]) / 2;
   }
   return null;
 }

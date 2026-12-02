@@ -1,38 +1,46 @@
-// Metáfora: tres conos de agua llenan un cilindro.
+// Metáfora: tres conos de agua llenan exactamente un cilindro de igual base y altura.
 export default {
   id: "cono",
   title: "Volumen del cono",
   grade: "1° Medio",
   beats: [
     {
-      say: "Un cono y un cilindro con la misma base y la misma altura. ¿Cuántos conos de agua llenan el cilindro?",
-      visual: { type: "cards", items: [{ icon: "🍦", title: "Cono", text: "Misma base y altura que el cilindro" }, { icon: "🥫", title: "Cilindro", text: "π · r² · h" }] },
+      say: "Imagina un cono y un cilindro con exactamente la misma base y la misma altura. ¿Cuántos conos de agua necesitas para llenar el cilindro?",
+      visual: { type: "pouring3d", scene: "cones3", pours: 0 },
     },
     {
-      say: "Se necesitan tres conos. Por eso el volumen del cono es un tercio del cilindro.",
-      visual: { type: "lines", lines: ["3 conos = 1 cilindro", "Cono = {{cilindro ÷ 3}}"] },
+      say: "Vaciamos el primer cono: el agua sube justo hasta un tercio de la altura del cilindro.",
+      visual: { type: "pouring3d", scene: "cones3", pours: 1 },
+      eq: "1 cono = {{1/3}} del cilindro",
     },
     {
-      say: "Cono de radio tres y altura cuatro. Primero el cilindro: tres coma catorce por nueve por cuatro, ciento trece coma cero cuatro.",
-      eq: "3,14 · 3 · 3 · 4 = 113,04",
-      visual: { type: "lines", lines: ["radio 3 cm", "altura 4 cm"] },
+      say: "Con el segundo cono llegamos a dos tercios. Y con el tercer cono el cilindro se llena hasta el borde exacto.",
+      visual: { type: "pouring3d", scene: "cones3", pours: 3 },
+      eq: "3 conos = 1 cilindro  ⇒  V = {{(π · r² · h) ÷ 3}}",
     },
     {
-      say: "Divide en tres: treinta y siete coma sesenta y ocho centímetros cúbicos.",
-      eq: "113,04 ÷ 3 = 37,68 cm³",
+      say: "Probemos con radio seis y altura cinco. Primero el cilindro completo: tres coma catorce por treinta y seis por cinco da quinientos sesenta y cinco coma dos.",
+      visual: { type: "lines", lines: ["radio r = 6 cm · altura h = 5 cm", "Cilindro: 3,14 · 6² · 5 = [[565,2]]"] },
+      eq: "3,14 · 36 · 5 = 565,2",
     },
     {
-      say: "Ojo: no es la mitad del cilindro, es un tercio.",
-      visual: { type: "cards", items: [{ icon: "⚠️", title: "Un tercio, no la mitad", text: "Tres conos llenan un cilindro" }] },
+      say: "Ahora dividimos en tres para quedarnos con un solo cono: ciento ochenta y ocho coma cuatro centímetros cúbicos.",
+      visual: { type: "lines", lines: ["Cono = cilindro ÷ 3", "565,2 ÷ 3 = {{188,4 cm³}}"] },
+      eq: "565,2 ÷ 3 = {{188,4 cm³}}",
+    },
+    {
+      say: "Ojo con la trampa clásica: el cono no es la mitad del cilindro, es un tercio.",
+      visual: { type: "pouring3d", scene: "cones3", stage: "compare" },
       eq: "",
     },
     {
-      say: "Recuerda: calcula el cilindro, pi por radio al cuadrado por altura, y divide en tres.",
+      say: "Recuerda el trasvase: calcula el cilindro entero, pi por radio al cuadrado por altura, y divide en tres.",
       visual: {
         type: "list",
         title: "Volumen del cono",
-        items: ["🥫 Cilindro: 3,14 · r · r · h.", "➗ Cono: el cilindro ÷ 3.", "🚫 No es la mitad."],
+        items: ["🥫 Cilindro: π · r² · h.", "🍦 Cono: cilindro ÷ 3 (3 conos lo llenan).", "🚫 Nunca dividas por 2."],
       },
+      eq: "",
     },
   ],
 };
