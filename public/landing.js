@@ -281,16 +281,3 @@ if (destinations.includes(location.hash)) {
     dialog.showModal();
   }
 }
-
-// Demo en movimiento: se descarga y se reproduce solo mientras está a la
-// vista. Con «reducir movimiento», queda la imagen fija con controles.
-const demo = document.querySelector(".demo-video");
-if (demo) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) demo.controls = true;
-  else if ("IntersectionObserver" in window)
-    new IntersectionObserver(
-      ([entry]) => (entry.isIntersecting ? demo.play().catch(() => (demo.controls = true)) : demo.pause()),
-      { threshold: 0.35 },
-    ).observe(demo);
-  else demo.controls = true;
-}

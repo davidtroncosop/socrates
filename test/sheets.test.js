@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, statSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import {
   SHEET_SIZE,
   MAX_MICRO_LEVEL,
@@ -232,10 +232,4 @@ test("landing page reflects progressive fluency + tutor value proposition, audie
   assert.match(html, /buho-duda\.webp/);
   assert.equal(html.match(/<img\s+class="[^"]*owl[^"]*"/g)?.length, 3, "the owl keeps its charm: 3 appearances besides the logo");
   assert.match(html, /Quién hace socatres/);
-  // Demo en movimiento: la app real, mudo, en bucle y sin descargar hasta verse.
-  const demo = html.match(/<video[^>]*class="demo-video"[^>]*>[\s\S]*?<\/video>/)?.[0] ?? "";
-  for (const attr of ["muted", "loop", "playsinline", 'preload="none"', 'poster="demo/demo-socatres.jpg"']) assert.ok(demo.includes(attr), `demo video: ${attr}`);
-  assert.doesNotMatch(demo, /\sautoplay/, "plays only while visible (landing.js), never for reduced motion");
-  for (const f of ["demo/demo-socatres.webm", "demo/demo-socatres.mp4", "demo/demo-socatres.jpg"])
-    assert.ok(statSync(new URL(`../public/${f}`, import.meta.url)).size < 900_000, `${f} exists and stays light`);
 });
