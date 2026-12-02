@@ -1,7 +1,12 @@
 // Llamada compartida a OpenRouter: la usan la revisión de fotos y el búho tutor.
 // La clave va como secreto: npx wrangler pages secret put OPENROUTER_API_KEY
 
-export const DEFAULT_MODEL = "google/gemini-2.5-flash";
+// gemini-2.5-flash dejó de estar en OpenRouter el 2026-12: 3.1 Flash Lite
+// acertó igual en las pruebas reales (paso con error, signo, niño angustiado),
+// en ~1,3 s y más barato. Si OpenRouter retira el principal, se usa el de
+// respaldo sin que la app se caiga.
+export const DEFAULT_MODEL = "google/gemini-3.1-flash-lite";
+export const FALLBACK_MODEL = "google/gemini-2.5-flash-lite";
 export const ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
 const TIMEOUT_MS = 25_000;
 
@@ -21,9 +26,10 @@ export const modelOf = (env) =>
 // proveedores que no guardan ni entrenan con lo enviado (son datos de niños).
 export const chatOptions = (model, maxTokens = 400) => ({
   model,
+  ...(model !== FALLBACK_MODEL ? { models: [model, FALLBACK_MODEL] } : {}),
   temperature: 0.2,
   // Sin razonamiento: en las pruebas acertó igual, ~10 veces más barato y en
-  // ~1,5 s. El JSON estricto (json_schema) de Gemini 2.5 Flash a veces se
+  // ~1,5 s. El JSON estricto (json_schema) de Gemini Flash a veces se
   // queda repitiendo "\n" hasta el límite; json_object con el formato en el
   // prompt no falló, y el tope corto acota el costo si algo sale mal.
   max_tokens: maxTokens,

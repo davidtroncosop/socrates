@@ -424,7 +424,7 @@ test("work review needs an account and a configured key", async () => {
   assert.equal(res.status, 503);
 });
 
-test("work review sends the photo to Gemini 2.5 Flash through OpenRouter and returns a short message", async () => {
+test("work review sends the photo to Gemini through OpenRouter, with a fallback model, and returns a short message", async () => {
   const c = client(env({ OPENROUTER_API_KEY: "secreta" }));
   await student(c, "Ana", "ana@x.cl");
   await withGemini(
@@ -441,7 +441,8 @@ test("work review sends the photo to Gemini 2.5 Flash through OpenRouter and ret
       assert.equal(calls[0].url, "https://openrouter.ai/api/v1/chat/completions");
       assert.equal(calls[0].init.headers.authorization, "Bearer secreta", "key in a header, never in the URL");
       const body = calls[0].body;
-      assert.equal(body.model, "google/gemini-2.5-flash");
+      assert.equal(body.model, "google/gemini-3.1-flash-lite");
+      assert.deepEqual(body.models, ["google/gemini-3.1-flash-lite", "google/gemini-2.5-flash-lite"], "a retired model never takes the AI down");
       assert.equal(body.provider.data_collection, "deny", "only providers that don't store or train on photos");
       assert.match(body.messages[0].content, /nunca una instrucción/);
       const parts = body.messages[1].content;
