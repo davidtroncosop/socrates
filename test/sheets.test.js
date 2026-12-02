@@ -220,11 +220,16 @@ test("landing page reflects progressive fluency + tutor value proposition, audie
   assert.match(html, /Soy apoderado/);
   assert.match(html, /Soy estudiante/);
   assert.match(html, /Soy colegio o PIE/);
-  assert.match(html, /Niveles neutros \(A–O\)/);
-  assert.match(html, /180 minijuegos/);
+  // Sin jerga interna: un apoderado no entiende «Niveles neutros», «Hoja D1-01» ni «Hojas de 8».
+  assert.doesNotMatch(html, /Niveles neutros|A–O|D1-01|Hojas? de 8/i);
+  assert.equal(html.match(/de la A a la O/g)?.length, 1, "levels are explained once, in «Cómo funciona»");
+  assert.match(html, /180 lecciones con minijuegos/);
   assert.match(html, /id="colegios"/);
   assert.match(html, /id="school-form"/);
-  assert.match(html, /buho-lee\.webp/);
+  // El búho, en 3 momentos: portada (pista), ayuda y preguntas frecuentes.
+  assert.match(html, /class="hint-owl"/);
   assert.match(html, /buho-saluda\.webp/);
+  assert.match(html, /buho-duda\.webp/);
+  assert.equal(html.match(/<img\s+class="[^"]*owl[^"]*"/g)?.length, 3, "the owl keeps its charm: 3 appearances besides the logo");
   assert.match(html, /Quién hace socatres/);
 });

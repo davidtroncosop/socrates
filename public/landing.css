@@ -4,7 +4,7 @@
   --blue: #3572db;
   --blue-ui: #2c64c8;
   --blue-deep: #1f4ea6;
-  --muted: #505670;
+  --muted: #434862;
   --line: #dde4f0;
   --bg: #ffffff;
   --surface: #ffffff;
@@ -439,7 +439,7 @@ h1 span {
   background: var(--surface-tint);
   border-radius: 12px;
   padding: 14px 16px;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -547,7 +547,7 @@ h1 span {
 }
 
 .subject-strip span {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--ink);
   white-space: nowrap;
@@ -806,7 +806,7 @@ h3 {
   color: var(--ink);
   border-radius: 12px;
   padding: 12px 14px;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.48;
 }
 
@@ -1040,7 +1040,7 @@ h3 {
 
 .plan-desc {
   margin: 0 0 20px;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--muted);
   line-height: 1.5;
 }
@@ -1081,7 +1081,7 @@ h3 {
   margin: 0;
   display: grid;
   gap: 13px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.55;
   color: var(--ink);
 }
@@ -1111,7 +1111,7 @@ h3 {
   gap: 16px;
   padding: 15px 24px;
   border-radius: 999px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   min-height: 54px;
 }
@@ -1136,7 +1136,7 @@ h3 {
 
 .plan-fine {
   margin: 12px 0 0;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
   text-align: center;
 }
@@ -1214,7 +1214,7 @@ h3 {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.55;
   color: #dcdfee;
 }
@@ -1248,7 +1248,7 @@ h3 {
 
 .school-form-sub {
   margin: 0 0 18px;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -1273,7 +1273,7 @@ h3 {
 .school-form input,
 .school-form textarea {
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   padding: 10px 14px;
   border: 1.5px solid var(--line);
   border-radius: 12px;
@@ -1398,7 +1398,7 @@ h3 {
 .faq-list details p {
   margin: 0 0 22px;
   padding-right: 44px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.68;
   color: var(--muted);
   max-width: 60ch;
@@ -1457,7 +1457,7 @@ h3 {
   flex: 1;
   min-width: 0;
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   padding: 0 20px;
   min-height: 52px;
   border-radius: 999px;
@@ -1709,7 +1709,7 @@ dialog > p#login-description {
 
 .auth-form input:not([type="radio"]):not([type="checkbox"]) {
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   padding: 11px 14px;
   border: 1.5px solid var(--line);
   border-radius: 12px;
