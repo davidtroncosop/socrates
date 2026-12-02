@@ -530,6 +530,39 @@ h1 span {
   box-shadow: 0 10px 24px rgba(37, 35, 84, 0.12);
 }
 
+/* Parallax del hero: al hacer scroll cada capa va a su ritmo (el fondo más
+   lento, la pegatina y los trazos más rápido) y, con mouse, siguen un poco
+   al puntero. landing.js escribe --sy (scroll en px) y --mx/--my (-1 a 1);
+   sin JavaScript o con «reducir movimiento» no hay data-parallax y todo
+   queda quieto. */
+.hero[data-parallax] .hero-visual {
+  perspective: 1200px;
+}
+.hero[data-parallax] .blob-hero,
+.hero[data-parallax] .doodle-hero-top,
+.hero[data-parallax] .hero-board,
+.hero[data-parallax] .sticker,
+.hero[data-parallax] .hero-copy {
+  will-change: transform;
+}
+.hero[data-parallax] .blob-hero {
+  transform: translate3d(calc(var(--mx, 0) * -14px), calc(var(--sy, 0) * 0.22px + var(--my, 0) * -10px), 0) scale(1.02);
+}
+.hero[data-parallax] .hero-board {
+  transform: translate3d(calc(var(--mx, 0) * 8px), calc(var(--sy, 0) * -0.06px + var(--my, 0) * 6px), 0)
+    rotateX(calc(var(--my, 0) * -2.5deg)) rotateY(calc(var(--mx, 0) * 3.5deg));
+}
+.hero[data-parallax] .sticker {
+  transform: translate3d(calc(var(--mx, 0) * 18px), calc(var(--sy, 0) * -0.16px + var(--my, 0) * 14px), 0);
+}
+.hero[data-parallax] .doodle-hero-top {
+  transform: translate3d(calc(var(--mx, 0) * 22px), calc(var(--sy, 0) * -0.3px + var(--my, 0) * 16px), 0);
+}
+.hero[data-parallax] .hero-copy {
+  transform: translate3d(0, calc(var(--sy, 0) * 0.08px), 0);
+  opacity: calc(1 - var(--sy, 0) / 900);
+}
+
 /* Franja currículum */
 .subject-strip {
   background: var(--surface-tint);

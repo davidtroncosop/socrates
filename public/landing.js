@@ -281,3 +281,51 @@ if (destinations.includes(location.hash)) {
     dialog.showModal();
   }
 }
+
+// Parallax del hero (ver landing.css): solo mientras el hero está a la vista,
+// con un cuadro de animación por cambio y el mouse suavizado para que no salte.
+// Con «reducir movimiento» no se activa.
+const hero = document.querySelector(".hero");
+if (hero && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  hero.dataset.parallax = "";
+  const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  let sy = 0,
+    mx = 0,
+    my = 0,
+    tx = 0,
+    ty = 0,
+    frame = 0;
+  const draw = () => {
+    frame = 0;
+    mx += (tx - mx) * 0.12;
+    my += (ty - my) * 0.12;
+    hero.style.setProperty("--sy", sy.toFixed(1));
+    hero.style.setProperty("--mx", mx.toFixed(3));
+    hero.style.setProperty("--my", my.toFixed(3));
+    if (Math.abs(tx - mx) > 0.002 || Math.abs(ty - my) > 0.002) frame = requestAnimationFrame(draw);
+  };
+  const request = () => {
+    if (!frame) frame = requestAnimationFrame(draw);
+  };
+  const onScroll = () => {
+    const next = Math.min(Math.max(scrollY, 0), hero.offsetHeight);
+    if (next !== sy) {
+      sy = next;
+      request();
+    }
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  if (mouse) {
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+      request();
+    });
+    hero.addEventListener("pointerleave", () => {
+      tx = ty = 0;
+      request();
+    });
+  }
+}
