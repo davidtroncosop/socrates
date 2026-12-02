@@ -78,3 +78,15 @@ SCRIPT=reels/equations.mjs ENTRY=src/reels.jsx node render.mjs   # → out/reel-
   requiere licencia de empresa.
 - Fish Audio: revisa que el modelo usado (`FISH_AUDIO_MODEL`) permita uso
   comercial antes de publicar.
+
+## Demo de la portada (`demo-portada/`)
+
+Video mudo de ~15 s, en bucle, que se ve en la portada (sección «Míralo funcionando»): el video de la lección, el minijuego, la foto del cuaderno y la revisión del búho. Se graba desde la app real, como en un celular:
+
+```sh
+npm run dev -- --port 8789          # la app local con la API (necesita OPENROUTER_API_KEY en .dev.vars)
+node video/demo-portada/grabar.mjs /tmp/demo                    # graba (Chrome sin ventana)
+python3 video/demo-portada/montar.py /tmp/demo public/demo      # MP4, WebM e imagen fija
+```
+
+Las partes 1 y 2 se graban en el sitio publicado en modo demo (ahí están los videos); la 3 y la 4 en la app local con una cuenta de prueba, así que **el comentario del búho es la respuesta real de la IA** a `cuaderno.jpg` (un desarrollo con el error «x = 12 + 5»). Para mostrar la foto como primer paso se activa `WORK_PHOTO.required` solo en ese navegador. Vuelve a grabarlo cuando cambie la lección de ecuaciones o la pantalla del ejercicio.
