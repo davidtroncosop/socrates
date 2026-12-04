@@ -8,9 +8,17 @@ import { lessons } from "../lessons/index.mjs";
 const manifests = require.context("./generated", false, /\.json$/);
 const narrated = Object.fromEntries(manifests.keys().map((k) => [manifests(k).id, manifests(k)]));
 
+// Un guion que cambió y no se volvió a narrar no debe impedir renderizar los
+// demás: se salta con un aviso (se arregla con `npm run narrate -- <id>`).
+const inSync = (lesson) => {
+  const ok = narrated[lesson.id].beats.length === lesson.beats.length;
+  if (!ok) console.warn(`${lesson.id}: el guion cambió y no se volvió a narrar; se omite.`);
+  return ok;
+};
+
 const Root = () =>
   lessons
-    .filter((lesson) => narrated[lesson.id])
+    .filter((lesson) => narrated[lesson.id] && inSync(lesson))
     .map((lesson) => {
       const timeline = buildTimeline(lesson, narrated[lesson.id]);
       return [

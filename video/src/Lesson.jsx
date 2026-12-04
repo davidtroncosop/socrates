@@ -9,6 +9,9 @@ import { Angles, Bars, Bell, Curve, Galton, Inscribed, Parabola, Pie, Plane, Pol
 import { Area, Bar, Chart, Circle, Freq, Grid100, NumberLine, Shape, Tokens, Triangle } from "./visuals/Math.jsx";
 import { GeometryProof, Pouring3D } from "./visuals/Proofs.jsx";
 import { FunctionMachine, PowerLadder, ProbSpace } from "./visuals/Concepts.jsx";
+import { Blocks3D, Cone3D, Slope3D } from "./visuals/Three.jsx";
+import { Board3D } from "./visuals/Board3D.jsx";
+import { Balance3D, Bars3D, Machine3D, Solid3D, Urn3D } from "./visuals/Props3D.jsx";
 
 const { fontFamily } = loadFont("normal", { weights: ["500", "600", "700", "800"], subsets: ["latin"] });
 
@@ -49,6 +52,16 @@ export const VISUALS = {
   powerladder: PowerLadder,
   machine: FunctionMachine,
   probspace: ProbSpace,
+  // Escenas 3D (Three.js + React Three Fiber): src/visuals/Three.jsx
+  blocks3d: Blocks3D,
+  cone3d: Cone3D,
+  slope3d: Slope3D,
+  board3d: Board3D,
+  solid3d: Solid3D,
+  bars3d: Bars3D,
+  urn3d: Urn3D,
+  balance3d: Balance3D,
+  machine3d: Machine3D,
 };
 
 // Zona disponible para la visualización: bajo la ecuación (si hay) y sobre

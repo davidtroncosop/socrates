@@ -45,6 +45,24 @@ pista, `{{…}}` una idea clave o comprobación y `~~…~~` lo que se descarta.
 | `passage` | Texto con pistas destacadas y notas. | lecturas |
 | `cards`, `steps`, `list`, `lines` | Metáforas, pasos en orden, cierre y desarrollo algebraico. | todas |
 
+### Escenas 3D (Three.js + React Three Fiber)
+
+Las 55 lecciones que no tenían video usan escenas 3D, dibujadas con Three.js y React Three Fiber a través de `@remotion/three` (`src/visuals/Three.jsx`, `Board3D.jsx` y `Props3D.jsx`). Se combinan con las visualizaciones de texto (`lines`, `list`, `table`). Todo se anima con el cuadro del paso, nunca con el reloj, así cada cuadro sale siempre igual; las etiquetas son HTML proyectado sobre la escena, nítidas y con la letra de la app. El render usa WebGL por GPU (`GL=angle`, por defecto; `GL=swangle` si no hay GPU).
+
+| `visual.type` | Para qué | Ejemplo |
+|---|---|---|
+| `board3d` | Tablero: recta numérica (`axes: "x"`) o plano, con `items` por `id` que se mueven de un paso al siguiente: `point`, `seg`, `vec`, `line` (`m`, `n` o `x`), `parabola` (`a`, `d`, `e`), `poly` (con `flip` para doblar como espejo), `tiles` (baldosas que salen del tablero), `circle`, `sector`, `angle`, `ray`, `bar`, `dots`, `box` (cajón), `walker` (bolita que recorre un camino), `block` y `text`. | `base-simetria`, `sistemas-metodos`, `ecuacion-formula` |
+| `blocks3d` | Bloques de valor posicional (cubito, barra, placa, cubo); con `plates`, grupos sobre platos. | `base-numeros-mil`, `base-division-resto` |
+| `solid3d` | Cuerpos (`prism`, `pyramid`, `cylinder`, `cone`, `sphere`, `cubes`): caras, aristas o vértices (`mark`), red desplegada (`unfold`) y vistas (`view`). | `base-cuerpos`, `base-redes-vistas` |
+| `cone3d` | El gorro que se corta y se desenrolla (área del cono). | `cono-area` |
+| `slope3d` | La recta como escalera de peldaños sólidos. | `recta-pendiente` |
+| `bars3d` | Barras o fichas (pictograma) que crecen; `compare` marca una diferencia. | `base-graficos-barras`, `cambio-recursivo` |
+| `urn3d` | Bolsa transparente con bolitas que se sacan (`out`), con o sin devolución. | `arboles-probabilidad` |
+| `balance3d` | Balanza 3D con cajas y pesas; se inclina según el peso (o `tilt`). | `base-ecuaciones-cajitas` |
+| `machine3d` | Máquina de operaciones; con `back`, recorrida al revés (operación contraria). | `inversa-formula`, `despejar-formulas` |
+
+Si un guion cambia y no se vuelve a narrar, `src/index.jsx` lo omite con un aviso en vez de impedir el render de las demás.
+
 Para cambiar una frase basta editarla y volver a correr `narrate`, `render` y
 `upload`: solo se vuelve a narrar lo que cambió.
 

@@ -253,3 +253,26 @@ test("all video lesson visual types exist in Lesson.jsx VISUALS registry", async
     }
   }
 });
+
+test("3D lesson videos never give away the lesson's exercises", async () => {
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const { pathToFileURL } = await import("node:url");
+  const catalog = seedCatalog();
+  const norm = (s) => String(s || "").toLowerCase().replace(/[−–—]/g, "-").replace(/\./g, "").replace(/\s+/g, " ").trim();
+  const dir = path.resolve("video/lessons");
+  let checked = 0;
+  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".mjs") && f !== "index.mjs")) {
+    const mod = (await import(pathToFileURL(path.join(dir, f)).href)).default;
+    if (!mod.beats.some((b) => /3d$/.test(b.visual?.type ?? ""))) continue;
+    const lesson = catalog.lessons.find((l) => l.id === mod.id);
+    assert.ok(lesson, `${f}: the video belongs to an existing lesson`);
+    const text = norm(mod.beats.map((b) => `${b.say} ${b.eq ?? ""} ${JSON.stringify(b.visual ?? "")}`).join(" "));
+    for (const q of [...lesson.questions, lesson.review]) {
+      const expr = norm(q[0]);
+      if (expr.length >= 5) assert.equal(text.includes(expr), false, `${mod.id}: the video repeats the exercise "${q[0]}"`);
+    }
+    checked++;
+  }
+  assert.ok(checked >= 3, "the 3D videos are checked");
+});

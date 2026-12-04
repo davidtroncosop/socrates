@@ -135,6 +135,70 @@ import jerarquiaParentesis from "./jerarquia-parentesis.mjs";
 import jerarquiaEnteros from "./jerarquia-enteros.mjs";
 import jerarquiaPotencias from "./jerarquia-potencias.mjs";
 
+// Videos 3D (Three.js + React Three Fiber): src/visuals/Three.jsx, Board3D.jsx y Props3D.jsx.
+import baseNumerosMil from "./base-numeros-mil.mjs";
+import conoArea from "./cono-area.mjs";
+import rectaPendiente from "./recta-pendiente.mjs";
+import baseSimetria from "./base-simetria.mjs";
+import baseRedesVistas from "./base-redes-vistas.mjs";
+import baseGraficosBarras from "./base-graficos-barras.mjs";
+import arbolesProbabilidad from "./arboles-probabilidad.mjs";
+import baseEcuacionesCajitas from "./base-ecuaciones-cajitas.mjs";
+import inversaFormula from "./inversa-formula.mjs";
+import v3dBaseAngulosTipos from "./base-angulos-tipos.mjs";
+import v3dBaseArea from "./base-area.mjs";
+import v3dBaseCalendario from "./base-calendario.mjs";
+import v3dBaseCeroUno from "./base-cero-uno.mjs";
+import v3dBaseCuadriculas from "./base-cuadriculas.mjs";
+import v3dBaseCuerpos from "./base-cuerpos.mjs";
+import v3dBaseDecimalesComparar from "./base-decimales-comparar.mjs";
+import v3dBaseDiagramaPuntos from "./base-diagrama-puntos.mjs";
+import v3dBaseDivisionResto from "./base-division-resto.mjs";
+import v3dBaseFraccionesRecta from "./base-fracciones-recta.mjs";
+import v3dBaseNumerosGrandes from "./base-numeros-grandes.mjs";
+import v3dBaseParalelas from "./base-paralelas.mjs";
+import v3dBasePatrones from "./base-patrones.mjs";
+import v3dBasePosibilidad from "./base-posibilidad.mjs";
+import v3dBaseRectangulosDisenar from "./base-rectangulos-disenar.mjs";
+import v3dBaseVolumenCubitos from "./base-volumen-cubitos.mjs";
+import v3dTriangulosClasificar from "./triangulos-clasificar.mjs";
+import v3dAngulosParalelas from "./angulos-paralelas.mjs";
+import v3dDiagramaCajon from "./diagrama-cajon.mjs";
+import v3dInecuacionesRacionales from "./inecuaciones-racionales.mjs";
+import v3dCompletarCuadrado from "./completar-cuadrado.mjs";
+import v3dDespejarFormulas from "./despejar-formulas.mjs";
+import v3dEcuacionesFracciones from "./ecuaciones-fracciones.mjs";
+import v3dFactorizacion from "./factorizacion.mjs";
+import v3dHomoteciaPropiedades from "./homotecia-propiedades.mjs";
+import v3dNotacionCientifica from "./notacion-cientifica.mjs";
+import v3dNubesComparar from "./nubes-comparar.mjs";
+import v3dPotenciasRacionales from "./potencias-racionales.mjs";
+import v3dRacionalesPropiedades from "./racionales-propiedades.mjs";
+import v3dRectasAxBy from "./rectas-ax-by.mjs";
+import v3dSegmentosCirculares from "./segmentos-circulares.mjs";
+import v3dSistemasMetodos from "./sistemas-metodos.mjs";
+import v3dAngulosRazones from "./angulos-razones.mjs";
+import v3dCambioRecursivo from "./cambio-recursivo.mjs";
+import v3dEcuacionCompletar from "./ecuacion-completar.mjs";
+import v3dEcuacionFormula from "./ecuacion-formula.mjs";
+import v3dIrracionales from "./irracionales.mjs";
+import v3dLogaritmosPropiedades from "./logaritmos-propiedades.mjs";
+import v3dParabolaCanonica from "./parabola-canonica.mjs";
+import v3dProblemasCuadraticas from "./problemas-cuadraticas.mjs";
+import v3dTrigonometriaAplicada from "./trigonometria-aplicada.mjs";
+import v3dVectoresTrig from "./vectores-trig.mjs";
+import v3dCircunferenciaSecantes from "./circunferencia-secantes.mjs";
+import v3dComplejosDivision from "./complejos-division.mjs";
+import v3dGeometriaAnalitica from "./geometria-analitica.mjs";
+import v3dIpcUf from "./ipc-uf.mjs";
+const lessons3d = [
+  baseNumerosMil, conoArea, rectaPendiente,
+  baseSimetria, baseRedesVistas, baseGraficosBarras, arbolesProbabilidad, baseEcuacionesCajitas, inversaFormula,
+  v3dBaseAngulosTipos, v3dBaseArea, v3dBaseCalendario, v3dBaseCeroUno, v3dBaseCuadriculas, v3dBaseCuerpos, v3dBaseDecimalesComparar, v3dBaseDiagramaPuntos, v3dBaseDivisionResto, v3dBaseFraccionesRecta, v3dBaseNumerosGrandes, v3dBaseParalelas, v3dBasePatrones, v3dBasePosibilidad, v3dBaseRectangulosDisenar, v3dBaseVolumenCubitos, v3dTriangulosClasificar, v3dAngulosParalelas,
+  v3dDiagramaCajon, v3dInecuacionesRacionales, v3dCompletarCuadrado, v3dDespejarFormulas, v3dEcuacionesFracciones, v3dFactorizacion, v3dHomoteciaPropiedades, v3dNotacionCientifica, v3dNubesComparar, v3dPotenciasRacionales, v3dRacionalesPropiedades, v3dRectasAxBy, v3dSegmentosCirculares, v3dSistemasMetodos,
+  v3dAngulosRazones, v3dCambioRecursivo, v3dEcuacionCompletar, v3dEcuacionFormula, v3dIrracionales, v3dLogaritmosPropiedades, v3dParabolaCanonica, v3dProblemasCuadraticas, v3dTrigonometriaAplicada, v3dVectoresTrig, v3dCircunferenciaSecantes, v3dComplejosDivision, v3dGeometriaAnalitica, v3dIpcUf,
+];
+
 export const lessons = [
   bMult2, bDivLarga, bRedondeo, bLongitud, bTiempo, bMasa, bPerimetro, bFracEq, pCompras, pAhorro, pRecetas, pCuentas, pViajes, pPintar,
   interesSimple, interesComp, logBase, numeroE,
@@ -153,4 +217,5 @@ export const lessons = [
   proporciones, potencias, funcion, notables, porcentajes, circulos, pitagoras,
   probabilidad, narraciones, interpretacion, argumentos, medios, resumen, fuentes,
   figuras, conflictos, simbolos, critica,
+  ...lessons3d,
 ];
