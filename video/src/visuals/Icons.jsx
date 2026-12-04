@@ -351,6 +351,80 @@ const ICONS = {
       <circle cx="47" cy="49" r="3.2" fill={C.red} />
     </Tile>
   ),
+
+  // Balanza (reemplaza ⚖️)
+  "⚖️": (size) => (
+    <Tile bg={C.blueSoft} border="#bfdbfe" size={size}>
+      <line x1="32" y1="16" x2="32" y2="46" stroke={C.beam} strokeWidth="3.2" strokeLinecap="round" />
+      <line x1="20" y1="46" x2="44" y2="46" stroke={C.beam} strokeWidth="3.5" strokeLinecap="round" />
+      <line x1="14" y1="24" x2="50" y2="24" stroke={C.blue} strokeWidth="3.4" strokeLinecap="round" />
+      <path d="M14 24l-4 11h12l-4-11" fill="#dbeafe" stroke={C.blueDark} strokeWidth="2.2" strokeLinejoin="round" />
+      <path d="M50 24l-4 11h12l-4-11" fill="#dbeafe" stroke={C.blueDark} strokeWidth="2.2" strokeLinejoin="round" />
+    </Tile>
+  ),
+
+  // Semáforo discriminante (reemplaza 🚦)
+  "🚦": (size) => (
+    <Tile bg="#f1f5f9" border="#cbd5e1" size={size}>
+      <rect x="23" y="10" width="18" height="44" rx="9" fill="#ffffff" stroke={C.beam} strokeWidth="2.8" />
+      <circle cx="32" cy="20" r="4.5" fill={C.green} />
+      <circle cx="32" cy="32" r="4.5" fill={C.amber} />
+      <circle cx="32" cy="44" r="4.5" fill={C.red} />
+    </Tile>
+  ),
+
+  // Espejo diagonal y = x (reemplaza 🪞)
+  "🪞": (size) => (
+    <Tile bg={C.blueSoft} border="#bfdbfe" size={size}>
+      <line x1="14" y1="50" x2="50" y2="14" stroke={C.blue} strokeWidth="3" strokeDasharray="5 4" />
+      <circle cx="22" cy="24" r="5" fill={C.amber} />
+      <circle cx="40" cy="42" r="5" fill={C.green} />
+      <path d="M26 28l10 10" stroke={C.muted} strokeWidth="2.2" strokeDasharray="3 3" />
+    </Tile>
+  ),
+
+  // Compás / circunferencia (reemplaza 🧭)
+  "🧭": (size) => (
+    <Tile bg={C.blueSoft} border="#bfdbfe" size={size}>
+      <circle cx="32" cy="32" r="16" stroke={C.blue} strokeWidth="3" />
+      <line x1="32" y1="32" x2="45" y2="22" stroke={C.red} strokeWidth="3.2" strokeLinecap="round" />
+      <circle cx="32" cy="32" r="3.5" fill={C.beam} />
+    </Tile>
+  ),
+
+  // Canasta / IPC y UF (reemplaza 🛒)
+  "🛒": (size) => (
+    <Tile bg={C.amberSoft} border="#fde68a" size={size}>
+      <path d="M14 26h36l-4 20H18L14 26z" fill="#fde68a" stroke={C.amberDark} strokeWidth="2.8" strokeLinejoin="round" />
+      <path d="M23 26l4-10h10l4 10" stroke={C.amberDark} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="32" y="41" textAnchor="middle" fontSize="14" fontWeight="800" fill={C.amberDark}>UF</text>
+    </Tile>
+  ),
+
+  // Idea clave / foco (reemplaza 💡)
+  "💡": (size) => (
+    <Tile bg={C.amberSoft} border="#fde68a" size={size}>
+      <circle cx="32" cy="27" r="11" fill="#fde68a" stroke={C.amber} strokeWidth="3" />
+      <rect x="26" y="40" width="12" height="7" rx="3" fill={C.amberDark} />
+      <line x1="32" y1="11" x2="32" y2="14" stroke={C.amber} strokeWidth="2.8" strokeLinecap="round" />
+    </Tile>
+  ),
+
+  // Gráfica ascendente (reemplaza 📈)
+  "📈": (size) => (
+    <Tile bg={C.greenSoft} border="#a7f3d0" size={size}>
+      <polyline points="14,44 26,34 36,38 50,18" stroke={C.green} strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points="42,18 50,18 50,26" stroke={C.green} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+    </Tile>
+  ),
+
+  // Gorro / manto de cono (reemplaza 🎩)
+  "🎩": (size) => (
+    <Tile bg={C.amberSoft} border="#fde68a" size={size}>
+      <path d="M32 14L50 44A26 26 0 0 1 14 44Z" fill="#fde68a" stroke={C.amberDark} strokeWidth="3" strokeLinejoin="round" />
+      <line x1="32" y1="14" x2="43" y2="46" stroke={C.red} strokeWidth="2.4" strokeDasharray="3 3" />
+    </Tile>
+  ),
 };
 
 const ICON_KEYS = Object.keys(ICONS).sort((a, b) => b.length - a.length);

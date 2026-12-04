@@ -1153,3 +1153,562 @@ export function ThreeBox3D({ cur, t, beat }) {
     </div>
   );
 }
+
+// ============================================================================
+// 4. ThreeConeUnroll: Cono 3D ("El Gorro de Cumpleaños") para cono-area
+//    - stage: "slant"  -> Cono de cristal con triángulo interno (r, h, g)
+//    - stage: "unroll" -> Despliegue isométrico real en 3D del manto a sector π·r·g + base π·r²
+// ============================================================================
+function buildUnrollingConeMantle(r, h, unroll) {
+  const g = Math.hypot(r, h);
+  const segU = 56;
+  const segV = 12;
+  const curSin = lerp(r / g, 0.9999, unroll);
+  const Ru = g * curSin;
+  const Hu = g * Math.sqrt(Math.max(0, 1 - curSin * curSin));
+  const sweep = (2 * Math.PI * r) / Ru;
+
+  const geo = new THREE.BufferGeometry();
+  const positions = [];
+  const indices = [];
+
+  for (let iv = 0; iv <= segV; iv++) {
+    const v = Math.max(0.004, iv / segV);
+    const y = (1 - v) * Hu - Hu / 2;
+    const rad = v * Ru;
+    for (let iu = 0; iu <= segU; iu++) {
+      const u = iu / segU;
+      const theta = (u - 0.5) * sweep;
+      positions.push(Math.sin(theta) * rad, y, Math.cos(theta) * rad);
+    }
+  }
+  for (let iv = 0; iv < segV; iv++) {
+    for (let iu = 0; iu < segU; iu++) {
+      const a = iv * (segU + 1) + iu;
+      const b = a + 1;
+      const c = a + (segU + 1);
+      const d = c + 1;
+      indices.push(a, b, d, a, d, c);
+    }
+  }
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+
+  const mat = new THREE.MeshPhysicalMaterial({
+    color: 0xf59e0b,
+    emissive: 0xb45309,
+    emissiveIntensity: 0.1,
+    transparent: true,
+    opacity: 0.78,
+    roughness: 0.22,
+    metalness: 0.04,
+    side: THREE.DoubleSide,
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.castShadow = true;
+
+  // Borde del corte (generatriz) y arco inferior
+  const edges = new THREE.LineSegments(
+    new THREE.EdgesGeometry(geo, 30),
+    new THREE.LineBasicMaterial({ color: 0x92400e }),
+  );
+  mesh.add(edges);
+  return mesh;
+}
+
+export function ThreeConeUnroll({ cur, t, beat }) {
+  const frame = useCurrentFrame();
+  const p = during(t, beat, 0.75);
+  const stage = cur.stage ?? "slant";
+  const hasEq = Boolean(beat?.eq);
+
+  const { canvasRef, overlay } = useThreeRenderer(
+    (scene, camera) => {
+      const R = 1.35;
+      const CH = 2.25;
+      const floorY = -1.55;
+
+      if (stage === "slant") {
+        const orbit = 0.35 + Math.sin(frame * 0.025) * 0.12;
+        camera.position.set(Math.sin(orbit) * 11.6, 2.25, Math.cos(orbit) * 11.6);
+        camera.lookAt(0, -0.35, 0);
+        const sFloorY = -1.15;
+
+        // Cono de cristal con punta arriba
+        const shell = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.01, R, CH, 48, 1, true),
+          makeGlassMat(0.24),
+        );
+        shell.position.set(0, sFloorY + CH / 2, 0);
+        shell.renderOrder = 3;
+        scene.add(shell);
+
+        const base = new THREE.Mesh(
+          new THREE.CircleGeometry(R, 48),
+          makeLiquidMat(0x2563eb, 0x1d4ed8, 0.45),
+        );
+        base.rotation.x = -Math.PI / 2;
+        base.position.y = sFloorY + 0.01;
+        scene.add(base);
+
+        const rim = new THREE.Mesh(
+          new THREE.TorusGeometry(R, 0.032, 16, 64),
+          makeRimMat(0x1e293b, 0.88),
+        );
+        rim.rotation.x = Math.PI / 2;
+        rim.position.y = sFloorY;
+        scene.add(rim);
+
+        // Triángulo rectángulo interno (r, h, g)
+        const O = new THREE.Vector3(0, sFloorY + 0.02, 0);
+        const RimPt = new THREE.Vector3(R, sFloorY + 0.02, 0);
+        const Apex = new THREE.Vector3(0, sFloorY + CH, 0);
+        scene.add(buildTriangleMesh(O, RimPt, Apex, 0xf59e0b, 0.28));
+        scene.add(buildRod(O, RimPt, 0.055, 0x145ce6)); // r
+        scene.add(buildRod(O, Apex, 0.055, 0x047857)); // h
+        scene.add(buildRod(Apex, RimPt, 0.072, 0xd97706)); // generatriz g
+
+        // Marcador 90° en O
+        const s = 0.28;
+        scene.add(buildRod(new THREE.Vector3(s, sFloorY + 0.02, 0), new THREE.Vector3(s, sFloorY + 0.02 + s, 0), 0.024, 0x1e293b));
+        scene.add(buildRod(new THREE.Vector3(s, sFloorY + 0.02 + s, 0), new THREE.Vector3(0, sFloorY + 0.02 + s, 0), 0.024, 0x1e293b));
+
+        return {
+          mode: "slant",
+          pR: projectTo2D(new THREE.Vector3(R * 0.55, sFloorY - 0.32, 0.2), camera),
+          pH: projectTo2D(new THREE.Vector3(-0.65, sFloorY + CH * 0.5, 0), camera),
+          pG: projectTo2D(new THREE.Vector3(R * 0.82, sFloorY + CH * 0.62, 0), camera),
+        };
+      }
+
+      // stage === "unroll" (o "total"): Despliegue real del gorro + tapa circular
+      const unrollP = stage === "total" ? 1 : p;
+      camera.position.set(Math.sin(frame * 0.02) * 0.35, 2.2, 12.6);
+      camera.lookAt(0, hasEq ? 0.15 : -0.1, 0);
+
+      const mantle = buildUnrollingConeMantle(R, CH, unrollP);
+      mantle.position.set(lerp(0, -1.65, unrollP), lerp(floorY + CH / 2, floorY + 2.35, unrollP), 0);
+      mantle.rotation.x = lerp(0, Math.PI / 2 - 0.12, unrollP);
+      mantle.scale.setScalar(lerp(1, 0.78, unrollP));
+      scene.add(mantle);
+
+      // Base circular (tapa) que se desliza a la derecha
+      const disc = new THREE.Mesh(
+        new THREE.CylinderGeometry(R * 0.86, R * 0.86, 0.12, 48),
+        makeLiquidMat(0x2563eb, 0x1d4ed8, 0.85, stage === "total"),
+      );
+      disc.position.set(lerp(0, 3.1, unrollP), lerp(floorY + 0.06, floorY + 1.55, unrollP), 0);
+      disc.rotation.x = lerp(0, Math.PI / 2 - 0.14, unrollP);
+      disc.castShadow = true;
+      scene.add(disc);
+
+      const discRim = new THREE.Mesh(
+        new THREE.TorusGeometry(R * 0.86, 0.032, 14, 48),
+        makeRimMat(0x1e293b, 0.85),
+      );
+      discRim.rotation.x = Math.PI / 2;
+      disc.add(discRim);
+
+      return {
+        mode: "unroll",
+        unrollP,
+        pMantle: projectTo2D(new THREE.Vector3(-1.65, floorY - 0.25, 0), camera),
+        pBase: projectTo2D(new THREE.Vector3(3.1, floorY - 0.25, 0), camera),
+      };
+    },
+    [cur, t, beat, frame],
+  );
+
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <canvas ref={canvasRef} width={W} height={H} style={{ width: W, height: H, display: "block" }} />
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+        <defs>
+          <filter id="pill-shadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="#0f172a" floodOpacity="0.1" />
+          </filter>
+        </defs>
+        {overlay?.mode === "slant" && (
+          <>
+            <CalloutPill x={overlay.pR.x} y={overlay.pR.y} text={cur.rLabel ?? "r = 5"} color={C.blueDark} bg={C.blueSoft} border="#93c5fd" />
+            <CalloutPill x={overlay.pH.x - 35} y={overlay.pH.y} text={cur.hLabel ?? "h = 12"} color={C.green} bg={C.greenSoft} border="#a7f3d0" />
+            <CalloutPill x={overlay.pG.x + 75} y={overlay.pG.y} text={cur.gLabel ?? "g = 13"} color={C.amberDark} bg={C.amberSoft} border="#fde68a" />
+          </>
+        )}
+        {overlay?.mode === "unroll" && overlay.unrollP > 0.35 && (
+          <g opacity={Math.min(1, (overlay.unrollP - 0.35) / 0.4)}>
+            <CalloutPill x={overlay.pMantle.x} y={overlay.pMantle.y} text="Manto lateral = π · r · g" sub="radio g · arco 2πr" color={C.amberDark} bg={C.amberSoft} border="#fde68a" />
+            <CalloutPill x={overlay.pBase.x} y={overlay.pBase.y} text="Base = π · r²" sub="tapa circular" color={C.blueDark} bg={C.blueSoft} border="#bfdbfe" />
+          </g>
+        )}
+      </svg>
+    </div>
+  );
+}
+
+// ============================================================================
+// 5. ThreeSolidsGallery: Poliedros vs Cuerpos Redondos + Caras/Aristas/Vértices (base-cuerpos)
+// ============================================================================
+export function ThreeSolidsGallery({ cur, t, beat }) {
+  const frame = useCurrentFrame();
+  const stage = cur.stage ?? "classify";
+  const hasEq = Boolean(beat?.eq);
+
+  const { canvasRef, overlay } = useThreeRenderer(
+    (scene, camera) => {
+      const floorY = -1.55;
+      if (stage === "classify") {
+        camera.position.set(0, 2.4, 13.0);
+        camera.lookAt(0, hasEq ? 0.1 : -0.15, 0);
+
+        // Izquierda: Poliedros (Cubo + Pirámide)
+        const cubeGeo = new THREE.BoxGeometry(1.5, 1.5, 1.5);
+        const cube = new THREE.Mesh(cubeGeo, makeLiquidMat(0x2563eb, 0x1d4ed8, 0.85));
+        cube.position.set(-4.0, floorY + 0.8, 0.2);
+        cube.rotation.y = frame * 0.02 + 0.4;
+        cube.castShadow = true;
+        cube.add(new THREE.LineSegments(new THREE.EdgesGeometry(cubeGeo), new THREE.LineBasicMaterial({ color: 0x0f172a })));
+        scene.add(cube);
+
+        const pyrGeo = new THREE.ConeGeometry(1.05, 1.85, 4);
+        const pyr = new THREE.Mesh(pyrGeo, makeLiquidMat(0x145ce6, 0x1d4ed8, 0.82));
+        pyr.position.set(-1.7, floorY + 0.95, -0.2);
+        pyr.rotation.y = frame * 0.02 + 0.7;
+        pyr.castShadow = true;
+        pyr.add(new THREE.LineSegments(new THREE.EdgesGeometry(pyrGeo), new THREE.LineBasicMaterial({ color: 0x0f172a })));
+        scene.add(pyr);
+
+        // Derecha: Cuerpos redondos (Cilindro + Cono + Esfera)
+        const cyl = buildGlassCylinder({ radius: 0.72, height: 1.75, blueFrac: 0.82, thirds: false });
+        cyl.position.set(1.3, floorY, 0.2);
+        scene.add(cyl);
+
+        const cone = buildGlassCone({ radius: 0.78, height: 1.8, fillFrac: 0.9, liquidHex: 0xf59e0b, emissiveHex: 0xb45309, tipDown: false });
+        cone.position.set(3.0, floorY, -0.15);
+        scene.add(cone);
+
+        const sph = buildGlassSphere({ radius: 0.82, fillFrac: 1 });
+        sph.position.set(4.65, floorY + 0.84, 0.2);
+        scene.add(sph);
+
+        return {
+          mode: "classify",
+          pLeft: projectTo2D(new THREE.Vector3(-2.85, floorY - 0.55, 0), camera),
+          pRight: projectTo2D(new THREE.Vector3(3.0, floorY - 0.55, 0), camera),
+        };
+      }
+
+      // stage === "parts": Prisma triangular (o cubo) con caras, aristas y vértices destacados
+      const orbit = 0.55 + Math.sin(frame * 0.022) * 0.25;
+      camera.position.set(Math.sin(orbit) * 10.6, 2.8, Math.cos(orbit) * 10.6);
+      camera.lookAt(0, hasEq ? 0.15 : -0.15, 0);
+
+      const isPrism = cur.solid === "prism";
+      const solidGeo = isPrism ? new THREE.CylinderGeometry(1.55, 1.55, 2.3, 3) : new THREE.BoxGeometry(2.2, 2.2, 2.2);
+      const mesh = new THREE.Mesh(solidGeo, makeLiquidMat(0x3b82f6, 0x1d4ed8, 0.34));
+      mesh.position.set(0, floorY + 1.35, 0);
+      mesh.castShadow = true;
+      scene.add(mesh);
+
+      const edges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(solidGeo),
+        new THREE.LineBasicMaterial({ color: 0x0f172a }),
+      );
+      edges.position.copy(mesh.position);
+      scene.add(edges);
+
+      // Esferas rojas en los vértices únicos
+      const posAttr = solidGeo.attributes.position;
+      const seen = new Set();
+      for (let i = 0; i < posAttr.count; i++) {
+        const vx = Math.round(posAttr.getX(i) * 100) / 100;
+        const vy = Math.round(posAttr.getY(i) * 100) / 100;
+        const vz = Math.round(posAttr.getZ(i) * 100) / 100;
+        const key = `${vx},${vy},${vz}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const dot = new THREE.Mesh(
+          new THREE.SphereGeometry(0.14, 20, 20),
+          new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.25 }),
+        );
+        dot.position.set(vx + mesh.position.x, vy + mesh.position.y, vz + mesh.position.z);
+        scene.add(dot);
+      }
+
+      return {
+        mode: "parts",
+        isPrism,
+        pBottom: projectTo2D(new THREE.Vector3(0, floorY - 0.5, 0), camera),
+      };
+    },
+    [cur, t, beat, frame],
+  );
+
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <canvas ref={canvasRef} width={W} height={H} style={{ width: W, height: H, display: "block" }} />
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+        <defs>
+          <filter id="pill-shadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="#0f172a" floodOpacity="0.1" />
+          </filter>
+        </defs>
+        {overlay?.mode === "classify" && (
+          <>
+            <CalloutPill x={overlay.pLeft.x} y={overlay.pLeft.y} text="Poliedros (NO ruedan)" sub="todas sus caras son planas" color={C.blueDark} bg={C.blueSoft} border="#bfdbfe" />
+            <CalloutPill x={overlay.pRight.x} y={overlay.pRight.y} text="Cuerpos redondos (SÍ ruedan)" sub="tienen alguna cara curva" color={C.amberDark} bg={C.amberSoft} border="#fde68a" />
+          </>
+        )}
+        {overlay?.mode === "parts" && (
+          <CalloutPill
+            x={overlay.pBottom.x}
+            y={overlay.pBottom.y}
+            text={overlay.isPrism ? "Prisma triangular: 5 caras · 9 aristas · 6 vértices" : "Cubo: 6 caras · 12 aristas · 8 vértices"}
+            sub="caras (azul) · aristas (líneas) · vértices (puntos rojos)"
+            color={C.ink}
+          />
+        )}
+      </svg>
+    </div>
+  );
+}
+
+// ============================================================================
+// 6. ThreeCubeNetViews: Red articulada 3D de un cubo + 3 Cámaras (base-redes-vistas)
+// ============================================================================
+function makeNetFace(size, hex) {
+  const geo = new THREE.BoxGeometry(size, 0.06, size);
+  const mesh = new THREE.Mesh(geo, makeLiquidMat(hex, 0x1d4ed8, 0.82));
+  mesh.castShadow = true;
+  mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x0f172a })));
+  return mesh;
+}
+
+export function ThreeCubeNetViews({ cur, t, beat }) {
+  const frame = useCurrentFrame();
+  const p = during(t, beat, 0.72);
+  const stage = cur.stage ?? "net";
+  const hasEq = Boolean(beat?.eq);
+
+  const { canvasRef, overlay } = useThreeRenderer(
+    (scene, camera) => {
+      const floorY = -1.55;
+
+      if (stage === "net") {
+        camera.position.set(Math.sin(frame * 0.02) * 0.8, 5.8, 10.6);
+        camera.lookAt(0, -0.5, 0);
+
+        const s = 1.25;
+        const fold = (1 - p) * (Math.PI / 2); // 0 = red plana, PI/2 = cubo cerrado
+
+        const base = new THREE.Group();
+        base.position.set(0, floorY + 0.1, 0);
+        base.add(makeNetFace(s, 0x2563eb));
+
+        // Cara izquierda
+        const leftPiv = new THREE.Group();
+        leftPiv.position.set(-s / 2, 0, 0);
+        leftPiv.rotation.z = -fold;
+        const leftF = makeNetFace(s, 0x3b82f6);
+        leftF.position.set(-s / 2, 0, 0);
+        leftPiv.add(leftF);
+        base.add(leftPiv);
+
+        // Cara derecha
+        const rightPiv = new THREE.Group();
+        rightPiv.position.set(s / 2, 0, 0);
+        rightPiv.rotation.z = fold;
+        const rightF = makeNetFace(s, 0x3b82f6);
+        rightF.position.set(s / 2, 0, 0);
+        rightPiv.add(rightF);
+        base.add(rightPiv);
+
+        // Cara frente
+        const frontPiv = new THREE.Group();
+        frontPiv.position.set(0, 0, s / 2);
+        frontPiv.rotation.x = -fold;
+        const frontF = makeNetFace(s, 0x60a5fa);
+        frontF.position.set(0, 0, s / 2);
+        frontPiv.add(frontF);
+        base.add(frontPiv);
+
+        // Cara atrás + tapa encadenada
+        const backPiv = new THREE.Group();
+        backPiv.position.set(0, 0, -s / 2);
+        backPiv.rotation.x = fold;
+        const backF = makeNetFace(s, 0x60a5fa);
+        backF.position.set(0, 0, -s / 2);
+        backPiv.add(backF);
+
+        const topPiv = new THREE.Group();
+        topPiv.position.set(0, 0, -s);
+        topPiv.rotation.x = fold;
+        const topF = makeNetFace(s, 0xf59e0b);
+        topF.position.set(0, 0, -s / 2);
+        topPiv.add(topF);
+        backPiv.add(topPiv);
+
+        base.add(backPiv);
+        scene.add(base);
+
+        return {
+          mode: "net",
+          pBottom: projectTo2D(new THREE.Vector3(0, floorY - 0.55, 1.8), camera),
+        };
+      }
+
+      // stage === "views": Muro en L / escalera de cubos 3D a la izquierda + 3 vistas ortogonales a la derecha
+      const orbit = 0.5 + Math.sin(frame * 0.025) * 0.16;
+      camera.position.set(Math.sin(orbit) * 11.4, 3.6, Math.cos(orbit) * 11.4);
+      camera.lookAt(0.5, hasEq ? 0.15 : -0.1, 0);
+
+      const u = 0.88;
+      // Torre escalonada 3 de ancho × 2 de alto (4 cubos: base de 3 + 1 arriba izquierda)
+      const coords = [
+        [0, 0, 0],
+        [1, 0, 0],
+        [2, 0, 0],
+        [0, 1, 0],
+      ];
+      const tower = new THREE.Group();
+      tower.position.set(-3.2, floorY + u / 2, 0);
+      coords.forEach(([cx, cy, cz]) => {
+        const g = new THREE.BoxGeometry(u * 0.96, u * 0.96, u * 0.96);
+        const m = new THREE.Mesh(g, makeLiquidMat(cy ? 0xf59e0b : 0x2563eb, cy ? 0xb45309 : 0x1d4ed8, 0.9));
+        m.position.set((cx - 1) * u, cy * u, cz * u);
+        m.castShadow = true;
+        m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: 0x0f172a })));
+        tower.add(m);
+      });
+      scene.add(tower);
+
+      return {
+        mode: "views",
+        pTower: projectTo2D(new THREE.Vector3(-3.2, floorY - 0.5, 0), camera),
+      };
+    },
+    [cur, t, beat, frame],
+  );
+
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <canvas ref={canvasRef} width={W} height={H} style={{ width: W, height: H, display: "block" }} />
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+        <defs>
+          <filter id="pill-shadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="#0f172a" floodOpacity="0.1" />
+          </filter>
+        </defs>
+        {overlay?.mode === "net" && (
+          <CalloutPill x={overlay.pBottom.x} y={overlay.pBottom.y} text="Red del cubo: 6 cuadrados conectados" sub="al doblar las caras se cierra exacto sin superponerse" color={C.blueDark} bg={C.blueSoft} border="#bfdbfe" />
+        )}
+        {overlay?.mode === "views" && (
+          <>
+            <CalloutPill x={overlay.pTower.x} y={overlay.pTower.y} text="Cuerpo 3D (4 cubos)" color={C.ink} />
+            <g transform="translate(1030, 300)">
+              {/* Vista de Frente: L de 3 base + 1 arriba izq */}
+              <g transform="translate(0, 0)">
+                <rect x={0} y={0} width={250} height={240} rx={22} fill="#ffffff" stroke={C.blue} strokeWidth={4} filter="url(#pill-shadow)" />
+                <text x={125} y={44} textAnchor="middle" fontSize={28} fontWeight={800} fill={C.blueDark}>Frente</text>
+                <rect x={44} y={145} width={52} height={52} fill="#3b82f6" stroke={C.beam} strokeWidth={3} />
+                <rect x={96} y={145} width={52} height={52} fill="#3b82f6" stroke={C.beam} strokeWidth={3} />
+                <rect x={148} y={145} width={52} height={52} fill="#3b82f6" stroke={C.beam} strokeWidth={3} />
+                <rect x={44} y={93} width={52} height={52} fill="#f59e0b" stroke={C.beam} strokeWidth={3} />
+              </g>
+              {/* Vista desde Arriba: 3 cuadrados en fila */}
+              <g transform="translate(280, 0)">
+                <rect x={0} y={0} width={250} height={240} rx={22} fill="#ffffff" stroke={C.green} strokeWidth={4} filter="url(#pill-shadow)" />
+                <text x={125} y={44} textAnchor="middle" fontSize={28} fontWeight={800} fill={C.green}>Desde arriba</text>
+                <rect x={44} y={115} width={52} height={52} fill="#f59e0b" stroke={C.beam} strokeWidth={3} />
+                <rect x={96} y={115} width={52} height={52} fill="#3b82f6" stroke={C.beam} strokeWidth={3} />
+                <rect x={148} y={115} width={52} height={52} fill="#3b82f6" stroke={C.beam} strokeWidth={3} />
+              </g>
+              {/* Vista de Lado: 2 cuadrados en columna */}
+              <g transform="translate(560, 0)">
+                <rect x={0} y={0} width={230} height={240} rx={22} fill="#ffffff" stroke={C.amber} strokeWidth={4} filter="url(#pill-shadow)" />
+                <text x={115} y={44} textAnchor="middle" fontSize={28} fontWeight={800} fill={C.amberDark}>De lado</text>
+                <rect x={89} y={145} width={52} height={52} fill="#3b82f6" stroke={C.beam} strokeWidth={3} />
+                <rect x={89} y={93} width={52} height={52} fill="#f59e0b" stroke={C.beam} strokeWidth={3} />
+              </g>
+            </g>
+          </>
+        )}
+      </svg>
+    </div>
+  );
+}
+
+// ============================================================================
+// 7. ThreeUnitCubes: Cubitos 1×1×1 apilándose por pisos (base-volumen-cubitos)
+// ============================================================================
+export function ThreeUnitCubes({ cur, t, beat }) {
+  const frame = useCurrentFrame();
+  const p = during(t, beat, 0.72);
+  const cols = cur.cols ?? 4;
+  const rows = cur.rows ?? 3;
+  const layers = cur.layers ?? 3;
+  const hasEq = Boolean(beat?.eq);
+
+  const { canvasRef, overlay } = useThreeRenderer(
+    (scene, camera) => {
+      const orbit = 0.62 + Math.sin(frame * 0.02) * 0.08;
+      camera.position.set(Math.sin(orbit) * 11.4, 4.3, Math.cos(orbit) * 11.4);
+      camera.lookAt(0, hasEq ? 0.15 : -0.15, 0);
+
+      const u = 0.82;
+      const floorY = -1.55;
+      const palette = [0x2563eb, 0x3b82f6, 0xf59e0b, 0x10b981];
+
+      for (let ly = 0; ly < layers; ly++) {
+        const layerP = layers === 1 ? p : ly === 0 ? 1 : ease(t, LEAD + (ly - 1) * 16, LEAD + 22 + (ly - 1) * 16);
+        if (layerP <= 0.01) continue;
+        const dropOffset = (1 - layerP) * 2.2;
+        const hex = palette[ly % palette.length];
+        for (let ix = 0; ix < cols; ix++) {
+          for (let iz = 0; iz < rows; iz++) {
+            const g = new THREE.BoxGeometry(u * 0.94, u * 0.94, u * 0.94);
+            const m = new THREE.Mesh(g, makeLiquidMat(hex, 0x0f172a, 0.88));
+            m.position.set(
+              (ix - (cols - 1) / 2) * u,
+              floorY + u / 2 + ly * u + dropOffset,
+              (iz - (rows - 1) / 2) * u,
+            );
+            m.castShadow = true;
+            m.add(new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: 0x0f172a })));
+            scene.add(m);
+          }
+        }
+      }
+
+      return {
+        pLargo: projectTo2D(new THREE.Vector3(0, floorY - 0.35, (rows * u) / 2 + 0.3), camera),
+        pAncho: projectTo2D(new THREE.Vector3((cols * u) / 2 + 0.55, floorY - 0.2, 0), camera),
+        pAlto: projectTo2D(new THREE.Vector3((cols * u) / 2 + 0.65, floorY + (layers * u) / 2, -(rows * u) / 2), camera),
+      };
+    },
+    [cur, t, beat, frame, cols, rows, layers],
+  );
+
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <canvas ref={canvasRef} width={W} height={H} style={{ width: W, height: H, display: "block" }} />
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+        <defs>
+          <filter id="pill-shadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="#0f172a" floodOpacity="0.1" />
+          </filter>
+        </defs>
+        {overlay && (
+          <>
+            <CalloutPill x={overlay.pLargo.x} y={overlay.pLargo.y} text={`largo = ${cols}`} color={C.blueDark} bg={C.blueSoft} border="#bfdbfe" />
+            <CalloutPill x={overlay.pAncho.x + 25} y={overlay.pAncho.y} text={`ancho = ${rows}`} color={C.blueDark} bg={C.blueSoft} border="#bfdbfe" />
+            <CalloutPill x={overlay.pAlto.x + 35} y={overlay.pAlto.y} text={`${layers} ${layers === 1 ? "piso" : "pisos"} (${cols * rows * layers} cubitos)`} color={C.amberDark} bg={C.amberSoft} border="#fde68a" />
+          </>
+        )}
+      </svg>
+    </div>
+  );
+}
+
+

@@ -1,6 +1,6 @@
 import { C, ease, lerp } from "../anim.js";
 import { LEAD } from "../timeline.js";
-import { ThreeBox3D, ThreePouring3D, ThreeSphereUnroll } from "./ThreeScenes.jsx";
+import { ThreeBox3D, ThreeConeUnroll, ThreeCubeNetViews, ThreePouring3D, ThreeSolidsGallery, ThreeSphereUnroll, ThreeUnitCubes } from "./ThreeScenes.jsx";
 
 const svgFill = { position: "absolute", inset: 0 };
 const during = (t, beat, share = 0.65) => ease(t, LEAD, LEAD + Math.max(22, (beat?.speak ?? 50) * share));
@@ -445,6 +445,22 @@ export function GeometryProof({ prev, cur, t, beat }) {
 
   if (kind === "box3d") {
     return <ThreeBox3D cur={cur} t={t} beat={beat} />;
+  }
+
+  if (kind === "cone_unroll") {
+    return <ThreeConeUnroll cur={cur} t={t} beat={beat} />;
+  }
+
+  if (kind === "solids_3d") {
+    return <ThreeSolidsGallery cur={cur} t={t} beat={beat} />;
+  }
+
+  if (kind === "net_views_3d") {
+    return <ThreeCubeNetViews cur={cur} t={t} beat={beat} />;
+  }
+
+  if (kind === "unit_cubes_3d") {
+    return <ThreeUnitCubes cur={cur} t={t} beat={beat} />;
   }
 
   if (kind === "_legacy_sphere_unroll") {

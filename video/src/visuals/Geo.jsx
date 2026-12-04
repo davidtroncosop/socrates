@@ -275,21 +275,30 @@ export function Plane({ prev, cur, t, beat }) {
       <text x={x0 - 12} y={y0 - max * u - 46} fontSize={40} fontWeight={800} fill={C.ink}>y</text>
       {cur.mirror && (
         <line
-          {...(cur.mirror === "y" ? { x1: x0, y1: y0 - min * u, x2: x0, y2: y0 - max * u } : { x1: x0 + min * u, y1: y0, x2: x0 + max * u, y2: y0 })}
+          {...(cur.mirror === "y"
+            ? { x1: x0, y1: y0 - min * u, x2: x0, y2: y0 - max * u }
+            : cur.mirror === "diag"
+              ? { x1: P([min, min])[0], y1: P([min, min])[1], x2: P([max, max])[0], y2: P([max, max])[1], strokeDasharray: "14 10" }
+              : { x1: x0 + min * u, y1: y0, x2: x0 + max * u, y2: y0 })}
           stroke={C.blue}
-          strokeWidth={10}
-          opacity={0.45}
+          strokeWidth={cur.mirror === "diag" ? 6 : 10}
+          opacity={0.55}
         />
       )}
-      {cur.line && (() => {
-        const [m, b] = cur.line;
-        // Solo el tramo que queda dentro de la cuadrícula.
+      {(cur.lines ?? (cur.line ? [cur.line] : [])).map((entry, idx) => {
+        const [m, b, col, dashed] = entry;
         const inside = (y) => (m === 0 ? [min, max] : [(y - b) / m]);
-        const xs = [min, max, ...inside(min), ...inside(max)].filter((x) => x >= min && x <= max && m * x + b >= min - 1e-9 && m * x + b <= max + 1e-9);
+        const xs = [min, max, ...inside(min), ...inside(max)].filter((x) => x >= min - 1e-6 && x <= max + 1e-6 && m * x + b >= min - 1e-6 && m * x + b <= max + 1e-6);
+        if (xs.length < 2) return null;
         const [x1, x2] = [Math.min(...xs), Math.max(...xs)];
         const [ax, ay] = P([x1, m * x1 + b]);
         const [bx, by] = P([x2, m * x2 + b]);
-        return <line x1={ax} y1={ay} x2={bx} y2={by} stroke={C.amber} strokeWidth={6} opacity={o} />;
+        return <line key={`ln-${idx}`} x1={ax} y1={ay} x2={bx} y2={by} stroke={col ?? (idx ? C.blue : C.amber)} strokeWidth={6} strokeDasharray={dashed ? "14 10" : undefined} opacity={o} />;
+      })}
+      {cur.circle && (() => {
+        const [cx, cy, r] = cur.circle;
+        const [px, py] = P([cx, cy]);
+        return <circle cx={px} cy={py} r={r * u} fill="#bfdbfe" fillOpacity={0.22} stroke={C.blue} strokeWidth={6} opacity={o} />;
       })()}
       {cur.walk && (() => {
         const [x, y] = cur.walk;
@@ -317,12 +326,13 @@ export function Plane({ prev, cur, t, beat }) {
       {(cur.polygons ?? []).map((list, i) => (
         <polygon key={`p${i}`} points={list.map(P).map((p) => p.join(",")).join(" ")} fill={i ? C.greenSoft : "#bfdbfe"} stroke={i ? C.green : C.blue} strokeWidth={5} opacity={i && !prev?.polygons?.[i] ? o : 0.9} />
       ))}
-      {(cur.points ?? []).map(([x, y, label], i) => {
+      {(cur.points ?? []).map(([x, y, label, col], i) => {
         const [px, py] = P([x, y]);
+        const fill = col ?? (i ? C.green : C.red);
         return (
           <g key={i} opacity={i && !prev?.points?.[i] ? o : 1}>
-            <circle cx={px} cy={py} r={14} fill={i ? C.green : C.red} />
-            <text x={px + 22} y={py - 18} fontSize={38} fontWeight={800} fill={i ? C.green : C.red}>{label ?? `(${num(x)}, ${num(y)})`}</text>
+            <circle cx={px} cy={py} r={label === "" ? 11 : 14} fill={fill} />
+            {label !== "" && <text x={px + 22} y={py - 18} fontSize={38} fontWeight={800} fill={fill}>{label ?? `(${num(x)}, ${num(y)})`}</text>}
           </g>
         );
       })}
@@ -346,6 +356,17 @@ export function Sector({ prev, cur, t, beat }) {
         <path d={arc(cx, cy, R, 90, span)} fill="#bfdbfe" stroke={C.blue} strokeWidth={5} />
       )}
       {cur.arc && <path d={(() => { const [x1, y1] = at(cx, cy, R, 90); const [x2, y2] = at(cx, cy, R, 90 + span); return `M ${x1} ${y1} A ${R} ${R} 0 ${span > 180 ? 1 : 0} 0 ${x2} ${y2}`; })()} fill="none" stroke={C.red} strokeWidth={12} />}
+      {cur.chord && span > 1 && span < 359 && (() => {
+        const [x1, y1] = at(cx, cy, R, 90);
+        const [x2, y2] = at(cx, cy, R, 90 + span);
+        const segD = `M ${x1} ${y1} A ${R} ${R} 0 ${span > 180 ? 1 : 0} 0 ${x2} ${y2} Z`;
+        return (
+          <g>
+            <path d={segD} fill={C.amber} fillOpacity={0.55} stroke={C.amberDark} strokeWidth={6} />
+            <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={C.red} strokeWidth={8} />
+          </g>
+        );
+      })()}
       <line x1={cx} y1={cy} x2={cx} y2={cy - R} stroke={C.amber} strokeWidth={6} />
       <text x={cx + 18} y={cy - R / 2} fontSize={44} fontWeight={800} fill={C.amberDark}>{cur.r ?? "r"}</text>
       {o > 0.9 && <text {...(([x, y]) => ({ x, y: y + 16 }))(at(cx, cy, 90, 90 + cur.angle / 2))} textAnchor="middle" fontSize={44} fontWeight={800} fill={C.blueDark}>{cur.angle}°</text>}

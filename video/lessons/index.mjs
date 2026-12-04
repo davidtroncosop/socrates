@@ -134,8 +134,44 @@ import jerarquiaMult from "./jerarquia-mult.mjs";
 import jerarquiaParentesis from "./jerarquia-parentesis.mjs";
 import jerarquiaEnteros from "./jerarquia-enteros.mjs";
 import jerarquiaPotencias from "./jerarquia-potencias.mjs";
+import arbolesProb from "./arboles-probabilidad.mjs";
+import completarCuadrado from "./completar-cuadrado.mjs";
+import conoArea from "./cono-area.mjs";
+import despejarFormulas from "./despejar-formulas.mjs";
+import ecuacionesFracciones from "./ecuaciones-fracciones.mjs";
+import factorizacion from "./factorizacion.mjs";
+import homoteciaProp from "./homotecia-propiedades.mjs";
+import notacionCientifica from "./notacion-cientifica.mjs";
+import nubesComparar from "./nubes-comparar.mjs";
+import potenciasRacionales from "./potencias-racionales.mjs";
+import racionalesProp from "./racionales-propiedades.mjs";
+import rectaPendiente from "./recta-pendiente.mjs";
+import rectasAxBy from "./rectas-ax-by.mjs";
+import segmentosCirculares from "./segmentos-circulares.mjs";
+import sistemasMetodos from "./sistemas-metodos.mjs";
+import angulosRazones from "./angulos-razones.mjs";
+import cambioRecursivo from "./cambio-recursivo.mjs";
+import ecuacionCompletar from "./ecuacion-completar.mjs";
+import ecuacionFormula from "./ecuacion-formula.mjs";
+import inversaFormula from "./inversa-formula.mjs";
+import irracionales from "./irracionales.mjs";
+import logaritmosProp from "./logaritmos-propiedades.mjs";
+import parabolaCanonica from "./parabola-canonica.mjs";
+import problemasCuadraticas from "./problemas-cuadraticas.mjs";
+import trigonometriaAplicada from "./trigonometria-aplicada.mjs";
+import vectoresTrig from "./vectores-trig.mjs";
+import circunferenciaSecantes from "./circunferencia-secantes.mjs";
+import complejosDivision from "./complejos-division.mjs";
+import geometriaAnalitica from "./geometria-analitica.mjs";
+import ipcUf from "./ipc-uf.mjs";
 
 export const lessons = [
+  arbolesProb, completarCuadrado, conoArea, despejarFormulas, ecuacionesFracciones,
+  factorizacion, homoteciaProp, notacionCientifica, nubesComparar, potenciasRacionales,
+  racionalesProp, rectaPendiente, rectasAxBy, segmentosCirculares, sistemasMetodos,
+  angulosRazones, cambioRecursivo, ecuacionCompletar, ecuacionFormula, inversaFormula,
+  irracionales, logaritmosProp, parabolaCanonica, problemasCuadraticas, trigonometriaAplicada,
+  vectoresTrig, circunferenciaSecantes, complejosDivision, geometriaAnalitica, ipcUf,
   bMult2, bDivLarga, bRedondeo, bLongitud, bTiempo, bMasa, bPerimetro, bFracEq, pCompras, pAhorro, pRecetas, pCuentas, pViajes, pPintar,
   interesSimple, interesComp, logBase, numeroE,
   talloHojas, teselados, construcciones, pit3d, engano, euclides, rectaAj, probSoc, valAbs, composicion, limites, derivadas, integrales,
