@@ -1359,8 +1359,8 @@ export function ThreeSolidsGallery({ cur, t, beat }) {
     (scene, camera) => {
       const floorY = -1.55;
       if (stage === "classify") {
-        camera.position.set(0, 2.4, 13.0);
-        camera.lookAt(0, hasEq ? 0.1 : -0.15, 0);
+        camera.position.set(0, 2.3, 13.4);
+        camera.lookAt(0, -0.6, 0);
 
         // Izquierda: Poliedros (Cubo + Pirámide)
         const cubeGeo = new THREE.BoxGeometry(1.5, 1.5, 1.5);
@@ -1401,8 +1401,8 @@ export function ThreeSolidsGallery({ cur, t, beat }) {
 
       // stage === "parts": Prisma triangular (o cubo) con caras, aristas y vértices destacados
       const orbit = 0.55 + Math.sin(frame * 0.022) * 0.25;
-      camera.position.set(Math.sin(orbit) * 10.6, 2.8, Math.cos(orbit) * 10.6);
-      camera.lookAt(0, hasEq ? 0.15 : -0.15, 0);
+      camera.position.set(Math.sin(orbit) * 11.2, 2.7, Math.cos(orbit) * 11.2);
+      camera.lookAt(0, -0.5, 0);
 
       const isPrism = cur.solid === "prism";
       const solidGeo = isPrism ? new THREE.CylinderGeometry(1.55, 1.55, 2.3, 3) : new THREE.BoxGeometry(2.2, 2.2, 2.2);
@@ -1425,6 +1425,7 @@ export function ThreeSolidsGallery({ cur, t, beat }) {
         const vx = Math.round(posAttr.getX(i) * 100) / 100;
         const vy = Math.round(posAttr.getY(i) * 100) / 100;
         const vz = Math.round(posAttr.getZ(i) * 100) / 100;
+        if (isPrism && Math.hypot(vx, vz) < 0.05) continue;
         const key = `${vx},${vy},${vz}`;
         if (seen.has(key)) continue;
         seen.add(key);
@@ -1496,8 +1497,8 @@ export function ThreeCubeNetViews({ cur, t, beat }) {
       const floorY = -1.55;
 
       if (stage === "net") {
-        camera.position.set(Math.sin(frame * 0.02) * 0.8, 5.8, 10.6);
-        camera.lookAt(0, -0.5, 0);
+        camera.position.set(Math.sin(frame * 0.02) * 0.7, 5.8, 11.6);
+        camera.lookAt(0, -1.35, 0.5);
 
         const s = 1.25;
         const fold = (1 - p) * (Math.PI / 2); // 0 = red plana, PI/2 = cubo cerrado
@@ -1653,8 +1654,8 @@ export function ThreeUnitCubes({ cur, t, beat }) {
   const { canvasRef, overlay } = useThreeRenderer(
     (scene, camera) => {
       const orbit = 0.62 + Math.sin(frame * 0.02) * 0.08;
-      camera.position.set(Math.sin(orbit) * 11.4, 4.3, Math.cos(orbit) * 11.4);
-      camera.lookAt(0, hasEq ? 0.15 : -0.15, 0);
+      camera.position.set(Math.sin(orbit) * 12.0, 4.3, Math.cos(orbit) * 12.0);
+      camera.lookAt(0, -0.45, 0);
 
       const u = 0.82;
       const floorY = -1.55;

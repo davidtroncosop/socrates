@@ -164,6 +164,31 @@ import circunferenciaSecantes from "./circunferencia-secantes.mjs";
 import complejosDivision from "./complejos-division.mjs";
 import geometriaAnalitica from "./geometria-analitica.mjs";
 import ipcUf from "./ipc-uf.mjs";
+import diagramaCajon from "./diagrama-cajon.mjs";
+import inecuacionesRac from "./inecuaciones-racionales.mjs";
+import angulosParalelas from "./angulos-paralelas.mjs";
+import baseAngulosTipos from "./base-angulos-tipos.mjs";
+import baseArea from "./base-area.mjs";
+import baseCalendario from "./base-calendario.mjs";
+import baseCeroUno from "./base-cero-uno.mjs";
+import baseCuadriculas from "./base-cuadriculas.mjs";
+import baseCuerpos from "./base-cuerpos.mjs";
+import baseDecimalesComp from "./base-decimales-comparar.mjs";
+import baseDiagPuntos from "./base-diagrama-puntos.mjs";
+import baseDivResto from "./base-division-resto.mjs";
+import baseEcCajitas from "./base-ecuaciones-cajitas.mjs";
+import baseFracRecta from "./base-fracciones-recta.mjs";
+import baseGrafBarras from "./base-graficos-barras.mjs";
+import baseNumGrandes from "./base-numeros-grandes.mjs";
+import baseNumMil from "./base-numeros-mil.mjs";
+import baseParalelas from "./base-paralelas.mjs";
+import basePatrones from "./base-patrones.mjs";
+import basePosibilidad from "./base-posibilidad.mjs";
+import baseRectDisenar from "./base-rectangulos-disenar.mjs";
+import baseRedesVistas from "./base-redes-vistas.mjs";
+import baseSimetria from "./base-simetria.mjs";
+import baseVolCubitos from "./base-volumen-cubitos.mjs";
+import triClasificar from "./triangulos-clasificar.mjs";
 
 export const lessons = [
   arbolesProb, completarCuadrado, conoArea, despejarFormulas, ecuacionesFracciones,
@@ -172,6 +197,11 @@ export const lessons = [
   angulosRazones, cambioRecursivo, ecuacionCompletar, ecuacionFormula, inversaFormula,
   irracionales, logaritmosProp, parabolaCanonica, problemasCuadraticas, trigonometriaAplicada,
   vectoresTrig, circunferenciaSecantes, complejosDivision, geometriaAnalitica, ipcUf,
+  diagramaCajon, inecuacionesRac, angulosParalelas, baseAngulosTipos, baseArea,
+  baseCalendario, baseCeroUno, baseCuadriculas, baseCuerpos, baseDecimalesComp,
+  baseDiagPuntos, baseDivResto, baseEcCajitas, baseFracRecta, baseGrafBarras,
+  baseNumGrandes, baseNumMil, baseParalelas, basePatrones, basePosibilidad,
+  baseRectDisenar, baseRedesVistas, baseSimetria, baseVolCubitos, triClasificar,
   bMult2, bDivLarga, bRedondeo, bLongitud, bTiempo, bMasa, bPerimetro, bFracEq, pCompras, pAhorro, pRecetas, pCuentas, pViajes, pPintar,
   interesSimple, interesComp, logBase, numeroE,
   talloHojas, teselados, construcciones, pit3d, engano, euclides, rectaAj, probSoc, valAbs, composicion, limites, derivadas, integrales,

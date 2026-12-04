@@ -1,0 +1,70 @@
+// Metáfora: La Caja y sus Bigotes — la caja guarda el 50 % central de los datos y los bigotes llegan a los extremos.
+export default {
+  id: "diagrama-cajon",
+  title: "Diagrama de cajón",
+  grade: "8° Básico",
+  beats: [
+    {
+      say: "Un diagrama de cajón resume todo un conjunto de datos ordenados en solo cinco números clave: el mínimo, el primer cuartil, la mediana, el tercer cuartil y el máximo.",
+      visual: {
+        type: "bar",
+        parts: 4,
+        filled: 2,
+        partLabel: "25 %",
+        total: "Mín · Q1 · Mediana (Q2) · Q3 · Máx",
+        caption: "Cada tramo guarda exactamente un cuarto (25 %) de los datos",
+      },
+      eq: "4 tramos de {{25 %}} cada uno",
+    },
+    {
+      say: "La caja del medio va desde cu uno hasta cu tres y encierra exactamente el cincuenta por ciento central de los datos. Los bigotes se estiran hacia afuera hasta el mínimo y el máximo.",
+      visual: {
+        type: "numberline",
+        min: 0,
+        max: 40,
+        every: 5,
+        arrows: [
+          { from: 4, to: 12, label: "bigote mín", color: "#64748b", row: 0 },
+          { from: 12, to: 24, label: "CAJA (50 % · RIC = 12)", color: "#145ce6", row: 1 },
+          { from: 24, to: 36, label: "bigote máx", color: "#64748b", row: 0 },
+        ],
+      },
+      eq: "Bajo Q3 está el {{75 %}} de los datos",
+    },
+    {
+      say: "Con mínimo cuatro, cu uno igual doce, mediana dieciocho, cu tres igual veinticuatro y máximo treinta y seis: el rango total es treinta y seis menos cuatro, treinta y dos, y el rango intercuartil es veinticuatro menos doce, doce.",
+      visual: {
+        type: "lines",
+        lines: [
+          "Rango total = Máx − Mín = 36 − 4 = {{32}}",
+          "Rango intercuartil (RIC) = Q3 − Q1 = 24 − 12 = {{12}}",
+        ],
+      },
+      eq: "RIC = Q3 − Q1 = {{12}}",
+    },
+    {
+      say: "Para detectar datos atípicos por arriba, multiplica el rango intercuartil por uno coma cinco y súmalo a cu tres: aquí veinticuatro más dieciocho da cuarenta y dos. Cualquier valor sobre cuarenta y dos sería atípico.",
+      visual: {
+        type: "lines",
+        lines: [
+          "Límite superior atípicos = Q3 + 1,5 · RIC",
+          "= 24 + 1,5 · 12 = 24 + 18 = {{42}}",
+        ],
+      },
+      eq: "Límite atípicos = {{Q3 + 1,5 · RIC}}",
+    },
+    {
+      say: "Recuerda la caja y sus bigotes: la caja encierra el cincuenta por ciento del medio, su ancho es cu tres menos cu uno, y los bigotes muestran hasta dónde llegan los extremos.",
+      visual: {
+        type: "list",
+        title: "La Caja y sus Bigotes",
+        items: [
+          "📦 Caja: va de Q1 a Q3 y guarda el 50 % central (RIC = Q3 − Q1).",
+          "📏 Rango total: Máximo − Mínimo.",
+          "🔦 Límite atípico superior: Q3 + 1,5 · RIC.",
+        ],
+      },
+      eq: "",
+    },
+  ],
+};
