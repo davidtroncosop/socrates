@@ -733,12 +733,12 @@ test("daily practice mixes skills, can confirm mastery and tracks the daily goal
     reviews: [{ lesson: "equations", due: now - 1000 }],
   });
   let html = h.node("#app").innerHTML;
-  assert.match(html, /TU META DE HOY/);
-  assert.match(html, /aria-label="0 de 50 XP hoy"/);
+  // La meta del día va en la tarjeta «Práctica del día» del inicio.
+  assert.match(html, /Práctica del día[\s\S]*Hoy: 0 de 50 XP/);
   assert.match(html, /data-action="daily"/);
   h.click("goal:30");
   assert.equal(h.read().dailyGoal, 30);
-  assert.match(h.node("#app").innerHTML, /aria-label="0 de 30 XP hoy"/);
+  assert.match(h.node("#app").innerHTML, /Hoy: 0 de 30 XP/);
   h.click("daily");
   assert.match(h.node("#app").innerHTML, /PRÁCTICA DEL DÍA/);
   assert.match(h.node("#app").innerHTML, /REPASO · 1 DE 3/);
@@ -1279,11 +1279,12 @@ test("la ruta parte en la vista de lista: un paso siguiente, niveles con avance 
     { routeView: null, subjects: ["matematica"] },
   );
   let html = h.node("#app").innerHTML;
-  // Un solo llamado arriba, con la lección que sigue y su lugar en la unidad.
+  // Inicio: un solo llamado a continuar, el nivel con su puntaje y la práctica que se desliza.
   assert.match(html, /id="next-step"/);
-  assert.match(html, /Sigue con «Sumar y restar con canje»/);
-  assert.match(html, /Nivel A · Lección 5 de 35/);
-  assert.equal(html.match(/data-action="lesson:base-suma-resta"/g).length, 3, "tarjeta, lista y barra flotante");
+  assert.match(html, /Continúa con «Sumar y restar con canje»/);
+  assert.match(html, /home-level[\s\S]*Nivel A[\s\S]*\d+\/100/);
+  assert.match(html, /Tu práctica[\s\S]*Paso \d+[\s\S]*Sumar y restar con canje[\s\S]*Empezar ahora/);
+  assert.equal(html.match(/data-action="lesson:base-suma-resta"/g).length, 4, "continuar, tarjeta de práctica, lista y barra flotante");
   assert.doesNotMatch(html, /¡EMPEZAR!/, "sin la burbuja del camino");
   // Barra de niveles: un tramo por unidad, con el nivel actual marcado.
   assert.match(html, /class="level-seg here"[^>]*data-action="kumon-level:A"/);
@@ -1313,10 +1314,10 @@ test("tras el calentamiento la tarjeta propone el diagnóstico; con avance, lo d
   const warmed = await harness({ version: 1, completed: [], mastered: [], attempts: [{ lesson: "base-suma-resta", correct: true, hints: 0, at: 1 }], notes: [], reviews: [] }, { routeView: null });
   let html = warmed.node("#app").innerHTML;
   assert.match(html, /¿Por dónde te conviene seguir\?[\s\S]*data-action="diagnostic"/);
-  assert.match(html, /O sigue con «/);
+  assert.match(html, /Tu práctica[\s\S]*data-action="lesson:/, "o seguir con una lección");
   const going = await harness({ version: 1, completed: ["base-valor-posicional"], mastered: [], attempts: [], notes: [], reviews: [] }, { routeView: null });
   html = going.node("#app").innerHTML;
-  assert.match(html, /Continuar lección →/);
+  assert.match(html, /class="home-link" data-action="lesson:[^"]+">Continuar</);
   assert.match(html, /level-progress-diag[\s\S]*Hacer diagnóstico →/);
   // Tras el calentamiento lo propone el búho: no se repite en la tarjeta de avance.
   assert.doesNotMatch(warmed.node("#app").innerHTML, /level-progress-diag/);
@@ -1482,4 +1483,29 @@ test("cada dibujo de la idea clave corresponde a una lección y se arma completo
   }
   h.click("lesson:base-multiplicar");
   assert.match(h.node("#app").innerHTML, /4 grupos de 3: 4 · 3 = 12/);
+});
+
+test("el inicio: nivel con puntaje, continuar, «Tu práctica» que se desliza y videos seleccionados", async () => {
+  const h = await harness(
+    { version: 1, diagnosed: true, completed: ["base-valor-posicional", "base-numeros-mil"], mastered: [], attempts: [{ lesson: "base-numeros-mil", correct: false, hints: 0, at: Date.now() - 3600_000 }], notes: [], reviews: [] },
+    { routeView: null, subjects: ["matematica"] },
+  );
+  const html = h.node("#app").innerHTML;
+  assert.match(html, /class="home-score[^"]*"[^>]*>\d+\/100</);
+  assert.match(html, /role="progressbar"/);
+  // Las tarjetas de práctica muestran la metáfora de la lección (auditoría v2).
+  const { METAPHORS } = await import("../public/metaphors.js");
+  const card = html.match(/<article class="home-card">[\s\S]*?<\/article>/g).find((c) => /data-action="lesson:/.test(c));
+  const id = card.match(/data-action="lesson:([^"]+)"/)[1];
+  assert.ok(card.includes(METAPHORS[id].name), "la tarjeta nombra su metáfora");
+  // Videos: con el motivo de la recomendación; se ven en un diálogo y quedan registrados.
+  assert.match(html, /Seleccionado para ti[\s\S]*home-video-reason">Tu próxima lección/);
+  assert.match(html, /home-video-reason">Te está costando[\s\S]*?home-video-sub">[^<]+/);
+  const watch = html.match(/data-action="watch:([^"]+)"/)[1];
+  h.click(`watch:${watch}`);
+  assert.match(h.node("#app").innerHTML, /id="video-dialog"/);
+  assert.ok(h.read().watched.includes(watch));
+  // «Ver todo» lleva a la ruta, que sigue más abajo en la misma página.
+  assert.match(html, /data-action="ver-ruta"/);
+  assert.match(html, /id="tu-ruta"/);
 });

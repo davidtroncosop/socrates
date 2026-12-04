@@ -64,6 +64,7 @@ import { lessonRule, IDEA_EXTRAS } from "./lesson-notes.js";
 import { IDEA_VISUALS } from "./idea-visuals.js";
 export { IDEA_VISUALS } from "./idea-visuals.js";
 import { practiceBlocked, trialBanner, paywallView, plansView, showsPlans } from "./access.js";
+import { homeView, metaphorOf, iconOf, toneOf } from "./home.js";
 import { getUnitsForLessons, routeOrder, PREREQUISITES, UNIT_DEFINITIONS, ALL_GRADES_LESSONS } from "./units.js";
 import { getStreakInfo, getXpAndFichas, getBeltInfo, FICHAS_RULE } from "./stats.js";
 import { showUnitGuide, showParentReport, showRewardsModal } from "./dialogs.js";
@@ -655,6 +656,117 @@ function routeList(units, next) {
       : ""
   }</div>`;
 }
+// Parte de arriba del inicio (homeView): nivel, continuar, «Tu práctica» y
+// «Seleccionado para ti». La ruta completa sigue más abajo («Ver todo»).
+function homeTop(next) {
+  const units = getUnitsForLessons(lessons).filter((u) => u.lessons.length > 0 && (currentSubject === "all" || u.subject === currentSubject || u.subject === "all"));
+  const here = units.find((u) => u.lessons.some((l) => l.id === next.id)) ?? units[0];
+  const ids = here ? here.lessons.map((l) => l.id) : [];
+  const order = routeOrder(lessons);
+  const due = activeReviews().filter((r) => r.due <= Date.now());
+  const pending = state.diagnosed || state.completed.length ? buildDailyPlan({ lessons, state }).length : 0;
+  const fresh = isFresh();
+  const placeFirst = !fresh && !state.diagnosed && !state.completed.length;
+  const stepOf = (l) => order.findIndex((x) => x.id === l.id) + 1;
+  const lessonCard = (l) => {
+    const m = metaphorOf(l.id);
+    const unit = units.find((u) => u.lessons.some((x) => x.id === l.id));
+    const done = state.completed.includes(l.id);
+    const locked = isLocked(l);
+    return {
+      kicker: `Paso ${stepOf(l)}`,
+      title: displayTitle(l),
+      lines: [
+        [iconOf(l.id), m?.name ?? (unit ? unit.title : "")],
+        ["🎬", [l.video ? "Video" : "", getSubject(l) !== "lenguaje" ? "juego y ejercicios" : "lectura y preguntas"].filter(Boolean).join(", ")],
+      ],
+      icon: iconOf(l.id),
+      tone: toneOf(l.id),
+      action: `lesson:${l.id}`,
+      cta: locked ? "🔒 Bloqueada" : done ? "Practicar otra vez" : "Empezar ahora",
+      disabled: locked,
+    };
+  };
+  const practice = [];
+  if (fresh) practice.push({ kicker: "Tu primer paso", title: "Para entrar en calor", lines: [["⏱️", "1 minuto"], ["🙂", "Sin notas y sin apuro"]], icon: "👋", tone: "amber", action: "warmup", cta: "Empezar ahora" });
+  else if (placeFirst) practice.push({ kicker: "Punto de partida", title: "Encuentra tu nivel", lines: [["🧭", "Preguntas cortas, de base a tu curso"], ["⏱️", "5 minutos · no es una prueba"]], icon: "🧭", tone: "teal", action: "diagnostic", cta: "Empezar ahora" });
+  const today = xpToday(state);
+  const goal = dailyGoal();
+  if (pending) practice.push({ kicker: "Hoy", title: today >= goal ? "¡Meta del día cumplida!" : "Práctica del día", lines: [["🔁", `${pending} ejercicios: repasos y lo que más cuesta`], ["🎯", `Hoy: ${today} de ${goal} XP`]], icon: "🔥", tone: "coral", action: "daily", cta: today >= goal ? "Seguir practicando" : "Empezar ahora" });
+  // La hoja del día (fluidez): una tarjeta más del carril.
+  const sheetPick = state.diagnosed || state.completed.length ? pickDailySheet({ lessons, state, next }) : null;
+  if (sheetPick)
+    practice.push({
+      kicker: `Hoja del día · ${sheetPick.level.label} · Paso ${sheetPick.microLevel + 1}/${MAX_MICRO_LEVEL}`,
+      title: displayTitle(sheetPick.lesson),
+      lines: [["📄", `${SHEET_SIZE} ejercicios cortos (5–10 min)`], ["✅", "Se corrige hasta llegar al 100 %"]],
+      icon: "📄",
+      tone: "sky",
+      action: `sheet:${sheetPick.lesson.id}`,
+      cta: "Hacer la hoja",
+    });
+  if (due.length) practice.push({ kicker: "Repaso", title: `${due.length} ${due.length === 1 ? "repaso listo" : "repasos listos"}`, lines: [["🧠", "Recordar también es aprender"], ["✅", "Así se confirma el dominio"]], icon: "🧠", tone: "violet", action: "go:repaso", cta: "Repasar ahora" });
+  const start = Math.max(0, order.findIndex((l) => l.id === next.id));
+  const upcoming = order.slice(start).filter((l) => !state.completed.includes(l.id) && (currentSubject === "all" || getSubject(l) === currentSubject)).slice(0, 5);
+  practice.push(...(upcoming.length ? upcoming : [next]).map(lessonCard));
+
+  // Videos: la próxima lección, lo que más cuesta, lo que toca repasar y lo que viene.
+  const since = Date.now() - 14 * 86400000;
+  const misses = new Map();
+  for (const a of state.attempts) if (!a.correct && a.at > since) misses.set(a.lesson, (misses.get(a.lesson) ?? 0) + 1);
+  const weak = [...misses].sort((a, b) => b[1] - a[1]).map(([id]) => id);
+  const picks = [
+    [next.id, "Tu próxima lección"],
+    ...weak.map((id) => [id, "Te está costando"]),
+    ...due.map((r) => [r.lesson, "Para repasar"]),
+    ...upcoming.slice(1).map((l) => [l.id, "Lo que viene"]),
+    ...state.completed.filter((id) => !state.watched.includes(id)).map((id) => [id, "Aún no lo ves"]),
+  ];
+  const seen = new Set();
+  const videos = [];
+  for (const [id, reason] of picks) {
+    const l = lessons.find((x) => x.id === id);
+    if (!l?.video || seen.has(id) || isLocked(l)) continue;
+    seen.add(id);
+    videos.push({ id, reason, title: metaphorOf(id)?.name ?? displayTitle(l), subtitle: displayTitle(l), duration: l.video.duration, icon: iconOf(id), tone: toneOf(id) });
+    if (videos.length === 6) break;
+  }
+  // El mensaje del búho (frase de ánimo del día) va en la tarjeta de continuar.
+  const coach = cachedCoach()?.message || localEncouragement(coachSummary());
+  return homeView({
+    level: here ? { label: unitLevel(here).label, title: here.title, score: levelScore(state, ids), done: ids.filter((id) => state.completed.includes(id)).length, total: ids.length } : null,
+    cont: fresh
+      ? { text: "Empecemos con algo fácil: dos preguntas cortas para entrar en calor.", action: "warmup", cta: "Empezar" }
+      : placeFirst
+        ? { text: "¿Por dónde te conviene seguir? Unas preguntas cortas y sabrás tu punto de partida.", action: "diagnostic", cta: "Hacer diagnóstico" }
+        : { text: `Continúa con «${displayTitle(next)}».`, action: `lesson:${next.id}`, cta: "Continuar", coach },
+    // Tras el calentamiento el diagnóstico ya es la tarjeta principal: no se repite.
+    diag: placeFirst ? "" : diagnosisStatus(),
+    focus: classFocusCard(),
+    practice,
+    videos,
+    // La meta diaria se elige en una fila chica bajo «Tu práctica».
+    goal: state.diagnosed || state.completed.length
+      ? `<div class="goal-picker home-goal" role="group" aria-label="Meta diaria"><span class="muted">Meta diaria:</span>${GOALS.map((g) => `<button class="filter-btn ${g.xp === goal ? "active" : ""}" data-action="goal:${g.xp}" aria-pressed="${g.xp === goal}">${g.label} · ${g.minutes} min</button>`).join("")}</div>`
+      : "",
+  });
+}
+// Un video de «Seleccionado para ti», sin salir del inicio.
+function watchVideo(id) {
+  const lesson = lessons.find((l) => l.id === id);
+  if (!lesson?.video) return;
+  $("#video-dialog")?.remove?.();
+  app.insertAdjacentHTML(
+    "beforeend",
+    `<dialog id="video-dialog" class="video-dialog" aria-label="${escape(displayTitle(lesson))}"><div class="video-dialog-head"><strong>${escape(metaphorOf(id)?.name ?? displayTitle(lesson))}</strong>${button("✕ Cerrar", "close-video", "link-button")}</div>${videoPlayer(lesson.video)}${button(`Ir a la lección →`, `lesson:${id}`, "primary")}</dialog>`,
+  );
+  $("#video-dialog")?.showModal?.();
+  if (!state.watched.includes(id)) {
+    state.watched.push(id);
+    save();
+  }
+}
+
 function route() {
   if (!lessons.length) {
     app.innerHTML =
@@ -855,12 +967,9 @@ function route() {
     ${trialBanner(liveAccount())}
     <div class="dashboard">
       <div>
-        ${levelProgress(next)}
-        ${classFocusCard()}
-        ${nextStepCard(next)}
-        ${state.diagnosed || state.completed.length ? dailyHero(next) : ""}
+        ${isTeacher ? levelProgress(next) + classFocusCard() + nextStepCard(next) + (state.diagnosed || state.completed.length ? dailyHero(next) : "") : homeTop(next)}
 
-        <div class="section-title">
+        <div class="section-title" id="tu-ruta">
           <h2>Tu ruta</h2>
           <span class="muted">${activeCompleted().length} de ${lessons.length} lecciones</span>
           <div class="route-view-toggle" role="group" aria-label="Ver la ruta como">
@@ -2986,6 +3095,14 @@ app.addEventListener("click", (e) => {
   } else if (action === "more-units") {
     showAllUnits = true;
     route();
+  } else if (action === "ver-ruta") {
+    document.getElementById?.("tu-ruta")?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  } else if (action === "watch") {
+    watchVideo(id);
+  } else if (action === "close-video") {
+    const dlg = $("#video-dialog");
+    dlg?.close?.();
+    dlg?.remove?.();
   } else if (action === "route-view") {
     routeView = id === "list" ? "list" : "path";
     try {
