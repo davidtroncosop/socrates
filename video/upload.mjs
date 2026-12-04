@@ -5,6 +5,7 @@
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { access, readFile, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import { lessons } from "./lessons/index.mjs";
 import { buildTimeline, FPS } from "./src/timeline.js";
 
@@ -24,7 +25,7 @@ async function put(name, previous) {
   const key = `lessons/${name}-${hash}.mp4`;
   const src = `/media/${key}`;
   if (previous !== src) {
-    execFileSync("npx", ["wrangler", "r2", "object", "put", `${BUCKET}/${key}`, "--file", file.pathname, "--content-type", "video/mp4", "--remote"], { stdio: ["ignore", "ignore", "inherit"] });
+    execFileSync("npx", ["wrangler", "r2", "object", "put", `${BUCKET}/${key}`, "--file", fileURLToPath(file), "--content-type", "video/mp4", "--remote"], { stdio: ["ignore", "ignore", "inherit"], shell: process.platform === "win32" });
     console.log(`Subido ${key} (${(data.length / 1e6).toFixed(1)} MB)`);
   }
   return src;

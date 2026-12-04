@@ -1,5 +1,6 @@
 import { C, ease, lerp } from "../anim.js";
 import { LEAD } from "../timeline.js";
+import { ThreeBox3D, ThreePouring3D, ThreeSphereUnroll } from "./ThreeScenes.jsx";
 
 const svgFill = { position: "absolute", inset: 0 };
 const during = (t, beat, share = 0.65) => ease(t, LEAD, LEAD + Math.max(22, (beat?.speak ?? 50) * share));
@@ -224,6 +225,10 @@ function SingleCone({ cx, topY, w, h, fillFrac = 1, tilt = 0, label }) {
 }
 
 export function Pouring3D({ prev, cur, t, beat }) {
+  return <ThreePouring3D prev={prev} cur={cur} t={t} beat={beat} />;
+}
+
+function _LegacyPouring3D({ prev, cur, t, beat }) {
   const p = during(t, beat, 0.7);
   const scene = cur.scene ?? "archimedes";
 
@@ -435,6 +440,14 @@ export function GeometryProof({ prev, cur, t, beat }) {
   const kind = cur.kind;
 
   if (kind === "sphere_unroll") {
+    return <ThreeSphereUnroll cur={cur} t={t} beat={beat} />;
+  }
+
+  if (kind === "box3d") {
+    return <ThreeBox3D cur={cur} t={t} beat={beat} />;
+  }
+
+  if (kind === "_legacy_sphere_unroll") {
     const stage = cur.stage ?? "wrap";
     if (stage === "wrap") {
       return (

@@ -1,6 +1,7 @@
 import { interpolate } from "remotion";
 import { C, clamp01, ease, parseMarks, plainText, stagger } from "../anim.js";
 import { LEAD } from "../timeline.js";
+import { EditorialIcon, splitLeadingIcon } from "./Icons.jsx";
 
 const MARK = {
   op: { color: C.red },
@@ -51,7 +52,9 @@ export function Cards({ prev, cur, t, beat, area }) {
                 transform: `translateY(${30 * (1 - a)}px)`,
               }}
             >
-              <div style={{ fontSize: single ? 190 : 120, lineHeight: 1 }}>{item.icon}</div>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                <EditorialIcon token={item.icon} size={single ? 176 : 124} />
+              </div>
               <div>
                 <div style={{ fontSize: single ? 66 : 50, fontWeight: 800, lineHeight: 1.15 }}>{item.title}</div>
                 {item.text && (
@@ -107,9 +110,11 @@ export function List({ prev, cur, t, beat, area }) {
         {cur.items.map((item) => {
           const k = fresh.indexOf(item);
           const a = k === -1 ? 1 : stagger(t, k, fresh.length, beat.speak);
+          const { icon, rest } = splitLeadingIcon(item);
           return (
-            <div key={item} style={{ fontSize: 46, fontWeight: 600, lineHeight: 1.3, margin: "22px 0", opacity: a, transform: `translateX(${-24 * (1 - a)}px)` }}>
-              <Marked text={item} />
+            <div key={item} style={{ display: "flex", alignItems: "center", gap: 22, fontSize: 44, fontWeight: 600, lineHeight: 1.32, margin: "24px 0", opacity: a, transform: `translateX(${-24 * (1 - a)}px)` }}>
+              {icon && <EditorialIcon token={icon} size={58} />}
+              <div><Marked text={rest} /></div>
             </div>
           );
         })}
