@@ -72,7 +72,7 @@ export function extractObjective(lesson) {
   };
 }
 
-// Determina el Nivel neutro (A–O) donde está trabajando el estudiante hoy.
+// Determina el Nivel neutro (A–Y) donde está trabajando el estudiante hoy.
 export function studentCurrentLevel(student, lessons) {
   const completed = new Set(student?.completed ?? []);
   const sheets = student?.sheetLessons ?? {};
@@ -127,7 +127,7 @@ export function studentCurrentLevel(student, lessons) {
 }
 
 // Calcula el pulso semanal, el mapa grupal de tropiezos por OA, la distribución
-// en Niveles A–O y el estado de acompañamiento de cada estudiante.
+// en Niveles A–Y y el estado de acompañamiento de cada estudiante.
 export function analyzeCohort({ course, students = [], lessons = [], now = Date.now() }) {
   const lessonMap = new Map(lessons.map((l) => [l.id, l]));
   const today = startOfDay(now);
@@ -338,7 +338,7 @@ export function analyzeCohort({ course, students = [], lessons = [], now = Date.
   }
   stumbles.sort((a, b) => b.severity - a.severity || b.errorRate - a.errorRate);
 
-  // Distribución completa de niveles A–O presentes o contiguos en el grupo.
+  // Distribución completa de niveles A–Y presentes o contiguos en el grupo.
   const mathUnits = UNIT_DEFINITIONS.filter((u) => u.subject === "matematica");
   const levelDistribution = mathUnits.map((u) => {
     const lvl = unitLevel(u);

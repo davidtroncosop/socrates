@@ -1,4 +1,4 @@
-export const UNIT_DEFINITIONS = [
+const BASE_UNITS = [
   {
     id: "unit-math-base",
     unitNumber: 1,
@@ -39,6 +39,19 @@ export const UNIT_DEFINITIONS = [
     rule: "🍕 Partes iguales: antes de sumar o restar fracciones, haz que el número de abajo sea el mismo. El número de abajo nunca se suma.",
     notebookTip: "Dibuja una barra o una pizza y córtala en partes iguales antes de hacer la cuenta.",
     lessonIds: ["multiplos-divisores", "fracciones-mixtos", "fracciones-suma", "decimales-mult", "razones", "fracciones-mult"],
+  },
+  {
+    id: "unit-math-problemas",
+    unitNumber: 15,
+    subject: "matematica",
+    theme: "theme-emerald",
+    subtitle: "Unidad 15 · 6° y 7° Básico",
+    title: "Problemas de la vida diaria",
+    description: "Compras y vuelto, metas de ahorro, recetas, cuentas de la casa, viajes y horarios, y pintar o embaldosar.",
+    concepts: "Las matemáticas sirven para decidir en la vida diaria: cuánto pagar, cuánto ahorrar, cuánto cocinar o cuánta pintura comprar.",
+    rule: "🧭 Paso a paso: 1) anota los datos, 2) decide la operación, 3) calcula, 4) revisa si la respuesta tiene sentido.",
+    notebookTip: "Escribe los datos del problema en una lista antes de calcular, y al final contesta con una frase completa.",
+    lessonIds: ["problemas-compras", "problemas-ahorro", "problemas-pintar", "problemas-recetas", "problemas-cuentas", "problemas-viajes"],
   },
   {
     id: "unit-math-1",
@@ -176,25 +189,15 @@ export const UNIT_DEFINITIONS = [
     subject: "matematica",
     theme: "theme-blue",
     subtitle: "Unidad 14 · Electivo 3° y 4° Medio",
+    // Electivo del plan diferenciado: se puede hacer, pero no cuenta como
+    // pendiente ni se sugiere como siguiente paso.
+    optional: true,
     title: "Límites, derivadas e integrales",
     description: "Valor absoluto y funciones por tramos, composición de funciones, límites, derivadas e integrales.",
     concepts: "El cálculo estudia el cambio. El límite dice a qué valor se acerca una función, la derivada mide qué tan rápido cambia y la integral suma lo acumulado: el área bajo la curva.",
     rule: "🎯 Primero simplifica: factoriza antes de calcular un límite y usa las reglas de derivación antes de reemplazar.",
     notebookTip: "Dibuja la función y marca el punto o el área que te piden antes de calcular.",
     lessonIds: ["valor-absoluto", "composicion", "limites", "derivadas", "integrales"],
-  },
-  {
-    id: "unit-math-problemas",
-    unitNumber: 15,
-    subject: "matematica",
-    theme: "theme-emerald",
-    subtitle: "Unidad 15 · 6° y 7° Básico",
-    title: "Problemas de la vida diaria",
-    description: "Compras y vuelto, metas de ahorro, recetas, cuentas de la casa, viajes y horarios, y pintar o embaldosar.",
-    concepts: "Las matemáticas sirven para decidir en la vida diaria: cuánto pagar, cuánto ahorrar, cuánto cocinar o cuánta pintura comprar.",
-    rule: "🧭 Paso a paso: 1) anota los datos, 2) decide la operación, 3) calcula, 4) revisa si la respuesta tiene sentido.",
-    notebookTip: "Escribe los datos del problema en una lista antes de calcular, y al final contesta con una frase completa.",
-    lessonIds: ["problemas-compras", "problemas-ahorro", "problemas-pintar", "problemas-recetas", "problemas-cuentas", "problemas-viajes"],
   },
   {
     id: "unit-lang-1",
@@ -236,6 +239,75 @@ export const UNIT_DEFINITIONS = [
     lessonIds: ["lectura-argumentos", "lectura-medios", "lectura-simbolos-1m", "lectura-critica-1m"],
   },
 ];
+
+// Las unidades largas se dividen en tramos de ~5 a 10 lecciones: cada tramo es
+// un nivel (A, B, C…), así el estudiante sube de nivel más seguido y la barra
+// del inicio avanza a un ritmo que se nota. El primer tramo conserva el id.
+const PARTS = {
+  "unit-math-base": [
+    ["Números y operaciones", 7],
+    ["Multiplicar y dividir", 6],
+    ["Fracciones y decimales", 5],
+    ["Medidas y tiempo", 8],
+    ["Formas, gráficos y azar", 9],
+  ],
+  "unit-math-3": [
+    ["Ángulos y figuras", 8],
+    ["Áreas, volumen y Pitágoras", 7],
+  ],
+  "unit-math-4": [
+    ["Potencias y raíces", 9],
+    ["Funciones y factorización", 6],
+    ["Problemas y sistemas", 5],
+  ],
+  "unit-math-1m-geo": [
+    ["Círculo, cono y semejanza", 10],
+    ["Datos y azar", 6],
+  ],
+  "unit-math-2m-alg": [
+    ["Raíces y logaritmos", 6],
+    ["Función y ecuación cuadrática", 6],
+    ["Función inversa y cambio", 4],
+  ],
+};
+
+function splitUnits(units) {
+  const out = [];
+  for (const unit of units) {
+    const parts = PARTS[unit.id];
+    if (!parts) {
+      out.push(unit);
+      continue;
+    }
+    let from = 0;
+    parts.forEach(([part, size], i) => {
+      out.push({
+        ...unit,
+        id: i === 0 ? unit.id : `${unit.id}-${i + 1}`,
+        title: `${unit.title}: ${part}`,
+        part: i + 1,
+        parts: parts.length,
+        // forAllGrades se mantiene en cada tramo.
+        lessonIds: unit.lessonIds.slice(from, (from += size)),
+      });
+    });
+    if (from !== unit.lessonIds.length) throw new Error(`${unit.id}: los tramos no cubren todas las lecciones`);
+  }
+  // Numeración correlativa por materia (la letra del nivel sale de aquí).
+  const count = {};
+  return out.map((u) => {
+    const n = (count[u.subject] = (count[u.subject] || 0) + 1);
+    return { ...u, unitNumber: n, subtitle: u.subtitle.replace(/^Unidad \d+/, `Unidad ${n}`) };
+  });
+}
+
+export const UNIT_DEFINITIONS = splitUnits(BASE_UNITS);
+
+// Lecciones de unidades opcionales (electivos): no cuentan en el avance.
+export const OPTIONAL_LESSONS = new Set(
+  UNIT_DEFINITIONS.filter((u) => u.optional).flatMap((u) => u.lessonIds),
+);
+export const isOptional = (id) => OPTIONAL_LESSONS.has(id);
 
 // Lecciones que se ven en cualquier curso (unidades de base).
 export const ALL_GRADES_LESSONS = new Set(

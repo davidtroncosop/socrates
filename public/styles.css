@@ -6740,7 +6740,7 @@ textarea {
   border: 1px solid #c9dbfa;
 }
 
-/* Grilla diagnóstica 2 columnas (Tropiezos MINEDUC + Niveles A–O) */
+/* Grilla diagnóstica 2 columnas (Tropiezos MINEDUC + Niveles A–Y) */
 .teacher-diagnostic-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -6868,7 +6868,7 @@ textarea {
   opacity: 1;
 }
 
-/* Distribución Niveles A–O */
+/* Distribución Niveles A–Y */
 .level-dist-list {
   list-style: none;
   margin: 0;

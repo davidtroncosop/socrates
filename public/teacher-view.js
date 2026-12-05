@@ -2,7 +2,7 @@
 // - Selector rápido de cursos y grupos PIE, código de pizarra y carga de nómina
 //   sin correo con tarjetas de acceso recortables (@media print) y CSV.
 // - Mapa grupal de tropiezos por objetivo MINEDUC (OA) y distribución real en
-//   Niveles neutros (A–O) sin etiquetas de curso para estudiantes con rezago.
+//   Niveles neutros (A–Y) sin etiquetas de curso para estudiantes con rezago.
 // - Foco sugerido para el grupo (lección + nota breve) conectado con la ruta y
 //   las hojas imprimibles estilo Kumon.
 // - Seguimiento nominal por estudiante respetando privacidad (sin notas ni fotos).
@@ -718,7 +718,7 @@ export function renderTeacherPage({
 
   function levelsPanelHtml(levelDistribution, totalStudents) {
     const activeLevels = levelDistribution.filter((l) => l.count > 0);
-    // Mostrar los niveles con estudiantes y un rango contiguo compacto para contexto A–O.
+    // Mostrar los niveles con estudiantes y un rango contiguo compacto para contexto A–Y.
     const visible = activeLevels.length
       ? levelDistribution.filter((l) => {
           const minOrder = Math.max(1, Math.min(...activeLevels.map((x) => x.order)) - 1);
@@ -731,7 +731,7 @@ export function renderTeacherPage({
     return `<section class="card teacher-panel">
       <div class="teacher-panel-head">
         <div>
-          <h2>Ubicación en Niveles A–O</h2>
+          <h2>Ubicación en Niveles A–Y</h2>
           <p class="muted">Punto real de trabajo sin estigma de curso escolar. Toca un nivel para filtrar la nómina.</p>
         </div>
       </div>
@@ -927,7 +927,7 @@ export function renderTeacherPage({
         <header class="teacher-page-head">
           <div>
             <h1>Mis cursos y grupos PIE</h1>
-            <p class="intro">Acompaña el avance real por Objetivo de Aprendizaje MINEDUC y Nivel neutro (A–O), sin sumar corrección manual.</p>
+            <p class="intro">Acompaña el avance real por Objetivo de Aprendizaje MINEDUC y Nivel neutro (A–Y), sin sumar corrección manual.</p>
           </div>
         </header>
         <p id="teacher-feedback" role="status" class="feedback${ui.notice && !ui.noticeError ? " good" : ""}" ${ui.notice ? "" : "hidden"}>${escape(ui.notice)}</p>
