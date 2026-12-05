@@ -44,8 +44,7 @@ import {
   xpToday,
   GOALS,
   DEFAULT_GOAL,
-  XP_PER_CORRECT,
-} from "./daily.js";
+  XP_PER_CORRECT, scheduleReview, REVIEW_LEVELS } from "./daily.js";
 import {
   SHEET_SIZE,
   MAX_MICRO_LEVEL,
@@ -698,16 +697,22 @@ function homeTop(next) {
   if (pending) practice.push({ kicker: "Hoy", title: today >= goal ? "¡Meta del día cumplida!" : "Práctica del día", lines: [["🔁", `${pending} ejercicios: repasos y lo que más cuesta`], ["🎯", `Hoy: ${today} de ${goal} XP`]], icon: "🔥", tone: "coral", action: "daily", cta: today >= goal ? "Seguir practicando" : "Empezar ahora" });
   // La hoja del día (fluidez): una tarjeta más del carril.
   const sheetPick = state.diagnosed || state.completed.length ? pickDailySheet({ lessons, state, next }) : null;
-  if (sheetPick)
-    practice.push({
-      kicker: `Hoja del día · ${sheetPick.level.label} · Paso ${sheetPick.microLevel + 1}/${MAX_MICRO_LEVEL}`,
+  if (sheetPick) {
+    // En las bases (niveles A–E) la fluidez importa más: el búho sugiere la
+    // hoja primero; en lo demás va después de la práctica del día.
+    const basic = ALL_GRADES_LESSONS.has(sheetPick.lesson.id);
+    const card = {
+      kicker: `${basic ? "🦉 Te la sugiero · " : ""}Hoja del día · ${sheetPick.level.label} · Paso ${sheetPick.microLevel + 1}/${MAX_MICRO_LEVEL}`,
       title: displayTitle(sheetPick.lesson),
-      lines: [["📄", `${SHEET_SIZE} ejercicios cortos (5–10 min)`], ["✅", "Se corrige hasta llegar al 100 %"]],
+      lines: [["📄", `${SHEET_SIZE} ejercicios cortos (5–10 min)`], basic ? ["⚡", "En lo básico, la rapidez viene de practicar seguido"] : ["✅", "Se corrige hasta llegar al 100 %"]],
       icon: "📄",
       tone: "sky",
       action: `sheet:${sheetPick.lesson.id}`,
       cta: "Hacer la hoja",
-    });
+    };
+    if (basic) practice.unshift(card);
+    else practice.push(card);
+  }
   if (due.length) practice.push({ kicker: "Repaso", title: `${due.length} ${due.length === 1 ? "repaso listo" : "repasos listos"}`, lines: [["🧠", "Recordar también es aprender"], ["✅", "Así se confirma el dominio"]], icon: "🧠", tone: "violet", action: "go:repaso", cta: "Repasar ahora" });
   const start = Math.max(0, order.findIndex((l) => l.id === next.id));
   const upcoming = order.slice(start).filter((l) => !state.completed.includes(l.id) && (currentSubject === "all" || getSubject(l) === currentSubject)).slice(0, 5);
@@ -1438,7 +1443,7 @@ function start(id, mode = "lesson") {
       ? generateQuestions(l.id, levels)
       : levels.map((lv, i) => (i % PER_LEVEL === 0 && l.questions[lv] ? l.questions[lv] : generateQuestions(l.id, [lv])[0]));
   }
-  if (mode === "review") generated = generateQuestions(l.id, [3]);
+  if (mode === "review") generated = generateQuestions(l.id, REVIEW_LEVELS);
   if (generated) questions = generated;
   // En lectura una sola pregunta de 3 alternativas se acierta al azar 1 de 3
   // veces: el repaso pide también el desafío final, con alternativas mezcladas.
@@ -1447,7 +1452,7 @@ function start(id, mode = "lesson") {
       getSubject(l) === "lenguaje" ? [l.review, l.questions[3]] : [l.review];
   // Nada de ejercicios que la idea clave o el ejemplo ya resolvieron, ni
   // repetidos en la misma sesión.
-  questions = prepare(freshQuestions(l, questions, levels ?? (mode === "review" ? [3, 3] : [0, 1, 2, 3])));
+  questions = prepare(freshQuestions(l, questions, levels ?? (mode === "review" ? REVIEW_LEVELS : [0, 1, 2, 3])));
   session = {
     canConfirm:
       mode === "review" &&
@@ -2286,8 +2291,7 @@ function finish() {
         state.mastered.push(id);
         confirmed.push(id);
       }
-      state.reviews = state.reviews.filter((r) => r.lesson !== id);
-      state.reviews.push({ lesson: id, due: Date.now() + (mastered ? 7 : 1) * 86400000 });
+      scheduleReview(state, id, { success: mine.every((r) => r.independent), minStep: mastered ? 2 : 0 });
     }
     const today = xpToday(state);
     title = today >= dailyGoal() ? "¡Meta del día cumplida!" : "Práctica del día lista.";
@@ -2300,7 +2304,6 @@ function finish() {
   } else {
     if (s.mode === "lesson" && !state.completed.includes(s.lesson.id))
       state.completed.push(s.lesson.id);
-    state.reviews = state.reviews.filter((r) => r.lesson !== s.lesson.id);
     const mastered =
       s.mode === "review" && s.canConfirm && independent === s.questions.length;
     state.mastered = state.mastered.filter((id) => id !== s.lesson.id);
@@ -2310,14 +2313,15 @@ function finish() {
     // Competente: 3 de cada 4 sin ayuda (en 8 ejercicios, 6).
     if (s.mode === "lesson" && independent >= Math.ceil(((s.levels ? 4 * PER_LEVEL : s.questions.length) * PROFICIENT_AFTER) / 4)) setProficient(state, s.lesson.id);
     if (s.mode === "review") setProficient(state, s.lesson.id, independent === s.questions.length);
-    state.reviews.push({
-      lesson: s.lesson.id,
-      due: Date.now() + (mastered ? 7 : 1) * 86400000,
-    });
+    // Lección nueva: repaso mañana. Repaso: sin ayuda se aleja, con ayuda vuelve a mañana.
+    const step = scheduleReview(state, s.lesson.id, s.mode === "review" ? { success: independent === s.questions.length, minStep: mastered ? 2 : 0 } : { start: true });
+    const days = [1, 3, 7, 14, 30][step];
     title = mastered ? "¡Dominio confirmado!" : "Una lección más cerca.";
     desc = mastered
-      ? "Resolviste un nuevo ejercicio sin pistas ni errores. Volveremos a repasarlo en siete días."
-      : "Guardamos tu avance. Mañana tendrás un ejercicio diferente para comprobar lo aprendido.";
+      ? `Resolviste ejercicios nuevos sin pistas ni errores. Volveremos a repasarlo en ${days} días.`
+      : days === 1
+        ? "Guardamos tu avance. Mañana tendrás ejercicios diferentes para comprobar lo aprendido."
+        : `Guardamos tu avance. Lo repasaremos en ${days} días para que no se olvide.`;
   }
   save();
 
@@ -2347,6 +2351,10 @@ function finish() {
       ? lessons.find((l) => l.id === state.kumonStart)
       : null;
   const offerSheet = s.mode === "lesson" && getSubject(s.lesson) === "matematica";
+  // Menos de 70 % sin ayuda: antes de seguir conviene volver a la explicación
+  // (con un acierto bajo, más práctica sola no basta: Rosenshine, 2012).
+  const struggled = s.mode === "lesson" && independent / s.questions.length < 0.7;
+  const basicSheet = offerSheet && !struggled && ALL_GRADES_LESSONS.has(s.lesson.id);
   app.innerHTML = `
     <section class="card summary simple-summary">
       <img class="summary-owl-img" src="buho-saluda.webp" alt="" width="102" height="126" />
@@ -2359,9 +2367,17 @@ function finish() {
           : ""
       }
       <p class="summary-stats"><span>⭐ +${gained} XP</span><span>🔥 ${streak} día${streak !== 1 ? "s" : ""} seguido${streak !== 1 ? "s" : ""}</span></p>
+      ${
+        struggled
+          ? `<div class="callout summary-struggled"><img class="owl-inline-sm" src="buho-duda.webp" alt="" width="64" height="58" /><p><strong>Esta lección te costó, y está bien.</strong> Antes de seguir, ¿vemos otra vez la explicación${s.lesson.video ? " y el video" : ""}? Después la practicas de nuevo y te va a salir mejor.</p></div>`
+          : basicSheet
+            ? `<div class="callout"><p>🦉 En lo básico, la rapidez viene de practicar seguido: una hoja corta de ${SHEET_SIZE} ejercicios, hoy o mañana, te ayuda a no olvidarlo.</p></div>`
+            : ""
+      }
       ${s.mode === "lesson" ? reflectionForm() : ""}
       <div class="actions">
-        ${upcoming ? button(`${s.mode === "diagnostic" ? "Empezar" : "Seguir"}: ${escape(displayTitle(upcoming))} →`, "lesson:" + upcoming.id, "primary") : ""}
+        ${struggled ? button(`📖 Volver a ver la explicación`, "lesson:" + s.lesson.id, "primary") : ""}
+        ${upcoming ? button(`${s.mode === "diagnostic" ? "Empezar" : "Seguir"}: ${escape(displayTitle(upcoming))} →`, "lesson:" + upcoming.id, struggled ? "" : "primary") : ""}
         ${comfy ? button(`📄 Hoja cómoda: ${escape(displayTitle(comfy))}`, "sheet:" + comfy.id) : ""}
         ${offerSheet ? button(`📄 Hoja de fluidez (${SHEET_SIZE} ejercicios)`, "sheet:" + s.lesson.id) : ""}
         ${button("Volver a mi ruta", "exit")}
@@ -2691,8 +2707,7 @@ function finishSheet() {
   if (res.masteredLesson) {
     if (!state.completed.includes(s.lesson.id)) state.completed.push(s.lesson.id);
     if (!state.mastered.includes(s.lesson.id)) state.mastered.push(s.lesson.id);
-    state.reviews = state.reviews.filter((r) => r.lesson !== s.lesson.id);
-    state.reviews.push({ lesson: s.lesson.id, due: Date.now() + 7 * 86400000 });
+    scheduleReview(state, s.lesson.id, { step: Math.max(2, (state.reviews.find((r) => r.lesson === s.lesson.id)?.step ?? 0)) });
   } else if (res.advance && !state.completed.includes(s.lesson.id)) {
     state.completed.push(s.lesson.id);
     if (!state.reviews.some((r) => r.lesson === s.lesson.id))

@@ -161,10 +161,12 @@ test("later independent review confirms mastery and moves next review forward", 
     reviews: [{ lesson: "equations", due: now - 1000 }],
   });
   h.click("review:equations");
-  h.answer(h.shownAnswer());
-  h.click("next");
+  // Un repaso son 3 ejercicios (aplicación y dos desafíos).
+  assert.match(h.node("#app").innerHTML, /1 DE 3/);
+  h.solveUntil();
   assert.deepEqual(h.read().mastered, ["equations"]);
   assert.ok(h.read().reviews[0].due > now + 6 * 86400000);
+  assert.equal(h.read().reviews[0].step, 2, "confirmar el dominio lo deja a 7 días");
 });
 test("same-day corrective practice does not certify mastery", async () => {
   const now = Date.now();
@@ -1524,4 +1526,34 @@ test("una lección tiene 8 ejercicios (2 por nivel) y suma uno del mismo nivel t
   assert.match(labels.at(-1), /Desafío de autonomía · EJERCICIO 12/);
   assert.doesNotMatch(labels.join(), /DE 12|DE 8/, "no se muestra un total que se mueve");
   assert.ok(h.read().completed.includes("equations"));
+});
+
+test("si una lección costó (menos de 70 % sin ayuda), el búho propone volver a la explicación", async () => {
+  const h = await harness();
+  h.click("lesson:equations");
+  h.click("begin-exercises");
+  for (let i = 0; i < 20 && !/simple-summary/.test(h.node("#app").innerHTML); i++) {
+    h.click("hint");
+    h.answer(h.shownAnswer());
+    h.click("next");
+  }
+  const html = h.node("#app").innerHTML;
+  assert.match(html, /Esta lección te costó/);
+  assert.match(html, /data-action="lesson:equations"[^>]*>📖 Volver a ver la explicación/);
+  // Si sale bien, no aparece.
+  const ok = await harness();
+  ok.click("lesson:equations");
+  ok.click("begin-exercises");
+  ok.solveUntil();
+  assert.doesNotMatch(ok.node("#app").innerHTML, /Esta lección te costó/);
+});
+
+test("en las bases el búho sugiere la hoja del día primero", async () => {
+  const h = await harness(
+    { version: 1, diagnosed: true, completed: ["base-valor-posicional"], mastered: [], attempts: [], notes: [], reviews: [] },
+    { routeView: null, subjects: ["matematica"] },
+  );
+  const first = h.node("#app").innerHTML.match(/<article class="home-card">[\s\S]*?<\/article>/)[0];
+  assert.match(first, /Te la sugiero · Hoja del día/);
+  assert.match(first, /data-action="sheet:/);
 });

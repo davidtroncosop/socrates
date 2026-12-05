@@ -8469,3 +8469,9 @@ div.level-progress-diag,
 .home-rail {
   max-width: 100%;
 }
+.summary-struggled {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+}
