@@ -151,12 +151,15 @@ export const IDEA_VISUALS = {
     ),
   circulos: () =>
     figure(
-      "Círculo de radio 3 y diámetro 6",
-      svg("0 0 200 180", `<circle cx="90" cy="90" r="70" class="sv-soft" />
-        <line x1="90" y1="90" x2="160" y2="90" class="sv-edge" /><text x="125" y="82" class="sv-label accent">r = 3</text>
-        <line x1="90" y1="20" x2="90" y2="160" class="sv-dash" /><text x="84" y="50" class="sv-label end">d = 6</text>
-        <circle cx="90" cy="90" r="3.5" class="sv-dot" />`),
-      "La cuerda de la cabra es el radio, 3 cm; dos radios forman el diámetro, 6 cm.",
+      "Rueda y pizza de radio 3 y diámetro 6: el borde es el perímetro y lo de adentro es el área",
+      svg("0 0 240 190", `<circle cx="105" cy="92" r="68" class="sv-soft" />
+        <circle cx="105" cy="92" r="68" class="sv-edge thin" />
+        <line x1="105" y1="92" x2="173" y2="92" class="sv-edge" /><text x="139" y="84" class="sv-label accent">r = 3</text>
+        <line x1="105" y1="24" x2="105" y2="160" class="sv-dash" /><text x="99" y="54" class="sv-label end">d = 6</text>
+        <text x="105" y="132" class="sv-note">pizza = área (π·r²)</text>
+        <text x="105" y="180" class="sv-note">vuelta de rueda = borde (2·π·r)</text>
+        <circle cx="105" cy="92" r="3.5" class="sv-dot" />`),
+      "Radio r = 3 (cuerda) y diámetro d = 6: el borde es una vuelta de rueda (2·π·r) y lo de adentro es la pizza completa (π·r²).",
     ),
   "sectores-circulares": () =>
     figure(
@@ -325,10 +328,10 @@ export const IDEA_VISUALS = {
     ),
   funcion: () =>
     figure(
-      "Gráfico de f(x) = 2x + 5: parte en 5 y sube 2 por cada paso",
+      "Gráfico de f(x) = 2x + 5: entrada fija al parque de 5 y suma 2 por cada juego",
       plot([0, 4], [0, 13], (X, Y) => `<line x1="${X(0)}" y1="${Y(5)}" x2="${X(4)}" y2="${Y(13)}" class="sv-edge thin" />
-        ${[0, 1, 2].map((x) => dot(X, Y, x, 2 * x + 5, "")).join("")}${dot(X, Y, 3, 11, "accent", "f(3) = 11", "end")}`, { ux: 50, uy: 11, ey: 5 }),
-      "Empieza en 5 (n) y sube 2 por cada juego (m): f(3) = 2 · 3 + 5 = 11.",
+        ${dot(X, Y, 0, 5, "", "entrada 5", "start")}${[1, 2].map((x) => dot(X, Y, x, 2 * x + 5, "")).join("")}${dot(X, Y, 3, 11, "accent", "3 juegos: 11", "end")}`, { ux: 50, uy: 11, ey: 5 }),
+      "Entrada fija al parque 5 (n) más 2 por cada juego (m): con 3 juegos, f(3) = 2 · 3 + 5 = 11.",
     ),
   sistemas: () =>
     figure(

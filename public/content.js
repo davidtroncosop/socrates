@@ -21,6 +21,11 @@ const reviews = [
     "Encuentra x sin ayuda para confirmar lo aprendido.",
     "⚖️ Mantén el equilibrio de la balanza: Primero resta 4 en ambos lados (5x = 35) y luego divide ambos lados entre 5.",
     "5x = 35; por lo tanto x = 7. Comprobación: 5(7) + 4 = 35 + 4 = 39 (la balanza permanece en equilibrio).",
+    [
+      [35, "Llegaste a 5x = 35, ¡bien! Falta dividir ambos platillos por 5: 35 ÷ 5 = 7."],
+      [8.6, "Sumaste 4 a 39 en vez de restarlo (43 ÷ 5). Para deshacer +4, resta 4 en ambos platillos: 5x = 35 → x = 7."],
+      [175, "Multiplicaste 35 × 5 en vez de dividir. Como 5 multiplica a x, divide por 5: 35 ÷ 5 = 7."],
+    ],
   ],
   [
     "−3(x − 2) = 12",
@@ -28,6 +33,11 @@ const reviews = [
     "Encuentra x cuidando los signos.",
     "Divide entre −3 y luego suma 2.",
     "x − 2 = −4; x = −2.",
+    [
+      [-6, "Escribiste −3x − 6 = 12: faltó la media vuelta en (−3) × (−2) = +6. Con −3x + 6 = 12 queda −3x = 6 → x = −2."],
+      [2, "Faltó el signo menos al dividir por −3: 6 ÷ (−3) = −2, no 2."],
+      [-4, "Llegaste a x − 2 = −4, ¡casi! Falta sumar 2 en ambos lados: −4 + 2 = −2."],
+    ],
   ],
   [
     "4(x + 1) = 2x + 22",
@@ -35,6 +45,11 @@ const reviews = [
     "Encuentra x combinando distribución y equilibrio.",
     "4x + 4 = 2x + 22.",
     "2x = 18; x = 9.",
+    [
+      [10.5, "Olvidaste multiplicar el 1 por 4 (escribiste 4x + 1 = 2x + 22). Distribuye a todo: 4x + 4 = 2x + 22 → 2x = 18 → x = 9."],
+      [13, "Sumaste 4 a 22 en vez de restarlo (2x = 26). Quita 4 de cada platillo: 2x = 18 → x = 9."],
+      [18, "Llegaste a 2x = 18, ¡bien! Falta dividir ambos platillos por 2: x = 9."],
+    ],
   ],
   [
     "0.5x + 5 = 15",
@@ -42,6 +57,11 @@ const reviews = [
     "Resuelve esta ecuación con decimales para confirmar tu dominio.",
     "Resta 5 y divide entre 0.5.",
     "0.5x = 10; por lo tanto, x = 20.",
+    [
+      [5, "Multiplicaste 10 × 0,5 en vez de dividir por 0,5. Con la lupa del ×10: 5x + 50 = 150 → 5x = 100 → x = 20."],
+      [10, "Llegaste a 0,5x = 10 (media x vale 10). Falta dividir por 0,5 (multiplicar por 2): x = 20."],
+      [40, "Sumaste 5 a 15 en vez de restarlo (0,5x = 20). Resta 5 primero: 0,5x = 10 → x = 20."],
+    ],
   ],
   [
     "3(x + 4) = 2x + 19",
@@ -49,6 +69,11 @@ const reviews = [
     "Resuelve de manera autónoma aplicando distribución y equilibrio.",
     "Distribuye: 3x + 12 = 2x + 19. Resta 2x y resta 12.",
     "x = 7.",
+    [
+      [15, "Olvidaste multiplicar el 4 por 3 (escribiste 3x + 4 = 2x + 19). Al abrir el paréntesis queda 3x + 12 = 2x + 19 → x = 7."],
+      [31, "Sumaste 12 a 19 en vez de restarlo. Al despejar en 3x + 12 = 2x + 19, resta 12: x = 7."],
+      [1.4, "Sumaste 3x + 2x = 5x en vez de restar 2x. Quita 2x de ambos lados: x + 12 = 19 → x = 7."],
+    ],
   ],
   [
     "3x + 12 = 5x − 4",
@@ -56,6 +81,11 @@ const reviews = [
     "Encuentra el valor de x en la situación de equilibrio: 3x + 12 = 5x − 4.",
     "Resta 3x a ambos lados y suma 4: 2x = 16.",
     "2x = 16; por lo que x = 8.",
+    [
+      [4, "Restaste 4 a 12 en vez de sumarlo (2x = 8). Para deshacer −4, suma 4 en ambos platillos: 2x = 16 → x = 8."],
+      [16, "Llegaste a 2x = 16, ¡bien! Falta dividir ambos lados por 2: x = 8."],
+      [-8, "Cuidado con el signo al juntar las x: 3x − 5x = −2x y −4 − 12 = −16, así que (−16) ÷ (−2) = +8."],
+    ],
   ],
   [
     "−9 + (−11) + 25",
@@ -63,6 +93,11 @@ const reviews = [
     "Calcula el resultado final combinando los enteros.",
     "−9 + (−11) = −20; luego −20 + 25 = 5.",
     "El resultado es 5.",
+    [
+      [-5, "Desde el subterráneo −20 subes 25 pisos: pasas por el 0 y quedas en el piso +5, no −5."],
+      [27, "Calculaste −9 + 11 = 2 en vez de −9 + (−11) = −20. Sumar un negativo baja: −20 + 25 = 5."],
+      [45, "Ignoraste los signos menos de −9 y −11. Primero bajas a −20 y luego subes 25: llegas al 5."],
+    ],
   ],
   [
     "12x − 5x − 4x",
@@ -70,6 +105,11 @@ const reviews = [
     "Reduce los términos semejantes y escribe el coeficiente final.",
     "12 − 5 = 7; luego 7 − 4 = 3.",
     "12x − 5x − 4x = 3x. El coeficiente es 3.",
+    [
+      [11, "Sumaste 4 en vez de restarlo (12 − 5 + 4 = 11). Resta ambos negativos: 12 − 5 = 7, y 7 − 4 = 3."],
+      [21, "Sumaste todos los coeficientes ignorando los signos menos: 12 − 5 − 4 = 3."],
+      [13, "Restaste 5 − 4 primero y lo sumaste a 12. Opera de izquierda a derecha: 12 − 5 = 7, luego 7 − 4 = 3."],
+    ],
   ],
   [
     "4x = 72",
@@ -77,6 +117,11 @@ const reviews = [
     "Encuentra la constante de proporcionalidad x si 4x = 72.",
     "Divide 72 entre 4.",
     "4x = 72; x = 18.",
+    [
+      [288, "Multiplicaste 72 · 4 en vez de dividir. Para hallar el precio de uno, divide 72 ÷ 4 = 18."],
+      [68, "Restaste 72 − 4 en vez de dividir. Como 4 multiplica a x, divide 72 ÷ 4 = 18."],
+      [36, "Dividiste solo por 2 en vez de por 4. La mitad de 36 es 18: 72 ÷ 4 = 18."],
+    ],
   ],
   [
     "2^6 ÷ 2^2",
@@ -84,6 +129,11 @@ const reviews = [
     "Aplica resta de exponentes y calcula el valor de 2⁶ ÷ 2².",
     "6 − 2 = 4; luego calcula 2⁴.",
     "2⁴ = 16.",
+    [
+      [8, "Calculaste 2 × 4 = 8 o dividiste exponentes (6 ÷ 2 = 3 → 2³ = 8). Al dividir con igual base se restan exponentes: 6 − 2 = 4, y 2⁴ = 16."],
+      [4, "Restaste bien los exponentes (6 − 2 = 4), pero falta calcular la potencia: 2⁴ = 2·2·2·2 = 16."],
+      [256, "Sumaste los exponentes (6 + 2 = 8 → 2⁸). En una división de igual base, los exponentes se restan: 2⁴ = 16."],
+    ],
   ],
   [
     "f(6) con f(x) = 4x − 5",
@@ -91,6 +141,11 @@ const reviews = [
     "Encuentra la imagen f(6) de la función afín f(x) = 4x − 5.",
     "4(6) − 5 = 24 − 5.",
     "f(6) = 19.",
+    [
+      [29, "Sumaste 5 en vez de restarlo (24 + 5 = 29). Reemplaza x = 6: 4 · 6 − 5 = 24 − 5 = 19."],
+      [4, "Restaste 6 − 5 primero y luego multiplicaste por 4. Primero multiplica 4 · 6 = 24, después resta 5: 19."],
+      [24, "Calculaste 4 · 6 = 24, pero faltó restar 5: 24 − 5 = 19."],
+    ],
   ],
   [
     "En (x + 6)^2, ¿cuál es el coeficiente de x?",
@@ -98,6 +153,11 @@ const reviews = [
     "Calcula el coeficiente del término del medio: 2 · 6.",
     "2 · x · 6 = 12x.",
     "El coeficiente es 12.",
+    [
+      [6, "Contaste una sola franja de 6x. El cuadrado tiene dos franjas del medio: 6x + 6x = 12x, coeficiente 12."],
+      [36, "Calculaste 6² = 36, que es el cuadradito sin x. El coeficiente de x sale de las dos franjas: 2 · 6 = 12."],
+      [0, "Recuerda que (x + 6)² nunca es x² + 36: siempre lleva las dos franjas 2 · 6x = 12x."],
+    ],
   ],
 ];
 export function seedCatalog() {
