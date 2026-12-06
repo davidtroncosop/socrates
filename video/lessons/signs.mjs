@@ -1,6 +1,4 @@
-// Metáforas: multiplicar por un negativo es dar media vuelta (dos medias
-// vueltas te dejan mirando al frente) y el número fuera del paréntesis es un
-// cartero que entrega su multiplicación en cada casa.
+// Metáfora: Las Medias Vueltas — cada menos da media vuelta; el número fuera del paréntesis multiplica a todos.
 const line = (arrows) => ({ type: "numberline", min: -8, max: 8, arrows });
 const right3 = { from: 0, to: 3, label: "3 pasos", row: 0 };
 const turn = { from: 0, to: -3, label: "(−1) · 3", color: "#dc2626", row: 1 };
@@ -12,8 +10,8 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "Hoy vamos a hacer las paces con los signos usando dos ideas: la media vuelta y el cartero.",
-      visual: { type: "cards", items: [{ icon: "🧭", title: "Haz las paces con los signos", text: "La media vuelta y el cartero" }] },
+      say: "Imagina caminar sobre una calle numerada dando medias vueltas con cada signo menos, y un cartero que reparte multiplicaciones en cada casa del paréntesis. Con las medias vueltas harás las paces con los signos.",
+      visual: { type: "cards", items: [{ icon: "🧭", title: "Las Medias Vueltas", text: "Cada menos da media vuelta; el cartero reparte en cada casa" }] },
     },
     {
       say: "Imagina que estás parado en el cero, mirando hacia la derecha. Multiplicar por tres es avanzar tres pasos hacia donde miras.",
@@ -74,11 +72,11 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda: cada signo menos es una media vuelta, y dos medias vueltas se cancelan. Y el cartero del paréntesis entrega en todas las casas.",
+      say: "Recuerda las medias vueltas: cada signo menos da media vuelta y dos medias vueltas te devuelven al positivo; además, el número fuera del paréntesis multiplica a todos los términos de adentro sin saltarse ninguno.",
       visual: {
         type: "list",
-        title: "Para recordar",
-        items: ["🔄 Cada signo menos es una media vuelta: dos se cancelan.", "📬 El número de afuera multiplica a cada término del paréntesis."],
+        title: "Las Medias Vueltas",
+        items: ["🔄 Cada signo menos da media vuelta: dos se cancelan.", "📬 El número de afuera multiplica a todos dentro del paréntesis."],
       },
     },
   ],

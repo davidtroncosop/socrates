@@ -1,11 +1,11 @@
-// Metáfora: cambiar la base es cambiar el tamaño del salto en la escalera multiplicativa.
+// Metáfora: El Tamaño del Salto — la base fija el salto del ascensor: base 10 multiplica ×10; base 2, ×2.
 export default {
   id: "logaritmo-base",
   title: "La base de un logaritmo",
   grade: "2° Medio",
   beats: [
     {
-      say: "En un logaritmo, la base es el número que se multiplica en cada paso. En base tres: tres, nueve, veintisiete. Como diste tres pasos, logaritmo en base tres de veintisiete es tres.",
+      say: "Imagina un ascensor donde la base fija el tamaño del salto en cada piso: en base diez multiplicas por diez, en base dos por dos, y aquí en base tres saltas tres, nueve, veintisiete. Como diste tres saltos, logaritmo en base tres de veintisiete es tres.",
       visual: {
         type: "powerladder",
         base: "3",
@@ -23,12 +23,12 @@ export default {
       eq: "3³ = 27  ⇒  {{log₃ 27 = 3}}",
     },
     {
-      say: "Pero no cualquier número sirve como base: tiene que ser positiva y distinta de uno. Con base uno, uno por uno siempre da uno y el ascensor jamás se mueve.",
+      say: "Pero no cualquier salto funciona: la base tiene que ser positiva y distinta de uno. Con base uno, uno por uno siempre da uno y el ascensor jamás se mueve de piso.",
       visual: { type: "cards", items: [{ icon: "🚫", title: "Base > 0 y base ≠ 1", text: "1ⁿ = 1 siempre: jamás alcanza otros números" }] },
       eq: "",
     },
     {
-      say: "En base diez, cada paso agrega un cero hacia arriba, y hacia abajo corre la coma un lugar. Así, una milésima es diez a la menos tres: su logaritmo es menos tres.",
+      say: "En el ascensor de base diez, cada salto hacia arriba multiplica por diez y hacia abajo divide por diez corriendo la coma. Así, una milésima es diez a la menos tres: su logaritmo es menos tres.",
       visual: {
         type: "powerladder",
         base: "10",
@@ -47,16 +47,16 @@ export default {
       eq: "0,001 = 10⁻³  ⇒  {{log 0,001 = −3}}",
     },
     {
-      say: "Si tu calculadora solo tiene base diez, puedes cambiar cualquier base dividiendo dos logaritmos: el del número arriba y el de la base abajo.",
+      say: "Si tu calculadora solo tiene el ascensor de base diez, puedes cambiar de base dividiendo dos logaritmos: el del número arriba y el de la base abajo.",
       visual: { type: "lines", lines: ["Cambio de base:", "log_b(N) = {{log N ÷ log b}}", "log₅ 125 = log 125 ÷ log 5 = {{3}}"] },
       eq: "log_b N = {{log N ÷ log b}}",
     },
     {
-      say: "Recuerda: la base es el factor que se repite, debe ser positiva y distinta de uno, y para cambiar de base divides el logaritmo del número por el logaritmo de la base.",
+      say: "Recuerda el tamaño del salto: la base fija por cuánto multiplica el ascensor en cada piso —por diez en base diez, por dos en base dos—, debe ser positiva y distinta de uno, y cambias de base dividiendo logaritmo del número por logaritmo de la base.",
       visual: {
         type: "list",
-        title: "La base de un logaritmo",
-        items: ["🧱 Base > 0 y base ≠ 1.", "📉 Números entre 0 y 1 dan logaritmo negativo.", "➗ Cambio de base: log_b(N) = log(N) ÷ log(b)."],
+        title: "El Tamaño del Salto",
+        items: ["🛗 La base fija el salto: ×10 en base 10, ×2 en base 2.", "🧱 Base siempre > 0 y ≠ 1.", "➗ Cambio de base: log_b(N) = log(N) ÷ log(b)."],
       },
       eq: "",
     },

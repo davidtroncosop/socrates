@@ -1,11 +1,11 @@
-// Metáfora: La Balanza que se da Vuelta — multiplicar o dividir por un negativo invierte el signo de desigualdad.
+// Metáfora: La Balanza Invertida — si multiplicas o divides por un negativo, da vuelta el signo de desigualdad.
 export default {
   id: "inecuaciones-racionales",
   title: "Inecuaciones con fracciones y decimales",
   grade: "8° Básico",
   beats: [
     {
-      say: "Una inecuación con fracciones se resuelve casi igual que una ecuación: multiplica ambos lados por el mínimo común múltiplo positivo para borrar las fracciones.",
+      say: "Imagina una balanza inclinada con fracciones en sus platillos. Para borrar las fracciones sin cambiar hacia dónde se inclina, multiplica ambos lados por el mínimo común múltiplo positivo.",
       visual: {
         type: "lines",
         lines: [
@@ -28,11 +28,11 @@ export default {
       eq: "> no incluye borde  ·  ≥ sí incluye borde",
     },
     {
-      say: "Ahora viene la regla de oro de la balanza que se da vuelta: si multiplicas o divides por un número negativo, el signo de desigualdad se invierte al instante.",
+      say: "Ahora viene la regla de oro de la balanza invertida: si multiplicas o divides por un número negativo, el signo de desigualdad se da vuelta al instante.",
       visual: {
         type: "cards",
         items: [
-          { icon: "⚖️", title: "Negativo da vuelta el signo", text: "−x/2 > 4  →  multiplica por (−2)  →  x < −8" },
+          { icon: "⚖️", title: "Negativo invierte el signo", text: "−x/2 > 4  →  multiplica por (−2)  →  x < −8" },
         ],
       },
       eq: "−x/2 > 4  ⇒  {{x < −8}}",
@@ -51,13 +51,13 @@ export default {
       eq: "2 < 5   pero   {{−2 > −5}}",
     },
     {
-      say: "Recuerda la balanza que se da vuelta: borra fracciones multiplicando por el mínimo común múltiplo positivo, y cada vez que multipliques o dividas por un negativo, invierte el signo.",
+      say: "Recuerda la balanza invertida: borra fracciones multiplicando por el mínimo común múltiplo positivo, y cada vez que multipliques o dividas por un negativo, da vuelta el signo de desigualdad.",
       visual: {
         type: "list",
-        title: "La Balanza que se da Vuelta",
+        title: "La Balanza Invertida",
         items: [
           "⚖️ Multiplica por el MCM positivo para eliminar fracciones o decimales.",
-          "🔄 Multiplicar o dividir por un negativo invierte < en > (y ≤ en ≥).",
+          "🔄 Multiplicar o dividir por un negativo da vuelta el signo (< a >).",
           "🎯 Revisa si el signo incluye el borde (≥, ≤) o es estricto (>, <).",
         ],
       },

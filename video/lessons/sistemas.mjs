@@ -1,31 +1,31 @@
-// Metáfora: dos pistas sobre lo mismo; al compararlas, una incógnita desaparece.
+// Metáfora: Las Dos Bandejas del Almuerzo — dos bandejas son dos pistas: combínalas para despejar una letra y comprobar ambas.
 export default {
   id: "sistemas",
   title: "Sistemas de dos ecuaciones",
   grade: "1° Medio",
   beats: [
     {
-      say: "Un sistema son dos pistas al mismo tiempo. Con las dos juntas puedes descubrir dos números escondidos.",
-      visual: { type: "cards", items: [{ icon: "🧩", title: "Dos pistas a la vez", text: "Dos ecuaciones para descubrir dos incógnitas" }] },
+      say: "Imagina dos bandejas del almuerzo en el casino con precios distintos. Un sistema de ecuaciones es eso: dos bandejas que actúan como dos pistas para descubrir dos precios escondidos.",
+      visual: { type: "cards", items: [{ icon: "🍽️", title: "Las Dos Bandejas del Almuerzo", text: "Dos pistas a la vez para descubrir dos incógnitas" }] },
     },
     {
-      say: "Pista uno: un completo y un jugo cuestan tres mil pesos. Pista dos: dos completos y un jugo cuestan cinco mil.",
+      say: "Primera bandeja: un completo y un jugo cuestan tres mil pesos. Segunda bandeja: dos completos y un jugo cuestan cinco mil.",
       visual: { type: "lines", lines: ["🌭 + 🧃 = $3.000", "🌭 🌭 + 🧃 = $5.000"] },
     },
     {
-      say: "Compara las dos compras. La segunda tiene un completo más, y cuesta dos mil pesos más. Entonces, el completo cuesta dos mil.",
+      say: "Combina las dos bandejas comparando su diferencia: la segunda trae un completo más y cuesta dos mil pesos más. Al restar desaparece el jugo y sabes que el completo vale dos mil.",
       visual: { type: "lines", lines: ["🌭 + 🧃 = $3.000", "🌭 🌭 + 🧃 = $5.000", "Diferencia: 🌭 = {{$2.000}}"] },
     },
     {
-      say: "Y si el completo cuesta dos mil, el jugo cuesta mil, porque juntos son tres mil.",
+      say: "Ahora reemplaza en la primera bandeja: si el completo cuesta dos mil y juntos suman tres mil, el jugo cuesta mil pesos.",
       visual: { type: "lines", lines: ["🌭 = $2.000", "2.000 + 🧃 = 3.000", "🧃 = {{$1.000}}"] },
     },
     {
-      say: "Con letras es igual. x más y es diez, y x menos y es cuatro. Si sumas las dos ecuaciones, la y desaparece: dos x es catorce.",
+      say: "Con letras funciona igual: equis más ye es diez, y equis menos ye es cuatro. Si sumas las dos ecuaciones, la ye desaparece de golpe y queda dos equis igual a catorce.",
       visual: { type: "lines", lines: ["x + y = 10", "x − y = 4", "2x = [[14]]"] },
     },
     {
-      say: "Entonces x es siete. Reemplazas en la primera: siete más y es diez, así que y es tres. Comprueba en las dos: siete más tres es diez, y siete menos tres es cuatro.",
+      say: "Entonces equis vale siete. Reemplazas en la primera y sale ye igual a tres. Nunca olvides comprobar en ambas ecuaciones: siete más tres es diez y siete menos tres es cuatro.",
       visual: { type: "lines", lines: ["x = {{7}}", "7 + y = 10 → y = {{3}}", "7 − 3 = 4 ✓"] },
     },
     {
@@ -34,11 +34,11 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda: suma o resta las ecuaciones para que una letra desaparezca. Encuentra una, reemplaza para la otra, y comprueba en las dos.",
+      say: "Recuerda las dos bandejas del almuerzo: dos bandejas son dos pistas; combínalas sumando o restando para despejar una letra, reemplaza para hallar la otra y comprueba siempre en ambas ecuaciones.",
       visual: {
         type: "list",
-        title: "Sistemas de ecuaciones",
-        items: ["🧩 Suma o resta las ecuaciones: una letra desaparece.", "🔁 Reemplaza para encontrar la otra.", "✅ Comprueba en las dos ecuaciones."],
+        title: "Las Dos Bandejas del Almuerzo",
+        items: ["🍽️ Combina ambas pistas sumando o restando para eliminar una letra.", "🔁 Reemplaza para despejar la segunda incógnita.", "✅ Comprueba siempre el resultado en ambas ecuaciones."],
       },
     },
   ],

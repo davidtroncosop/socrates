@@ -1,5 +1,4 @@
-// Metáforas: la entrada al parque de diversiones (n, lo que pagas aunque no
-// te subas a nada) y la escalera de peldaños iguales (m, la pendiente).
+// Metáfora: La Entrada al Parque — en mx+n, n es la entrada fija y m lo que suma cada juego.
 const chart = (more) => ({ type: "chart", m: 2, n: 5, xmax: 5, ymax: 16, xLabel: "juegos", yLabel: "miles de $", ...more });
 
 export default {
@@ -8,8 +7,8 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "En un parque de diversiones pagas cinco mil pesos de entrada, y dos mil por cada juego. ¿Cuánto gastas si te subes a tres juegos?",
-      visual: { type: "cards", items: [{ icon: "🎡", title: "La entrada y los juegos", text: "Entrada: $5 000 · Cada juego: $2 000" }] },
+      say: "Piensa en la entrada al parque de diversiones: pagas cinco mil pesos fijos por entrar y dos mil más por cada juego. ¿Cuánto gastas si te subes a tres juegos?",
+      visual: { type: "cards", items: [{ icon: "🎡", title: "La Entrada al Parque", text: "Entrada fija: $5 000 · Cada juego: $2 000" }] },
     },
     {
       say: "Eso es una función: f de equis, igual a dos equis más cinco, en miles de pesos. Equis es la cantidad de juegos; el dos es lo que sube cada juego, y el cinco es lo que pagas aunque no te subas a ninguno.",
@@ -49,11 +48,11 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda: ene es el punto de partida, eme es cuánto cambia en cada paso, y para evaluar reemplazas la equis y calculas.",
+      say: "Recuerda la entrada al parque: en eme equis más ene, ene es la entrada fija que pagas al partir y eme es lo que suma o resta cada juego; para evaluar, reemplaza equis y calcula.",
       visual: {
         type: "list",
-        title: "Función afín",
-        items: ["🚩 n: el punto de partida (x = 0).", "🧗 m: cuánto cambia por cada paso.", "🔁 Para evaluar, reemplaza x y calcula."],
+        title: "La Entrada al Parque",
+        items: ["🎡 n: la entrada fija (cuando x = 0).", "🧗 m: lo que suma o resta cada juego.", "🔁 Para evaluar, reemplaza x y calcula."],
       },
     },
   ],

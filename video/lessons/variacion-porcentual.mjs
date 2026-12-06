@@ -1,4 +1,4 @@
-// Metáfora: la etiqueta de la tienda; lo que se descuenta y lo que pagas.
+// Metáfora: La Barra Elástica del 100% — el precio inicial es 100%: subir 20% multiplica por 1,2; bajar 20%, por 0,8.
 const bar = (filled, caption) => ({ type: "bar", total: "$10.000", parts: 10, filled, partLabel: "10 %", caption });
 
 export default {
@@ -7,25 +7,25 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "Una polera cuesta diez mil pesos y tiene treinta por ciento de descuento. ¿Cuánto pagas?",
+      say: "Imagina el precio original como una barra elástica del cien por ciento: un aumento la estira y un descuento la recorta. Esta polera de diez mil pesos tiene treinta por ciento de descuento: ¿cuánto pagas?",
       visual: bar(10, "Precio: $10.000"),
     },
     {
-      say: "El treinta por ciento de diez mil es tres mil. Ese es el descuento.",
+      say: "El treinta por ciento de diez mil es tres mil pesos: ese es el trozo que recortamos de la barra.",
       visual: bar(7, "Descuento: 30 % = $3.000"),
       eq: "10.000 · 0,3 = 3.000",
     },
     {
-      say: "Pagas lo que queda: diez mil menos tres mil, siete mil pesos. Es el setenta por ciento del precio.",
+      say: "Pagas lo que quedó de la barra elástica: diez mil menos tres mil, siete mil pesos, que es el setenta por ciento —igual que multiplicar por cero coma siete.",
       eq: "10.000 − 3.000 = 7.000",
     },
     {
-      say: "Un aumento es al revés: se suma. Un pasaje de cinco mil que sube veinte por ciento: el veinte por ciento es mil, y ahora cuesta seis mil.",
+      say: "Un aumento estira la barra más allá del cien por ciento. Un pasaje de cinco mil que sube veinte por ciento pasa a ciento veinte por ciento —multiplicar por uno coma dos—: cinco mil más mil, seis mil pesos.",
       visual: { type: "lines", lines: ["20 % de 5.000 = 1.000", "5.000 + 1.000 = {{6.000}}"] },
       eq: "",
     },
     {
-      say: "¿Y en qué porcentaje aumentó algo? Un curso pasó de cuarenta a cincuenta estudiantes. Aumentó diez. Diez de cuarenta es el veinticinco por ciento. Siempre se compara con lo que había antes.",
+      say: "¿Y cómo sabes en qué porcentaje cambió algo? Si un curso sube de cuarenta a cincuenta estudiantes, aumentó diez. Ojo: divide siempre por el valor inicial, nunca por el final: diez de cuarenta es veinticinco por ciento.",
       visual: { type: "lines", lines: ["40 → 50: aumentó 10", "10 ÷ [[40]] = 0,25 = {{25 %}}"] },
     },
     {
@@ -34,11 +34,11 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda: calcula el porcentaje del precio. En un descuento, réstalo. En un aumento, súmalo. Y para saber el porcentaje de cambio, compara con lo de antes.",
+      say: "Recuerda la barra elástica del cien por ciento: el precio inicial siempre es cien por ciento; subir veinte por ciento multiplica por uno coma dos, bajar veinte por ciento multiplica por cero coma ocho, y para el porcentaje de cambio divide siempre por lo que había antes.",
       visual: {
         type: "list",
-        title: "Aumentos y descuentos",
-        items: ["🏷️ Descuento: se resta.", "📈 Aumento: se suma.", "🔍 % de cambio: compara con lo de antes."],
+        title: "La Barra Elástica del 100%",
+        items: ["📏 Precio inicial = 100 %.", "📈 Subir 20 %: suma (× 1,2). 📉 Bajar 20 %: resta (× 0,8).", "🔍 % de cambio: divide siempre por el valor inicial."],
       },
     },
   ],

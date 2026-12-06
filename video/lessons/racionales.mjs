@@ -1,5 +1,4 @@
-// Metáforas: 0,5x es media bolsa (la bolsa entera pesa el doble) y
-// multiplicar todo por 10 es cambiar de unidad (0,5 m = 50 cm).
+// Metáfora: La Lupa del ×10 — multiplica toda la ecuación por 10 o 100 y los decimales desaparecen.
 const bal = (left, right, more = {}) => ({ type: "balance", x: 8, left, right, ...more });
 
 export default {
@@ -8,7 +7,7 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "¿Qué significa cero coma cinco equis? Es la mitad de equis: media bolsa. Aquí, media bolsa y tres bolitas pesan lo mismo que siete bolitas.",
+      say: "¿Te complican los decimales en una ecuación? Primero míralo en la balanza: cero coma cinco equis es media bolsa, y pronto usarás la lupa del por diez para borrar cualquier coma. Aquí media bolsa y tres bolitas pesan siete bolitas.",
       visual: bal({ halves: 1, balls: 3 }, { balls: 7 }),
       eq: "0,5x + 3 = 7",
     },
@@ -26,12 +25,12 @@ export default {
       eq: "0,5x [[· 2]] = 4 [[· 2]]  →  x = 8",
     },
     {
-      say: "Hay otra forma de deshacerse de la coma: cambiar de unidad. Cero coma cinco metros son cincuenta centímetros. Si multiplicas todos los términos por diez o por cien, los decimales se vuelven enteros.",
-      visual: { type: "cards", items: [{ icon: "📏", title: "Cambiar de unidad", text: "0,5 m = 50 cm: multiplicar por 10 o por 100 borra la coma" }] },
+      say: "Y aquí entra la lupa del por diez: igual que cero coma cinco metros son cincuenta centímetros, si multiplicas toda la ecuación por diez o por cien, los decimales desaparecen de golpe.",
+      visual: { type: "cards", items: [{ icon: "🔍", title: "La Lupa del ×10", text: "Multiplica toda la ecuación por 10 o 100 y desaparecen las comas" }] },
       eq: "",
     },
     {
-      say: "Por ejemplo: cero coma dos equis menos uno, igual a tres. Multiplicamos todos los términos por diez: dos equis menos diez, igual a treinta.",
+      say: "Apliquemos la lupa del por diez a cero coma dos equis menos uno igual a tres: multiplicamos todos los términos por diez y queda dos equis menos diez igual a treinta.",
       visual: { type: "lines", lines: ["0,2x − 1 = 3", "[[· 10]]   2x − 10 = 30"] },
     },
     {
@@ -43,7 +42,7 @@ export default {
       visual: { type: "lines", lines: ["0,2x − 1 = 3", "[[· 10]]   2x − 10 = 30", "2x = 40", "x = 20", "{{0,2 · 20 − 1 = 3 ✓}}"] },
     },
     {
-      say: "Ojo con un error frecuente: hay que multiplicar todos los términos, también el que está solo. Si multiplicas solo uno, la balanza se desequilibra.",
+      say: "Ojo con el error más común: la lupa del por diez agranda todos los términos, también el entero que está solo. Si te olvidas del menos uno, la balanza se desequilibra.",
       visual: { type: "cards", items: [{ icon: "⚠️", title: "Todos los términos", text: "0,2x − 1 = 3 → 2x − 10 = 30, no 2x − 1 = 3" }] },
     },
     {
@@ -52,11 +51,11 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda: un decimal delante de equis es una parte de la bolsa. Y si multiplicas todos los términos por el mismo número, la ecuación sigue en equilibrio, pero sin comas.",
+      say: "Recuerda la lupa del por diez: multiplica toda la ecuación por diez o por cien —incluidos los enteros sueltos— y los decimales desaparecen manteniendo la balanza en equilibrio.",
       visual: {
         type: "list",
-        title: "Ecuaciones con decimales",
-        items: ["½ 0,5x es media bolsa: la bolsa entera pesa el doble.", "✖️ Multiplica todos los términos por 10 o 100 para borrar la coma.", "⚖️ Lo que haces en un lado, lo haces en el otro."],
+        title: "La Lupa del ×10",
+        items: ["🔍 Multiplica toda la ecuación por 10 o 100 y desaparecen los decimales.", "⚠️ Incluye también los enteros sueltos.", "⚖️ 0,5x es media bolsa: duplica ambos lados para despejar."],
       },
     },
   ],

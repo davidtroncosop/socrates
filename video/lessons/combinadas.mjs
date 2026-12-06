@@ -1,6 +1,4 @@
-// Metáfora: ordenar la pieza después de una mudanza — desempacar las cajas
-// (paréntesis), ordenar lo que es igual (semejantes) y poner cada cosa en su
-// lugar (despejar).
+// Metáfora: Desarmar la Mochila — abre paréntesis, junta términos semejantes en cada lado y recién despeja x.
 const bal = (left, right, more = {}) => ({ type: "balance", x: 5, left, right, ...more });
 const solve = ["2(3x − 1) = 4x + 6", "6x − 2 = 4x + 6", "6x [[− 4x]] − 2 = 4x [[− 4x]] + 6", "2x − 2 = 6", "2x = 8", "x = 4"];
 
@@ -10,16 +8,16 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "Resolver una ecuación con paréntesis es como ordenar tu pieza después de una mudanza: primero desempacas las cajas, después juntas lo que es igual, y al final pones cada cosa en su lugar.",
-      visual: { type: "cards", items: [{ icon: "📦", title: "Desempacar, ordenar, despejar", text: "Como ordenar tu pieza después de una mudanza" }] },
+      say: "Resolver una ecuación con paréntesis es como desarmar la mochila al llegar a casa: primero abres los bolsillos y sacas todo, después juntas los términos semejantes de cada lado, y recién ahí despejas la equis.",
+      visual: { type: "cards", items: [{ icon: "🎒", title: "Desarmar la mochila", text: "Abre paréntesis, junta semejantes y recién despeja x" }] },
     },
     {
-      say: "Mira: dos, por equis más cuatro, igual a dieciocho. El paréntesis es una caja con una bolsa y cuatro bolitas, y hay dos cajas iguales.",
+      say: "Mira: dos, por equis más cuatro, igual a dieciocho. El paréntesis es un bolsillo cerrado con una bolsa y cuatro bolitas, y hay dos iguales.",
       visual: bal({ bags: 2, balls: 8 }, { balls: 18 }),
       eq: "2(x + 4) = 18",
     },
     {
-      say: "Desempacamos: dos cajas nos dan dos bolsas y ocho bolitas. Dos equis más ocho, igual a dieciocho.",
+      say: "Abrimos los bolsillos distribuyendo: dos grupos nos dan dos bolsas y ocho bolitas. Dos equis más ocho, igual a dieciocho.",
       eq: "2x + 8 = 18",
     },
     {
@@ -33,8 +31,8 @@ export default {
       eq: "x = 10 [[÷ 2]] = 5",
     },
     {
-      say: "Ese es el orden: desempacar los paréntesis, ordenar juntando los términos semejantes, y despejar.",
-      visual: { type: "steps", title: "El orden", steps: ["📦 Desempacar", "🧺 Ordenar", "🎯 Despejar"] },
+      say: "Ese es siempre el orden al desarmar la mochila: abre los paréntesis, junta términos semejantes en cada lado, y recién despeja.",
+      visual: { type: "steps", title: "Desarmar la mochila", steps: ["🎒 Abre paréntesis", "🧺 Junta semejantes", "🎯 Despeja x"] },
       eq: "",
     },
     {
@@ -42,19 +40,19 @@ export default {
       visual: { type: "lines", lines: solve.slice(0, 1) },
     },
     {
-      say: "Desempacar: el dos multiplica a cada término de la caja. Seis equis menos dos.",
+      say: "Primero abre el paréntesis: el dos multiplica a cada término de adentro, nunca solo al primero. Queda seis equis menos dos.",
       visual: { type: "lines", lines: solve.slice(0, 2) },
     },
     {
-      say: "Ordenar: juntamos las equis en un lado, restando cuatro equis en ambos. Queda dos equis menos dos, igual a seis.",
+      say: "Después junta semejantes: restamos cuatro equis en ambos lados para juntar las equis. Queda dos equis menos dos, igual a seis.",
       visual: { type: "lines", lines: solve.slice(0, 4) },
     },
     {
-      say: "Despejar: sumamos dos y dividimos por dos. Equis es cuatro.",
+      say: "Recién ahora despejas: sumamos dos y dividimos por dos. Equis es cuatro.",
       visual: { type: "lines", lines: solve },
     },
     {
-      say: "Comprobamos: dos, por doce menos uno, es veintidós. Y cuatro por cuatro, más seis, también es veintidós. ¡Pieza ordenada!",
+      say: "Comprobamos: dos, por doce menos uno, es veintidós. Y cuatro por cuatro, más seis, también es veintidós. ¡Mochila en orden!",
       visual: { type: "lines", lines: [...solve, "{{2(3 · 4 − 1) = 22   y   4 · 4 + 6 = 22 ✓}}"], size: 64 },
     },
     {
@@ -63,11 +61,11 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda: desempaca multiplicando cada término del paréntesis, ordena juntando las equis y los números, y despeja. Al final, comprueba.",
+      say: "Recuerda desarmar la mochila: primero abre los paréntesis multiplicando cada término, luego junta los términos semejantes en cada lado y recién al final despeja equis y comprueba.",
       visual: {
         type: "list",
-        title: "Para recordar",
-        items: ["📦 Desempaca: el número de afuera multiplica a cada término.", "🧺 Ordena: junta las x en un lado y los números en el otro.", "🎯 Despeja y comprueba."],
+        title: "Desarmar la Mochila",
+        items: ["🎒 Abre paréntesis multiplicando a cada término.", "🧺 Junta términos semejantes en cada lado.", "🎯 Recién ahí despeja x y comprueba."],
       },
     },
   ],

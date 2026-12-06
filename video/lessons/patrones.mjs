@@ -1,4 +1,4 @@
-// Metáfora: mesas que se juntan; cada mesa nueva agrega 2 sillas.
+// Metáfora: La Máquina de Mesas y Sillas — cada mesa nueva suma las mismas sillas: halla ese salto y tienes la regla.
 const mesas = (n) => ({ icon: "🪑", count: 2 * n + 2, cols: n + 1, label: `${n} ${n === 1 ? "mesa" : "mesas"}: ${2 * n + 2} sillas` });
 
 export default {
@@ -7,35 +7,35 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Un patrón sigue una regla. Mira: tres, siete, once, quince. ¿Qué número sigue?",
+      say: "Imagina una máquina de mesas y sillas para un cumpleaños: cada paso repite el mismo salto. Mira esta fila de números: tres, siete, once, quince. ¿Cuál sigue?",
       visual: { type: "lines", lines: ["3, 7, 11, 15, ?"] },
     },
     {
-      say: "Mira cuánto cambia: de tres a siete hay cuatro, de siete a once, cuatro. Siempre se suma cuatro. Sigue el diecinueve.",
+      say: "Halla el salto entre dos vecinos: de tres a siete suma cuatro, de siete a once suma cuatro. Como el salto siempre es más cuatro, sigue el diecinueve.",
       visual: { type: "lines", lines: ["3 → 7 → 11 → 15 → {{19}}", "[[+4]] cada vez"] },
     },
     {
-      say: "Ahora, mesas para un cumpleaños. Una mesa tiene cuatro sillas.",
+      say: "Ahora míralo en la máquina de mesas y sillas: alrededor de una mesa caben cuatro sillas.",
       visual: { type: "tokens", size: 54, groups: [mesas(1)] },
     },
     {
-      say: "Si juntas dos mesas, hay seis sillas. Con tres mesas, ocho. Cada mesa nueva suma dos sillas.",
+      say: "Si juntas dos mesas caben seis sillas; con tres mesas, ocho. Ojo: no se duplica el cuatro, porque las puntas se comparten; cada mesa nueva suma las mismas dos sillas.",
       visual: { type: "tokens", size: 54, groups: [mesas(2), mesas(3)] },
     },
     {
-      say: "Una tabla ayuda a ver la regla. Uno da cuatro, dos da seis, tres da ocho. La salida es el doble de la entrada, más dos.",
+      say: "Una tabla revela la regla de la máquina: una mesa da cuatro, dos dan seis, tres dan ocho. Como salta de a dos y parte con dos extras en las puntas, la regla es dos por mesas más dos.",
       visual: { type: "lines", lines: ["1 → 4", "2 → 6", "3 → 8", "Regla: {{2 · mesas + 2}}"] },
     },
     {
-      say: "Con la regla puedes saber lo que viene sin dibujar todo. Diez mesas: dos por diez más dos, veintidós sillas.",
+      say: "Con esa regla puedes predecir cualquier número sin dibujar todo. Para diez mesas: dos por diez más dos, veintidós sillas.",
       visual: { type: "lines", lines: ["10 mesas", "2 · 10 + 2 = {{22}} sillas"] },
     },
     {
-      say: "Recuerda: mira cuánto cambia de un paso al siguiente. Escribe la regla y úsala para encontrar lo que falta.",
+      say: "Recuerda la máquina de mesas y sillas: cada mesa nueva suma las mismas sillas; halla ese salto en una tabla y tienes la regla para predecir cualquier paso.",
       visual: {
         type: "list",
-        title: "Patrones",
-        items: ["🔎 Mira cuánto cambia cada vez.", "📋 Ordena los datos en una tabla.", "✍️ Escribe la regla y úsala."],
+        title: "La Máquina de Mesas y Sillas",
+        items: ["🪑 Halla el salto que se repite cada vez.", "📋 Ordena entrada y salida en una tabla.", "✍️ Usa la regla para saltar a cualquier posición."],
       },
     },
   ],

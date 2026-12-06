@@ -1,4 +1,4 @@
-// Metáfora: bacterias que se duplican; un remedio que se reduce a la mitad.
+// Metáfora: Las Bacterias que se Duplican — no suman igual cada hora, se multiplican: por eso al final explotan.
 const bact = (n, label) => ({ icon: "🦠", count: n, cols: Math.min(n, 12), label });
 
 export default {
@@ -7,31 +7,31 @@ export default {
   grade: "1° Medio",
   beats: [
     {
-      say: "Hay tres bacterias, y cada hora se duplican.",
+      say: "Imagina tres bacterias en un cultivo que se duplican cada hora. Al comienzo parecen pocas, pero no suman igual cada hora: se multiplican.",
       visual: { type: "tokens", size: 44, groups: [bact(3, "hora 0: 3")] },
     },
     {
-      say: "Hora uno: seis. Hora dos: doce. Hora tres: veinticuatro. Cada hora se multiplica por dos.",
+      say: "Hora uno: seis. Hora dos: doce. Hora tres: veinticuatro. Como cada hora se multiplica por dos, la cantidad se dispara.",
       visual: { type: "tokens", size: 30, groups: [bact(6, "hora 1: 6"), bact(12, "hora 2: 12"), bact(24, "hora 3: 24")] },
     },
     {
-      say: "Después de cuatro horas: tres por dos, por dos, por dos, por dos. Eso es tres por dos a la cuatro: cuarenta y ocho.",
+      say: "Después de cuatro horas: tres por dos, por dos, por dos, por dos. Eso es tres por dos a la cuatro: cuarenta y ocho bacterias.",
       visual: { type: "lines", lines: ["3 · 2 · 2 · 2 · 2", "= 3 · 2⁴", "= {{48}}"] },
     },
     {
-      say: "Ojo: no se suma dos cada hora. Se multiplica. Por eso crece tan rápido.",
+      say: "Ojo con la trampa: no se suma dos cada hora. Si sumaras dos cuatro veces tendrías once, pero multiplicando explotan a cuarenta y ocho.",
       visual: { type: "cards", items: [{ icon: "⚠️", title: "Se multiplica, no se suma", text: "3 + 2 + 2 + 2 + 2 = 11, pero hay 48" }] },
     },
     {
-      say: "También puede decrecer. Un remedio se reduce a la mitad cada seis horas: ochocientos, cuatrocientos, doscientos, cien.",
+      say: "También puede decrecer multiplicando por una fracción. Un remedio se reduce a la mitad cada seis horas: ochocientos, cuatrocientos, doscientos, cien.",
       visual: { type: "lines", lines: ["800 → 400 → 200 → 100", "800 · (1/2)³ = {{100}}"] },
     },
     {
-      say: "Recuerda: si se multiplica por el mismo número en cada paso, es crecimiento exponencial. El exponente cuenta los pasos.",
+      say: "Recuerda las bacterias que se duplican: en el crecimiento exponencial no suman igual cada hora, se multiplican por el mismo factor —por eso al final explotan— y el exponente cuenta los pasos.",
       visual: {
         type: "list",
-        title: "Crecimiento exponencial",
-        items: ["📈 Se multiplica por el mismo número cada vez.", "🔢 El exponente cuenta los pasos.", "📉 Por 1/2: decrece."],
+        title: "Las Bacterias que se Duplican",
+        items: ["🦠 Se multiplican cada paso, nunca suman igual.", "🔢 El exponente cuenta cuántos pasos pasaron.", "📉 Multiplicar por 1/2 hace decrecer."],
       },
     },
   ],

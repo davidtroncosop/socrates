@@ -1,11 +1,11 @@
-// Metáfora: El Semáforo del Discriminante — verde (Δ>0) 2 soluciones, amarillo (Δ=0) 1, rojo (Δ<0) ninguna real.
+// Metáfora: El Semáforo del Discriminante — mira b²−4ac: positivo da 2 soluciones, cero da 1, negativo ninguna real.
 export default {
   id: "ecuacion-formula",
   title: "Fórmula general y discriminante",
   grade: "2° Medio",
   beats: [
     {
-      say: "Toda ecuación cuadrática a equis al cuadrado más be equis más ce igual cero se resuelve con la fórmula general. Pero antes de calcular todo, mira lo que está dentro de la raíz: el discriminante.",
+      say: "Antes de lanzarte a resolver una ecuación cuadrática con la fórmula general, frena y mira el semáforo que vive dentro de la raíz: el discriminante, be al cuadrado menos cuatro a ce.",
       visual: {
         type: "lines",
         lines: [

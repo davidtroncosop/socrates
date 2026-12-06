@@ -1,5 +1,4 @@
-// Metáforas: la fila de PAPOMUDAS y la potencia pegada a su base como un
-// imán (en 2 + 3², solo el 3 se eleva).
+// Metáfora: El Imán de la Potencia — la potencia se pega solo a su base: −3² es −9, no 9.
 const PAPOMUDAS = { type: "steps", title: "PAPOMUDAS", steps: ["Pa · ( )", "Po · x²", "MuDi · × ÷", "AS · + −"] };
 
 export default {
@@ -8,12 +7,12 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "Repasemos la fila de PAPOMUDAS: paréntesis, potencias, multiplicación y división, adición y sustracción. Hoy nos toca el segundo lugar: las potencias.",
+      say: "Imagina una potencia como un imán diminuto que se pega solo al número que tiene justo al lado. En la fila de PAPOMUDAS —paréntesis, potencias, multiplicación y división, adición y sustracción— las potencias van segundas.",
       visual: PAPOMUDAS,
     },
     {
-      say: "Una potencia está pegada a su base, como un imán. En dos más tres al cuadrado, el cuadrado es solo del tres: el dos no tiene nada que ver.",
-      visual: { type: "cards", items: [{ icon: "🧲", title: "La potencia está pegada a su base", text: "En 2 + 3², solo el 3 se eleva al cuadrado" }] },
+      say: "Por ese imán de la potencia, en dos más tres al cuadrado el cuadrado es solo del tres: el dos no se toca. Y ojo con el signo: menos tres al cuadrado sin paréntesis es menos nueve, no nueve.",
+      visual: { type: "cards", items: [{ icon: "🧲", title: "La potencia está pegada a su base", text: "En 2 + 3², solo el 3 se eleva; en −3², solo el 3 (da −9)" }] },
     },
     {
       say: "Primero la potencia: tres al cuadrado es tres por tres, nueve. Después la suma: once.",
@@ -41,11 +40,11 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda el orden completo: paréntesis, potencias, multiplicación y división, y al final adición y sustracción. En cada nivel, de izquierda a derecha.",
+      say: "Recuerda el imán de la potencia: la potencia se pega solo a su base —por eso menos tres al cuadrado es menos nueve, no nueve— y en PAPOMUDAS va justo después de los paréntesis.",
       visual: {
         type: "list",
-        title: "PAPOMUDAS completo",
-        items: ["🎁 Pa: Paréntesis.", "🧲 Po: Potencias, pegadas a su base.", "✖️ MuDi: Multiplicación y División, de izquierda a derecha.", "➕ AS: Adición y Sustracción, de izquierda a derecha."],
+        title: "El Imán de la Potencia",
+        items: ["🧲 La potencia se pega solo a su base: −3² = −9.", "🎁 Pa → Po → MuDi → AS (de izquierda a derecha).", "🚫 2³ es 2 · 2 · 2 = 8, nunca 2 · 3."],
       },
     },
   ],
