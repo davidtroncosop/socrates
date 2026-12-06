@@ -1,4 +1,4 @@
-// Metáfora: El Espejo del 1 y el Hoyo del 0 — por 1 queda igual, por 0 cae al hoyo, y por 0 nunca se divide.
+// Metáfora: Espejo del 1, Hoyo del 0 — por 1 queda igual, por 0 cae a 0, y nunca dividas por 0.
 export default {
   id: "base-cero-uno",
   title: "El 0 y el 1 en las operaciones",
@@ -46,10 +46,10 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda el espejo del uno y el hoyo del cero: por uno todo queda igual, por cero todo se vuelve cero, un número dividido por sí mismo da uno, y por cero jamás se divide.",
+      say: "Recuerda: espejo del uno, hoyo del cero. Por uno todo queda igual, por cero todo cae a cero, un número dividido por sí mismo da uno, y por cero jamás se divide.",
       visual: {
         type: "list",
-        title: "El Espejo del 1 y el Hoyo del 0",
+        title: "Espejo del 1, Hoyo del 0",
         items: [
           "1️⃣ Espejo: n · 1 = n,  n ÷ 1 = n  y  n ÷ n = 1.",
           "0️⃣ Hoyo del 0: n · 0 = 0  y  0 ÷ n = 0.",

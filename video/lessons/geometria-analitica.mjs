@@ -30,7 +30,7 @@ export default {
       eq: "M = {{(5, 4)}}",
     },
     {
-      say: "Ahora clava un compás en el centro hache coma ka con una cuerda de largo erre. Todos los puntos que toca el compás cumplen Pitágoras: equis menos hache al cuadrado más ye menos ka al cuadrado igual a erre al cuadrado.",
+      say: "Ahora clava un compás en el centro a coma be con una cuerda de largo erre. Todos los puntos que toca el compás cumplen Pitágoras: equis menos a al cuadrado más ye menos be al cuadrado igual a erre al cuadrado.",
       visual: {
         type: "plane",
         min: -1,
@@ -41,7 +41,7 @@ export default {
           [5.5, 3, "r", "#dc2626"],
         ],
       },
-      eq: "(x − h)² + (y − k)² = {{r²}}",
+      eq: "(x − a)² + (y − b)² = {{r²}}",
     },
     {
       say: "Ojo con el número de la derecha: ya viene elevado al cuadrado. Si la ecuación dice equis menos uno al cuadrado más ye más cuatro al cuadrado igual cuarenta y nueve, el radio no es cuarenta y nueve, es raíz de cuarenta y nueve: siete.",
@@ -62,7 +62,7 @@ export default {
         items: [
           "📐 Distancia: d = √((x₂ − x₁)² + (y₂ − y₁)²).",
           "🎯 Punto medio: promedio de las x y promedio de las y.",
-          "🧭 Circunferencia (x − h)² + (y − k)² = r² → saca √ para hallar r.",
+          "🧭 Circunferencia (x − a)² + (y − b)² = r² → saca √ para hallar r.",
         ],
       },
       eq: "",

@@ -1,16 +1,15 @@
-// Metáforas: la barra de chocolate de cien cuadritos (por ciento = de cada
-// cien) y el modelo de barra para calcular partes de una cantidad.
+// Metáfora: La Cuadrícula de 100 — porcentaje es «de cada 100»: el 10% divide por 10; el 25% es un cuarto.
 export default {
   id: "porcentajes",
   title: "Porcentajes en la vida diaria",
   grade: "7° Básico",
   beats: [
     {
-      say: "Por ciento quiere decir de cada cien. Imagina una barra de chocolate con cien cuadritos.",
-      visual: { type: "grid100", filled: 0, label: "100 cuadritos" },
+      say: "Por ciento quiere decir de cada cien. Imagina una cuadrícula de cien casillas iguales.",
+      visual: { type: "grid100", filled: 0, label: "100 casillas" },
     },
     {
-      say: "El veinticinco por ciento son veinticinco cuadritos de cada cien: un cuarto de la barra.",
+      say: "El veinticinco por ciento son veinticinco casillas pintadas de cada cien: un cuarto de la cuadrícula.",
       visual: { type: "grid100", filled: 25, label: "25 % = 25 de cada 100 = un cuarto" },
     },
     {
@@ -50,11 +49,11 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda: un porcentaje es una parte de cada cien. Para calcularlo, multiplica por el porcentaje y divide por cien. Y en un descuento, resta lo que calculaste.",
+      say: "Recuerda la cuadrícula de cien: porcentaje es una parte de cada cien; el diez por ciento divide por diez, el veinticinco por ciento es un cuarto, y en un descuento resta lo que calculaste.",
       visual: {
         type: "list",
-        title: "Porcentajes",
-        items: ["💯 p % es p de cada 100.", "✖️ p % de una cantidad: cantidad · p ÷ 100.", "🏷️ En un descuento, resta lo que calculaste.", "📈 Un aumento se compara con lo que había al principio."],
+        title: "La Cuadrícula de 100",
+        items: ["💯 p % es p de cada 100 casillas.", "✖️ p % de una cantidad: cantidad · p ÷ 100.", "🏷️ En un descuento, resta lo que calculaste.", "📈 Un aumento se compara con lo que había al principio."],
       },
     },
   ],

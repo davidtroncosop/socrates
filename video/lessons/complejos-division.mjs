@@ -1,4 +1,4 @@
-// Metáfora: El Conjugado Limpiador — multiplica arriba y abajo por el conjugado y la i desaparece del denominador.
+// Metáfora: El Filtro del Conjugado — multiplica arriba y abajo por el conjugado para limpiar la i del denominador.
 export default {
   id: "complejos-division",
   title: "Dividir números complejos",
@@ -16,7 +16,7 @@ export default {
       eq: "Objetivo: quitar la i del denominador",
     },
     {
-      say: "Aquí entra el conjugado limpiador: multiplicamos arriba y abajo por el mismo denominador pero con el signo imaginario cambiado. Abajo, suma por diferencia borra los términos con i y deja un número real limpio.",
+      say: "Aquí entra el filtro del conjugado: multiplicamos arriba y abajo por el mismo denominador pero con el signo imaginario cambiado. Abajo, suma por diferencia filtra los términos con i y deja un número real limpio.",
       visual: {
         type: "area",
         show: 4,
@@ -48,10 +48,10 @@ export default {
       eq: "÷ i   equivale a   {{× (−i)}}",
     },
     {
-      say: "Recuerda el conjugado limpiador: multiplica numerador y denominador por el conjugado del divisor, usa ce al cuadrado más de al cuadrado abajo, y separa parte real e imaginaria.",
+      say: "Recuerda el filtro del conjugado: multiplica numerador y denominador por el conjugado del divisor para limpiar la i del denominador, usa ce al cuadrado más de al cuadrado abajo, y separa parte real e imaginaria.",
       visual: {
         type: "list",
-        title: "El Conjugado Limpiador",
+        title: "El Filtro del Conjugado",
         items: [
           "🔄 Conjugado de (c + di) es (c − di).",
           "➕ Abajo siempre queda un real limpio: (c + di)(c − di) = c² + d².",

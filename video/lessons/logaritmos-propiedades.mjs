@@ -1,11 +1,11 @@
-// Metáfora: Multiplicar es Sumar Pisos — log(a·b) = log a + log b.
+// Metáfora: Pisos que se Suman — multiplicar números suma sus pisos: log(a·b) = log a + log b, nunca log(a+b).
 export default {
   id: "logaritmos-propiedades",
   title: "Propiedades de logaritmos y raíces",
   grade: "2° Medio",
   beats: [
     {
-      say: "En el ascensor multiplicativo de base dos, cada piso multiplica por dos. Si subes dos pisos hasta el cuatro y luego tres pisos más, multiplicas cuatro por ocho y llegas al piso cinco, que es treinta y dos.",
+      say: "En el ascensor multiplicativo de base dos, cada piso multiplica por dos, así que multiplicar son pisos que se suman. Si subes dos pisos hasta el cuatro y luego tres pisos más, multiplicas cuatro por ocho y llegas al piso cinco, que es treinta y dos.",
       visual: {
         type: "powerladder",
         base: "2",
@@ -57,12 +57,12 @@ export default {
       eq: "√50 ÷ √2 = {{5}}",
     },
     {
-      say: "Recuerda: multiplicar es sumar pisos. Logaritmo de un producto suma, logaritmo de una división resta, y un exponente baja multiplicando adelante.",
+      say: "Recuerda pisos que se suman: multiplicar números suma sus pisos en el logaritmo, dividir los resta, un exponente baja multiplicando adelante, y nunca separes el logaritmo de una suma.",
       visual: {
         type: "list",
-        title: "Multiplicar es Sumar Pisos",
+        title: "Pisos que se Suman",
         items: [
-          "➕ log(a · b) = log a + log b (multiplicar suma pisos).",
+          "➕ log(a · b) = log a + log b (multiplicar suma pisos; nunca log(a + b)).",
           "🪜 log(a ÷ b) = log a − log b (dividir resta pisos).",
           "🚀 log(aⁿ) = n · log a (el exponente baja multiplicando).",
         ],

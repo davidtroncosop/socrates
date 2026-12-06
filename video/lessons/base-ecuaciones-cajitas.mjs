@@ -1,4 +1,4 @@
-// Metáfora: La Caja con Tapa — el número escondido está bajo la tapa: deshaz lo que le hicieron y destápalo.
+// Metáfora: El Número bajo la Tapa — deshaz lo que le hicieron al número escondido y comprueba reemplazando.
 export default {
   id: "base-ecuaciones-cajitas",
   title: "El número escondido",
@@ -38,10 +38,10 @@ export default {
       eq: "+ ↔ −   ·   × ↔ ÷",
     },
     {
-      say: "Recuerda la caja con tapa: el número escondido siempre se descubre aplicando la operación contraria, y después reemplaza el resultado para comprobar que la igualdad se cumple.",
+      say: "Recuerda el número bajo la tapa: deshaz lo que le hicieron al número escondido aplicando la operación contraria, y después reemplaza el resultado para comprobar que la igualdad se cumple.",
       visual: {
         type: "list",
-        title: "La Caja con Tapa",
+        title: "El Número bajo la Tapa",
         items: [
           "⚖️ Para despejar □, aplica la operación contraria al otro lado.",
           "⚙️ Suma se deshace con resta; multiplicación con división.",

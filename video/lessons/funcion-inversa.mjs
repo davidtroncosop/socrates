@@ -1,11 +1,11 @@
-// Metáfora: una cinta transportadora que corre hacia atrás deshaciendo cada operación en orden inverso.
+// Metáfora: Zapatos y Calcetines — para deshacer, invierte el orden: primero te sacas zapatos y después calcetines.
 export default {
   id: "funcion-inversa",
   title: "Función inversa",
   grade: "2° Medio",
   beats: [
     {
-      say: "Imagina una función como una cinta transportadora con dos máquinas. En f de x igual a dos x más tres, entra un cuatro: primero se multiplica por dos y sale ocho; luego se le suma tres y sale once.",
+      say: "Piensa en vestirte por la mañana con calcetines y zapatos: el orden importa. En efe de equis igual a dos equis más tres, entra un cuatro: primero se multiplica por dos y sale ocho; luego se le suma tres y sale once.",
       visual: {
         type: "machine",
         input: "4",
@@ -18,7 +18,7 @@ export default {
       eq: "f(x) = 2x + 3",
     },
     {
-      say: "La función inversa hace correr la cinta al revés: entra el resultado once y tiene que devolverte el cuatro original.",
+      say: "La función inversa deshace igual que al volver a casa con zapatos y calcetines: entra el resultado once, primero le restas tres y después lo divides por dos para devolverte el cuatro original.",
       visual: {
         type: "machine",
         reverse: true,
@@ -32,7 +32,7 @@ export default {
       eq: "f⁻¹(11) = {{4}}",
     },
     {
-      say: "Fíjate en el orden: igual que al llegar a casa te sacas primero los zapatos y después los calcetines, lo último que hizo la función es lo primero que deshaces.",
+      say: "Fíjate en la regla de zapatos y calcetines: te sacas primero los zapatos y después los calcetines, porque lo último que hizo la función es siempre lo primero que deshaces.",
       visual: {
         type: "cards",
         items: [
@@ -48,11 +48,11 @@ export default {
       eq: "f⁻¹(x) = {{(x − 3) / 2}}",
     },
     {
-      say: "Recuerda la cinta en reversa: la función inversa aplica las operaciones contrarias en el orden exacto opuesto.",
+      say: "Recuerda zapatos y calcetines: para deshacer una función, aplica las operaciones contrarias en el orden exacto opuesto, primero lo último y al final lo primero.",
       visual: {
         type: "list",
-        title: "Función inversa",
-        items: ["⚙️ Invierte cada operación (+ ↔ −, × ↔ ÷).", "👟 Deshace en orden inverso (de lo último a lo primero).", "🔁 Comprobación: f⁻¹(f(x)) = x."],
+        title: "Zapatos y Calcetines",
+        items: ["⚙️ Invierte cada operación (+ ↔ −, × ↔ ÷).", "👟 Deshace en orden inverso (primero zapatos, luego calcetines).", "🔁 Comprobación: f⁻¹(f(x)) = x."],
       },
       eq: "",
     },

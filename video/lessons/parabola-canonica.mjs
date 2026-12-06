@@ -1,11 +1,11 @@
-// Metáfora: El Control Remoto del Vértice — h mueve a los lados, k sube o baja, y a abre o invierte.
+// Metáfora: El Control Remoto del Vértice — d mueve a los lados, e sube o baja, y a abre o invierte.
 export default {
   id: "parabola-canonica",
   title: "Forma canónica de la parábola",
   grade: "2° Medio",
   beats: [
     {
-      say: "La forma canónica de una parábola es como un control remoto de tres botones: a por equis menos hache al cuadrado, más ka. Sin hacer ninguna tabla, te muestra el vértice al instante.",
+      say: "La forma canónica de una parábola es como un control remoto de tres botones: a por equis menos de al cuadrado, más e. Sin hacer ninguna tabla, te muestra el vértice al instante.",
       visual: {
         type: "parabola",
         a: 1,
@@ -14,14 +14,14 @@ export default {
         window: [-1, 7, -1, 10],
         vertex: true,
       },
-      eq: "y = a(x − [[h]])² + {{k}}   →   Vértice (h, k)",
+      eq: "y = a(x − [[d]])² + {{e}}   →   Vértice (d, e)",
     },
     {
-      say: "Mira el ejemplo ye igual a equis menos tres al cuadrado, más dos. Ojo con la trampa del signo en hache: el menos tres dentro del paréntesis mueve el vértice tres lugares a la derecha, al punto tres coma dos.",
+      say: "Mira el ejemplo ye igual a equis menos tres al cuadrado, más dos. Ojo con la trampa del signo en de: el menos tres dentro del paréntesis mueve el vértice tres lugares a la derecha, al punto tres coma dos.",
       visual: {
         type: "cards",
         items: [
-          { icon: "⚠️", title: "Ojo con el signo de h", text: "(x − 3)² mueve a +3 (derecha)  ·  (x + 3)² mueve a −3 (izquierda)" },
+          { icon: "⚠️", title: "Ojo con el signo de d", text: "(x − 3)² mueve a +3 (derecha)  ·  (x + 3)² mueve a −3 (izquierda)" },
         ],
       },
       eq: "y = (x − 3)² + 2  ⇒  V = {{(3, 2)}}",
@@ -52,13 +52,13 @@ export default {
       eq: "h_máx = {{16}}",
     },
     {
-      say: "Recuerda el control remoto del vértice: hache mueve la parábola a los lados con signo cambiado, ka la sube o la baja, y a decide si tiene mínimo o máximo.",
+      say: "Recuerda el control remoto del vértice: de mueve la parábola a los lados con signo cambiado, e la sube o la baja, y a decide si tiene mínimo o máximo.",
       visual: {
         type: "list",
         title: "El Control Remoto del Vértice",
         items: [
-          "🎯 En y = a(x − h)² + k, el vértice se lee directo: (h, k).",
-          "⚠️ Invierte el signo dentro del paréntesis: (x − 3)² → h = +3.",
+          "🎯 En y = a(x − d)² + e, el vértice se lee directo: (d, e).",
+          "⚠️ Invierte el signo dentro del paréntesis: (x − 3)² → d = +3.",
           "📈 a > 0 abre hacia arriba (mínimo); a < 0 abre hacia abajo (máximo).",
         ],
       },

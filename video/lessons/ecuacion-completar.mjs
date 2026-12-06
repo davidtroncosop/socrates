@@ -1,11 +1,11 @@
-// Metáfora: Cerrar la Esquina — completa la esquina en ambos lados, saca raíz y no olvides el ±.
+// Metáfora: La Raíz con Doble Signo — arma el cuadrado perfecto, saca raíz a ambos lados y nunca olvides ±.
 export default {
   id: "ecuacion-completar",
   title: "Completar el cuadrado para resolver",
   grade: "2° Medio",
   beats: [
     {
-      say: "Para resolver una ecuación cuadrática como equis al cuadrado más cuatro equis igual a doce, usamos la jugada de cerrar la esquina: repartimos cuatro equis en dos tiras de dos equis.",
+      say: "Para resolver una ecuación cuadrática como equis al cuadrado más cuatro equis igual a doce, armamos primero un cuadrado perfecto para poder aplicar la raíz con doble signo: repartimos cuatro equis en dos tiras de dos equis.",
       visual: {
         type: "area",
         show: 3,
@@ -23,7 +23,7 @@ export default {
       eq: "(x + 2)² = 12 + 4 = {{16}}",
     },
     {
-      say: "Ahora sacamos raíz cuadrada a ambos lados, recordando siempre el más menos: tanto más cuatro como menos cuatro al cuadrado dan dieciséis.",
+      say: "Aquí llega la clave, la raíz con doble signo: sacamos raíz cuadrada a ambos lados recordando siempre el más menos, porque tanto más cuatro como menos cuatro al cuadrado dan dieciséis.",
       visual: {
         type: "lines",
         lines: [
@@ -47,14 +47,14 @@ export default {
       eq: "(x − 5)² = {{36}}",
     },
     {
-      say: "Recuerda cerrar la esquina: deja equis al cuadrado más be equis a un lado, suma la mitad de be al cuadrado en ambos lados, saca raíz y nunca olvides el más menos.",
+      say: "Recuerda la raíz con doble signo: deja equis al cuadrado más be equis a un lado, suma la mitad de be al cuadrado en ambos lados para armar el cuadrado perfecto, saca raíz y nunca olvides el más menos.",
       visual: {
         type: "list",
-        title: "Cerrar la Esquina",
+        title: "La Raíz con Doble Signo",
         items: [
           "📦 Pasa el término libre a la derecha: x² + bx = c.",
           "⚖️ Suma (b ÷ 2)² en AMBOS lados para formar (x + b/2)² = k.",
-          "√ Saca raíz recordando siempre las dos señales: ±√k.",
+          "√ Saca raíz recordando siempre el doble signo: ±√k.",
         ],
       },
       eq: "",
