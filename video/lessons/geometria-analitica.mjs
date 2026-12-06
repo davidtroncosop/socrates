@@ -1,11 +1,11 @@
-// Metáfora: El Compás de Pitágoras — una circunferencia son los puntos a igual distancia r del centro.
+// Metáfora: El Compás de Pitágoras — la distancia entre puntos y el radio de la circunferencia salen con Pitágoras.
 export default {
   id: "geometria-analitica",
   title: "Rectas y circunferencias en el plano",
   grade: "4° Medio",
   beats: [
     {
-      say: "En el plano cartesiano, la distancia entre dos puntos es simplemente la hipotenusa de un triángulo rectángulo: restas las equis, restas las ye, elevas al cuadrado y sacas raíz.",
+      say: "Imagina abrir un compás sobre un mapa cuadriculado para medir la distancia entre dos esquinas. Esa línea recta es la hipotenusa de un triángulo rectángulo, así que sale con el compás de Pitágoras: restas las equis, restas las ye, elevas al cuadrado y sacas raíz.",
       visual: {
         type: "plane",
         min: 0,

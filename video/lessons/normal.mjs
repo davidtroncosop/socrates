@@ -1,4 +1,4 @@
-// Metáfora: la campana de las estaturas.
+// Metáfora: La Campana de las Estaturas — en la campana, 68% queda a 1 desviación del promedio y 95% a 2.
 const labels = ["150", "160", "170", "180", "190"];
 
 export default {
@@ -7,31 +7,31 @@ export default {
   grade: "4° Medio",
   beats: [
     {
-      say: "Si mides la estatura de mucha gente, la mayoría queda cerca del promedio y pocos en los extremos. Se forma una campana.",
+      say: "Si mides la estatura de cientos de personas en tu colegio, casi todos quedan cerca del promedio y muy pocos en los extremos: se dibuja la campana de las estaturas.",
       visual: { type: "bell", labels },
     },
     {
-      say: "Con promedio ciento setenta y desviación diez, el sesenta y ocho por ciento mide entre ciento sesenta y ciento ochenta: a una desviación del promedio.",
+      say: "En esta campana con promedio ciento setenta centímetros y desviación diez, el sesenta y ocho por ciento de la gente está a una desviación del promedio: entre ciento sesenta y ciento ochenta.",
       visual: { type: "bell", labels, band: 1, text: "68 %" },
     },
     {
-      say: "Con dos desviaciones, entre ciento cincuenta y ciento noventa, está el noventa y cinco por ciento.",
+      say: "Si abres a dos desviaciones del promedio, entre ciento cincuenta y ciento noventa centímetros, ya atrapas al noventa y cinco por ciento de las personas.",
       visual: { type: "bell", labels, band: 2, text: "95 %" },
     },
     {
-      say: "La campana es simétrica: la mitad está sobre el promedio.",
+      say: "Además la campana es perfectamente simétrica: exactamente el cincuenta por ciento queda sobre el promedio y el otro cincuenta por ciento abajo.",
       visual: { type: "bell", labels, half: true, text: "50 %" },
     },
     {
-      say: "El valor zeta dice a cuántas desviaciones está un dato. Alguien de ciento noventa: ciento noventa menos ciento setenta, veinte, dividido en diez: zeta igual dos.",
+      say: "Para ubicar cualquier estatura usamos el valor zeta, que cuenta cuántas desviaciones te alejas del promedio. Ojo con el orden: siempre dato menos promedio, dividido en desviación. Para ciento noventa da zeta igual dos.",
       visual: { type: "lines", lines: ["z = (dato − promedio) ÷ desviación", "(190 − 170) ÷ 10 = {{2}}"] },
     },
     {
-      say: "Recuerda: a una desviación del promedio está el sesenta y ocho por ciento; a dos, el noventa y cinco. Y zeta cuenta las desviaciones.",
+      say: "Recuerda la campana de las estaturas: el sesenta y ocho por ciento queda a una desviación del promedio y el noventa y cinco por ciento a dos; la campana es simétrica y zeta cuenta cuántas desviaciones te alejas.",
       visual: {
         type: "list",
-        title: "Distribución normal",
-        items: ["🔔 ±1 desviación: 68 %.", "🔔 ±2 desviaciones: 95 %.", "📏 z = (dato − promedio) ÷ desviación."],
+        title: "La Campana de las Estaturas",
+        items: ["🔔 ±1 desviación del promedio: 68 %.", "🔔 ±2 desviaciones del promedio: 95 %.", "📏 z = (dato − promedio) ÷ desviación."],
       },
     },
   ],

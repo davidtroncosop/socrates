@@ -1,4 +1,4 @@
-// Metáfora: una linterna que proyecta una sombra más grande.
+// Metáfora: La Linterna y la Sombra — desde un centro, k agranda o achica sin deformar: multiplica cada medida por k.
 const tri = (k) => [[1 * k, 1 * k], [3 * k, 1 * k], [1 * k, 2 * k]];
 
 export default {
@@ -7,33 +7,33 @@ export default {
   grade: "1° Medio",
   beats: [
     {
-      say: "Una homotecia agranda o achica una figura desde un punto, como una linterna que proyecta una sombra en la pared.",
-      visual: { type: "cards", items: [{ icon: "🔦", title: "Homotecia", text: "Agrandar o achicar desde un punto" }] },
+      say: "Enciende una linterna frente a una figura de cartón y mira su sombra en la pared: al acercarla o alejarla, la sombra crece o se achica sin deformarse jamás. Eso es una homotecia.",
+      visual: { type: "cards", items: [{ icon: "🔦", title: "La Linterna y la Sombra", text: "Desde un centro, k agranda o achica sin deformar" }] },
     },
     {
-      say: "Este triángulo tiene un vértice en uno, dos.",
+      say: "Este triángulo original tiene un vértice en uno, dos, iluminado desde el origen.",
       visual: { type: "plane", max: 7, polygons: [tri(1)], points: [[1, 2]] },
     },
     {
-      say: "Con razón dos desde el origen, cada coordenada se multiplica por dos. El punto uno, dos llega a dos, cuatro. Todo el triángulo mide el doble.",
+      say: "Con razón ka igual a dos desde la linterna en el origen, cada coordenada se multiplica por dos. El punto uno, dos salta a dos, cuatro, y toda la sombra mide el doble.",
       visual: { type: "plane", max: 7, polygons: [tri(1), tri(2)], points: [[1, 2], [2, 4]] },
       eq: "k = 2: (1, 2) → (2, 4)",
     },
     {
-      say: "Con razón tres, todo mide el triple. Un lado de cuatro centímetros pasa a medir doce.",
+      say: "Con razón tres, la sombra mide el triple: un lado de cuatro centímetros pasa a medir doce. Ojo: siempre se multiplica por ka, nunca se suma.",
       visual: { type: "lines", lines: ["k = 3", "4 cm · 3 = {{12 cm}}"] },
       eq: "",
     },
     {
-      say: "Si la razón es un medio, la figura se achica a la mitad. Diez centímetros pasan a cinco.",
+      say: "Y si la razón es menor que uno, como un medio, la sombra se achica a la mitad: diez centímetros pasan a cinco.",
       visual: { type: "lines", lines: ["k = 1/2", "10 cm · 1/2 = {{5 cm}}"] },
     },
     {
-      say: "Recuerda: la razón k dice cuántas veces. Mayor que uno agranda, menor que uno achica. Todo se multiplica por k.",
+      say: "Recuerda la linterna y la sombra: desde un centro, la razón ka agranda o achica sin deformar; multiplica cada medida por ka, mayor que uno agranda y menor que uno achica.",
       visual: {
         type: "list",
-        title: "Homotecia",
-        items: ["🔦 Se agranda o achica desde un punto.", "✖️ Todo se multiplica por k.", "🔼 k > 1 agranda; 🔽 k < 1 achica."],
+        title: "La Linterna y la Sombra",
+        items: ["🔦 Agranda o achica desde un centro sin deformar.", "✖️ Multiplica cada lado y coordenada por k.", "🔼 k > 1 agranda · 🔽 0 < k < 1 achica."],
       },
     },
   ],

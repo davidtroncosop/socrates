@@ -1,39 +1,39 @@
-// Metáfora: las baldosas de un piso.
+// Metáfora: El Rompecabezas de 360° — las piezas cubren sin huecos solo si en cada vértice suman 360°.
 export default {
   id: "teselados",
   title: "Teselados",
   grade: "6° Básico",
   beats: [
     {
-      say: "Un teselado cubre el piso con figuras, sin huecos y sin que se encimen. Como las baldosas.",
-      visual: { type: "cards", items: [{ icon: "🧱", title: "Teselado", text: "Sin huecos y sin encimarse" }] },
+      say: "Imagina armar un piso de cerámica como un rompecabezas gigante que cubre todo sin dejar ni un hueco ni encimar piezas. A eso se le llama teselado.",
+      visual: { type: "cards", items: [{ icon: "🧱", title: "El Rompecabezas de 360°", text: "Cubrir el piso sin huecos ni encimarse" }] },
     },
     {
-      say: "Donde se juntan las esquinas, los ángulos tienen que dar una vuelta completa: trescientos sesenta grados.",
+      say: "El secreto del rompecabezas está en cada esquina donde se juntan las piezas: sus ángulos tienen que completar una vuelta exacta de trescientos sesenta grados.",
       visual: { type: "angles", kind: "cross", a: 90, labels: ["90°", "90°", "90°", "90°"] },
       eq: "4 · 90° = 360°",
     },
     {
-      say: "Con cuadrados, cuatro esquinas de noventa completan la vuelta. Con triángulos equiláteros, seis de sesenta. Con hexágonos, tres de ciento veinte.",
+      say: "Por eso solo tres polígonos regulares arman un teselado solos: cuatro cuadrados de noventa, seis triángulos equiláteros de sesenta, o tres hexágonos de ciento veinte grados.",
       visual: { type: "lines", lines: ["Cuadrados: 4 · 90° = 360°", "Triángulos: 6 · 60° = 360°", "Hexágonos: 3 · 120° = 360°"] },
       eq: "",
     },
     {
-      say: "El pentágono regular no sirve. Sus ángulos miden ciento ocho: tres suman trescientos veinticuatro, y quedan treinta y seis grados de hueco.",
+      say: "En cambio, el pentágono regular falla la prueba: cada esquina mide ciento ocho grados, así que tres suman trescientos veinticuatro y dejan un hueco de treinta y seis grados.",
       visual: { type: "poly", n: 5 },
       eq: "3 · 108° = 324° → hueco de 36°",
     },
     {
-      say: "Los teselados también se arman moviendo una figura: trasladándola, girándola o reflejándola, sin cambiar su forma.",
+      say: "También puedes armar teselados repitiendo una misma pieza con isometrías: trasladándola, rotándola o reflejándola sin cambiar nunca su forma.",
       visual: { type: "cards", items: [{ icon: "➡️", title: "Trasladar", text: "" }, { icon: "🔄", title: "Rotar", text: "" }, { icon: "🪞", title: "Reflejar", text: "" }] },
       eq: "",
     },
     {
-      say: "Recuerda: en cada esquina, los ángulos deben sumar trescientos sesenta. Divide trescientos sesenta por el ángulo para saber cuántas figuras se juntan.",
+      say: "Recuerda el rompecabezas de trescientos sesenta grados: las piezas cubren el plano sin huecos solo si en cada vértice suman exactamente trescientos sesenta; si trescientos sesenta no divide exacto al ángulo, queda hueco.",
       visual: {
         type: "list",
-        title: "Teselados",
-        items: ["⭕ En cada esquina: 360°.", "➗ 360 ÷ ángulo = figuras por esquina.", "🚫 Si no da exacto, queda un hueco."],
+        title: "El Rompecabezas de 360°",
+        items: ["⭕ En cada vértice los ángulos deben sumar 360°.", "➗ 360 ÷ ángulo = piezas por vértice.", "🚫 Si no da exacto (como el pentágono), queda un hueco."],
       },
     },
   ],

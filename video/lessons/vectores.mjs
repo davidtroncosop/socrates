@@ -1,4 +1,4 @@
-// Metáfora: flechas que se encadenan.
+// Metáfora: La Flecha del Viaje — para sumar vectores, suma x con x e y con y: cola en punta.
 const plane = (more) => ({ type: "plane", min: -2, max: 8, ...more });
 
 export default {
@@ -7,35 +7,35 @@ export default {
   grade: "2° Medio",
   beats: [
     {
-      say: "Un vector es una flecha. El vector dos, tres dice: avanza dos en equis y sube tres.",
+      say: "Imagina un viaje en un mapa dibujado como una flecha: te indica cuánto caminar de lado y cuánto subir. La flecha dos, tres dice: avanza dos cuadras en equis y sube tres en ye.",
       visual: plane({ vector: [[0, 0], [2, 3]], points: [[0, 0, "inicio"], [2, 3]] }),
       eq: "(2, 3)",
     },
     {
-      say: "Para sumar vectores, pon uno detrás del otro. Después de dos, tres, sigue el cuatro, menos uno.",
+      say: "Para sumar dos viajes seguidos, pon la cola de la segunda flecha justo en la punta de la primera. Después de dos, tres, sigues con cuatro, menos uno.",
       visual: plane({ vector: [[2, 3], [4, -1]], points: [[2, 3], [6, 2]] }),
       eq: "(2, 3) + (4, −1)",
     },
     {
-      say: "Llegas a seis, dos. Se suman las equis con las equis y las y con las y: dos más cuatro, seis; tres menos uno, dos.",
+      say: "Llegas al destino seis, dos. En números es directo: suma equis con equis y ye con ye, nunca las mezcles: dos más cuatro da seis, y tres menos uno da dos.",
       eq: "(2 + 4, 3 − 1) = (6, 2)",
     },
     {
-      say: "El largo de un vector se llama módulo. El vector tres, cuatro forma un triángulo rectángulo: por Pitágoras, raíz de nueve más dieciséis, cinco.",
+      say: "La distancia en línea recta del viaje se llama módulo. La flecha tres, cuatro forma un triángulo rectángulo, así que su largo sale por Pitágoras: raíz de nueve más dieciséis, cinco.",
       visual: plane({ vector: [[0, 0], [3, 4]], walk: [3, 4], points: [[0, 0, ""], [3, 4]] }),
       eq: "|(3, 4)| = √(9 + 16) = 5",
     },
     {
-      say: "Multiplicar un vector por tres lo hace tres veces más largo: cada componente se multiplica por tres.",
+      say: "Y multiplicar un viaje por tres estira la flecha tres veces en la misma dirección: multiplicas cada componente por tres.",
       visual: { type: "lines", lines: ["3 · (2, −1)", "= (6, {{−3}})"] },
       eq: "",
     },
     {
-      say: "Recuerda: suma x con x e y con y. El módulo se calcula con Pitágoras. Y multiplicar por un número estira la flecha.",
+      say: "Recuerda la flecha del viaje: para sumar vectores pon cola en punta y suma equis con equis y ye con ye; calcula el largo con Pitágoras, y multiplicar por un número estira ambas componentes.",
       visual: {
         type: "list",
-        title: "Vectores",
-        items: ["➡️ Suma componente a componente.", "📏 Módulo: √(a² + b²).", "✖️ k · (a, b) = (ka, kb)."],
+        title: "La Flecha del Viaje",
+        items: ["➡️ Suma (cola en punta): x con x, y con y.", "📏 Módulo (largo): √(a² + b²).", "✖️ Escalar: k · (a, b) = (ka, kb)."],
       },
     },
   ],

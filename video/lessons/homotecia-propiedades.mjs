@@ -1,11 +1,11 @@
-// Metáfora: Las Baldosas que se Multiplican — si los lados crecen × k, el área crece × k².
+// Metáfora: Las Baldosas que se Multiplican — si los lados crecen por k, el área crece por k², nunca por k.
 export default {
   id: "homotecia-propiedades",
   title: "Propiedades de la homotecia",
   grade: "1° Medio",
   beats: [
     {
-      say: "Una homotecia agranda o achica una figura desde un centro sin deformarla: sus ángulos quedan intactos y sus lados siguen siendo paralelos.",
+      say: "Imagina agrandar el plano de un patio cubierto de baldosas desde un centro O, sin deformarlo: sus ángulos siguen intactos, sus lados siguen paralelos y cada largo se multiplica por ka.",
       visual: {
         type: "plane",
         min: 0,

@@ -1,11 +1,11 @@
-// Metáfora: La Caja y sus Bigotes — la caja guarda el 50 % central de los datos y los bigotes llegan a los extremos.
+// Metáfora: La Caja y sus Bigotes — la caja encierra la mitad central (Q1 a Q3); los bigotes van a los extremos.
 export default {
   id: "diagrama-cajon",
   title: "Diagrama de cajón",
   grade: "8° Básico",
   beats: [
     {
-      say: "Un diagrama de cajón resume todo un conjunto de datos ordenados en solo cinco números clave: el mínimo, el primer cuartil, la mediana, el tercer cuartil y el máximo.",
+      say: "Imagina guardar las notas de todo un curso en una caja con dos bigotes a los costados: solo necesitas cinco marcas para ver cuatro tramos de veinticinco por ciento, desde el mínimo hasta el máximo.",
       visual: {
         type: "bar",
         parts: 4,

@@ -1,41 +1,41 @@
-// Metáfora: dos trapecios iguales forman un paralelogramo.
+// Metáfora: El Trapecio Gemelo — pon un gemelo invertido al lado: forman un paralelogramo; el trapecio es la mitad.
 export default {
   id: "area-trapecio",
   title: "Área del trapecio",
   grade: "7° Básico",
   beats: [
     {
-      say: "Un trapecio tiene dos lados paralelos: la base mayor, de ocho, y la base menor, de cuatro. Su altura es tres.",
+      say: "Imagina una mesa con forma de trapecio que mide ocho abajo, cuatro arriba y tres de alto. ¿Cómo calculas su superficie sin memorizar fórmulas al aire? Usando el truco del trapecio gemelo.",
       visual: { type: "trapezoid", B: 8, b: 4, h: 3 },
     },
     {
-      say: "Pon otro trapecio igual, dado vuelta, al lado. Juntos forman un paralelogramo.",
+      say: "Pon un trapecio gemelo, idéntico pero dado vuelta, justo al lado. Al juntarlos calzan perfecto y arman un gran paralelogramo.",
       visual: { type: "trapezoid", B: 8, b: 4, h: 3, double: true },
     },
     {
-      say: "La base del paralelogramo es ocho más cuatro, doce. Su área es doce por tres: treinta y seis.",
+      say: "La base de ese paralelogramo junta las dos bases del trapecio: ocho más cuatro, doce. Su área es doce por tres: treinta y seis.",
       eq: "(8 + 4) · 3 = 36",
     },
     {
-      say: "Pero ese es el área de dos trapecios. Uno solo es la mitad: dieciocho.",
+      say: "Pero ojo: treinta y seis es el área de los dos gemelos juntos. Como solo quieres un trapecio, nunca olvides dividir por dos: te queda dieciocho.",
       eq: "36 ÷ 2 = 18",
     },
     {
-      say: "Por eso el área del trapecio es: base mayor más base menor, por la altura, dividido en dos.",
+      say: "De ahí nace la fórmula del trapecio: suma la base mayor y la base menor, multiplica por la altura, y divide en dos porque armaste un gemelo.",
       visual: { type: "lines", lines: ["Área = (B + b) · h ÷ 2", "(8 + 4) · 3 ÷ 2 = {{18}}"] },
       eq: "",
     },
     {
-      say: "Paso a paso, con bases diez y seis y altura cuatro. Paso uno: suma las bases. Paso dos: multiplica por la altura. Paso tres: divide por dos.",
+      say: "Probemos con bases diez y seis y altura cuatro. Paso uno: junta las bases, dieciséis. Paso dos: multiplica por la altura cuatro, sesenta y cuatro. Paso tres: quédate con un solo gemelo dividiendo por dos: treinta y dos.",
       visual: { type: "lines", lines: ["Paso 1: 10 + 6 = 16", "Paso 2: 16 · 4 = 64", "Paso 3: 64 ÷ 2 = {{32}}"] },
       eq: "",
     },
     {
-      say: "Recuerda: suma las dos bases, multiplica por la altura y no olvides dividir por dos.",
+      say: "Recuerda el trapecio gemelo: pon un gemelo invertido al lado para formar un paralelogramo de base suma de las dos bases por altura, y divide en dos para quedarte con la mitad.",
       visual: {
         type: "list",
-        title: "Área del trapecio",
-        items: ["➕ Suma las dos bases.", "✖️ Multiplica por la altura.", "➗ Divide por 2."],
+        title: "El Trapecio Gemelo",
+        items: ["➕ Suma las dos bases (base del paralelogramo).", "✖️ Multiplica por la altura.", "➗ Divide por 2: te quedas con un solo gemelo."],
       },
     },
   ],
