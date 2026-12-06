@@ -1,5 +1,4 @@
-// Metáfora: resumir es hacer la maleta para un viaje corto (llevas lo
-// esencial, dejas los detalles).
+// Metáfora: La Maleta del Viaje — resumir es empacar lo esencial para un viaje corto y dejar fuera los detalles.
 const bees = "Las abejas cumplen un rol vital: al recolectar polen para alimentarse, polinizan miles de plantas que producen frutos y semillas. Algunas abejas tienen rayas más oscuras que otras.";
 const beesA = "Las abejas cumplen un rol vital: al recolectar polen para alimentarse, {{polinizan miles de plantas que producen frutos y semillas}}. Algunas abejas tienen rayas más oscuras que otras.";
 const beesB = "Las abejas cumplen un rol vital: al recolectar polen para alimentarse, {{polinizan miles de plantas que producen frutos y semillas}}. ~~Algunas abejas tienen rayas más oscuras que otras.~~";
@@ -45,11 +44,11 @@ export default {
       },
     },
     {
-      say: "Para resumir, pregúntate: ¿de qué habla el texto?, ¿qué es lo más importante?, y deja fuera los detalles y lo que se repite.",
+      say: "Recuerda la maleta del viaje: resumir es empacar solo lo esencial para un viaje corto —de qué habla el texto y qué es lo más importante— y dejar fuera los detalles y lo repetido.",
       visual: {
         type: "list",
-        title: "Para resumir",
-        items: ["❓ ¿De qué habla el texto?", "⭐ ¿Qué es lo más importante?", "🧳 Deja fuera los detalles y lo repetido."],
+        title: "La Maleta del Viaje",
+        items: ["❓ ¿De qué habla el texto?", "⭐ Empaca solo lo más importante.", "🧳 Deja fuera los detalles y lo repetido."],
       },
     },
   ],

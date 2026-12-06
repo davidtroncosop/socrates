@@ -1,5 +1,4 @@
-// Metáforas: las falacias son trucos de magia (desvían la atención): atacar
-// a la persona, seguir a la manada y mostrar solo dos puertas.
+// Metáfora: El Truco de Magia — una falacia desvía tu atención: busca ataques personales, manada o falsos dilemas.
 export default {
   id: "lectura-critica-1m",
   title: "Lectura crítica, posturas y falacias",
@@ -46,11 +45,11 @@ export default {
       },
     },
     {
-      say: "Para desarmar el truco, pregúntate: ¿ataca a la persona en vez de sus razones?, ¿usa la popularidad como prueba?, ¿esconde otras opciones?",
+      say: "Recuerda el truco de magia: una falacia desvía tu atención para que no mires las razones; busca siempre si ataca a la persona, sigue a la manada o esconde opciones en un falso dilema.",
       visual: {
         type: "list",
-        title: "Desarma el truco",
-        items: ["🎯 ¿Ataca a la persona en vez de sus razones?", "🐑 ¿Usa la popularidad como prueba?", "🚪 ¿Esconde otras opciones?"],
+        title: "El Truco de Magia",
+        items: ["🎯 ¿Ataca a la persona en vez de sus razones?", "🐑 ¿Usa a la manada o la popularidad como prueba?", "🚪 ¿Esconde otras puertas en un falso dilema?"],
       },
     },
   ],

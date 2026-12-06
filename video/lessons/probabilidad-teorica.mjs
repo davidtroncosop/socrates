@@ -1,4 +1,4 @@
-// Metáfora: casos que sirven sobre todos los casos.
+// Metáfora: Las Puertas Ganadoras — divide puertas ganadoras por el total, solo si todas son igual de probables.
 const balls = (red, blue) => ({ type: "tokens", size: 70, groups: [{ icon: "🔴", count: red, cols: red, label: `${red} rojas` }, { icon: "🔵", count: blue, cols: blue, label: `${blue} azules` }] });
 
 export default {
@@ -7,39 +7,39 @@ export default {
   grade: "7° Básico",
   beats: [
     {
-      say: "Un dado tiene seis caras, y todas tienen la misma oportunidad de salir.",
-      visual: { type: "lines", lines: ["🎲  1  2  3  4  5  6", "6 casos posibles"] },
+      say: "Imagina un concurso con seis puertas idénticas, igual que las seis caras de un dado: todas tienen exactamente la misma oportunidad de abrirse.",
+      visual: { type: "lines", lines: ["🎲  1  2  3  4  5  6", "6 puertas igualmente probables"] },
     },
     {
-      say: "¿Qué probabilidad hay de sacar un cuatro? Un caso sirve, de seis posibles: un sexto.",
-      visual: { type: "lines", lines: ["🎲  1  2  3  [[4]]  5  6", "1 caso favorable de 6"] },
+      say: "¿Qué probabilidad hay de sacar un cuatro? Solo una puerta es ganadora, de seis posibles: un sexto.",
+      visual: { type: "lines", lines: ["🎲  1  2  3  [[4]]  5  6", "1 puerta ganadora de 6"] },
       eq: "P = 1/6",
     },
     {
-      say: "¿Y sacar un número par? Sirven el dos, el cuatro y el seis: tres de seis. Es un medio.",
-      visual: { type: "lines", lines: ["🎲  1  [[2]]  3  [[4]]  5  [[6]]", "3 casos favorables de 6"] },
+      say: "¿Y si ganas con un número par? Sirven tres puertas ganadoras —el dos, el cuatro y el seis— de seis posibles: tres sextos, o sea un medio.",
+      visual: { type: "lines", lines: ["🎲  1  [[2]]  3  [[4]]  5  [[6]]", "3 puertas ganadoras de 6"] },
       eq: "P = 3/6 = 1/2",
     },
     {
-      say: "Una bolsa tiene tres bolitas rojas y dos azules. Sin mirar, sacas una.",
+      say: "Ahora imagina una bolsa con tres bolitas rojas y dos azules. Como todas se sienten iguales, sacas una sin mirar.",
       visual: balls(3, 2),
       eq: "",
     },
     {
-      say: "Casos favorables: las tres rojas. Casos posibles: todas, cinco. La probabilidad de roja es tres quintos.",
+      say: "Las puertas ganadoras son las tres bolitas rojas. El total de puertas son todas las bolitas, cinco. La probabilidad de roja es tres quintos.",
       eq: "P(roja) = 3/5",
     },
     {
-      say: "Ojo: no se divide rojas por azules. Se divide por el total de bolitas.",
+      say: "Ojo con el error clásico: no se divide rojas por azules. Siempre divide las puertas ganadoras por el total de bolitas.",
       visual: { type: "cards", items: [{ icon: "⚠️", title: "Divide por el total", text: "3 rojas de 5 bolitas: 3/5 (no 3/2)" }] },
       eq: "",
     },
     {
-      say: "Recuerda: la probabilidad es casos favorables dividido en casos posibles. Siempre es un número entre cero y uno.",
+      say: "Recuerda las puertas ganadoras: divide las puertas ganadoras por el total de puertas, solo si todas son igual de probables, y obtendrás un número entre cero y uno.",
       visual: {
         type: "list",
-        title: "Probabilidad",
-        items: ["✅ Casos favorables: los que sirven.", "🎲 Casos posibles: todos.", "➗ Favorables ÷ posibles."],
+        title: "Las Puertas Ganadoras",
+        items: ["🚪 Puertas ganadoras: los casos favorables.", "🎲 Total de puertas: todos los casos igual de probables.", "➗ Favorables ÷ total (entre 0 y 1)."],
       },
     },
   ],

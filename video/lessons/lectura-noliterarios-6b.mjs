@@ -1,5 +1,4 @@
-// Metáfora: pedirle el carnet a la fuente — ¿quién lo dice?, ¿con qué
-// pruebas?, ¿qué gana con que le creas?
+// Metáfora: El Carnet de la Fuente — antes de creer, pide carnet: quién escribe, qué busca y con qué pruebas.
 export default {
   id: "lectura-noliterarios-6b",
   title: "Evaluar textos no literarios y fuentes",
@@ -56,11 +55,11 @@ export default {
       },
     },
     {
-      say: "Antes de creer, revisa: ¿quién lo dice y si se identifica?, ¿muestra pruebas o fuentes?, y ¿qué propósito tiene?",
+      say: "Recuerda el carnet de la fuente: antes de creerle a un texto, pide carnet y revisa quién escribe y si se identifica, qué busca lograr y con qué pruebas lo respalda.",
       visual: {
         type: "list",
-        title: "Antes de creer",
-        items: ["🪪 ¿Quién lo dice? ¿Se identifica?", "🔬 ¿Muestra pruebas o fuentes?", "🎯 ¿Qué propósito tiene: informar, convencer o vender?"],
+        title: "El Carnet de la Fuente",
+        items: ["🪪 ¿Quién escribe y si se identifica?", "🎯 ¿Qué busca: informar, convencer o vender?", "🔬 ¿Con qué pruebas o fuentes lo respalda?"],
       },
     },
   ],

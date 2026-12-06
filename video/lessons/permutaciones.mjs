@@ -1,4 +1,4 @@
-// Metáfora: llenar los lugares de una fila; cada lugar tiene una opción menos.
+// Metáfora: El Podio vs. el Equipo — en el podio importa el orden (permutación); en el equipo, no (combinación).
 const people = (n) => ({ type: "tokens", size: 70, groups: [{ icon: "🧍", count: n, cols: n, label: `${n} personas` }] });
 
 export default {
@@ -7,7 +7,7 @@ export default {
   grade: "2° Medio",
   beats: [
     {
-      say: "¿De cuántas formas se pueden ordenar cuatro personas en una fila?",
+      say: "Imagina cuatro personas armando una fila para una foto, donde sí importa quién va primero y quién va después. ¿De cuántas formas distintas pueden ordenarse?",
       visual: people(4),
     },
     {
@@ -19,20 +19,20 @@ export default {
       eq: "4! = 4 · 3 · 2 · 1 = 24",
     },
     {
-      say: "En un podio de tres entre cinco corredores importa el orden: cinco por cuatro por tres, sesenta.",
+      say: "En un podio de tres medallas entre cinco corredores el orden importa, porque no es lo mismo oro que bronce. Es una permutación: cinco por cuatro por tres, sesenta podios.",
       visual: { type: "lines", lines: ["🥇 5 · 🥈 4 · 🥉 3", "= {{60}}"] },
       eq: "",
     },
     {
-      say: "Pero si eliges dos amigos de cinco para un equipo, el orden no importa: Ana con Beto es lo mismo que Beto con Ana. Cinco por cuatro es veinte, y se divide por dos: diez.",
+      say: "Pero en un equipo de dos amigos entre cinco el orden no importa: Ana con Beto es el mismo equipo que Beto con Ana. Es una combinación: cinco por cuatro es veinte, y divides por dos para no repetir parejas: diez equipos.",
       visual: { type: "lines", lines: ["5 · 4 = 20 parejas con orden", "20 ÷ 2 = {{10}} sin orden"] },
     },
     {
-      say: "Recuerda: si importa el orden, multiplica bajando de a uno. Si no importa, divide por las formas de ordenar a los elegidos.",
+      say: "Recuerda el podio versus el equipo: en el podio importa el orden y multiplicas bajando de a uno; en el equipo no importa el orden, así que divide por las formas de ordenar a los elegidos.",
       visual: {
         type: "list",
-        title: "Contar órdenes",
-        items: ["🔢 n! = n · (n − 1) · … · 1.", "🥇 Importa el orden: multiplica bajando.", "👥 No importa: divide por los órdenes repetidos."],
+        title: "El Podio vs. el Equipo",
+        items: ["🥇 Podio (permutación): importa el orden, multiplica bajando.", "👥 Equipo (combinación): no importa el orden, divide repetidos.", "🔢 n! = n · (n − 1) · … · 1."],
       },
     },
   ],

@@ -1,5 +1,4 @@
-// Metáforas: el dilema como encrucijada (algo valioso en cada camino) e
-// interpretar como un abogado (una propuesta defendida con pruebas del texto).
+// Metáfora: La Encrucijada del Dilema — dos valores tiran hacia caminos opuestos; defiende tu interpretación con pruebas del texto.
 const eva = "Eva llevaba meses ahorrando para una bicicleta. Cuando supo que su hermano necesitaba anteojos, puso su alcancía sobre la mesa y dijo: «La bicicleta puede esperar».";
 const evaMarked = "Eva llevaba [[meses ahorrando]] para una bicicleta. Cuando supo que su hermano necesitaba anteojos, [[puso su alcancía sobre la mesa]] y dijo: «La bicicleta puede esperar».";
 const omar = "Aunque todos se burlaron de su pequeño árbol, Omar [[siguió regándolo]]. Años después {{descansaron juntos bajo su sombra}}.";
@@ -47,11 +46,11 @@ export default {
       visual: { type: "passage", text: omar, notes: [{ label: "Sentido", text: "La perseverancia da frutos con el tiempo, también para otros" }] },
     },
     {
-      say: "Para interpretar: identifica qué valores están en tensión, propón un sentido, y sostenlo con detalles del texto.",
+      say: "Recuerda la encrucijada del dilema: identifica los dos valores que tiran hacia caminos opuestos, propón un sentido y defiende tu interpretación con pruebas concretas del texto.",
       visual: {
         type: "list",
-        title: "Para interpretar",
-        items: ["🛣️ Identifica qué valores están en tensión.", "💡 Propón un sentido.", "🧾 Sostenlo con detalles del texto."],
+        title: "La Encrucijada del Dilema",
+        items: ["🛣️ Identifica los dos valores en caminos opuestos.", "💡 Propón un sentido para la decisión.", "🧾 Defiéndelo con pruebas concretas del texto."],
       },
     },
   ],

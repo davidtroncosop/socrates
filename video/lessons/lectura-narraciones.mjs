@@ -1,5 +1,4 @@
-// Metáforas: leer como detective (toda conclusión necesita una pista) y el
-// efecto dominó (conflicto → acción → consecuencia).
+// Metáfora: El Detective y el Dominó — sigue el dominó conflicto→acción→consecuencia y apoya cada inferencia con pistas del texto.
 const ines = "Antes de salir, Inés revisó tres veces su mochila. Al encontrar la autorización, soltó el aire y sonrió.";
 const inesMarked = "Antes de salir, Inés [[revisó tres veces]] su mochila. Al encontrar la autorización, [[soltó el aire y sonrió]].";
 const luis = "Luis [[oyó el timbre]]. Aunque llevaba todo el recreo esperando jugar, {{dejó la pelota y volvió a la sala}}.";
@@ -52,11 +51,11 @@ export default {
       },
     },
     {
-      say: "Al leer una narración, pregúntate: ¿cuál es el conflicto?, ¿qué acciones provoca y con qué consecuencias?, y ¿qué pista del texto apoya tu conclusión?",
+      say: "Recuerda al detective y el dominó: sigue la cadena conflicto, acción y consecuencia, y apoya cada inferencia con pistas concretas del texto sin inventar.",
       visual: {
         type: "list",
-        title: "Al leer una narración",
-        items: ["🎯 ¿Cuál es el conflicto?", "🔗 ¿Qué acciones provoca y con qué consecuencias?", "🕵️ ¿Qué pista del texto apoya tu conclusión?"],
+        title: "El Detective y el Dominó",
+        items: ["🔗 Dominó: sigue conflicto → acción → consecuencia.", "🕵️ Detective: apoya cada inferencia en pistas del texto.", "🚫 Inferir nunca es inventar sin respaldo."],
       },
     },
   ],

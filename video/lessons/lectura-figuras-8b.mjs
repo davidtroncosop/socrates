@@ -1,14 +1,12 @@
-// Metáforas para las figuras: la metáfora es un disfraz (una cosa vestida de
-// otra por un parecido), la personificación da vida de persona, y la
-// hipérbole es un megáfono que agranda.
+// Metáfora: El Disfraz y el Megáfono — la metáfora disfraza, la personificación da vida y la hipérbole exagera para emocionar.
 export default {
   id: "lectura-figuras-8b",
   title: "Recursos poéticos y figuras literarias",
   grade: "8° Básico",
   beats: [
     {
-      say: "El lenguaje figurado no dice las cosas al pie de la letra: las dice de otra forma, para que las sintamos más.",
-      visual: { type: "cards", items: [{ icon: "🎭", title: "Lenguaje figurado", text: "Decir algo de otra manera para que se sienta más" }] },
+      say: "Imagina una caja de teatro con un disfraz y un megáfono. El lenguaje figurado hace algo parecido: no dice las cosas al pie de la letra, sino que las disfraza, les da vida o las agranda para que las sintamos más.",
+      visual: { type: "cards", items: [{ icon: "🎭", title: "El Disfraz y el Megáfono", text: "Decir algo de otra manera para que se sienta más" }] },
     },
     {
       say: "La metáfora es como un disfraz: una cosa aparece vestida de otra, porque tienen algo en común.",
@@ -56,11 +54,11 @@ export default {
       },
     },
     {
-      say: "Recuerda: la metáfora viste una cosa de otra por un parecido; la personificación hace actuar como persona a lo que no lo es; y la hipérbole exagera para remarcar una emoción.",
+      say: "Recuerda el disfraz y el megáfono: la metáfora disfraza una cosa de otra por un parecido, la personificación da vida humana a lo que no la tiene, y la hipérbole usa el megáfono para exagerar y emocionar.",
       visual: {
         type: "list",
-        title: "Figuras literarias",
-        items: ["🥸 Metáfora: una cosa vestida de otra por un parecido.", "🌙 Personificación: lo no humano actúa como persona.", "📣 Hipérbole: exagera para remarcar una emoción."],
+        title: "El Disfraz y el Megáfono",
+        items: ["🥸 Metáfora: disfraza una cosa de otra por un parecido.", "🌙 Personificación: da vida humana a lo no humano.", "📣 Hipérbole: usa el megáfono para exagerar y emocionar."],
       },
     },
   ],

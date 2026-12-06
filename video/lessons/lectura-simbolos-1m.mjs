@@ -1,5 +1,4 @@
-// Metáfora: un símbolo es una llave (un objeto concreto que abre una idea
-// abstracta) y la cerradura depende de la obra (el contexto).
+// Metáfora: La Llave del Símbolo — un objeto concreto funciona como llave que abre una idea profunda según la obra.
 const compass = "Al cumplir la mayoría de edad, el joven recibe como herencia una brújula rota cuya aguja gira sin detenerse en el norte.";
 const compassMarked = "Al cumplir la mayoría de edad, el joven recibe como herencia una {{brújula rota}} cuya aguja [[gira sin detenerse en el norte]].";
 
@@ -53,11 +52,11 @@ export default {
       },
     },
     {
-      say: "Para interpretar símbolos: busca objetos que se repiten o destacan, pregunta qué idea abstracta abren, y confírmalo con el contexto de la obra.",
+      say: "Recuerda la llave del símbolo: un objeto concreto que se repite o destaca funciona como llave que abre una idea profunda, y su sentido siempre se confirma con el contexto de la obra.",
       visual: {
         type: "list",
-        title: "Interpretar símbolos",
-        items: ["🗝️ Busca objetos que se repiten o destacan.", "💭 Pregunta qué idea abstracta abren.", "🌍 Confírmalo con el contexto y la visión de mundo de la obra."],
+        title: "La Llave del Símbolo",
+        items: ["🗝️ Busca objetos concretos que se repiten o destacan.", "💭 Pregunta qué idea profunda abren como llave.", "🌍 Confirma el sentido con el contexto y la visión de mundo de la obra."],
       },
     },
   ],

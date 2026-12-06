@@ -1,5 +1,4 @@
-// Metáfora: la postura es una mesa y los argumentos son sus patas: una pata
-// debe tocar la mesa (pertinente) y ser firme (comprobable).
+// Metáfora: La Mesa y sus Patas — la postura es la mesa; los argumentos, patas firmes y comprobables que la sostienen.
 const water = "Propongo instalar bebederos en el patio. Así podremos rellenar nuestras botellas y reducir el uso de envases desechables.";
 const waterA = "{{Propongo instalar bebederos en el patio.}} Así podremos rellenar nuestras botellas y reducir el uso de envases desechables.";
 const waterB = "{{Propongo instalar bebederos en el patio.}} Así podremos [[rellenar nuestras botellas y reducir el uso de envases desechables]].";
@@ -65,11 +64,11 @@ export default {
       },
     },
     {
-      say: "Recuerda: la postura es lo que se defiende; el argumento, la razón que la sostiene. Y evalúa si esa razón es pertinente y comprobable.",
+      say: "Recuerda la mesa y sus patas: la postura es la mesa que el autor defiende y los argumentos son las patas que la sostienen; revisa siempre que cada pata sea pertinente y comprobable.",
       visual: {
         type: "list",
-        title: "Posturas y argumentos",
-        items: ["🪑 Postura: lo que se defiende.", "🦵 Argumento: la razón que la sostiene.", "🔎 Evalúa: ¿es pertinente? ¿es comprobable?"],
+        title: "La Mesa y sus Patas",
+        items: ["🪑 Postura: la mesa que se defiende.", "🦵 Argumento: las patas que la sostienen.", "🔎 Evalúa: ¿toca la mesa (pertinente)? ¿Es firme (comprobable)?"],
       },
     },
   ],

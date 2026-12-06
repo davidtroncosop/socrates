@@ -1,5 +1,4 @@
-// Metáforas: la motivación es el motor del personaje y el conflicto es una
-// cuerda tirante (dos fuerzas tiran hacia lados contrarios).
+// Metáfora: El Motor y la Cuerda — la motivación mueve al personaje; el conflicto tensa dos fuerzas en direcciones opuestas.
 const matias = "Matías advirtió que el cronómetro oficial falló a favor de su equipo. Aunque ganar significaba la copa, se acercó al árbitro y señaló la diferencia de segundos.";
 const matiasMarked = "Matías advirtió que el cronómetro oficial falló a favor de su equipo. [[Aunque ganar significaba la copa]], {{se acercó al árbitro}} y señaló la diferencia de segundos.";
 
@@ -50,11 +49,11 @@ export default {
       },
     },
     {
-      say: "Para analizar un conflicto, pregúntate: ¿qué mueve al personaje?, ¿qué fuerzas tiran en direcciones opuestas?, y ¿qué decide, y qué revela eso de sus valores?",
+      say: "Recuerda el motor y la cuerda: la motivación es el motor que mueve al personaje, el conflicto tensa dos fuerzas en direcciones opuestas, y su decisión revela qué valor pesa más.",
       visual: {
         type: "list",
-        title: "Para analizar un conflicto",
-        items: ["⚙️ ¿Qué mueve al personaje?", "🪢 ¿Qué fuerzas tiran en direcciones opuestas?", "🧭 ¿Qué decide y qué revela eso de sus valores?"],
+        title: "El Motor y la Cuerda",
+        items: ["⚙️ Motor: ¿qué valores, lealtades o miedos mueven al personaje?", "🪢 Cuerda: ¿qué dos fuerzas tiran en direcciones opuestas?", "🧭 Decisión: ¿qué elige y qué revela eso de sus valores?"],
       },
     },
   ],

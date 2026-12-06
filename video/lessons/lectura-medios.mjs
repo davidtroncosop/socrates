@@ -1,6 +1,4 @@
-// Metáforas: la noticia es una ventana (muestra lo que pasó), la publicidad
-// una vitrina (muestra lo que te quiere vender), y la lupa para comparar el
-// titular con los datos.
+// Metáfora: La Ventana y la Vitrina — la noticia muestra hechos (ventana); la publicidad vende (vitrina): pregúntate qué busca.
 export default {
   id: "lectura-medios",
   title: "Leer noticias y publicidad",
@@ -56,11 +54,11 @@ export default {
       },
     },
     {
-      say: "Al leer medios, hazte tres preguntas: ¿quién habla?, ¿qué quiere lograr: informar, opinar o vender?, y ¿con qué pruebas lo respalda?",
+      say: "Recuerda la ventana y la vitrina: la noticia muestra hechos comprobables y la publicidad busca vender; al leer medios pregúntate quién habla, qué busca lograr y con qué pruebas lo respalda.",
       visual: {
         type: "list",
-        title: "Tres preguntas para leer medios",
-        items: ["🗣️ ¿Quién habla?", "🎯 ¿Qué quiere lograr: informar, opinar o vender?", "🔍 ¿Con qué pruebas lo respalda?"],
+        title: "La Ventana y la Vitrina",
+        items: ["🪟 Noticia (ventana): muestra hechos comprobables.", "🛍️ Publicidad (vitrina): busca que compres.", "🔍 Pregunta siempre: ¿quién habla, qué busca y con qué pruebas?"],
       },
     },
   ],
