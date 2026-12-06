@@ -1511,6 +1511,8 @@ function renderIntroLesson(fromExercise = false) {
     l = s.lesson;
   const isMath = getSubject(l) === "matematica";
   const grade = ALL_GRADES_LESSONS.has(l.id) ? "Base" : GRADES[inferGrade(l)];
+  const m = metaphorOf(l.id);
+  const mIcon = iconOf(l.id);
   // Una idea por pantalla: la idea, el video, el ejemplo y a practicar. Al
   // volver desde un ejercicio para repasar, se muestra todo junto.
   const playable = hasGame(l.id);
@@ -1552,12 +1554,21 @@ function renderIntroLesson(fromExercise = false) {
         }
         ${show("idea") ? `
         <div class="pedagogical-banner ${isMath ? "math-balance" : "lang-strategy"}">
-          ${BALANCE_LESSONS.has(l.id) ? `<div class="pedagogical-banner-icon">⚖️</div>` : isMath ? "" : `<div class="pedagogical-banner-icon">💡</div>`}
+          <div class="pedagogical-banner-icon" aria-hidden="true">${BALANCE_LESSONS.has(l.id) ? "⚖️" : m ? mIcon : isMath ? "💡" : "📖"}</div>
           <div class="pedagogical-banner-body">
+            ${m ? `<div class="metaphor-chip"><span aria-hidden="true">${mIcon}</span><span>${escape(m.name)}</span></div>` : ""}
             <h3>${BALANCE_LESSONS.has(l.id) ? "El Principio de la Balanza en Equilibrio" : isMath ? "La idea clave" : "Estrategia de Comprensión Lectora"}</h3>
             <p class="pedagogical-banner-text">${escape(forStudent(l.concept))}</p>
             ${IDEA_VISUALS[l.id]?.() ?? ""}
             ${IDEA_EXTRAS[l.id] ? `<p class="idea-extra"><strong>Y además:</strong> ${escape(IDEA_EXTRAS[l.id])}</p>` : ""}
+            ${
+              m?.hook
+                ? `<div class="memorable-rule-box" role="note">
+                    <strong>✨ Para recordar</strong>
+                    <span>${escape(m.hook)}</span>
+                  </div>`
+                : ""
+            }
             <div class="intro-listen">${speakButton("concept", "Escuchar la explicación")} ${autoReadButton()}</div>
             ${
               BALANCE_LESSONS.has(l.id)
@@ -1726,7 +1737,8 @@ function renderExercise() {
     q = s.questions[s.index],
     l = lessonAt(s),
     isMath = getSubject(l) === "matematica",
-    needsPhoto = photoRequired(s);
+    needsPhoto = photoRequired(s),
+    asideMetaphor = metaphorOf(l.id);
   app.innerHTML = `${s.mode === "boost" ? button("← Volver a mi ejercicio", "boost-back", "back") : button("← Volver a mi ruta", "exit", "back")}${heading(
     s.mode === "boost"
       ? "REPASO RELÁMPAGO"
@@ -1796,7 +1808,13 @@ function renderExercise() {
       : `<p class="handwritten-instruction">Si lo hiciste en tu cuaderno, sácale una foto o escribe tus pasos. Queda guardado en Mi cuaderno.</p><div id="work-photo-container" class="work-photo-container">${photoBox(s)}</div>`
   }<details class="work-text-details"${s.lastWork ? " open" : ""}><summary class="work-text-toggle">O escribe tus pasos en texto (opcional)</summary><div style="margin-top:8px;"><label for="work" class="visually-hidden">Tu procedimiento</label><textarea id="work" placeholder="¿Qué harías primero? Escribe tus pasos aquí…">${escape(s.lastWork || "")}</textarea></div></details><div class="muted note-save-expl">Tu desarrollo y foto se guardan automáticamente en tu cuaderno al comprobar.</div></details></section><aside class="stack"><section class="card pedagogical-aside-card"><div class="mini-label">💡 SI TE PIERDES</div><h3>${
     BALANCE_LESSONS.has(l.id) ? "⚖️ Mantener el equilibrio" : isMath ? "💡 Idea clave" : "📖 Estrategia clave"
-  }</h3><p class="muted" style="line-height:1.55;margin:8px 0 10px 0;">${escape(
+  }</h3>${
+    asideMetaphor
+      ? `<div class="aside-metaphor"><strong class="aside-metaphor-name"><span aria-hidden="true">${iconOf(l.id)}</span> ${escape(asideMetaphor.name)}</strong>${
+          asideMetaphor.hook ? `<p class="aside-metaphor-hook">${escape(asideMetaphor.hook)}</p>` : ""
+        }</div>`
+      : ""
+  }<p class="muted" style="line-height:1.55;margin:8px 0 10px 0;">${escape(
     forStudent(l.concept),
   )}</p><button type="button" class="btn-link-help" data-action="view-intro">📖 Volver a ver la explicación</button></section><section class="callout">${
     s.mode === "diagnostic"
@@ -1834,7 +1852,7 @@ function typeKey(key) {
 }
 // Qué se lee en voz alta con cada botón 🔊.
 const SPEAK_TARGETS = {
-  concept: [".pedagogical-banner-text"],
+  concept: [".pedagogical-banner-text", ".memorable-rule-box span"],
   example: [".intro-example-text"],
   practice: [".handwritten-reminder-box"],
   question: [".exercise-statement", ".equation"],
@@ -2013,9 +2031,12 @@ function check(e) {
     s.wrong++;
     // Sin profesor al lado, se explica el error cuando se reconoce.
     const why = diagnoseMistake(q, raw);
+    const m = metaphorOf(lesson);
     f.textContent = why
       ? `Todavía no. ${why} Inténtalo otra vez.`
-      : "Todavía no coincide. Revisa el enunciado y tu respuesta; puedes probar otra vez o pedir una pista.";
+      : m?.hook
+        ? `Todavía no coincide. Recuerda (${m.name}): ${m.hook} Inténtalo otra vez o pide una pista.`
+        : "Todavía no coincide. Revisa el enunciado y tu respuesta; puedes probar otra vez o pedir una pista.";
     reviewPhoto(s, q, raw, false);
     // El calentamiento y la prueba de unidad no agendan repasos: esas
     // lecciones todavía no se ven.
@@ -2027,8 +2048,11 @@ function check(e) {
       // Si el tropiezo viene de una habilidad previa (la que apunta el error o
       // la que menos domina), se ofrece un repaso relámpago y se vuelve aquí.
       const remedy = ["lesson", "review", "daily"].includes(s.mode) ? lessons.find((l) => l.id === remedyFor(lesson, why, state, isMathLesson)) : null;
+      const hookCue = m?.hook
+        ? `<p class="stuck-metaphor"><span aria-hidden="true">${iconOf(lesson)}</span> <strong>${escape(m.name)}:</strong> ${escape(m.hook)}</p>`
+        : "";
       $("#next-area").innerHTML =
-        `<div class="stuck-help"><img class="owl-inline-sm" src="buho-duda.webp" alt="" width="64" height="58" /><div><p>¿Te trabaste? No pasa nada: mira cómo se resuelve y seguimos. Lo volveremos a practicar.</p>${
+        `<div class="stuck-help"><img class="owl-inline-sm" src="buho-duda.webp" alt="" width="64" height="58" /><div><p>¿Te trabaste? No pasa nada: mira cómo se resuelve y seguimos. Lo volveremos a practicar.</p>${hookCue}${
           remedy ? `<p class="stuck-remedy">¿O será «${escape(displayTitle(remedy))}»? Te propongo 3 ejercicios cortos de eso y vuelves a este mismo ejercicio.</p>` : ""
         }<div class="actions">${button("Ver cómo se resuelve y seguir", "reveal")}${remedy ? button(`Repasar «${escape(displayTitle(remedy))}» →`, "remedy:" + remedy.id, "secondary") : ""}</div></div></div>`;
     }
@@ -2355,6 +2379,7 @@ function finish() {
   // (con un acierto bajo, más práctica sola no basta: Rosenshine, 2012).
   const struggled = s.mode === "lesson" && independent / s.questions.length < 0.7;
   const basicSheet = offerSheet && !struggled && ALL_GRADES_LESSONS.has(s.lesson.id);
+  const finishMetaphor = (s.mode === "lesson" || s.mode === "review") && s.lesson ? metaphorOf(s.lesson.id) : null;
   app.innerHTML = `
     <section class="card summary simple-summary">
       <img class="summary-owl-img" src="buho-saluda.webp" alt="" width="102" height="126" />
@@ -2373,6 +2398,18 @@ function finish() {
           : basicSheet
             ? `<div class="callout"><p>🦉 En lo básico, la rapidez viene de practicar seguido: una hoja corta de ${SHEET_SIZE} ejercicios, hoy o mañana, te ayuda a no olvidarlo.</p></div>`
             : ""
+      }
+      ${
+        finishMetaphor
+          ? `<div class="takeaway-card" role="note" aria-label="Para llevarte">
+              <span class="takeaway-icon" aria-hidden="true">${iconOf(s.lesson.id)}</span>
+              <div class="takeaway-body">
+                <div class="takeaway-eyebrow">🧠 Para llevarte</div>
+                <strong class="takeaway-name">${escape(finishMetaphor.name)}</strong>
+                ${finishMetaphor.hook ? `<p class="takeaway-hook">${escape(finishMetaphor.hook)}</p>` : ""}
+              </div>
+            </div>`
+          : ""
       }
       ${s.mode === "lesson" ? reflectionForm() : ""}
       <div class="actions">
@@ -2816,9 +2853,12 @@ function attachReflection(lesson) {
     box.className = "coach-reply loading";
     box.innerHTML = "<p>🦉 Leyendo lo que escribiste…</p>";
     try {
+      const m = metaphorOf(lesson.id);
+      const concept = forStudent(lesson.concept);
+      const idea = m ? `${m.name}: ${m.hook} ${concept}` : concept;
       const { reply } = await api.reflect({
         lesson: displayTitle(lesson),
-        idea: forStudent(lesson.concept),
+        idea,
         summary,
         question,
       });
@@ -2839,6 +2879,12 @@ function attachReflection(lesson) {
 function reviews() {
   const due = activeReviews().filter((r) => r.due <= Date.now()),
     future = activeReviews().filter((r) => r.due > Date.now());
+  const reviewCue = (id) => {
+    const m = metaphorOf(id);
+    return m
+      ? `<span class="review-metaphor-cue"><span aria-hidden="true">${iconOf(id)}</span> ${escape(m.name)}</span>`
+      : "";
+  };
   app.innerHTML =
     heading(
       "RECUPERAR Y AFIANZAR",
@@ -2849,15 +2895,15 @@ function reviews() {
       ? due
           .map((r) => {
             const l = lessons.find((l) => l.id === r.lesson);
-            return `<section class="lesson"><span class="node">↺</span><div class="lesson-info"><h3>${escape(l.title)}</h3><p>Un ejercicio diferente · intenta resolverlo sin pistas</p></div>${button("Repasar →", "review:" + l.id, "primary")}</section>`;
+            return `<section class="lesson"><span class="node">↺</span><div class="lesson-info"><h3>${escape(l.title)}</h3>${reviewCue(l.id)}<p>Un ejercicio diferente · intenta resolverlo sin pistas</p></div>${button("Repasar →", "review:" + l.id, "primary")}</section>`;
           })
           .join("")
       : `<section class="card empty"><img class="empty-owl-img" src="buho-rama.webp" alt="" width="128" height="136" /><h2>Por ahora, estás al día.</h2><p class="intro" style="margin:12px auto">Tus próximos repasos aparecerán aquí. Mientras tanto, puedes continuar tu ruta.</p>${button("Ir a mi ruta", "exit", "primary")}</section>`) +
     future
-      .map(
-        (r) =>
-          `<div class="lesson"><div class="lesson-info"><h3>${escape(lessons.find((l) => l.id === r.lesson).title)}</h3><p>Disponible el ${new Date(r.due).toLocaleString("es-CL", { dateStyle: "medium", timeStyle: "short" })}</p></div><span class="pill">Programado</span></div>`,
-      )
+      .map((r) => {
+        const l = lessons.find((l) => l.id === r.lesson);
+        return `<div class="lesson"><div class="lesson-info"><h3>${escape(l.title)}</h3>${reviewCue(l.id)}<p>Disponible el ${new Date(r.due).toLocaleString("es-CL", { dateStyle: "medium", timeStyle: "short" })}</p></div><span class="pill">Programado</span></div>`;
+      })
       .join("");
 }
 let pendingNotePhoto = null;

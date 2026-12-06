@@ -1557,3 +1557,103 @@ test("en las bases el búho sugiere la hoja del día primero", async () => {
   assert.match(first, /Te la sugiero · Hoja del día/);
   assert.match(first, /data-action="sheet:/);
 });
+
+test("la metáfora y la regla memorable acompañan idea, práctica, tropiezo, cierre y repaso", async () => {
+  const { METAPHORS } = await import("../public/metaphors.js");
+  const m = METAPHORS["base-fracciones"];
+  const mLang = METAPHORS["lectura-narraciones"];
+  const mEq = METAPHORS["equations"];
+
+  // 1. Paso 1 (idea): matemática (no balanza) y lenguaje muestran chip + «Para recordar».
+  const h = await harness(
+    { version: 1, diagnosed: true, completed: [], mastered: [], attempts: [], notes: [], reviews: [] },
+    { subjects: ["matematica", "lenguaje"] },
+  );
+  h.click("lesson:base-fracciones");
+  let html = h.node("#app").innerHTML;
+  assert.match(html, /metaphor-chip/);
+  assert.ok(html.includes(m.name), "muestra el nombre de la metáfora en idea (matemática)");
+  assert.match(html, /memorable-rule-box[\s\S]*Para recordar/);
+  assert.ok(html.includes(m.hook), "muestra el hook memorable en idea (matemática)");
+
+  h.click("lesson:lectura-narraciones");
+  html = h.node("#app").innerHTML;
+  assert.ok(html.includes(mLang.name), "muestra el nombre de la metáfora en idea (lenguaje)");
+  assert.ok(html.includes(mLang.hook), "muestra el hook memorable en idea (lenguaje)");
+
+  // 2. Sidebar «SI TE PIERDES» y refuerzo al equivocarse / trabarse.
+  h.click("lesson:equations");
+  h.click("begin-exercises");
+  html = h.node("#app").innerHTML;
+  assert.match(html, /SI TE PIERDES[\s\S]*aside-metaphor/);
+  assert.ok(html.includes(mEq.name), "sidebar muestra el nombre de la metáfora");
+  assert.ok(html.includes(mEq.hook), "sidebar muestra el hook memorable");
+
+  // Un error no catalogado evoca la metáfora en feedback y, al 2.º fallo, en stuck-help.
+  h.answer("999");
+  assert.ok(h.node("#feedback").textContent.includes(mEq.hook), "feedback recuerda el hook ante error genérico");
+  h.answer("998");
+  assert.match(h.node("#next-area").innerHTML, /stuck-metaphor/);
+  assert.ok(h.node("#next-area").innerHTML.includes(mEq.hook), "stuck-help recuerda el hook");
+
+  // 3. Cierre memorable («Para llevarte») antes de la reflexión en modo lección.
+  const done = await harness();
+  finishEquations(done);
+  html = done.node("#app").innerHTML;
+  assert.match(html, /takeaway-card[\s\S]*Para llevarte/);
+  assert.ok(html.includes(mEq.name), "cierre de lección muestra el nombre de la metáfora");
+  assert.ok(html.includes(mEq.hook), "cierre de lección muestra el hook memorable");
+  assert.ok(html.indexOf("takeaway-card") < html.indexOf('id="reflection"'), "la tarjeta «Para llevarte» va sobre la reflexión");
+
+  // 4. Pantalla de repasos muestra el nombre como pista de evocación SIN revelar el hook,
+  //    y el cierre del repaso muestra «Para llevarte».
+  const rev = await harness({
+    version: 1,
+    diagnosed: true,
+    completed: ["equations"],
+    mastered: [],
+    attempts: [{ lesson: "equations", correct: true, hints: 0, at: Date.now() - 2 * 86400000 }],
+    notes: [],
+    reviews: [{ lesson: "equations", due: Date.now() - 1000 }],
+  });
+  globalThis.location.hash = "#repaso";
+  rev.click("go:repaso");
+  html = rev.node("#app").innerHTML;
+  assert.match(html, /review-metaphor-cue/);
+  assert.ok(html.includes(mEq.name), "repaso muestra el nombre de la metáfora como pista de evocación");
+  assert.equal(html.includes(mEq.hook), false, "repaso no revela el hook antes de intentar");
+
+  rev.click("review:equations");
+  rev.solveUntil();
+  html = rev.node("#app").innerHTML;
+  assert.match(html, /takeaway-card[\s\S]*Para llevarte/);
+  assert.ok(html.includes(mEq.name), "cierre de repaso muestra el nombre de la metáfora");
+  assert.ok(html.includes(mEq.hook), "cierre de repaso muestra el hook memorable");
+});
+
+test("la reflexión al búho incluye la metáfora y la regla memorable como contexto", async () => {
+  const { METAPHORS } = await import("../public/metaphors.js");
+  const mEq = METAPHORS["equations"];
+  const sent = [];
+  const fetch = async (path, init = {}) => {
+    const body = init.body && JSON.parse(init.body);
+    if (path === "/api/coach/reflection") {
+      sent.push(body);
+      return { ok: true, status: 200, json: async () => ({ reply: { message: "¡Excelente!" } }) };
+    }
+    if (path === "/api/coach/encouragement") return { ok: true, status: 200, json: async () => ({ message: "Sigue así." }) };
+    return { ok: true, status: 200, json: async () => (init.method === "GET" ? { state: null, updatedAt: 0 } : { updatedAt: 1 }) };
+  };
+  const h = await harness(undefined, {
+    key: "socatres.v1.u2",
+    session: { mode: "account", userId: "u2", name: "Leo", role: "student", expiresAt: later },
+    fetch,
+  });
+  await new Promise((r) => setTimeout(r, 20));
+  finishEquations(h);
+  h.node("#reflection-summary").value = "Lo que hago a un lado lo hago al otro.";
+  await h.node("#reflection-form").onsubmit({ preventDefault() {} });
+  assert.equal(sent.length, 1);
+  assert.ok(sent[0].idea.includes(mEq.name), "envía el nombre de la metáfora en idea");
+  assert.ok(sent[0].idea.includes(mEq.hook), "envía el hook memorable en idea");
+});
