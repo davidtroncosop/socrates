@@ -1,4 +1,4 @@
-// Metáfora: ¿a qué número redondo estás más cerca?
+// Metáfora: La Loma del 5 — desde 5 la pelota rueda hacia arriba; antes de 5, vuelve atrás.
 const line = (marker, more = {}) => ({ type: "numberline", min: 40, max: 50, marker, ...more });
 
 export default {
@@ -7,34 +7,34 @@ export default {
   grade: "Base",
   beats: [
     {
-      say: "Redondear es buscar el número redondo más cercano. ¿El cuarenta y siete está más cerca del cuarenta o del cincuenta?",
+      say: "Imagina una loma entre el cuarenta y el cincuenta, con la cima justo en el cuarenta y cinco. Si sueltas una pelota en el cuarenta y siete, ¿hacia qué lado rueda?",
       visual: line(47),
     },
     {
-      say: "Está más cerca del cincuenta. La regla: mira la unidad. Si es cinco o más, sube. Si es menos de cinco, se queda.",
+      say: "Como el siete ya pasó la cima del cinco, la pelota rueda hacia arriba, al cincuenta. En la loma del cinco: desde cinco sube; antes de cinco vuelve atrás.",
       visual: line(47),
       eq: "47 → 50",
     },
     {
-      say: "Cuarenta y tres: la unidad es tres, menos de cinco. Se queda en cuarenta.",
+      say: "En cambio, en el cuarenta y tres la unidad es tres, antes de la cima del cinco: la pelota vuelve atrás y se queda en cuarenta.",
       visual: line(43),
       eq: "43 → 40",
     },
     {
-      say: "Para redondear a la centena, mira la decena. Trescientos sesenta y dos: la decena es seis, cinco o más. Sube a cuatrocientos.",
+      say: "Para redondear a la centena miras la decena, que marca la loma. En trescientos sesenta y dos la decena es seis, desde cinco en adelante: rueda hacia cuatrocientos.",
       visual: { type: "lines", lines: ["3[[6]]2", "6 es 5 o más → {{400}}"] },
       eq: "",
     },
     {
-      say: "Estimar es calcular con números redondos para saber si un resultado tiene sentido. Ciento noventa y ocho más trescientos cuatro es casi doscientos más trescientos: quinientos.",
+      say: "Estimar usa estos números redondos para revisar si tu cuenta tiene sentido. Ciento noventa y ocho más trescientos cuatro es casi doscientos más trescientos: quinientos.",
       visual: { type: "lines", lines: ["198 + 304", "≈ 200 + 300", "= {{500}}"] },
     },
     {
-      say: "Recuerda: mira la cifra de la derecha. Cinco o más, sube; menos de cinco, se queda. Y estima para revisar tus cuentas.",
+      say: "Recuerda la loma del cinco: mira la cifra de la derecha; desde cinco la pelota rueda hacia arriba, antes de cinco vuelve atrás, y estima siempre para revisar tus cuentas.",
       visual: {
         type: "list",
-        title: "Redondear y estimar",
-        items: ["👀 Mira la cifra de la derecha.", "⬆️ 5 o más: sube.", "⬇️ Menos de 5: se queda.", "🔍 Estima para revisar."],
+        title: "La Loma del 5",
+        items: ["👀 Mira la cifra de la derecha.", "⬆️ Desde 5: la pelota rueda hacia arriba.", "⬇️ Antes de 5: vuelve atrás.", "🔍 Estima con números redondos para revisar."],
       },
     },
   ],

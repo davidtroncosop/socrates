@@ -1,11 +1,11 @@
-// Metáfora: La Fracción que se da Vuelta — el exponente negativo da vuelta la fracción.
+// Metáfora: El Volteo del Menos — el exponente negativo voltea la fracción; nunca cambia el signo del número.
 export default {
   id: "potencias-racionales",
   title: "Potencias de base racional",
   grade: "1° Medio",
   beats: [
     {
-      say: "Cuando elevas una fracción encerrada en paréntesis, el exponente entra tanto arriba como abajo. Por ejemplo, dos tercios al cubo es dos al cubo partido por tres al cubo: ocho veintisieteavos.",
+      say: "Imagina una fracción dentro de un ascensor de potencias: cuando el paréntesis la protege, el exponente positivo entra arriba y abajo a la vez. Así, dos tercios al cubo es dos al cubo partido en tres al cubo: ocho veintisieteavos.",
       visual: {
         type: "powerladder",
         base: "2/3",
@@ -23,7 +23,7 @@ export default {
       eq: "(2/3)³ = 2³ / 3³ = {{8/27}}",
     },
     {
-      say: "¿Y qué pasa si el exponente es negativo? Aquí viene la voltereta: el signo menos en el exponente da vuelta la fracción y se vuelve positivo.",
+      say: "¿Y qué pasa si el exponente es negativo? Actúa el volteo del menos: ese signo menos da vuelta la fracción, pasa a tres medios y deja el exponente positivo, sin volver negativo al número.",
       visual: {
         type: "powerladder",
         base: "2/3",
@@ -35,7 +35,7 @@ export default {
           { expr: "(2/3)⁻²", val: "(3/2)² = 9/4" },
         ],
         focus: 3,
-        badgeTitle: "Voltereta",
+        badgeTitle: "El Volteo del Menos",
         badge: "(a/b)⁻ⁿ = (b/a)ⁿ",
       },
       eq: "(2/3)⁻² = (3/2)² = {{9/4}}",
@@ -52,23 +52,23 @@ export default {
       eq: "((4/3)⁻¹)² = {{9/16}}",
     },
     {
-      say: "Cuidado con los paréntesis: dos tercios al cuadrado con paréntesis eleva ambos números y da cuatro novenos; sin paréntesis, solo eleva el dos de arriba.",
+      say: "Cuidado con dos trampas: sin paréntesis, dos tercios al cuadrado solo eleva el dos de arriba; y con exponente negativo, volteas la fracción pero nunca cambias el signo del resultado.",
       visual: {
         type: "cards",
         items: [
-          { icon: "⚠️", title: "Paréntesis obligatorios", text: "(2/3)² = 4/9   ≠   2²/3 = 4/3" },
+          { icon: "⚠️", title: "Paréntesis y signo", text: "(2/3)² = 4/9 ≠ 2²/3 · (2/3)⁻² = +9/4, nunca negativo" },
         ],
       },
       eq: "",
     },
     {
-      say: "Recuerda la fracción que se da vuelta: con exponente positivo eleva numerador y denominador; con exponente negativo, invierte primero la fracción y calcula con exponente positivo.",
+      say: "Recuerda el volteo del menos: el exponente negativo voltea la fracción y nunca cambia el signo del número; luego eleva numerador y denominador con el exponente positivo.",
       visual: {
         type: "list",
-        title: "La Fracción que se da Vuelta",
+        title: "El Volteo del Menos",
         items: [
-          "🚀 (a/b)ⁿ = aⁿ / bⁿ (el exponente entra arriba y abajo).",
-          "🔄 (a/b)⁻ⁿ = (b/a)ⁿ (invierte la fracción y quita el menos).",
+          "🔄 (a/b)⁻ⁿ = (b/a)ⁿ (voltea la fracción y nunca cambia el signo).",
+          "🚀 (a/b)ⁿ = aⁿ / bⁿ (con paréntesis eleva arriba y abajo).",
           "1️⃣ Cualquier fracción distinta de cero elevada a 0 vale 1.",
         ],
       },

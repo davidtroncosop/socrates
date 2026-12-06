@@ -1,36 +1,36 @@
-// Metáfora: dar una vuelta caminando por el borde.
+// Metáfora: La Reja del Patio — perímetro es la reja del borde: suma todos los lados, nunca adentro.
 export default {
   id: "base-perimetro",
   title: "Perímetro",
   grade: "Base",
   beats: [
     {
-      say: "El perímetro es lo que caminas al dar una vuelta completa por el borde de una figura.",
+      say: "Imagina que quieres cerrar un patio con una reja por todo el borde. El perímetro es exactamente el largo total de esa reja al dar la vuelta completa.",
       visual: { type: "shape", kind: "rect", base: 5, height: 3, labels: { base: "5 cm", height: "3 cm" } },
     },
     {
-      say: "Paso uno: anota todos los lados. Un rectángulo tiene dos largos de cinco y dos anchos de tres.",
+      say: "Para medir la reja de este rectángulo, anota sus cuatro lados: dos largos de cinco y dos anchos de tres.",
       visual: { type: "lines", lines: ["Paso 1: 5, 3, 5, 3"] },
       eq: "",
     },
     {
-      say: "Paso dos: súmalos. Cinco más tres más cinco más tres: dieciséis centímetros.",
+      say: "Ahora suma todo el borde: cinco más tres más cinco más tres da dieciséis centímetros de reja.",
       visual: { type: "lines", lines: ["Paso 1: 5, 3, 5, 3", "Paso 2: 5 + 3 + 5 + 3 = {{16 cm}}"] },
     },
     {
-      say: "En un cuadrado los cuatro lados son iguales: lado por cuatro. Un cuadrado de seis tiene perímetro veinticuatro.",
+      say: "En un cuadrado los cuatro lados de la reja miden igual: lado por cuatro. Un cuadrado de seis tiene perímetro veinticuatro.",
       visual: { type: "lines", lines: ["Cuadrado de lado 6", "6 · 4 = {{24 cm}}"] },
     },
     {
-      say: "Ojo: no lo confundas con el área. El área cuenta los cuadraditos de adentro; el perímetro, el borde. Para poner una malla alrededor de un huerto, usas el perímetro.",
-      visual: { type: "cards", items: [{ icon: "🚶", title: "Perímetro: el borde", text: "Malla, cerca, cinta" }, { icon: "🟦", title: "Área: lo de adentro", text: "Pasto, pintura, baldosas" }] },
+      say: "Ojo con la trampa clásica: no confundas la reja con el piso. El área cuenta las baldosas de adentro; el perímetro mide solo el borde de afuera.",
+      visual: { type: "cards", items: [{ icon: "🧱", title: "Perímetro: la reja", text: "Borde, malla, cerca: se suma" }, { icon: "🟦", title: "Área: lo de adentro", text: "Pasto, pintura, baldosas" }] },
     },
     {
-      say: "Recuerda: el perímetro suma todos los lados. Rectángulo: largo más ancho, por dos. Cuadrado: lado por cuatro.",
+      say: "Recuerda la reja del patio: el perímetro es la reja que rodea el borde, así que suma todos los lados y nunca mires adentro.",
       visual: {
         type: "list",
-        title: "Perímetro",
-        items: ["1️⃣ Anota todos los lados.", "2️⃣ Súmalos.", "▭ Rectángulo: (largo + ancho) · 2.", "◻️ Cuadrado: lado · 4."],
+        title: "La Reja del Patio",
+        items: ["🧱 Perímetro es la reja del borde, nunca adentro.", "▭ Rectángulo: suma los 4 lados o (largo + ancho) · 2.", "◻️ Cuadrado: lado · 4."],
       },
     },
   ],

@@ -1,4 +1,4 @@
-// Metáfora: una escalera de potencias donde cada peldaño hacia abajo divide por la base.
+// Metáfora: El Ascensor Bajo el Piso 0 — al bajar un piso divides por la base: 2⁰ = 1 y 2⁻¹ = 1/2.
 const LADDER_2 = [
   { expr: "2³", val: "8" },
   { expr: "2²", val: "4" },
@@ -14,21 +14,21 @@ export default {
   grade: "1° Medio",
   beats: [
     {
-      say: "Mira esta escalera de potencias de dos: dos al cubo es ocho, dos al cuadrado es cuatro, dos a la uno es dos. Cada vez que bajas un peldaño, divides por dos.",
+      say: "Imagina un ascensor de potencias de dos: en el piso tres vale ocho, en el piso dos vale cuatro, en el piso uno vale dos. Cada vez que bajas un piso, divides por dos.",
       visual: { type: "powerladder", base: "2", direction: "down", steps: LADDER_2.slice(0, 3) },
     },
     {
-      say: "Si bajas un peldaño más desde dos a la uno: dos dividido en dos es uno. Por eso dos elevado a cero vale uno, y cualquier base distinta de cero elevada a cero da uno.",
-      visual: { type: "powerladder", base: "2", direction: "down", steps: LADDER_2.slice(0, 4), focus: 3, badgeTitle: "Exponente 0", badge: "a⁰ = 1" },
+      say: "Si bajas al piso cero desde el piso uno: dos dividido en dos da uno. Por eso dos elevado a cero vale uno, y cualquier base distinta de cero elevada a cero vale uno.",
+      visual: { type: "powerladder", base: "2", direction: "down", steps: LADDER_2.slice(0, 4), focus: 3, badgeTitle: "Piso 0", badge: "a⁰ = 1" },
       eq: "2 ÷ 2 = 1  ⇒  {{2⁰ = 1}}",
     },
     {
-      say: "Seguimos bajando: uno dividido en dos es un medio. Ese es dos elevado a menos uno.",
-      visual: { type: "powerladder", base: "2", direction: "down", steps: LADDER_2.slice(0, 5), focus: 4, badgeTitle: "Baja 1 más", badge: "1 ÷ 2 = 1/2" },
+      say: "Ahora bajamos al subterráneo menos uno: uno dividido en dos es un medio. Ese es dos elevado a menos uno.",
+      visual: { type: "powerladder", base: "2", direction: "down", steps: LADDER_2.slice(0, 5), focus: 4, badgeTitle: "Baja 1 piso", badge: "1 ÷ 2 = 1/2" },
       eq: "2⁻¹ = {{1/2}}",
     },
     {
-      say: "Un peldaño más abajo: un medio dividido en dos es un cuarto, que es uno partido en dos al cuadrado. El exponente negativo da vuelta la potencia.",
+      say: "Un piso más abajo, en el menos dos: un medio dividido en dos es un cuarto, que es uno partido en dos al cuadrado. El exponente negativo da vuelta la potencia en fracción.",
       visual: { type: "powerladder", base: "2", direction: "down", steps: LADDER_2, focus: 5, badgeTitle: "Regla general", badge: "a⁻ⁿ = 1 / aⁿ" },
       eq: "2⁻² = {{1 / 2² = 1/4}}",
     },
@@ -38,11 +38,11 @@ export default {
       eq: "5⁻² = {{1/25}}  ~~≠ −25~~",
     },
     {
-      say: "Recuerda la escalera: bajar un peldaño divide por la base. Elevado a cero da uno, y un exponente negativo forma la fracción uno partido en la potencia.",
+      say: "Recuerda el ascensor bajo el piso cero: cada piso que bajas divides por la base; en el piso cero siempre llegas a uno, y en los subterráneos negativos armas la fracción uno partido en la potencia.",
       visual: {
         type: "list",
-        title: "Exponente cero y negativo",
-        items: ["🪜 Cada peldaño abajo divide por la base.", "1️⃣ a⁰ = 1 (si a ≠ 0).", "🔄 a⁻ⁿ = 1 / aⁿ (nunca cambia el signo del número)."],
+        title: "El Ascensor Bajo el Piso 0",
+        items: ["🛗 Al bajar un piso divides por la base.", "1️⃣ Piso 0: a⁰ = 1 (si a ≠ 0).", "🔄 Subterráneos: a⁻ⁿ = 1 / aⁿ (nunca vuelve negativo al número)."],
       },
       eq: "",
     },
