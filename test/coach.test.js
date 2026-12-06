@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { hookFor, localDay, localEncouragement, progressSummary } from "../public/coach.js";
+import { HOOKS, hookFor, localDay, localEncouragement, progressSummary } from "../public/coach.js";
+import { seedCatalog } from "../public/content.js";
 
 const DAY = 86400000;
 const lessons = [
@@ -12,6 +13,41 @@ const lessons = [
 test("the hook asks about the logic behind the idea, with a fallback from the title", () => {
   assert.equal(hookFor(lessons[0]), "¿Sabes la lógica que hay detrás de una ecuación?");
   assert.equal(hookFor({ id: "nueva", title: "Teselados" }), "¿Sabes la lógica que hay detrás de «Teselados»?");
+});
+
+test("every catalog lesson has a unique, concise, custom hook (190/190)", () => {
+  const catalog = seedCatalog().lessons;
+  const catalogIds = new Set(catalog.map((l) => l.id));
+  const hookIds = Object.keys(HOOKS);
+  assert.equal(catalog.length, 190);
+  assert.deepEqual(
+    hookIds.filter((id) => !catalogIds.has(id)),
+    [],
+    "no orphan hook IDs",
+  );
+
+  const seen = new Map();
+  for (const lesson of catalog) {
+    const hook = hookFor(lesson, "__FALLBACK__");
+    assert.ok(typeof hook === "string" && hook.trim().length > 0, `${lesson.id}: non-empty`);
+    assert.ok(!hook.includes("__FALLBACK__"), `${lesson.id}: must have a custom hook`);
+    assert.ok(!hook.startsWith("¿Sabes la lógica que hay detrás de «"), `${lesson.id}: no generic fallback`);
+    assert.ok(hook.startsWith("¿") && hook.endsWith("?"), `${lesson.id}: must be a Spanish question`);
+    assert.doesNotMatch(hook, /\b(OA\s*\d|MA\d|LE\d|FG-)/i, `${lesson.id}: no MINEDUC codes`);
+    const wordCount = hook.trim().split(/\s+/).length;
+    assert.ok(wordCount <= 16, `${lesson.id}: hook too long (${wordCount} words): ${hook}`);
+    assert.ok(!seen.has(hook), `${lesson.id}: duplicate hook with ${seen.get(hook)}`);
+    seen.set(hook, lesson.id);
+  }
+  assert.equal(seen.size, catalog.length);
+
+  // Regresiones clave alineadas con METAPHORS
+  assert.doesNotMatch(HOOKS.racionales, /fracci/i);
+  assert.match(HOOKS.racionales, /coma|decimal|×10/i);
+  assert.notEqual(HOOKS.signs, HOOKS["enteros-mult"]);
+  for (const id of ["proporciones", "base-dividir", "logaritmos"]) {
+    assert.doesNotMatch(HOOKS[id], /la lógica que hay detrás/i, `${id}: debe ser concreto`);
+  }
 });
 
 test("the progress summary only carries numbers and lesson titles", () => {
