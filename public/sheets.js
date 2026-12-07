@@ -16,9 +16,9 @@ export const MAX_MICRO_LEVEL = 4; // 0..3 en práctica, 4 = fluidez completa
 export const PASS_ACCURACY = 85; // 7/8 (88 %) o 8/8 (100 %) al primer intento
 const MAX_ACTIVE_MS = 60 * 60 * 1000;
 
-const LEVEL_LETTERS = "ABCDEFGHIJKLMNO";
+const LEVEL_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
-// Niveles neutros (A–O) para las unidades de matemática, sin remarcar el curso.
+// Niveles neutros (A–Z) para las unidades de matemática, sin remarcar el curso.
 export function unitLevel(unit) {
   if (!unit) return { code: "A", label: "Nivel A", order: 1 };
   if (unit.subject === "lenguaje") {

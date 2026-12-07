@@ -329,7 +329,7 @@ test("teacher UI renders #sala, hides student-only nav, and unlocks any lesson o
   assert.equal(getNode('[data-nav="cuaderno"]').hidden, true, "student notebook nav is hidden for teachers");
   assert.match(getNode("#app").innerHTML, /7° Básico A · Matemática/);
   assert.match(getNode("#app").innerHTML, /Dónde se traba el grupo/);
-  assert.match(getNode("#app").innerHTML, /Ubicación en Niveles A–O/);
+  assert.match(getNode("#app").innerHTML, /Ubicación en Niveles A–Y/);
 
   // Un docente puede abrir directamente una hoja avanzada (ej. 4° Medio / derivadas) sin bloqueo de prerrequisitos.
   getNode("#app").click({

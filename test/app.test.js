@@ -92,6 +92,14 @@ async function harness(saved, { session, key = "socatres.v1", fetch, catalog, su
       node("#work").value = work;
       node("#answer-form").submit({ preventDefault() {} });
     },
+    // Resuelve bien los ejercicios en pantalla hasta que aparezca `until`
+    // (por defecto, el resumen). Las lecciones tienen 8 o más ejercicios.
+    solveUntil(until = /simple-summary/) {
+      for (let i = 0; i < 20 && !until.test(node("#app").innerHTML); i++) {
+        this.answer(this.shownAnswer());
+        this.click("next");
+      }
+    },
   };
 }
 // La lección inicial va por pasos: avanza hasta que aparezca `pattern`.
@@ -109,12 +117,9 @@ test("guided completion persists work, unlocks next lesson, schedules review wit
   h.click("hint");
   h.answer("7");
   h.click("next");
-  h.answer("6");
-  h.click("next");
-  h.answer("6");
-  h.click("next");
-  h.answer("7");
-  h.click("next");
+  // Con ayuda en el primero, aparece otro del mismo nivel: 9 en total.
+  assert.match(h.node("#app").innerHTML, /CALENTAMIENTO · EJERCICIO 2/i);
+  h.solveUntil();
   const s = h.read();
   assert.deepEqual(s.completed, ["equations"]);
   assert.deepEqual(s.mastered, []);
@@ -156,10 +161,12 @@ test("later independent review confirms mastery and moves next review forward", 
     reviews: [{ lesson: "equations", due: now - 1000 }],
   });
   h.click("review:equations");
-  h.answer(h.shownAnswer());
-  h.click("next");
+  // Un repaso son 3 ejercicios (aplicación y dos desafíos).
+  assert.match(h.node("#app").innerHTML, /1 DE 3/);
+  h.solveUntil();
   assert.deepEqual(h.read().mastered, ["equations"]);
   assert.ok(h.read().reviews[0].due > now + 6 * 86400000);
+  assert.equal(h.read().reviews[0].step, 2, "confirmar el dominio lo deja a 7 días");
 });
 test("same-day corrective practice does not certify mastery", async () => {
   const now = Date.now();
@@ -450,17 +457,14 @@ test("Engagement mechanics: effort XP, reward tokens, streak shield, belts, triu
   // 7. Verify Triumphant session closure (finish):
   h.click("lesson:equations");
   h.click("begin-exercises");
-  for (let i = 0; i < 4; i++) {
-    h.answer(h.shownAnswer());
-    h.click("next"); // the fourth triggers finish()
-  }
+  h.solveUntil(); // 8 ejercicios: 2 por nivel
 
   const finishHtml = h.node("#app").innerHTML;
   // Resumen simple: celebración, cuánto resolvió solo, XP y racha, y seguir.
   assert.match(finishHtml, /simple-summary/);
   assert.match(finishHtml, /🎉 ¡Lección terminada!/);
-  assert.match(finishHtml, /Resolviste los 4 sin ayuda/);
-  assert.match(finishHtml, /⭐ \+40 XP/);
+  assert.match(finishHtml, /Resolviste los 8 sin ayuda/);
+  assert.match(finishHtml, /⭐ \+80 XP/);
   assert.match(finishHtml, /🔥 \d+ días? seguidos?/);
   assert.match(finishHtml, /data-action="lesson:enteros"[^>]*>Seguir: /, "one clear next step");
   assert.match(finishHtml, /Volver a mi ruta/);
@@ -588,10 +592,9 @@ test("lesson videos stay offline until played, are recorded, and never help in t
   h.click("hint");
   h.click("hint");
   assert.match(h.node("#hints").innerHTML, /video-facade/, "second hint offers the video");
-  for (const answer of ["7", "6", "6"]) {
-    h.answer(answer);
-    h.click("next");
-  }
+  h.answer("7");
+  h.click("next");
+  h.solveUntil(/DESAFÍO DE AUTONOMÍA/i);
   h.node("#hints").innerHTML = "";
   h.click("hint");
   h.click("hint");
@@ -721,6 +724,7 @@ test("wrong answers explain the likely mistake", async () => {
   assert.match(h.node("#feedback").textContent, /signo contrario/);
   h.answer("7");
   h.click("next");
+  h.solveUntil(/class="equation[^"]*">3x = 18</);
   h.answer("54");
   assert.match(h.node("#feedback").textContent, /Multiplicaste por 3/);
 });
@@ -733,12 +737,12 @@ test("daily practice mixes skills, can confirm mastery and tracks the daily goal
     reviews: [{ lesson: "equations", due: now - 1000 }],
   });
   let html = h.node("#app").innerHTML;
-  assert.match(html, /TU META DE HOY/);
-  assert.match(html, /aria-label="0 de 50 XP hoy"/);
+  // La meta del día va en la tarjeta «Práctica del día» del inicio.
+  assert.match(html, /Práctica del día[\s\S]*Hoy: 0 de 50 XP/);
   assert.match(html, /data-action="daily"/);
   h.click("goal:30");
   assert.equal(h.read().dailyGoal, 30);
-  assert.match(h.node("#app").innerHTML, /aria-label="0 de 30 XP hoy"/);
+  assert.match(h.node("#app").innerHTML, /Hoy: 0 de 30 XP/);
   h.click("daily");
   assert.match(h.node("#app").innerHTML, /PRÁCTICA DEL DÍA/);
   assert.match(h.node("#app").innerHTML, /REPASO · 1 DE 3/);
@@ -836,7 +840,7 @@ test("after two misses a stuck student can see the solution and move on", async 
   assert.match(h.node("#feedback").textContent, /Así se resuelve: .* La respuesta es 7\./);
   assert.match(h.node("#next-area").innerHTML, /Siguiente ejercicio/);
   h.click("next");
-  assert.match(h.node("#app").innerHTML, /2 DE 4/);
+  assert.match(h.node("#app").innerHTML, /EJERCICIO 2/);
   const s = h.read();
   assert.equal(s.attempts.filter((a) => !a.correct).length, 2);
   assert.ok(s.reviews.some((r) => r.lesson === "equations"), "it comes back in a review");
@@ -1044,29 +1048,27 @@ test("by default the photo is only required in the final challenge of a lesson",
   h.click("lesson:equations");
   assert.match(stepTo(h, /handwritten-reminder-box/), /En el desafío final te pediremos una foto/);
   h.click("begin-exercises");
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 7; i++) {
     assert.doesNotMatch(h.node("#app").innerHTML, /work-photo-required/, `exercise ${i + 1} doesn't demand a photo`);
-    h.answer(String(lessonById("equations").questions[i][1]));
+    h.answer(h.shownAnswer());
     assert.match(h.node("#feedback").textContent, /Lo resolviste/);
     h.click("next");
   }
   assert.match(h.node("#app").innerHTML, /work-photo-required/, "the challenge asks for it");
   assert.match(h.node("#app").innerHTML, /sin tu cara ni tu nombre/, "and reminds to photograph only the sheet");
-  h.answer(String(lessonById("equations").questions[3][1]));
+  const last = h.shownAnswer();
+  h.answer(last);
   assert.match(h.node("#feedback").textContent, /sácale una foto/);
   await takePhoto(h);
-  h.answer(String(lessonById("equations").questions[3][1]));
+  h.answer(last);
   assert.match(h.node("#feedback").textContent, /Lo resolviste/);
 });
 
-// Termina la lección de ecuaciones respondiendo bien los cuatro ejercicios.
+// Termina la lección de ecuaciones respondiendo bien todos los ejercicios.
 function finishEquations(h) {
   h.click("lesson:equations");
   h.click("begin-exercises");
-  for (const answer of ["7", "6", "6", "7"]) {
-    h.answer(answer);
-    h.click("next");
-  }
+  h.solveUntil();
 }
 
 test("before the video the owl asks about the logic behind the idea", async () => {
@@ -1225,17 +1227,17 @@ test("Kumon fluency sheets: 8 exercises, 100% self-correction, silent SCT, print
     notes: [],
     reviews: [],
   });
-  // La ruta muestra niveles neutros (Nivel A, Nivel D) y botón de Hoja del día.
+  // La ruta muestra niveles neutros (Nivel A, Nivel I) y botón de Hoja del día.
   const routeHtml = h.node("#app").innerHTML;
   assert.match(routeHtml, /NIVEL A · SECCIÓN 1/);
-  assert.match(routeHtml, /Nivel D/);
+  assert.match(routeHtml, /Nivel I/);
   assert.match(routeHtml, /Hoja del día/);
   assert.match(routeHtml, /data-action="sheet:equations"/);
 
   // Abrir hoja de fluidez de ecuaciones (8 ejercicios + impresión en papel).
   h.click("sheet:equations");
   const sheetHtml = h.node("#app").innerHTML;
-  assert.match(sheetHtml, /NIVEL D · HOJA D1-01/);
+  assert.match(sheetHtml, /NIVEL I · HOJA I1-01/);
   assert.match(sheetHtml, /data-action="print-sheet"/);
   assert.match(sheetHtml, /sheet-print-header/);
   assert.match(sheetHtml, /id="sheet-answer-7"/);
@@ -1279,11 +1281,12 @@ test("la ruta parte en la vista de lista: un paso siguiente, niveles con avance 
     { routeView: null, subjects: ["matematica"] },
   );
   let html = h.node("#app").innerHTML;
-  // Un solo llamado arriba, con la lección que sigue y su lugar en la unidad.
+  // Inicio: un solo llamado a continuar, el nivel con su puntaje y la práctica que se desliza.
   assert.match(html, /id="next-step"/);
-  assert.match(html, /Sigue con «Sumar y restar con canje»/);
-  assert.match(html, /Nivel A · Lección 5 de 35/);
-  assert.equal(html.match(/data-action="lesson:base-suma-resta"/g).length, 3, "tarjeta, lista y barra flotante");
+  assert.match(html, /Continúa con «Sumar y restar con canje»/);
+  assert.match(html, /home-level[\s\S]*Nivel A[\s\S]*\d+\/100/);
+  assert.match(html, /Tu práctica[\s\S]*Paso \d+[\s\S]*Sumar y restar con canje[\s\S]*Empezar ahora/);
+  assert.equal(html.match(/data-action="lesson:base-suma-resta"/g).length, 4, "continuar, tarjeta de práctica, lista y barra flotante");
   assert.doesNotMatch(html, /¡EMPEZAR!/, "sin la burbuja del camino");
   // Barra de niveles: un tramo por unidad, con el nivel actual marcado.
   assert.match(html, /class="level-seg here"[^>]*data-action="kumon-level:A"/);
@@ -1295,7 +1298,7 @@ test("la ruta parte en la vista de lista: un paso siguiente, niveles con avance 
   assert.match(html, /class="mastery-legend"/);
   assert.match(html, /route-cell-next[\s\S]*data-action="lesson:base-suma-resta">Seguir/);
   assert.match(html, /<details class="route-list-unit [^"]+" hidden>/);
-  assert.match(html, /data-action="more-units">Ver los \d+ niveles siguientes \(D – O\)/);
+  assert.match(html, /data-action="more-units">Ver los \d+ niveles siguientes \(D – Y\)/);
   // Las etiquetas comunes van una vez, en el encabezado de la unidad.
   assert.match(html, /Cada lección: idea clave, ejemplo y ejercicios · hoja de 8 para practicar/);
   assert.match(html, /id="continue-bar" hidden/);
@@ -1313,10 +1316,10 @@ test("tras el calentamiento la tarjeta propone el diagnóstico; con avance, lo d
   const warmed = await harness({ version: 1, completed: [], mastered: [], attempts: [{ lesson: "base-suma-resta", correct: true, hints: 0, at: 1 }], notes: [], reviews: [] }, { routeView: null });
   let html = warmed.node("#app").innerHTML;
   assert.match(html, /¿Por dónde te conviene seguir\?[\s\S]*data-action="diagnostic"/);
-  assert.match(html, /O sigue con «/);
+  assert.match(html, /Tu práctica[\s\S]*data-action="lesson:/, "o seguir con una lección");
   const going = await harness({ version: 1, completed: ["base-valor-posicional"], mastered: [], attempts: [], notes: [], reviews: [] }, { routeView: null });
   html = going.node("#app").innerHTML;
-  assert.match(html, /Continuar lección →/);
+  assert.match(html, /class="home-link" data-action="lesson:[^"]+">Continuar</);
   assert.match(html, /level-progress-diag[\s\S]*Hacer diagnóstico →/);
   // Tras el calentamiento lo propone el búho: no se repite en la tarjeta de avance.
   assert.doesNotMatch(warmed.node("#app").innerHTML, /level-progress-diag/);
@@ -1427,7 +1430,7 @@ test("la prueba de unidad salta lo que ya sabe y sigue en lo primero que falta",
   assert.match(h.node("#app").innerHTML, /data-action="unit-test:unit-math-jerarquia"/);
   h.click("unit-test:unit-math-jerarquia");
   let html = h.node("#app").innerHTML;
-  assert.match(html, /PRUEBA DE UNIDAD · NIVEL B/);
+  assert.match(html, /PRUEBA DE UNIDAD · NIVEL F/);
   assert.match(html, /data-action="skip"/, "se puede decir «Todavía no lo sé»");
   // Calcula expresiones como «−8 + 2 · 6» o «2 + 3²».
   const solve = (expr) => Function(`return (${expr.replace(/−/g, "-").replace(/·/g, "*").replace(/÷/g, "/").replace(/²/g, "**2").replace(/³/g, "**3").replace(/\^/g, "**").replace(/(^|[^\d)])-(\d+)\*\*/g, "$1-($2)**")})`)();
@@ -1459,10 +1462,7 @@ test("terminar una lección casi sin ayuda la deja competente", async () => {
   const h = await harness({ version: 1, completed: [], mastered: [], attempts: [], notes: [], reviews: [] }, { subjects: ["matematica"] });
   h.click("lesson:equations");
   h.click("begin-exercises");
-  for (let i = 0; i < 4; i++) {
-    h.answer(h.shownAnswer());
-    h.click("next");
-  }
+  h.solveUntil();
   const s = h.read();
   assert.ok(s.completed.includes("equations"));
   assert.ok(s.proficient.includes("equations"));
@@ -1482,4 +1482,78 @@ test("cada dibujo de la idea clave corresponde a una lección y se arma completo
   }
   h.click("lesson:base-multiplicar");
   assert.match(h.node("#app").innerHTML, /4 grupos de 3: 4 · 3 = 12/);
+});
+
+test("el inicio: nivel con puntaje, continuar, «Tu práctica» que se desliza y videos seleccionados", async () => {
+  const h = await harness(
+    { version: 1, diagnosed: true, completed: ["base-valor-posicional", "base-numeros-mil"], mastered: [], attempts: [{ lesson: "base-numeros-mil", correct: false, hints: 0, at: Date.now() - 3600_000 }], notes: [], reviews: [] },
+    { routeView: null, subjects: ["matematica"] },
+  );
+  const html = h.node("#app").innerHTML;
+  assert.match(html, /class="home-score[^"]*"[^>]*>\d+\/100</);
+  assert.match(html, /role="progressbar"/);
+  // Las tarjetas de práctica muestran la metáfora de la lección (auditoría v2).
+  const { METAPHORS } = await import("../public/metaphors.js");
+  const card = html.match(/<article class="home-card">[\s\S]*?<\/article>/g).find((c) => /data-action="lesson:/.test(c));
+  const id = card.match(/data-action="lesson:([^"]+)"/)[1];
+  assert.ok(card.includes(METAPHORS[id].name), "la tarjeta nombra su metáfora");
+  // Videos: con el motivo de la recomendación; se ven en un diálogo y quedan registrados.
+  assert.match(html, /Seleccionado para ti[\s\S]*home-video-reason">Tu próxima lección/);
+  assert.match(html, /home-video-reason">Te está costando[\s\S]*?home-video-sub">[^<]+/);
+  const watch = html.match(/data-action="watch:([^"]+)"/)[1];
+  h.click(`watch:${watch}`);
+  assert.match(h.node("#app").innerHTML, /id="video-dialog"/);
+  assert.ok(h.read().watched.includes(watch));
+  // «Ver todo» lleva a la ruta, que sigue más abajo en la misma página.
+  assert.match(html, /data-action="ver-ruta"/);
+  assert.match(html, /id="tu-ruta"/);
+});
+
+test("una lección tiene 8 ejercicios (2 por nivel) y suma uno del mismo nivel tras cada error, hasta 12", async () => {
+  const h = await harness();
+  h.click("lesson:equations");
+  h.click("begin-exercises");
+  const labels = [];
+  for (let i = 0; i < 20 && !/simple-summary/.test(h.node("#app").innerHTML); i++) {
+    labels.push(h.node("#app").innerHTML.match(/mini-label">([^<]*)/)[1]);
+    h.click("hint"); // con ayuda: no cuenta como independiente
+    h.answer(h.shownAnswer());
+    h.click("next");
+  }
+  assert.equal(labels.length, 12, "el tope evita que quede atrapado");
+  assert.match(labels[0], /Calentamiento · EJERCICIO 1/);
+  assert.match(labels[1], /Calentamiento · EJERCICIO 2/);
+  assert.match(labels.at(-1), /Desafío de autonomía · EJERCICIO 12/);
+  assert.doesNotMatch(labels.join(), /DE 12|DE 8/, "no se muestra un total que se mueve");
+  assert.ok(h.read().completed.includes("equations"));
+});
+
+test("si una lección costó (menos de 70 % sin ayuda), el búho propone volver a la explicación", async () => {
+  const h = await harness();
+  h.click("lesson:equations");
+  h.click("begin-exercises");
+  for (let i = 0; i < 20 && !/simple-summary/.test(h.node("#app").innerHTML); i++) {
+    h.click("hint");
+    h.answer(h.shownAnswer());
+    h.click("next");
+  }
+  const html = h.node("#app").innerHTML;
+  assert.match(html, /Esta lección te costó/);
+  assert.match(html, /data-action="lesson:equations"[^>]*>📖 Volver a ver la explicación/);
+  // Si sale bien, no aparece.
+  const ok = await harness();
+  ok.click("lesson:equations");
+  ok.click("begin-exercises");
+  ok.solveUntil();
+  assert.doesNotMatch(ok.node("#app").innerHTML, /Esta lección te costó/);
+});
+
+test("en las bases el búho sugiere la hoja del día primero", async () => {
+  const h = await harness(
+    { version: 1, diagnosed: true, completed: ["base-valor-posicional"], mastered: [], attempts: [], notes: [], reviews: [] },
+    { routeView: null, subjects: ["matematica"] },
+  );
+  const first = h.node("#app").innerHTML.match(/<article class="home-card">[\s\S]*?<\/article>/)[0];
+  assert.match(first, /Te la sugiero · Hoja del día/);
+  assert.match(first, /data-action="sheet:/);
 });

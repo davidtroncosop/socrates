@@ -44,8 +44,7 @@ import {
   xpToday,
   GOALS,
   DEFAULT_GOAL,
-  XP_PER_CORRECT,
-} from "./daily.js";
+  XP_PER_CORRECT, scheduleReview, REVIEW_LEVELS } from "./daily.js";
 import {
   SHEET_SIZE,
   MAX_MICRO_LEVEL,
@@ -65,7 +64,8 @@ import { videoCorpus } from "./video-corpus.js";
 import { IDEA_VISUALS } from "./idea-visuals.js";
 export { IDEA_VISUALS } from "./idea-visuals.js";
 import { practiceBlocked, trialBanner, paywallView, plansView, showsPlans } from "./access.js";
-import { getUnitsForLessons, routeOrder, PREREQUISITES, UNIT_DEFINITIONS, ALL_GRADES_LESSONS } from "./units.js";
+import { homeView, metaphorOf, iconOf, toneOf } from "./home.js";
+import { getUnitsForLessons, routeOrder, PREREQUISITES, UNIT_DEFINITIONS, ALL_GRADES_LESSONS, isOptional } from "./units.js";
 import { getStreakInfo, getXpAndFichas, getBeltInfo, FICHAS_RULE } from "./stats.js";
 import { showUnitGuide, showParentReport, showRewardsModal } from "./dialogs.js";
 export { UNIT_DEFINITIONS } from "./units.js";
@@ -259,8 +259,11 @@ function nextLesson() {
   if (inUnit) return inUnit;
   // Sin diagnóstico, el curso de lo último que completó.
   const grade = state.grade ?? (last && inferGrade(last));
+  // Los electivos (opcionales) no se sugieren: se eligen desde la ruta.
+  const required = route.filter((l) => !isOptional(l.id));
   return (
-    (grade && route.find((l) => inferGrade(l) === grade && open(l))) ||
+    (grade && required.find((l) => inferGrade(l) === grade && open(l))) ||
+    required.find(open) ||
     route.find(open) ||
     route[0]
   );
@@ -537,7 +540,7 @@ function levelProgress(next) {
   if (!here) return "";
   const ids = here.lessons.map((l) => l.id);
   const score = levelScore(state, ids);
-  const routeScore = levelScore(state, units.flatMap((u) => u.lessons.map((l) => l.id)));
+  const routeScore = levelScore(state, units.flatMap((u) => u.lessons.map((l) => l.id)).filter((id) => !isOptional(id)));
   const done = ids.filter((id) => state.completed.includes(id)).length;
   return `<section class="level-progress" aria-label="Tu avance en el nivel">
     <div class="level-progress-head">
@@ -628,7 +631,7 @@ function routeList(units, next) {
         <summary>
           <span class="route-list-letter" aria-hidden="true">${escape(lvl.code)}</span>
           <span class="route-list-head">
-            <span class="route-list-eyebrow">${escape(lvl.label.toUpperCase())} · SECCIÓN ${unit.unitNumber}</span>
+            <span class="route-list-eyebrow">${escape(lvl.label.toUpperCase())} · SECCIÓN ${unit.unitNumber}${unit.optional ? " · OPCIONAL" : ""}</span>
             <span class="route-list-title">${escape(unit.title)}</span>
           </span>
           <span class="route-list-progress"><span class="muted">${done} / ${total} lecciones</span><span class="bar mini-bar"><span style="width:${Math.round((done / total) * 100)}%"></span></span></span>
@@ -656,6 +659,123 @@ function routeList(units, next) {
       : ""
   }</div>`;
 }
+// Parte de arriba del inicio (homeView): nivel, continuar, «Tu práctica» y
+// «Seleccionado para ti». La ruta completa sigue más abajo («Ver todo»).
+function homeTop(next) {
+  const units = getUnitsForLessons(lessons).filter((u) => u.lessons.length > 0 && (currentSubject === "all" || u.subject === currentSubject || u.subject === "all"));
+  const here = units.find((u) => u.lessons.some((l) => l.id === next.id)) ?? units[0];
+  const ids = here ? here.lessons.map((l) => l.id) : [];
+  const order = routeOrder(lessons);
+  const due = activeReviews().filter((r) => r.due <= Date.now());
+  const pending = state.diagnosed || state.completed.length ? buildDailyPlan({ lessons, state }).length : 0;
+  const fresh = isFresh();
+  const placeFirst = !fresh && !state.diagnosed && !state.completed.length;
+  const stepOf = (l) => order.findIndex((x) => x.id === l.id) + 1;
+  const lessonCard = (l) => {
+    const m = metaphorOf(l.id);
+    const unit = units.find((u) => u.lessons.some((x) => x.id === l.id));
+    const done = state.completed.includes(l.id);
+    const locked = isLocked(l);
+    return {
+      kicker: `Paso ${stepOf(l)}`,
+      title: displayTitle(l),
+      lines: [
+        [iconOf(l.id), m?.name ?? (unit ? unit.title : "")],
+        ["🎬", [l.video ? "Video" : "", getSubject(l) !== "lenguaje" ? "juego y ejercicios" : "lectura y preguntas"].filter(Boolean).join(", ")],
+      ],
+      icon: iconOf(l.id),
+      tone: toneOf(l.id),
+      action: `lesson:${l.id}`,
+      cta: locked ? "🔒 Bloqueada" : done ? "Practicar otra vez" : "Empezar ahora",
+      disabled: locked,
+    };
+  };
+  const practice = [];
+  if (fresh) practice.push({ kicker: "Tu primer paso", title: "Para entrar en calor", lines: [["⏱️", "1 minuto"], ["🙂", "Sin notas y sin apuro"]], icon: "👋", tone: "amber", action: "warmup", cta: "Empezar ahora" });
+  else if (placeFirst) practice.push({ kicker: "Punto de partida", title: "Encuentra tu nivel", lines: [["🧭", "Preguntas cortas, de base a tu curso"], ["⏱️", "5 minutos · no es una prueba"]], icon: "🧭", tone: "teal", action: "diagnostic", cta: "Empezar ahora" });
+  const today = xpToday(state);
+  const goal = dailyGoal();
+  if (pending) practice.push({ kicker: "Hoy", title: today >= goal ? "¡Meta del día cumplida!" : "Práctica del día", lines: [["🔁", `${pending} ejercicios: repasos y lo que más cuesta`], ["🎯", `Hoy: ${today} de ${goal} XP`]], icon: "🔥", tone: "coral", action: "daily", cta: today >= goal ? "Seguir practicando" : "Empezar ahora" });
+  // La hoja del día (fluidez): una tarjeta más del carril.
+  const sheetPick = state.diagnosed || state.completed.length ? pickDailySheet({ lessons, state, next }) : null;
+  if (sheetPick) {
+    // En las bases (niveles A–E) la fluidez importa más: el búho sugiere la
+    // hoja primero; en lo demás va después de la práctica del día.
+    const basic = ALL_GRADES_LESSONS.has(sheetPick.lesson.id);
+    const card = {
+      kicker: `${basic ? "🦉 Te la sugiero · " : ""}Hoja del día · ${sheetPick.level.label} · Paso ${sheetPick.microLevel + 1}/${MAX_MICRO_LEVEL}`,
+      title: displayTitle(sheetPick.lesson),
+      lines: [["📄", `${SHEET_SIZE} ejercicios cortos (5–10 min)`], basic ? ["⚡", "En lo básico, la rapidez viene de practicar seguido"] : ["✅", "Se corrige hasta llegar al 100 %"]],
+      icon: "📄",
+      tone: "sky",
+      action: `sheet:${sheetPick.lesson.id}`,
+      cta: "Hacer la hoja",
+    };
+    if (basic) practice.unshift(card);
+    else practice.push(card);
+  }
+  if (due.length) practice.push({ kicker: "Repaso", title: `${due.length} ${due.length === 1 ? "repaso listo" : "repasos listos"}`, lines: [["🧠", "Recordar también es aprender"], ["✅", "Así se confirma el dominio"]], icon: "🧠", tone: "violet", action: "go:repaso", cta: "Repasar ahora" });
+  const start = Math.max(0, order.findIndex((l) => l.id === next.id));
+  const upcoming = order.slice(start).filter((l) => !state.completed.includes(l.id) && (currentSubject === "all" || getSubject(l) === currentSubject)).slice(0, 5);
+  practice.push(...(upcoming.length ? upcoming : [next]).map(lessonCard));
+
+  // Videos: la próxima lección, lo que más cuesta, lo que toca repasar y lo que viene.
+  const since = Date.now() - 14 * 86400000;
+  const misses = new Map();
+  for (const a of state.attempts) if (!a.correct && a.at > since) misses.set(a.lesson, (misses.get(a.lesson) ?? 0) + 1);
+  const weak = [...misses].sort((a, b) => b[1] - a[1]).map(([id]) => id);
+  const picks = [
+    [next.id, "Tu próxima lección"],
+    ...weak.map((id) => [id, "Te está costando"]),
+    ...due.map((r) => [r.lesson, "Para repasar"]),
+    ...upcoming.slice(1).map((l) => [l.id, "Lo que viene"]),
+    ...state.completed.filter((id) => !state.watched.includes(id)).map((id) => [id, "Aún no lo ves"]),
+  ];
+  const seen = new Set();
+  const videos = [];
+  for (const [id, reason] of picks) {
+    const l = lessons.find((x) => x.id === id);
+    if (!l?.video || seen.has(id) || isLocked(l)) continue;
+    seen.add(id);
+    videos.push({ id, reason, title: metaphorOf(id)?.name ?? displayTitle(l), subtitle: displayTitle(l), duration: l.video.duration, icon: iconOf(id), tone: toneOf(id) });
+    if (videos.length === 6) break;
+  }
+  // El mensaje del búho (frase de ánimo del día) va en la tarjeta de continuar.
+  const coach = cachedCoach()?.message || localEncouragement(coachSummary());
+  return homeView({
+    level: here ? { label: unitLevel(here).label, title: here.title, score: levelScore(state, ids), done: ids.filter((id) => state.completed.includes(id)).length, total: ids.length } : null,
+    cont: fresh
+      ? { text: "Empecemos con algo fácil: dos preguntas cortas para entrar en calor.", action: "warmup", cta: "Empezar" }
+      : placeFirst
+        ? { text: "¿Por dónde te conviene seguir? Unas preguntas cortas y sabrás tu punto de partida.", action: "diagnostic", cta: "Hacer diagnóstico" }
+        : { text: `Continúa con «${displayTitle(next)}».`, action: `lesson:${next.id}`, cta: "Continuar", coach },
+    // Tras el calentamiento el diagnóstico ya es la tarjeta principal: no se repite.
+    diag: placeFirst ? "" : diagnosisStatus(),
+    focus: classFocusCard(),
+    practice,
+    videos,
+    // La meta diaria se elige en una fila chica bajo «Tu práctica».
+    goal: state.diagnosed || state.completed.length
+      ? `<div class="goal-picker home-goal" role="group" aria-label="Meta diaria"><span class="muted">Meta diaria:</span>${GOALS.map((g) => `<button class="filter-btn ${g.xp === goal ? "active" : ""}" data-action="goal:${g.xp}" aria-pressed="${g.xp === goal}">${g.label} · ${g.minutes} min</button>`).join("")}</div>`
+      : "",
+  });
+}
+// Un video de «Seleccionado para ti», sin salir del inicio.
+function watchVideo(id) {
+  const lesson = lessons.find((l) => l.id === id);
+  if (!lesson?.video) return;
+  $("#video-dialog")?.remove?.();
+  app.insertAdjacentHTML(
+    "beforeend",
+    `<dialog id="video-dialog" class="video-dialog" aria-label="${escape(displayTitle(lesson))}"><div class="video-dialog-head"><strong>${escape(metaphorOf(id)?.name ?? displayTitle(lesson))}</strong>${button("✕ Cerrar", "close-video", "link-button")}</div>${videoPlayer(lesson.video)}${button(`Ir a la lección →`, `lesson:${id}`, "primary")}</dialog>`,
+  );
+  $("#video-dialog")?.showModal?.();
+  if (!state.watched.includes(id)) {
+    state.watched.push(id);
+    save();
+  }
+}
+
 function route() {
   if (!lessons.length) {
     app.innerHTML =
@@ -802,7 +922,7 @@ function route() {
           <section class="duo-unit ${unit.theme}">
             <header class="duo-unit-banner">
               <div class="duo-banner-left">
-                <span class="duo-banner-tag">${escape(uLevel.label.toUpperCase())} · SECCIÓN ${unit.unitNumber}</span>
+                <span class="duo-banner-tag">${escape(uLevel.label.toUpperCase())} · SECCIÓN ${unit.unitNumber}${unit.optional ? " · OPCIONAL" : ""}</span>
                 <h3 class="duo-banner-title">${escape(unit.title)}</h3>
                 <p class="duo-banner-desc">${escape(unit.description)}</p>
               </div>
@@ -856,14 +976,11 @@ function route() {
     ${trialBanner(liveAccount())}
     <div class="dashboard">
       <div>
-        ${levelProgress(next)}
-        ${classFocusCard()}
-        ${nextStepCard(next)}
-        ${state.diagnosed || state.completed.length ? dailyHero(next) : ""}
+        ${isTeacher ? levelProgress(next) + classFocusCard() + nextStepCard(next) + (state.diagnosed || state.completed.length ? dailyHero(next) : "") : homeTop(next)}
 
-        <div class="section-title">
+        <div class="section-title" id="tu-ruta">
           <h2>Tu ruta</h2>
-          <span class="muted">${activeCompleted().length} de ${lessons.length} lecciones</span>
+          <span class="muted">${activeCompleted().filter((id) => !isOptional(id)).length} de ${lessons.filter((l) => !isOptional(l.id)).length} lecciones${lessons.some((l) => isOptional(l.id)) ? " · más un electivo opcional" : ""}</span>
           <div class="route-view-toggle" role="group" aria-label="Ver la ruta como">
             <button class="filter-btn ${routeView === "path" ? "active" : ""}" data-action="route-view:path" aria-pressed="${routeView === "path"}">🛤️ Camino</button>
             <button class="filter-btn ${routeView === "list" ? "active" : ""}" data-action="route-view:list" aria-pressed="${routeView === "list"}">☰ Lista</button>
@@ -906,9 +1023,14 @@ function route() {
       <aside class="stack">
         <section class="card duo-side-progress">
           <div class="mini-label">ASÍ VAS AVANZANDO</div>
-          <div class="stat">${activeCompleted().length}<span class="muted"> / ${lessons.length}</span></div>
+          ${(() => {
+            // El electivo opcional no cuenta en el total.
+            const total = lessons.filter((l) => !isOptional(l.id)).length;
+            const done = activeCompleted().filter((id) => !isOptional(id)).length;
+            return `<div class="stat">${done}<span class="muted"> / ${total}</span></div>
           <p class="muted">Lecciones completadas</p>
-          <div class="bar"><span style="width:${lessons.length ? (activeCompleted().length / lessons.length) * 100 : 0}%"></span></div>
+          <div class="bar"><span style="width:${total ? (done / total) * 100 : 0}%"></span></div>`;
+          })()}
 ${bothSubjects ? `<div class="subject-progress-grid">
             <div class="subject-progress-item math">
               <div class="subject-progress-header">
@@ -1106,6 +1228,15 @@ async function hydrateCoach() {
     coachAsking = false;
   }
 }
+// Lección con variantes: 2 ejercicios por nivel (8) y, si se equivoca, uno
+// más del mismo nivel, hasta LESSON_MAX. Sin variantes, los 4 curados.
+const PER_LEVEL = 2;
+const LESSON_MAX = 12;
+const lessonLevels = () => [0, 1, 2, 3].flatMap((lv) => Array(PER_LEVEL).fill(lv));
+// ¿Se agrega otro ejercicio del mismo nivel tras el actual?
+const extendsAfter = (s, independent = s.results.at(-1)?.independent) =>
+  s.mode === "lesson" && s.levels && !independent && s.questions.length < LESSON_MAX && Boolean(generateQuestions(s.lesson.id, [0]));
+const isLastQuestion = (s) => s.index === s.questions.length - 1 && !(s.answered && extendsAfter(s));
 const phases = [
   "Calentamiento",
   "Práctica guiada",
@@ -1307,9 +1438,16 @@ function start(id, mode = "lesson") {
   // La primera vez se usan los ejercicios curados; al volver a practicar y en
   // los repasos se generan variantes nuevas cuando la lección lo permite.
   let generated = null;
-  if (mode === "lesson" && state.completed.includes(l.id))
-    generated = generateQuestions(l.id, [0, 1, 2, 3]);
-  if (mode === "review") generated = generateQuestions(l.id, [3]);
+  // Nivel de cada ejercicio (solo lecciones con variantes).
+  let levels = null;
+  if (mode === "lesson" && getSubject(l) === "matematica" && generateQuestions(l.id, [0])) {
+    levels = lessonLevels();
+    // La primera vez, el primero de cada nivel es el curado; el resto, variantes.
+    generated = state.completed.includes(l.id)
+      ? generateQuestions(l.id, levels)
+      : levels.map((lv, i) => (i % PER_LEVEL === 0 && l.questions[lv] ? l.questions[lv] : generateQuestions(l.id, [lv])[0]));
+  }
+  if (mode === "review") generated = generateQuestions(l.id, REVIEW_LEVELS);
   if (generated) questions = generated;
   // En lectura una sola pregunta de 3 alternativas se acierta al azar 1 de 3
   // veces: el repaso pide también el desafío final, con alternativas mezcladas.
@@ -1318,7 +1456,7 @@ function start(id, mode = "lesson") {
       getSubject(l) === "lenguaje" ? [l.review, l.questions[3]] : [l.review];
   // Nada de ejercicios que la lección ya resolvió (idea clave, ejemplo o
   // video), ni repetidos en la misma sesión.
-  questions = prepare(freshQuestions(l, questions, mode === "review" ? [3, 3] : [0, 1, 2, 3], Math.random, seenIn(l)));
+  questions = prepare(freshQuestions(l, questions, levels ?? (mode === "review" ? REVIEW_LEVELS : [0, 1, 2, 3]), Math.random, seenIn(l)));
   session = {
     canConfirm:
       mode === "review" &&
@@ -1329,7 +1467,8 @@ function start(id, mode = "lesson") {
     lesson: l,
     mode,
     questions,
-    generated: Boolean(generated),
+    levels,
+    generated: Boolean(generated && !(levels && !state.completed.includes(l.id))),
     index: 0,
     hints: 0,
     wrong: 0,
@@ -1495,8 +1634,8 @@ function renderIntroLesson(fromExercise = false) {
                   fromExercise
                     ? s.mode === "sheet"
                       ? "Volver a mi hoja →"
-                      : `Continuar con el ejercicio (${s.index + 1} de ${s.questions.length}) →`
-                    : `Comenzar ejercicios (1 de ${s.questions.length}) →`,
+                      : s.levels ? `Continuar con el ejercicio ${s.index + 1} →` : `Continuar con el ejercicio (${s.index + 1} de ${s.questions.length}) →`
+                    : s.levels ? "Comenzar ejercicios →" : `Comenzar ejercicios (1 de ${s.questions.length}) →`,
                   fromExercise ? "return-exercise" : "begin-exercises",
                   "primary btn-start-exercises",
                 )
@@ -1566,7 +1705,7 @@ const isMathExercise = (s) => getSubject(lessonAt(s)) === "matematica";
 const photoRequired = (s) =>
   isMathExercise(s) &&
   (WORK_PHOTO.required === true ||
-    (WORK_PHOTO.required === "challenge" && s.mode === "lesson" && s.index === s.questions.length - 1));
+    (WORK_PHOTO.required === "challenge" && s.mode === "lesson" && s.index === s.questions.length - 1 && !extendsAfter(s, true)));
 function photoBox(s) {
   const required = photoRequired(s);
   if (s.workPhoto)
@@ -1622,7 +1761,7 @@ function renderExercise() {
         : "Tómate tu tiempo.",
   )}<div class="lesson-layout"><section class="card exercise-card"><div class="mini-label">${
     s.mode === "lesson"
-      ? phases[s.index]
+      ? phases[s.levels ? s.levels[s.index] : s.index]
       : s.mode === "warmup"
         ? "CALENTAMIENTO"
       : s.mode === "boost"
@@ -1634,9 +1773,12 @@ function renderExercise() {
         : s.mode === "daily"
           ? { review: "REPASO", weak: "LO QUE MÁS CUESTA", recall: "PARA NO OLVIDAR" }[s.origins[s.index]]
           : "EXPLORACIÓN"
-  } · ${s.mode === "diagnostic" ? `PREGUNTA ${s.results.length + 1} · HASTA ${s.questions.length}` : `${s.index + 1} DE ${s.questions.length}`}</div><div class="steps">${s.questions
-    .map((_, i) => `<span class="${i <= s.index ? "on" : ""}"></span>`)
-    .join("")}</div><div class="statement-row"><p class="exercise-statement">${escape(q[2])}</p>${speakButton("question")}${autoReadButton()}</div><div class="equation ${
+  } · ${s.mode === "diagnostic" ? `PREGUNTA ${s.results.length + 1} · HASTA ${s.questions.length}` : s.levels ? `EJERCICIO ${s.index + 1}` : `${s.index + 1} DE ${s.questions.length}`}</div><div class="steps">${
+    // Con ejercicios extra el total cambia: se muestran los 4 niveles, no un conteo.
+    (s.levels ? [0, 1, 2, 3] : s.questions)
+      .map((_, i) => `<span class="${i <= (s.levels ? s.levels[s.index] : s.index) ? "on" : ""}"></span>`)
+      .join("")
+  }</div><div class="statement-row"><p class="exercise-statement">${escape(q[2])}</p>${speakButton("question")}${autoReadButton()}</div><div class="equation ${
     q[0].includes("\n") ? "reading-passage" : ""
   }">${escape(q[0])}</div><form id="answer-form">${
     needsPhoto
@@ -1742,7 +1884,7 @@ function reveal() {
   for (const sel of ["#check", "#hint-button", "#answer", "#work", "#work-photo-input", ".btn-remove-photo", '[data-action="skip"]'])
     if ($(sel)) $(sel).disabled = true;
   $("#next-area").innerHTML =
-    `<div class="actions">${button(s.index === s.questions.length - 1 ? "Ver mi resumen →" : "Siguiente ejercicio →", "next", "primary")}</div>`;
+    `<div class="actions">${button(isLastQuestion(s) ? "Ver mi resumen →" : "Siguiente ejercicio →", "next", "primary")}</div>`;
   save();
 }
 function hint() {
@@ -1772,7 +1914,7 @@ function hint() {
     title = "Pista 2 · Un ejemplo";
     body = `<p>Mira cómo se resuelve uno parecido:</p><div class="hint-example-box">${escape(l.examples)}</div>`;
     // El video ayuda en la práctica guiada, no en el desafío de autonomía.
-    if (l.video && s.mode === "lesson" && s.index < 3)
+    if (l.video && s.mode === "lesson" && (s.levels ? s.levels[s.index] : s.index) < 3)
       body += `<p>¿Prefieres verlo explicado?</p>${videoFacade(l.video, l.id)}`;
   } else if (s.hints === 2) {
     title = "Pista 3 · La solución explicada";
@@ -1920,7 +2062,7 @@ function check(e) {
   const skip = $('[data-action="skip"]');
   if (skip) skip.disabled = true;
   $("#next-area").innerHTML =
-    `<div class="actions">${button(s.index === s.questions.length - 1 ? "Ver mi resumen →" : "Siguiente ejercicio →", "next", "primary")}</div>`;
+    `<div class="actions">${button(isLastQuestion(s) ? "Ver mi resumen →" : "Siguiente ejercicio →", "next", "primary")}</div>`;
   save();
 }
 // En matemática el diagnóstico no se detiene al tropezar: baja por el mapa de
@@ -1967,6 +2109,12 @@ function next() {
       // Un vacío en la base: lo demás de matemática (más difícil) ya no ubica.
       if (failed.id.startsWith("base-")) s.stopMath = true;
     } else s.stopped.add(getSubject(failed));
+  }
+  // Lección: tras un error, otro ejercicio del mismo nivel (hasta LESSON_MAX).
+  if (extendsAfter(s)) {
+    const lv = s.levels[s.index];
+    s.levels.splice(s.index + 1, 0, lv);
+    s.questions.splice(s.index + 1, 0, ...prepare(freshQuestions(s.lesson, generateQuestions(s.lesson.id, [lv]), [lv])));
   }
   s.index++;
   // Diagnóstico adaptativo: lectura se detiene en su primer tropiezo; en
@@ -2147,8 +2295,7 @@ function finish() {
         state.mastered.push(id);
         confirmed.push(id);
       }
-      state.reviews = state.reviews.filter((r) => r.lesson !== id);
-      state.reviews.push({ lesson: id, due: Date.now() + (mastered ? 7 : 1) * 86400000 });
+      scheduleReview(state, id, { success: mine.every((r) => r.independent), minStep: mastered ? 2 : 0 });
     }
     const today = xpToday(state);
     title = today >= dailyGoal() ? "¡Meta del día cumplida!" : "Práctica del día lista.";
@@ -2161,23 +2308,24 @@ function finish() {
   } else {
     if (s.mode === "lesson" && !state.completed.includes(s.lesson.id))
       state.completed.push(s.lesson.id);
-    state.reviews = state.reviews.filter((r) => r.lesson !== s.lesson.id);
     const mastered =
       s.mode === "review" && s.canConfirm && independent === s.questions.length;
     state.mastered = state.mastered.filter((id) => id !== s.lesson.id);
     if (mastered) state.mastered.push(s.lesson.id);
     // Competente: terminar la lección casi sin ayuda o resolver un repaso sin
     // ella. Un repaso con ayuda la devuelve a familiar.
-    if (s.mode === "lesson" && independent >= PROFICIENT_AFTER) setProficient(state, s.lesson.id);
+    // Competente: 3 de cada 4 sin ayuda (en 8 ejercicios, 6).
+    if (s.mode === "lesson" && independent >= Math.ceil(((s.levels ? 4 * PER_LEVEL : s.questions.length) * PROFICIENT_AFTER) / 4)) setProficient(state, s.lesson.id);
     if (s.mode === "review") setProficient(state, s.lesson.id, independent === s.questions.length);
-    state.reviews.push({
-      lesson: s.lesson.id,
-      due: Date.now() + (mastered ? 7 : 1) * 86400000,
-    });
+    // Lección nueva: repaso mañana. Repaso: sin ayuda se aleja, con ayuda vuelve a mañana.
+    const step = scheduleReview(state, s.lesson.id, s.mode === "review" ? { success: independent === s.questions.length, minStep: mastered ? 2 : 0 } : { start: true });
+    const days = [1, 3, 7, 14, 30][step];
     title = mastered ? "¡Dominio confirmado!" : "Una lección más cerca.";
     desc = mastered
-      ? "Resolviste un nuevo ejercicio sin pistas ni errores. Volveremos a repasarlo en siete días."
-      : "Guardamos tu avance. Mañana tendrás un ejercicio diferente para comprobar lo aprendido.";
+      ? `Resolviste ejercicios nuevos sin pistas ni errores. Volveremos a repasarlo en ${days} días.`
+      : days === 1
+        ? "Guardamos tu avance. Mañana tendrás ejercicios diferentes para comprobar lo aprendido."
+        : `Guardamos tu avance. Lo repasaremos en ${days} días para que no se olvide.`;
   }
   save();
 
@@ -2207,6 +2355,10 @@ function finish() {
       ? lessons.find((l) => l.id === state.kumonStart)
       : null;
   const offerSheet = s.mode === "lesson" && getSubject(s.lesson) === "matematica";
+  // Menos de 70 % sin ayuda: antes de seguir conviene volver a la explicación
+  // (con un acierto bajo, más práctica sola no basta: Rosenshine, 2012).
+  const struggled = s.mode === "lesson" && independent / s.questions.length < 0.7;
+  const basicSheet = offerSheet && !struggled && ALL_GRADES_LESSONS.has(s.lesson.id);
   app.innerHTML = `
     <section class="card summary simple-summary">
       <img class="summary-owl-img" src="buho-saluda.webp" alt="" width="102" height="126" />
@@ -2219,9 +2371,17 @@ function finish() {
           : ""
       }
       <p class="summary-stats"><span>⭐ +${gained} XP</span><span>🔥 ${streak} día${streak !== 1 ? "s" : ""} seguido${streak !== 1 ? "s" : ""}</span></p>
+      ${
+        struggled
+          ? `<div class="callout summary-struggled"><img class="owl-inline-sm" src="buho-duda.webp" alt="" width="64" height="58" /><p><strong>Esta lección te costó, y está bien.</strong> Antes de seguir, ¿vemos otra vez la explicación${s.lesson.video ? " y el video" : ""}? Después la practicas de nuevo y te va a salir mejor.</p></div>`
+          : basicSheet
+            ? `<div class="callout"><p>🦉 En lo básico, la rapidez viene de practicar seguido: una hoja corta de ${SHEET_SIZE} ejercicios, hoy o mañana, te ayuda a no olvidarlo.</p></div>`
+            : ""
+      }
       ${s.mode === "lesson" ? reflectionForm() : ""}
       <div class="actions">
-        ${upcoming ? button(`${s.mode === "diagnostic" ? "Empezar" : "Seguir"}: ${escape(displayTitle(upcoming))} →`, "lesson:" + upcoming.id, "primary") : ""}
+        ${struggled ? button(`📖 Volver a ver la explicación`, "lesson:" + s.lesson.id, "primary") : ""}
+        ${upcoming ? button(`${s.mode === "diagnostic" ? "Empezar" : "Seguir"}: ${escape(displayTitle(upcoming))} →`, "lesson:" + upcoming.id, struggled ? "" : "primary") : ""}
         ${comfy ? button(`📄 Hoja cómoda: ${escape(displayTitle(comfy))}`, "sheet:" + comfy.id) : ""}
         ${offerSheet ? button(`📄 Hoja de fluidez (${SHEET_SIZE} ejercicios)`, "sheet:" + s.lesson.id) : ""}
         ${button("Volver a mi ruta", "exit")}
@@ -2551,8 +2711,7 @@ function finishSheet() {
   if (res.masteredLesson) {
     if (!state.completed.includes(s.lesson.id)) state.completed.push(s.lesson.id);
     if (!state.mastered.includes(s.lesson.id)) state.mastered.push(s.lesson.id);
-    state.reviews = state.reviews.filter((r) => r.lesson !== s.lesson.id);
-    state.reviews.push({ lesson: s.lesson.id, due: Date.now() + 7 * 86400000 });
+    scheduleReview(state, s.lesson.id, { step: Math.max(2, (state.reviews.find((r) => r.lesson === s.lesson.id)?.step ?? 0)) });
   } else if (res.advance && !state.completed.includes(s.lesson.id)) {
     state.completed.push(s.lesson.id);
     if (!state.reviews.some((r) => r.lesson === s.lesson.id))
@@ -2990,6 +3149,14 @@ app.addEventListener("click", (e) => {
   } else if (action === "more-units") {
     showAllUnits = true;
     route();
+  } else if (action === "ver-ruta") {
+    document.getElementById?.("tu-ruta")?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  } else if (action === "watch") {
+    watchVideo(id);
+  } else if (action === "close-video") {
+    const dlg = $("#video-dialog");
+    dlg?.close?.();
+    dlg?.remove?.();
   } else if (action === "route-view") {
     routeView = id === "list" ? "list" : "path";
     try {

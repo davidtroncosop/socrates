@@ -22,21 +22,26 @@ import { UNIT_DEFINITIONS, routeOrder } from "../public/units.js";
 const lessons = seedCatalog().lessons;
 const lessonById = (id) => lessons.find((l) => l.id === id);
 
-test("neutral Kumon levels map math units A..O without school-grade stigma", () => {
+test("neutral Kumon levels map math units A..Y (long units split in parts) without school-grade stigma", () => {
   const mathUnits = UNIT_DEFINITIONS.filter((u) => u.subject === "matematica");
   assert.equal(unitLevel(mathUnits[0]).label, "Nivel A");
   assert.equal(unitLevel(mathUnits[1]).label, "Nivel B");
   assert.equal(unitLevel(mathUnits[3]).label, "Nivel D");
   assert.equal(lessonLevel("base-suma-resta").code, "A");
-  assert.equal(lessonLevel("equations").code, "D");
-  assert.equal(lessonLevel("derivadas").label, "Nivel N");
+  assert.equal(lessonLevel("equations").code, "I");
+  assert.equal(lessonLevel("derivadas").label, "Nivel Y");
+  // Ningún nivel pasa de 11 lecciones y cada tramo conserva todas sus lecciones.
+  assert.ok(mathUnits.every((u) => u.lessonIds.length <= 11));
+  assert.equal(unitLevel(mathUnits.at(-1)).code, "Y");
+  assert.equal(mathUnits[0].id, "unit-math-base", "el primer tramo conserva el id");
+  assert.match(mathUnits[1].title, /^Bases para avanzar: /);
 });
 
 test("buildSheet generates 8 exercises per micro-level for generated lessons and falls back cleanly for curated ones", () => {
   const eq = lessonById("equations");
   const sheet = buildSheet(eq, 0, { sheetNumber: 3 });
   assert.equal(sheet.questions.length, SHEET_SIZE);
-  assert.equal(sheet.code, "D1-03");
+  assert.equal(sheet.code, "I1-03");
   assert.equal(sheet.microLevel, 0);
   assert.ok(sheet.targetMs >= 8 * 40_000);
   assert.ok(new Set(sheet.questions.map((q) => q[0])).size >= 4, "varied exercises");
@@ -221,8 +226,8 @@ test("landing page reflects progressive fluency + tutor value proposition, audie
   assert.match(html, /Soy estudiante/);
   assert.match(html, /Soy colegio o PIE/);
   // Sin jerga interna: un apoderado no entiende «Niveles neutros», «Hoja D1-01» ni «Hojas de 8».
-  assert.doesNotMatch(html, /Niveles neutros|A–O|D1-01|Hojas? de 8/i);
-  assert.equal(html.match(/de la A a la O/g)?.length, 1, "levels are explained once, in «Cómo funciona»");
+  assert.doesNotMatch(html, /Niveles neutros|A–[OY]|D1-01|Hojas? de 8/i);
+  assert.equal(html.match(/de la A a la Y/g)?.length, 1, "levels are explained once, in «Cómo funciona»");
   assert.match(html, /180 lecciones con minijuegos/);
   assert.match(html, /id="colegios"/);
   assert.match(html, /id="school-form"/);
@@ -232,4 +237,15 @@ test("landing page reflects progressive fluency + tutor value proposition, audie
   assert.match(html, /buho-duda\.webp/);
   assert.equal(html.match(/<img\s+class="[^"]*owl[^"]*"/g)?.length, 3, "the owl keeps its charm: 3 appearances besides the logo");
   assert.match(html, /Quién hace socatres/);
+});
+
+test("problemas de la vida diaria va junto a las bases y el electivo de derivadas es el último nivel, opcional", async () => {
+  const { isOptional } = await import("../public/units.js");
+  const mathUnits = UNIT_DEFINITIONS.filter((u) => u.subject === "matematica");
+  assert.equal(lessonLevel("problemas-compras").code, "H");
+  const last = mathUnits.at(-1);
+  assert.equal(last.id, "unit-math-electivo");
+  assert.equal(last.optional, true);
+  assert.ok(isOptional("derivadas") && !isOptional("interes-compuesto"));
+  assert.equal(mathUnits.filter((u) => u.optional).length, 1);
 });
