@@ -1,37 +1,39 @@
-// Metáfora: todo al mismo idioma (fracciones) y después el orden de siempre.
+// Metáfora: Un solo idioma y paquetes cerrados — primero todo a fracciones
+// del mismo tamaño; después el orden de siempre, con la potencia como paquete.
 export default {
   id: "racionales-operatoria",
   title: "Operaciones con números racionales",
   grade: "1° Medio",
   beats: [
     {
-      say: "Cero coma cinco más un cuarto. Hay un decimal y una fracción: primero pásalos al mismo idioma.",
-      visual: { type: "lines", lines: ["0,5 + 1/4", "0,5 = [[1/2]]"] },
+      say: "Cero coma setenta y cinco más un sexto. Hay un decimal y una fracción: hablan idiomas distintos. Primero, todo al mismo idioma: cero coma setenta y cinco son tres cuartos.",
+      visual: { type: "lines", lines: ["0,75 + 1/6", "= 3/4 + 1/6"] },
     },
     {
-      say: "Un medio son dos cuartos. Dos cuartos más un cuarto: tres cuartos.",
-      visual: { type: "bar", total: "1 entero", parts: 4, filled: 3, partLabel: "1/4", caption: "2/4 + 1/4 = 3/4" },
-      eq: "0,5 + 1/4 = 3/4",
+      say: "Ahora, trozos del mismo tamaño. Cuartos y sextos caben en doceavos: tres cuartos son nueve doceavos y un sexto, dos doceavos. Juntos, once doceavos.",
+      visual: { type: "bar", total: "1 entero = 12 doceavos", parts: 12, filled: 11, partLabel: "1/12", caption: "9/12 + 2/12 = 11/12" },
+      eq: "3/4 + 1/6 = 9/12 + 2/12 = {{11/12}}",
     },
     {
-      say: "Cuando hay varias operaciones, se respeta el orden de siempre, PAPOMUDAS. En un medio más un tercio por tres medios, primero se multiplica.",
-      visual: { type: "lines", lines: ["1/2 + [[1/3 · 3/2]]", "= 1/2 + 1/2", "= {{1}}"] },
-      eq: "",
+      say: "Cuando hay varias operaciones, se respeta el orden de siempre, PAPOMUDAS. En dos quintos más tres quintos por un tercio, primero la multiplicación: un tercio de tres quintos es un quinto. Después la suma: tres quintos.",
+      visual: { type: "bar", total: "1 entero", parts: 5, filled: 3, partLabel: "1/5", caption: "2/5 + 1/5 = 3/5" },
+      eq: "2/5 + 3/5 · 1/3 = 2/5 + 1/5 = {{3/5}}",
     },
     {
-      say: "Con potencias, primero la potencia. Un medio al cuadrado es un medio por un medio: un cuarto. Un cuarto de ocho es dos.",
-      visual: { type: "lines", lines: ["(1/2)² · 8", "= 1/4 · 8", "= {{2}}"] },
+      say: "Con potencias, primero la potencia: es un paquete cerrado. Un tercio al cuadrado es un cuadrado de lado un tercio: de las nueve casillas del cuadrado completo, pinta una. Es un noveno.",
+      visual: { type: "shape", kind: "rect", base: 3, height: 3, grid: true, labels: { base: "1/3 + 1/3 + 1/3", height: "1" } },
+      eq: "(1/3)² = 1/3 · 1/3 = {{1/9}}",
     },
     {
-      say: "Ojo: elevar al cuadrado no es multiplicar por dos. Un medio al cuadrado es un cuarto, no uno.",
-      visual: { type: "cards", items: [{ icon: "⚠️", title: "(1/2)² no es 1", text: "Es 1/2 · 1/2 = 1/4" }] },
+      say: "Ojo: elevar al cuadrado no es multiplicar por dos. Un tercio al cuadrado es un noveno, mucho más chico; no son dos tercios.",
+      visual: { type: "cards", items: [{ icon: "⚠️", title: "(1/3)² ≠ 2/3", text: "Es 1/3 · 1/3 = 1/9" }] },
     },
     {
-      say: "Recuerda: pasa todo a fracciones, respeta el orden de las operaciones y revisa las potencias.",
+      say: "Recuerda: pasa todo al mismo idioma, usa trozos del mismo tamaño, respeta el orden de las operaciones y trata la potencia como un paquete cerrado.",
       visual: {
         type: "list",
-        title: "Operaciones con racionales",
-        items: ["🔁 Decimales a fracción: 0,5 = 1/2.", "🪜 Orden: PAPOMUDAS.", "² Potencia: multiplica la base por sí misma."],
+        title: "Un solo idioma y paquetes cerrados",
+        items: ["🗣️ Decimales a fracción: 0,75 = 3/4.", "🧩 Trozos del mismo tamaño para sumar.", "📋 Orden: PAPOMUDAS.", "📦 La potencia primero: (1/3)² = 1/9."],
       },
     },
   ],

@@ -1,39 +1,47 @@
-// Metáfora: más pintores, menos días; el trabajo total no cambia.
-const painters = (n, days) => ({ type: "tokens", size: 64, groups: [{ icon: "🧑‍🎨", count: n, cols: n, label: `${n} pintores: ${days} días` }] });
-
+// Metáfora: la barra fija de trabajo — el trabajo total no cambia; si hay más
+// personas, la barra se parte en más bloques y cada bloque es más corto.
 export default {
   id: "proporcion-inversa",
   title: "Proporción inversa",
   grade: "7° Básico",
   beats: [
     {
-      say: "Dos pintores tardan seis días en pintar una casa.",
-      visual: painters(2, 6),
+      say: "Instalar el internet de un edificio son treinta horas de trabajo. Cinco técnicos se reparten esa barra en cinco bloques: seis horas cada uno.",
+      visual: { type: "bar", total: "Trabajo total: 30 horas", parts: 5, filled: 5, partLabel: "6 h", caption: "5 técnicos × 6 horas" },
+      eq: "5 · 6 = 30",
     },
     {
-      say: "Si llegan dos pintores más, son cuatro. Con el doble de pintores, el trabajo se hace en la mitad del tiempo: tres días.",
-      visual: painters(4, 3),
-      eq: "2 · 6 = 4 · 3 = 12",
+      say: "Si llegan cinco técnicos más, son diez. La barra de trabajo es la misma, pero se parte en diez bloques: tres horas. El doble de técnicos, la mitad del tiempo.",
+      visual: { type: "bar", total: "Trabajo total: 30 horas", parts: 10, filled: 10, partLabel: "3 h", caption: "10 técnicos × 3 horas" },
+      eq: "10 · 3 = {{30}}",
     },
     {
-      say: "Eso es una proporción inversa: cuando una cantidad sube, la otra baja. Lo que no cambia es el producto: doce días de trabajo.",
-      visual: { type: "lines", lines: ["2 pintores · 6 días = 12", "4 pintores · 3 días = 12", "6 pintores · {{2}} días = 12"] },
-      eq: "",
+      say: "Eso es una proporción inversa: cuando una cantidad sube, la otra baja. Lo que no cambia es el producto: el largo de la barra.",
+      visual: { type: "table", headers: ["Técnicos", "Horas", "Producto"], rows: [["5", "6", "30"], ["10", "3", "30"], ["6", "?", "30"]] },
     },
     {
-      say: "Un error común es pensar que con más pintores se tarda más. Pregúntate: ¿tiene sentido? Con más ayuda se termina antes.",
-      visual: { type: "cards", items: [{ icon: "⚠️", title: "¿Tiene sentido?", text: "Más pintores → menos días" }] },
+      say: "Un error común es pensar que con más técnicos se tarda más, o usar la regla de tres directa. Pregúntate: ¿tiene sentido? Con más ayuda se termina antes.",
+      visual: { type: "cards", items: [{ icon: "⚠️", title: "¿Tiene sentido?", text: "Más personas, menos tiempo" }] },
     },
     {
-      say: "Para resolver: multiplica para encontrar el total, y divide por la nueva cantidad. Dos por seis es doce; doce dividido en cuatro, tres.",
-      visual: { type: "lines", lines: ["Total: 2 · 6 = [[12]]", "12 ÷ 4 = {{3}} días"] },
+      say: "Para resolver: multiplica para encontrar la barra completa y divide por la nueva cantidad. Con seis técnicos: treinta horas entre seis, cinco horas.",
+      visual: {
+        type: "machine",
+        input: "5 · 6",
+        ops: [
+          { tag: "barra", name: "= 30 h", out: "30" },
+          { tag: "6 técnicos", name: "÷ 6", out: "5 h" },
+        ],
+        label: "Total fijo ÷ nueva cantidad",
+      },
+      eq: "30 ÷ 6 = {{5 horas}}",
     },
     {
-      say: "Recuerda: en la proporción inversa, si una sube, la otra baja. Multiplica para el total y divide por la nueva cantidad.",
+      say: "Recuerda la barra fija: en la proporción inversa, si una cantidad sube la otra baja. Multiplica para el total y divide por la nueva cantidad.",
       visual: {
         type: "list",
-        title: "Proporción inversa",
-        items: ["🔄 Si una sube, la otra baja.", "✖️ El producto se mantiene.", "➗ Total ÷ nueva cantidad."],
+        title: "La barra fija de trabajo",
+        items: ["📏 El total (el producto) no cambia.", "🔁 Si una sube, la otra baja.", "✖️ Total = cantidad · tiempo.", "➗ Nuevo tiempo = total ÷ nueva cantidad."],
       },
     },
   ],

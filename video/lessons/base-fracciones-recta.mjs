@@ -9,19 +9,26 @@ export default {
       visual: {
         type: "numberline",
         min: 0,
-        max: 4,
-        marker: 3,
-        arrows: [{ from: 0, to: 3, label: "3 saltos de 1/4 = 3/4", color: "#145ce6", row: 0 }],
+        max: 1,
+        denom: 4,
+        marker: 0.75,
+        markerLabel: "3/4",
+        arrows: [{ from: 0, to: 0.75, label: "3 saltos de 1/4 = 3/4", color: "#145ce6", row: 0 }],
       },
       eq: "3/4 = 3 saltos de un tramo dividido en 4",
     },
     {
       say: "Si el numerador es más grande que el denominador, te pasas del uno. Por ejemplo, un entero y dos tercios equivale a tres tercios más dos tercios: cinco tercios.",
       visual: {
-        type: "lines",
-        lines: [
-          "1 entero en tercios = 3/3",
-          "1 y 2/3 = 3/3 + 2/3 = {{5/3}}",
+        type: "numberline",
+        min: 0,
+        max: 2,
+        denom: 3,
+        marker: 5 / 3,
+        markerLabel: "5/3",
+        arrows: [
+          { from: 0, to: 1, label: "1 entero = 3/3", color: "#047857", row: 0 },
+          { from: 1, to: 5 / 3, label: "+ 2/3 = 5/3", color: "#145ce6", row: 0 },
         ],
       },
       eq: "1 y 2/3 = {{5/3}}",
@@ -29,10 +36,15 @@ export default {
     {
       say: "En la recta, siempre es mayor la fracción que queda más a la derecha. Y si buscas el punto medio exacto entre cero y un tercio, divide un tercio en dos: un sexto.",
       visual: {
-        type: "lines",
-        lines: [
-          "Entre 3/6 y 5/6:  5/6 está más a la derecha → es mayor",
-          "Mitad entre 0 y 1/3:  (1/3) ÷ 2 = {{1/6}}",
+        type: "numberline",
+        min: 0,
+        max: 1,
+        denom: 6,
+        marker: 1 / 6,
+        markerLabel: "1/6",
+        arrows: [
+          { from: 0, to: 1 / 3, label: "de 0 a 1/3", color: "#d97706", row: 0 },
+          { from: 0, to: 1 / 6, label: "mitad = 1/6", color: "#047857", row: 1 },
         ],
       },
       eq: "Más a la derecha = más grande",

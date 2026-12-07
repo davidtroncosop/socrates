@@ -1,36 +1,88 @@
-// Metáfora: cada parte con cada parte, y i² se vuelve −1.
+// Metáfora: Girar y Estirar — multiplicar por i gira 90° (así i² = −1), y la
+// grilla 3D 2×2 organiza cada parte antes de voltear el signo de la esquina i².
 export default {
   id: "complejos-mult",
   title: "Multiplicar números complejos",
   grade: "3° Medio",
   beats: [
     {
-      say: "Para multiplicar dos más i por tres más i, multiplica cada parte por cada parte, como en álgebra.",
-      visual: { type: "lines", lines: ["(2 + i)(3 + i)", "= 2 · 3 + 2 · i + i · 3 + i · i"] },
+      say: "En el plano complejo, multiplicar por i es dar un giro de noventa grados. Si giras dos veces, llegas a ciento ochenta grados y aterrizas en menos uno. Por eso i al cuadrado vale menos uno.",
+      visual: {
+        type: "plane",
+        min: -2,
+        max: 2,
+        circle: [0, 0, 1],
+        points: [
+          [1, 0, "1", "#145ce6"],
+          [0, 1, "i (90°)", "#d97706"],
+          [-1, 0, "i² = −1 (180°)", "#dc2626"],
+        ],
+      },
+      eq: "i² = {{−1}}",
     },
     {
-      say: "Queda seis más dos i más tres i más i al cuadrado.",
-      visual: { type: "lines", lines: ["= 6 + 2i + 3i + [[i²]]"] },
+      say: "Para multiplicar tres más dos i por cuatro más i, armamos un tablero de cuatro losas: multiplicamos cada parte de un paréntesis con cada parte del otro.",
+      visual: {
+        type: "blocks3d",
+        mode: "regions",
+        cols: ["4", "+ i"],
+        rows: ["3", "+ 2i"],
+        cells: ["12", "+3i", "+8i", "+2i²"],
+        colRatios: [0.6, 0.4],
+        rowRatios: [0.6, 0.4],
+      },
+      eq: "(3 + 2i)(4 + i)",
     },
     {
-      say: "Ahora el truco: i al cuadrado es menos uno. Seis menos uno es cinco, y dos i más tres i es cinco i. El resultado es cinco más cinco i.",
-      visual: { type: "lines", lines: ["= 6 + 5i + (−1)", "= {{5 + 5i}}"] },
+      say: "Ahora ocurre la magia en la esquina inferior derecha: dos i al cuadrado se transforma en menos dos. Juntamos reales con reales, doce menos dos es diez, e imaginarios con imaginarios, once i.",
+      visual: {
+        type: "blocks3d",
+        mode: "regions",
+        cols: ["4", "+ i"],
+        rows: ["3", "+ 2i"],
+        cells: ["12", "+3i", "+8i", "2(−1) = −2"],
+        highlightCell: 3,
+        colRatios: [0.6, 0.4],
+        rowRatios: [0.6, 0.4],
+        total: "(12 − 2) + (3 + 8)i = 10 + 11i",
+      },
+      eq: "12 + 11i − 2 = {{10 + 11i}}",
     },
     {
-      say: "Ojo: si olvidas que i al cuadrado es menos uno, te queda seis o siete, y está mal.",
-      visual: { type: "cards", items: [{ icon: "⚠️", title: "i² = −1", text: "Siempre cámbialo por −1" }] },
+      say: "Ojo: nunca dejes i al cuadrado sin reemplazar. Como cada i al cuadrado voltea el signo, dos i al cuadrado es menos dos, jamás más dos.",
+      visual: {
+        type: "cards",
+        items: [{ icon: "⚠️", title: "Voltea la esquina i²", text: "2i² = 2 · (−1) = −2, y siempre se suma con la parte real" }],
+      },
+      eq: "",
     },
     {
-      say: "El conjugado de tres más cuatro i es tres menos cuatro i: se cambia el signo de la parte imaginaria. Un complejo por su conjugado da un número real.",
-      visual: { type: "lines", lines: ["(1 + 2i)(1 − 2i)", "= 1 − 4i²", "= 1 + 4 = {{5}}"] },
+      say: "El conjugado cambia el signo de la parte imaginaria: el conjugado de dos más tres i es dos menos tres i. Al multiplicarlos, las esquinas con i se cancelan y queda cuatro más nueve, trece: un número real puro.",
+      visual: {
+        type: "blocks3d",
+        mode: "regions",
+        cols: ["2", "− 3i"],
+        rows: ["2", "+ 3i"],
+        cells: ["4", "−6i", "+6i", "−9i² = +9"],
+        highlightCell: 3,
+        colRatios: [0.55, 0.45],
+        rowRatios: [0.55, 0.45],
+        total: "4 + 9 = 13 (real puro)",
+      },
+      eq: "(2 + 3i)(2 − 3i) = {{13}}",
     },
     {
-      say: "Recuerda: multiplica cada parte por cada parte, cambia i al cuadrado por menos uno y junta las partes.",
+      say: "Recuerda girar y estirar: cada i al cuadrado vale menos uno, multiplica en grilla dos por dos y recuerda que un complejo por su conjugado siempre entrega un número real.",
       visual: {
         type: "list",
-        title: "Multiplicar complejos",
-        items: ["🔁 Cada parte con cada parte.", "i² → −1.", "🪞 Conjugado: cambia el signo de la i."],
+        title: "Girar y Estirar",
+        items: [
+          "🧭 Multiplicar por i gira 90°, así que i² = −1.",
+          "🔁 Multiplica cada parte con cada parte y reemplaza i² por −1.",
+          "🪞 Conjugado: cambia el signo de i y elimina la parte imaginaria.",
+        ],
       },
+      eq: "",
     },
   ],
 };

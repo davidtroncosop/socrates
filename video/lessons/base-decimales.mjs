@@ -1,4 +1,5 @@
-// Metáfora: los centímetros de un metro; la coma debajo de la coma.
+// Metáfora: los centímetros de un metro; la coma debajo de la coma, para que
+// las décimas se sumen con décimas y las centésimas con centésimas.
 export default {
   id: "base-decimales",
   title: "Decimales con medidas",
@@ -6,42 +7,34 @@ export default {
   beats: [
     {
       say: "Los decimales son partes de una unidad, como los centímetros de un metro. Un metro tiene cien centímetros.",
-      visual: { type: "cards", items: [{ icon: "📏", title: "Decimales: partes de una unidad", text: "Como los centímetros de un metro" }] },
+      visual: { type: "cards", items: [{ icon: "📏", title: "1 metro = 100 cm", text: "Cada centímetro es una centésima de metro" }] },
     },
     {
-      say: "Cero coma cinco metros es la mitad de un metro: cincuenta centímetros.",
-      visual: { type: "bar", total: "1 metro = 100 cm", parts: 10, filled: 5, partLabel: "10 cm", caption: "0,5 m = la mitad" },
-      eq: "0,5 m = 50 cm",
+      say: "Cero coma cuatro metros son cuatro tiras de diez centímetros: cuarenta centímetros.",
+      visual: { type: "bar", total: "1 metro = 100 cm", parts: 10, filled: 4, partLabel: "10 cm", caption: "0,4 m = 4 tiras de 10 cm" },
+      eq: "0,4 m = {{40 cm}}",
     },
     {
-      say: "Uno coma veinticinco metros es un metro y veinticinco centímetros: ciento veinticinco centímetros.",
-      visual: { type: "table", headers: ["Metros", "Centímetros"], rows: [["1", "100"], ["0,25", "25"], ["1,25", "{{125}}"]] },
-      eq: "1,25 m = 125 cm",
+      say: "Uno coma treinta y cinco metros es un metro entero, cien centímetros, más treinta y cinco: ciento treinta y cinco centímetros.",
+      visual: { type: "bar", total: "1 metro = 100 cm", parts: 10, filled: 10, partLabel: "10 cm", caption: "1,35 m = 100 cm + 35 cm" },
+      eq: "1,35 m = {{135 cm}}",
     },
     {
-      say: "Para sumar o restar decimales hay una regla muy importante: la coma va debajo de la coma.",
-      visual: { type: "cards", items: [{ icon: "📐", title: "La coma debajo de la coma", text: "Así sumas décimas con décimas y centésimas con centésimas" }] },
-      eq: "",
+      say: "Para sumar decimales, la coma va debajo de la coma. ¿Por qué? Así sumas unidades con unidades, décimas con décimas y centésimas con centésimas. Uno coma seis más dos coma treinta y cinco: escribe uno coma sesenta para que no falte ninguna cifra.",
+      visual: { type: "table", headers: ["U", ",", "d", "c"], rows: [["1", ",", "6", "0"], ["+ 2", ",", "3", "5"], ["3", ",", "9", "5"]] },
+      eq: "1,60 + 2,35 = {{3,95}}",
     },
     {
-      say: "Por ejemplo: dos coma cinco, más uno coma veinticinco. Si falta una cifra, agregamos un cero: dos coma cincuenta. El resultado es tres coma setenta y cinco.",
-      visual: { type: "lines", lines: ["2,5 + 1,25", "= 2,5[[0]] + 1,25", "= 3,75"] },
+      say: "Para restar, lo mismo. Cuatro menos cero coma siete: escribe el cuatro como cuatro coma cero. Cuarenta décimas menos siete décimas son treinta y tres décimas: tres coma tres.",
+      visual: { type: "table", headers: ["U", ",", "d"], rows: [["4", ",", "0"], ["− 0", ",", "7"], ["3", ",", "3"]] },
+      eq: "4,0 − 0,7 = {{3,3}}",
     },
     {
-      say: "Y tres menos cero coma cuatro: escribimos el tres como tres coma cero. El resultado es dos coma seis.",
-      visual: { type: "lines", lines: ["3 − 0,4", "= 3[[,0]] − 0,4", "= 2,6"] },
-    },
-    {
-      say: "Paso a paso, para sumar uno coma cinco más dos coma treinta. Paso uno: alinea las comas. Paso dos: suma como siempre. Paso tres: baja la coma.",
-      visual: { type: "lines", lines: ["Paso 1:  1,50 + 2,30", "Paso 2: 150 + 230 = 380", "Paso 3: {{3,80}}"] },
-      eq: "",
-    },
-    {
-      say: "Recuerda: un metro tiene cien centímetros. La coma va debajo de la coma. Y si falta una cifra, agrega un cero.",
+      say: "Recuerda: un metro tiene cien centímetros. La coma va debajo de la coma para juntar cada lugar con su igual. Y si falta una cifra, agrega un cero.",
       visual: {
         type: "list",
-        title: "Decimales",
-        items: ["📏 1 metro = 100 centímetros.", "📐 La coma va debajo de la coma.", "0️⃣ Si falta una cifra, agrega un cero."],
+        title: "Decimales con medidas",
+        items: ["📏 1 m = 100 cm: 0,4 m = 40 cm.", "🧱 Coma debajo de la coma: décimas con décimas.", "0️⃣ Si falta una cifra, agrega un cero: 4 = 4,0."],
       },
     },
   ],

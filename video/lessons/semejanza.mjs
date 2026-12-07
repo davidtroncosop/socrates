@@ -12,7 +12,8 @@ export default {
     },
     {
       say: "Todos los lados se multiplican por el mismo número. Aquí el triángulo grande mide el doble: tres pasa a seis y dos pasa a cuatro.",
-      visual: { type: "lines", lines: ["3 → 6", "2 → 4", "todo · {{2}}"] },
+      visual: { type: "plane", max: 7, polygons: [tri(1), tri(2)], points: [[3, 0, "3"], [6, 0, "6"], [0, 2, "2"], [0, 4, "4"]] },
+      eq: "3 → 6 · 2 → 4: todo · {{2}}",
     },
     {
       say: "Ojo: no se suma lo mismo. Si a tres le sumas tres, a dos no se le suma tres. Se multiplica.",

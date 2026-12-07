@@ -1,62 +1,99 @@
-// Metáforas: el paréntesis es una caja que dice «ábreme primero»; con
-// corchetes, cajas dentro de cajas (muñecas rusas): se abre desde la más chica.
-const PAPOMUDAS = { type: "steps", title: "PAPOMUDAS", steps: ["Pa · ( )", "Po · x²", "MuDi · × ÷", "AS · + −"] };
-
+// Metáfora: Cajas «Ábreme Primero» — lo que está entre paréntesis es una caja
+// sellada que se abre primero; con corchetes se abre desde adentro hacia afuera.
 export default {
   id: "jerarquia-parentesis",
   title: "Los paréntesis mandan",
   grade: "6° Básico",
   beats: [
     {
-      say: "Los paréntesis son como una caja con una etiqueta que dice: ábreme primero. Lo que está adentro se resuelve antes que todo lo demás.",
-      visual: { type: "cards", items: [{ icon: "🎁", title: "Los paréntesis mandan", text: "Lo que está adentro se resuelve primero" }] },
-    },
-    {
-      say: "Sin paréntesis, tres más cuatro por dos es once. Pero con paréntesis, cambia todo.",
-      visual: { type: "lines", lines: ["3 + 4 · 2 = 11", "(3 + 4) · 2 = ?"] },
-    },
-    {
-      say: "Primero la caja: tres más cuatro, siete. Después, siete por dos: catorce. El paréntesis le ganó a la multiplicación.",
-      visual: { type: "lines", lines: ["3 + 4 · 2 = 11", "(3 + 4) · 2 = [[7]] · 2 = 14"] },
-    },
-    {
-      say: "Son dos situaciones distintas. Tres manzanas sueltas y cuatro bolsas de dos dan once. Dos bolsas con siete manzanas cada una dan catorce. El paréntesis dice cuál es la tuya.",
+      say: "Sin paréntesis, la multiplicación va primero: en dos más cinco por tres hay dos cubos sueltos y una caja de cinco por tres, quince. Dos más quince da diecisiete.",
       visual: {
-        type: "cards",
-        items: [
-          { icon: "🍎", title: "3 + 4 · 2 = 11", text: "3 sueltas y 4 bolsas de 2" },
-          { icon: "🛍️", title: "(3 + 4) · 2 = 14", text: "2 bolsas con 7 cada una" },
-        ],
+        type: "blocks3d",
+        mode: "grid",
+        cols: 5,
+        rows: 3,
+        layers: 1,
+        color: "blue",
+        caption: "Primero 5 × 3 = 15  →  luego + 2 = 17",
       },
+      eq: "2 + 5 · 3 = 2 + 15 = {{17}}",
     },
     {
-      say: "Otro ejemplo: treinta y seis dividido en, dos más cuatro. Primero la caja: seis. Treinta y seis dividido en seis: seis.",
-      visual: { type: "lines", lines: ["36 ÷ (2 + 4)", "= 36 ÷ [[6]]", "= 6"] },
+      say: "Un paréntesis es una caja sellada con etiqueta «ábreme primero». En dos más cinco, entre paréntesis, por tres, primero juntas el dos y el cinco en una fila de siete, y esa fila se repite tres veces: veintiuno.",
+      visual: {
+        type: "blocks3d",
+        mode: "grid",
+        cols: 7,
+        rows: 3,
+        layers: 1,
+        highlightCount: 7,
+        color: "green",
+        caption: "Caja (2 + 5) = 7 repetida 3 veces = 21",
+      },
+      eq: "(2 + 5) · 3 = 7 · 3 = {{21}}",
     },
     {
-      say: "A veces hay cajas dentro de cajas, como las muñecas rusas: un paréntesis dentro de un corchete. Se abren desde la más chica, la de más adentro.",
-      visual: { type: "cards", items: [{ icon: "🪆", title: "Cajas dentro de cajas", text: "Con corchetes y paréntesis, se abre desde la más chica" }] },
+      say: "Mismos números, distinta respuesta: poner una caja alrededor de dos más cinco obliga a resolver la suma primero, y por eso el resultado cambia de diecisiete a veintiuno.",
+      visual: {
+        type: "machine",
+        input: "2 y 5",
+        ops: [
+          { tag: "1º caja ( )", name: "2 + 5", out: "7" },
+          { tag: "2º afuera", name: "· 3", out: "21" },
+        ],
+        label: "Primero se abre la caja del paréntesis",
+      },
+      eq: "17 ≠ 21",
     },
     {
-      say: "Dos, por el corchete: tres más, ocho menos dos. Primero la caja chica: ocho menos dos, seis. Luego el corchete: tres más seis, nueve. Y al final, dos por nueve: dieciocho.",
-      visual: { type: "lines", lines: ["2 · [3 + (8 − 2)]", "= 2 · [3 + [[6]]]", "= 2 · [[9]]", "= 18"] },
+      say: "En la división manda igual: cuarenta y dos dividido en, abre paréntesis, cuatro más tres. Primero abres la caja: cuatro más tres es siete. Luego cuarenta y dos dividido en siete da seis.",
+      visual: {
+        type: "machine",
+        input: "4 y 3",
+        ops: [
+          { tag: "1º caja ( )", name: "4 + 3", out: "7" },
+          { tag: "2º divide", name: "42 ÷ 7", out: "6" },
+        ],
+        label: "42 ÷ (4 + 3) = 42 ÷ 7 = 6",
+      },
+      eq: "42 ÷ (4 + 3) = {{6}}",
     },
     {
-      say: "Todo el orden se recuerda con una palabra: PAPOMUDAS. Paréntesis, potencias, multiplicación y división, adición y sustracción. En inglés se dice PEMDAS, y es lo mismo.",
-      visual: PAPOMUDAS,
+      say: "Con corchetes hay cajas dentro de cajas: siempre abres primero la caja más chica de adentro. En tres por, corchete, cuatro más, paréntesis, nueve menos cinco: primero cuatro, luego cuatro más cuatro es ocho, y al final tres por ocho, veinticuatro.",
+      visual: {
+        type: "machine",
+        input: "9 − 5",
+        ops: [
+          { tag: "1º ( )", name: "9 − 5", out: "4" },
+          { tag: "2º [ ]", name: "4 + 4", out: "8" },
+          { tag: "3º afuera", name: "3 · 8", out: "24" },
+        ],
+        label: "Siempre desde adentro hacia afuera",
+      },
+      eq: "3 · [4 + (9 − 5)] = {{24}}",
     },
     {
-      say: "Paso a paso, con tres por, abre paréntesis, cuatro más dos. Paso uno: resuelve el paréntesis. Paso dos: sigue con multiplicaciones y divisiones. Paso tres: al final, sumas y restas.",
-      visual: { type: "lines", lines: ["3 · (4 + 2)", "Paso 1: 4 + 2 = 6", "Paso 2: 3 · 6 = {{18}}"] },
+      say: "Todo el orden se recuerda con la fila PAPOMUDAS: paréntesis primero, luego potencias, después multiplicación y división, y al final adición y sustracción.",
+      visual: {
+        type: "steps",
+        title: "PAPOMUDAS",
+        steps: ["Pa · ( )", "Po · x²", "MuDi · × ÷", "AS · + −"],
+      },
       eq: "",
     },
     {
-      say: "Recuerda: lo que está dentro del paréntesis va primero. Con cajas dentro de cajas, se empieza por la más chica. Y el orden completo es PAPOMUDAS.",
+      say: "Recuerda las cajas «ábreme primero»: lo de adentro del paréntesis va primero, si hay cajas dentro de cajas abres desde el centro hacia afuera y luego sigues con multiplicación y suma.",
       visual: {
         type: "list",
-        title: "Los paréntesis mandan",
-        items: ["🎁 Lo de adentro va primero.", "🪆 Cajas dentro de cajas: desde la más chica.", "🪜 PAPOMUDAS: Paréntesis, Potencias, Multiplicación y División, Adición y Sustracción."],
+        title: "Cajas «Ábreme Primero»",
+        items: [
+          "📦 Lo de adentro del paréntesis se resuelve primero.",
+          "🎯 Cajas dentro de cajas: abre siempre de adentro hacia afuera.",
+          "✖️ Después multiplica y divide antes de sumar y restar.",
+          "🪜 Sigue el orden PAPOMUDAS de izquierda a derecha.",
+        ],
       },
+      eq: "",
     },
   ],
 };

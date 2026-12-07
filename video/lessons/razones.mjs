@@ -1,7 +1,9 @@
-// Metáfora: grupos que se repiten; la razón se multiplica, no se suma.
-const grupos = (k) => [
-  { icon: "🔴", count: 2 * k, cols: 2 * k, label: `${2 * k} rojas` },
-  { icon: "🔵", count: 3 * k, cols: 3 * k, label: `${3 * k} azules` },
+// Metáfora: La Receta que Mantiene el Sabor — repetir tandas completas
+// conserva el sabor; sumar lo mismo a cada ingrediente lo cambia.
+const tanda = (jugo, agua, label) => [
+  { icon: "🍋", count: jugo, cols: Math.min(jugo, 4), label: `${jugo} de jugo` },
+  { op: ":" },
+  { icon: "💧", count: agua, cols: Math.min(agua, 5), label: label ?? `${agua} de agua` },
 ];
 
 export default {
@@ -10,40 +12,43 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Una razón compara dos cantidades. Por cada dos bolitas rojas hay tres azules. Se escribe dos es a tres.",
-      visual: { type: "tokens", size: 60, groups: grupos(1) },
-      eq: "2 : 3",
+      say: "Una razón es una receta. Una limonada lleva dos vasos de jugo por cada cinco vasos de agua. Se escribe dos es a cinco.",
+      visual: { type: "tokens", size: 58, groups: tanda(2, 5) },
+      eq: "2 : 5",
     },
     {
-      say: "Si ponemos otro grupo igual, ahora hay cuatro rojas y seis azules. Las dos cantidades se duplicaron.",
-      visual: { type: "tokens", size: 60, groups: grupos(2) },
-      eq: "4 : 6",
+      say: "Para hacer más limonada con el mismo sabor, repites la tanda completa: dos tandas son cuatro vasos de jugo y diez de agua.",
+      visual: { type: "tokens", size: 50, groups: tanda(4, 10) },
+      eq: "2 : 5 = {{4 : 10}}",
     },
     {
-      say: "Con tres grupos: seis rojas y nueve azules. Siempre se multiplica por el mismo número.",
-      visual: { type: "tokens", size: 52, groups: grupos(3) },
-      eq: "6 : 9",
+      say: "El error común es sumar. Si a dos de jugo y cinco de agua le sumas dos vasos a cada uno, quedan cuatro de jugo y siete de agua: la limonada sale mucho más ácida. Sumar cambia el sabor; multiplicar lo mantiene.",
+      visual: { type: "tokens", size: 54, groups: tanda(4, 7, "7 de agua: ¡otro sabor!") },
+      eq: "4 : 7 ≠ 2 : 5",
     },
     {
-      say: "Un error común es sumar. Si a cuatro rojas le sumas dos, no puedes sumar dos a las azules. Hay que ver cuántas veces se repitió el grupo.",
-      visual: { type: "cards", items: [{ icon: "⚠️", title: "Se multiplica, no se suma", text: "Cuenta cuántas veces se repite el grupo" }] },
-      eq: "",
+      say: "Con quince vasos de agua, ¿cuánto jugo? Cuenta las tandas: quince entre cinco, tres tandas. Y tres tandas llevan tres por dos, seis vasos de jugo.",
+      visual: {
+        type: "machine",
+        input: "15 de agua",
+        ops: [
+          { tag: "tandas", name: "÷ 5", out: "3" },
+          { tag: "jugo", name: "· 2", out: "6" },
+        ],
+        label: "Primero cuántas tandas, después cada ingrediente",
+      },
+      eq: "2 : 5 = {{6 : 15}}",
     },
     {
-      say: "Una receta usa tres tazas de harina por cada una de leche. Con doce tazas de harina, el grupo se repite cuatro veces. Entonces van cuatro tazas de leche.",
-      visual: { type: "lines", lines: ["3 : 1", "12 = 3 · [[4]]", "Leche: 1 · 4 = {{4}}"] },
+      say: "Al revés, una razón grande se simplifica buscando la tanda más chica. Diez es a cuatro: agrupa de a dos y queda cinco es a dos.",
+      visual: { type: "lines", lines: ["10 : 4", "= (10 ÷ 2) : (4 ÷ 2)", "= {{5 : 2}}"] },
     },
     {
-      say: "Paso a paso: por cada dos rojas hay tres azules. Con ocho rojas, ¿cuántas azules? Paso uno: busca por cuánto se multiplicó el dos. Paso dos: multiplica el tres por lo mismo.",
-      visual: { type: "lines", lines: ["Paso 1: 8 = 2 · 4", "Paso 2: 3 · 4 = {{12}} azules"] },
-      eq: "",
-    },
-    {
-      say: "Recuerda: una razón dice por cada tanto, hay tanto. Busca cuántas veces se repite el grupo y multiplica las dos cantidades por ese número.",
+      say: "Recuerda la receta que mantiene el sabor: una razón dice cuánto de cada cosa hay en una tanda. Para más o menos, repite o divide la tanda completa. Nunca sumes lo mismo a cada lado.",
       visual: {
         type: "list",
-        title: "Razones",
-        items: ["🔴🔵 Por cada 2 rojas, 3 azules: 2 : 3.", "🔁 Cuenta cuántas veces se repite el grupo.", "✖️ Multiplica las dos cantidades."],
+        title: "La Receta que Mantiene el Sabor",
+        items: ["🍋 Una razón es una tanda: 2 : 5.", "🔁 Multiplica la tanda completa.", "🚫 Sumar lo mismo cambia el sabor.", "✂️ Para simplificar, divide los dos por lo mismo."],
       },
     },
   ],

@@ -28,6 +28,7 @@ const reviews = [
     "Encuentra x cuidando los signos.",
     "Divide entre −3 y luego suma 2.",
     "x − 2 = −4; x = −2.",
+    [[6, "12 ÷ (−3) = −4: x − 2 = −4 y x = −2."], [-6, "Para deshacer «− 2» se suma 2: x = −4 + 2 = −2."]],
   ],
   [
     "4(x + 1) = 2x + 22",
@@ -35,13 +36,14 @@ const reviews = [
     "Encuentra x combinando distribución y equilibrio.",
     "4x + 4 = 2x + 22.",
     "2x = 18; x = 9.",
+    [[10.5, "El 4 multiplica también al 1: 4x + 4 = 2x + 22, así 2x = 18 y x = 9."], [18, "Ese es el valor de 2x. Falta dividir entre 2: x = 9."]],
   ],
   [
-    "0.5x + 5 = 15",
+    "0,5x + 5 = 15",
     20,
     "Resuelve esta ecuación con decimales para confirmar tu dominio.",
-    "Resta 5 y divide entre 0.5.",
-    "0.5x = 10; por lo tanto, x = 20.",
+    "Resta 5 y divide entre 0,5.",
+    "0,5x = 10; por lo tanto, x = 20.",
   ],
   [
     "3(x + 4) = 2x + 19",
@@ -49,13 +51,15 @@ const reviews = [
     "Resuelve de manera autónoma aplicando distribución y equilibrio.",
     "Distribuye: 3x + 12 = 2x + 19. Resta 2x y resta 12.",
     "x = 7.",
+    [[15, "El 3 multiplica también al 4: 3x + 12 = 2x + 19, así x = 7."]],
   ],
   [
-    "3x + 12 = 5x − 4",
+    "3 cajas + 12 kg equilibran 5 cajas − 4 kg",
     8,
-    "Encuentra el valor de x en la situación de equilibrio: 3x + 12 = 5x − 4.",
-    "Resta 3x a ambos lados y suma 4: 2x = 16.",
-    "2x = 16; por lo que x = 8.",
+    "En una balanza, 3 cajas iguales más 12 kg equilibran a 5 cajas menos 4 kg. ¿Cuánto pesa cada caja x?",
+    "Traduce: 3x + 12 = 5x − 4. Resta 3x a ambos lados y suma 4: 16 = 2x.",
+    "3x + 12 = 5x − 4 → 2x = 16; por lo que cada caja pesa x = 8 kg.",
+    [[16, "Ese es el peso de 2 cajas. Cada una pesa 16 ÷ 2 = 8 kg."], [-8, "Revisa los signos: 12 + 4 = 2x, así que x = 8."]],
   ],
   [
     "−9 + (−11) + 25",
@@ -63,6 +67,7 @@ const reviews = [
     "Calcula el resultado final combinando los enteros.",
     "−9 + (−11) = −20; luego −20 + 25 = 5.",
     "El resultado es 5.",
+    [[-45, "El + 25 sube: −20 + 25 = 5."], [27, "Sumar −11 es bajar 11, no subir: −9 − 11 = −20 y −20 + 25 = 5."]],
   ],
   [
     "12x − 5x − 4x",
@@ -70,13 +75,15 @@ const reviews = [
     "Reduce los términos semejantes y escribe el coeficiente final.",
     "12 − 5 = 7; luego 7 − 4 = 3.",
     "12x − 5x − 4x = 3x. El coeficiente es 3.",
+    [[11, "El − 4x también resta: 12 − 5 − 4 = 3."], [21, "Sumaste todos. Son restas: 12 − 5 − 4 = 3."]],
   ],
   [
-    "4x = 72",
-    18,
-    "Encuentra la constante de proporcionalidad x si 4x = 72.",
-    "Divide 72 entre 4.",
-    "4x = 72; x = 18.",
+    "5 kg de manzanas cuestan $6.000: ¿cuánto cuestan 3 kg?",
+    3600,
+    "Si 5 kg de manzanas cuestan $6.000, ¿cuánto cuestan 3 kg?",
+    "Primero el valor de 1 kg: 6.000 ÷ 5. Después multiplica por 3.",
+    "1 kg cuesta 6.000 ÷ 5 = 1.200; 3 kg cuestan 3 · 1.200 = 3.600.",
+    [[1200, "Ese es el valor de 1 kg. Para 3 kg: 3 · 1.200 = 3.600."], [10000, "Invertiste la regla: 1 kg = 6.000 ÷ 5 = 1.200, y 3 kg = 3.600."]],
   ],
   [
     "2^6 ÷ 2^2",
@@ -84,6 +91,7 @@ const reviews = [
     "Aplica resta de exponentes y calcula el valor de 2⁶ ÷ 2².",
     "6 − 2 = 4; luego calcula 2⁴.",
     "2⁴ = 16.",
+    [[8, "Dividiste los exponentes (6 ÷ 2). Al dividir potencias se restan: 2⁴ = 16."], [256, "Sumaste los exponentes. Al dividir se restan: 2⁴ = 16."]],
   ],
   [
     "f(6) con f(x) = 4x − 5",
@@ -91,6 +99,7 @@ const reviews = [
     "Encuentra la imagen f(6) de la función afín f(x) = 4x − 5.",
     "4(6) − 5 = 24 − 5.",
     "f(6) = 19.",
+    [[29, "Es − 5: 24 − 5 = 19."], [5, "Sumaste 4 + 6 − 5. La x se multiplica: 4 · 6 − 5 = 19."]],
   ],
   [
     "En (x + 6)^2, ¿cuál es el coeficiente de x?",
@@ -98,6 +107,7 @@ const reviews = [
     "Calcula el coeficiente del término del medio: 2 · 6.",
     "2 · x · 6 = 12x.",
     "El coeficiente es 12.",
+    [[6, "Falta el doble: hay dos franjas de 6x. El coeficiente es 12."], [36, "Ese es el término independiente (6²). El de x es 2 · 6 = 12."]],
   ],
 ];
 export function seedCatalog() {

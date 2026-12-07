@@ -8,10 +8,11 @@ const during = (t, beat, share = 0.65) => ease(t, LEAD, LEAD + Math.max(22, (bea
 // 1. PowerLadder: Escalera multiplicativa para potencias negativas y logaritmos
 //    Props en cur:
 //      base: "2" | "10" | "3"
-//      steps: [{ exp: "3", expr: "2³", val: "8" }, ...]
+//      steps: [{ expr: "2³", val: "8", arrow?: "× 10⁷" }, ...]
+//      arrows: ["× 4", "× 2", ...] (opcional: etiqueta por salto entre step i e i+1)
 //      focus: índice destacado (opcional)
 //      direction: "down" ("÷ base") | "up" ("× base")
-//      badge: texto de resumen al costado (opcional)
+//      badgeTitle / badge: texto de resumen al costado (opcional)
 // ============================================================================
 export function PowerLadder({ prev, cur, t, beat }) {
   const p = during(t, beat, 0.7);
@@ -19,9 +20,9 @@ export function PowerLadder({ prev, cur, t, beat }) {
   const n = steps.length || 1;
   const rowH = Math.min(108, 560 / n);
   const startY = 260 + (560 - n * rowH) / 2;
-  const xBox = 540;
-  const boxW = 620;
-  const opLabel = cur.direction === "up" ? `× ${cur.base}` : `÷ ${cur.base}`;
+  const xBox = cur.badge ? 460 : 620;
+  const boxW = 660;
+  const defaultOpLabel = cur.direction === "up" ? `× ${cur.base}` : `÷ ${cur.base}`;
 
   return (
     <svg width={1920} height={1080} style={svgFill}>
@@ -30,8 +31,21 @@ export function PowerLadder({ prev, cur, t, beat }) {
         const lit = cur.focus === undefined || cur.focus === i;
         const isFocus = cur.focus === i;
         const op = prev?.type === "powerladder" ? 1 : ease(t, LEAD + i * 6, LEAD + i * 6 + 16);
+        const exprStr = String(s.expr ?? "");
+        const valStr = String(s.val ?? "");
+        const exprSize = exprStr.length > 14 ? 32 : exprStr.length > 10 ? 38 : 44;
+        const valSize = valStr.length > 12 ? 34 : valStr.length > 8 ? 40 : 46;
+        const arrowOverride = s.arrow !== undefined ? s.arrow : cur.arrows?.[i];
+        const arrowLabel = arrowOverride !== undefined ? arrowOverride : defaultOpLabel;
+        const showArrow = i < n - 1 && arrowLabel !== null && arrowLabel !== "";
+        const isUp = cur.direction === "up";
+        const arrowColor = isUp ? C.green : C.amber;
+        const arrowTextColor = isUp ? C.green : C.amberDark;
+        const ax = xBox + boxW + 24;
+        const yTop = y + rowH * 0.42;
+        const yBot = y + rowH * 1.38;
         return (
-          <g key={s.expr + i} opacity={op * (lit ? 1 : 0.35)}>
+          <g key={exprStr + i} opacity={op * (lit ? 1 : 0.35)}>
             <rect
               x={xBox}
               y={y}
@@ -42,38 +56,55 @@ export function PowerLadder({ prev, cur, t, beat }) {
               stroke={isFocus ? C.blue : C.line}
               strokeWidth={isFocus ? 6 : 3}
             />
-            <text x={xBox + 44} y={y + rowH * 0.54} fontSize={44} fontWeight={800} fill={isFocus ? C.blueDark : C.ink}>
-              {s.expr}
+            <text x={xBox + 38} y={y + rowH * 0.54} fontSize={exprSize} fontWeight={800} fill={isFocus ? C.blueDark : C.ink}>
+              {exprStr}
             </text>
-            <text x={xBox + 275} y={y + rowH * 0.54} textAnchor="middle" fontSize={40} fontWeight={700} fill={C.muted}>
+            <text x={xBox + 335} y={y + rowH * 0.54} textAnchor="middle" fontSize={38} fontWeight={700} fill={C.muted}>
               =
             </text>
-            <text x={xBox + 360} y={y + rowH * 0.54} fontSize={46} fontWeight={800} fill={isFocus ? C.blue : C.green}>
-              {s.val}
+            <text x={xBox + 390} y={y + rowH * 0.54} fontSize={valSize} fontWeight={800} fill={isFocus ? C.blue : C.green}>
+              {valStr}
             </text>
 
-            {/* Flecha entre peldaños */}
-            {i < n - 1 && (
+            {/* Flecha con punta entre peldaños i e i+1 */}
+            {showArrow && (
               <g opacity={p}>
                 <path
                   d={
-                    cur.direction === "up"
-                      ? `M ${xBox + boxW + 28} ${y + rowH + 22} Q ${xBox + boxW + 84} ${y + rowH - 8} ${xBox + boxW + 28} ${y + 30}`
-                      : `M ${xBox + boxW + 28} ${y + 30} Q ${xBox + boxW + 84} ${y + rowH - 8} ${xBox + boxW + 28} ${y + rowH + 22}`
+                    isUp
+                      ? `M ${ax} ${yBot} Q ${ax + 62} ${(yTop + yBot) / 2} ${ax + 4} ${yTop}`
+                      : `M ${ax} ${yTop} Q ${ax + 62} ${(yTop + yBot) / 2} ${ax + 4} ${yBot}`
                   }
                   fill="none"
-                  stroke={cur.direction === "up" ? C.green : C.amber}
+                  stroke={arrowColor}
                   strokeWidth={5}
                   strokeLinecap="round"
                 />
+                {isUp ? (
+                  <path
+                    d={`M ${ax + 4} ${yTop} l 18 4 M ${ax + 4} ${yTop} l 6 18`}
+                    fill="none"
+                    stroke={arrowColor}
+                    strokeWidth={5}
+                    strokeLinecap="round"
+                  />
+                ) : (
+                  <path
+                    d={`M ${ax + 4} ${yBot} l 18 -4 M ${ax + 4} ${yBot} l 6 -18`}
+                    fill="none"
+                    stroke={arrowColor}
+                    strokeWidth={5}
+                    strokeLinecap="round"
+                  />
+                )}
                 <text
-                  x={xBox + boxW + 96}
-                  y={y + rowH * 0.92}
-                  fontSize={34}
+                  x={ax + 68}
+                  y={(yTop + yBot) / 2 + 12}
+                  fontSize={String(arrowLabel).length > 5 ? 30 : 34}
                   fontWeight={800}
-                  fill={cur.direction === "up" ? C.green : C.amberDark}
+                  fill={arrowTextColor}
                 >
-                  {opLabel}
+                  {arrowLabel}
                 </text>
               </g>
             )}
@@ -83,12 +114,12 @@ export function PowerLadder({ prev, cur, t, beat }) {
 
       {/* Tarjeta de conclusión / display del contador */}
       {cur.badge && (
-        <g opacity={p} transform="translate(1320, 420)">
-          <rect x={0} y={0} width={420} height={190} rx={26} fill={C.amberSoft} stroke={C.amber} strokeWidth={5} />
-          <text x={210} y={76} textAnchor="middle" fontSize={36} fontWeight={800} fill={C.amberDark}>
+        <g opacity={p} transform="translate(1340, 420)">
+          <rect x={0} y={0} width={440} height={190} rx={26} fill={C.amberSoft} stroke={C.amber} strokeWidth={5} />
+          <text x={220} y={76} textAnchor="middle" fontSize={36} fontWeight={800} fill={C.amberDark}>
             {cur.badgeTitle ?? "Clave"}
           </text>
-          <text x={210} y={138} textAnchor="middle" fontSize={44} fontWeight={800} fill={C.ink}>
+          <text x={220} y={138} textAnchor="middle" fontSize={String(cur.badge).length > 15 ? 34 : 42} fontWeight={800} fill={C.ink}>
             {cur.badge}
           </text>
         </g>
@@ -99,11 +130,12 @@ export function PowerLadder({ prev, cur, t, beat }) {
 
 // ============================================================================
 // 2. FunctionMachine: Cinta transportadora con 1 o 2 cajas-máquina
-//    Props en cur:
-//      input: "4"
-//      ops: [{ name: "× 2", out: "8" }, { name: "+ 3", out: "11" }]
-//      reverse: boolean (recorre derecha → izquierda para función inversa)
-//      label: texto bajo la cinta
+//    CONTRATO EXACTO DE ORDEN:
+//      `ops` SIEMPRE va en ORDEN DE EJECUCIÓN:
+//        - ops[0] es la PRIMERA operación que recibe `input` (su `.out` es el paso intermedio)
+//        - ops[last] es la ÚLTIMA operación (su `.out` es la salida final `Sale`)
+//      Cuando `reverse: true`, la cinta corre visualmente de DERECHA → IZQUIERDA:
+//        Entra (derecha) → ops[0] (derecha) → ops[0].out (centro) → ops[1] (izquierda) → Sale (izquierda)
 // ============================================================================
 export function FunctionMachine({ prev, cur, t, beat }) {
   const p = during(t, beat, 0.72);
@@ -111,42 +143,66 @@ export function FunctionMachine({ prev, cur, t, beat }) {
   const rev = !!cur.reverse;
   const cy = 540;
   const count = ops.length || 1;
-  const spacing = count === 1 ? 0 : 420;
+  const spacing = count === 1 ? 0 : count === 2 ? 450 : 340;
   const startX = 960 - ((count - 1) * spacing) / 2;
+  const boxCx = (i) => (rev ? startX + (count - 1 - i) * spacing : startX + i * spacing);
+  const entryX = rev ? 1600 : 320;
+  const exitX = rev ? 320 : 1600;
+  const flowColor = rev ? C.amber : C.blue;
+  const inputStr = String(cur.input ?? "");
+  const outStr = ops.length > 0 && ops[ops.length - 1].out !== undefined ? String(ops[ops.length - 1].out) : null;
+  const circleFont = (s) => (s.length > 7 ? 28 : s.length > 5 ? 34 : s.length > 3 ? 42 : 50);
+
+  const arrowPoints =
+    count === 1
+      ? [(entryX + boxCx(0)) / 2, (boxCx(0) + exitX) / 2]
+      : [(entryX + boxCx(0)) / 2, (boxCx(count - 1) + exitX) / 2];
 
   return (
     <svg width={1920} height={1080} style={svgFill}>
       {/* Cinta transportadora */}
-      <rect x={280} y={cy + 95} width={1360} height={26} rx={13} fill={C.soft} stroke={C.line} strokeWidth={3} />
-      {/* Flechas de dirección sobre la cinta */}
+      <rect x={240} y={cy + 95} width={1440} height={26} rx={13} fill={C.soft} stroke={C.line} strokeWidth={3} />
+      {/* Línea de flujo y puntas direccionales (izquierda→derecha o derecha→izquierda) */}
       <line
-        x1={rev ? 1560 : 360}
+        x1={entryX}
         y1={cy}
-        x2={rev ? 360 : 1560}
+        x2={exitX}
         y2={cy}
-        stroke={rev ? C.amber : C.blue}
+        stroke={flowColor}
         strokeWidth={8}
         strokeDasharray="16 12"
         opacity={0.45}
       />
+      {arrowPoints.map((ax, idx) => (
+        <polygon
+          key={idx}
+          points={rev ? `${ax - 16},${cy} ${ax + 12},${cy - 14} ${ax + 12},${cy + 14}` : `${ax + 16},${cy} ${ax - 12},${cy - 14} ${ax - 12},${cy + 14}`}
+          fill={flowColor}
+          opacity={0.85}
+        />
+      ))}
 
       {/* Ficha de entrada */}
       <g opacity={ease(t, LEAD, LEAD + 16)}>
-        <circle cx={rev ? 1560 : 360} cy={cy} r={74} fill={rev ? C.amberSoft : C.blueSoft} stroke={rev ? C.amber : C.blue} strokeWidth={6} />
-        <text x={rev ? 1560 : 360} y={cy + 16} textAnchor="middle" fontSize={48} fontWeight={800} fill={C.ink}>
-          {cur.input}
+        <circle cx={entryX} cy={cy} r={80} fill={rev ? C.amberSoft : C.blueSoft} stroke={flowColor} strokeWidth={6} />
+        <text x={entryX} y={cy + 15} textAnchor="middle" fontSize={circleFont(inputStr)} fontWeight={800} fill={C.ink}>
+          {inputStr}
         </text>
-        <text x={rev ? 1560 : 360} y={cy - 104} textAnchor="middle" fontSize={32} fontWeight={700} fill={C.muted}>
+        <text x={entryX} y={cy - 108} textAnchor="middle" fontSize={32} fontWeight={700} fill={C.muted}>
           Entra
         </text>
       </g>
 
-      {/* Cajas máquina */}
+      {/* Cajas máquina (en orden de ejecución) */}
       {ops.map((op, i) => {
-        const cx = rev ? startX + (count - 1 - i) * spacing : startX + i * spacing;
+        const cx = boxCx(i);
         const stepP = ease(t, LEAD + 10 + i * 16, LEAD + 26 + i * 16);
+        const nameStr = String(op.name ?? "");
+        const midStr = op.out !== undefined ? String(op.out) : "";
+        const midX = i < count - 1 ? (cx + boxCx(i + 1)) / 2 : 960;
+        const midW = Math.max(120, midStr.length * 24 + 44);
         return (
-          <g key={op.name + i} opacity={stepP}>
+          <g key={nameStr + i} opacity={stepP}>
             <rect
               x={cx - 135}
               y={cy - 92}
@@ -154,23 +210,23 @@ export function FunctionMachine({ prev, cur, t, beat }) {
               height={184}
               rx={28}
               fill={rev ? "#fffbeb" : "#ffffff"}
-              stroke={rev ? C.amber : C.blue}
+              stroke={flowColor}
               strokeWidth={6}
             />
             {op.tag && (
-              <text x={cx} y={cy - 42} textAnchor="middle" fontSize={30} fontWeight={800} fill={C.muted}>
+              <text x={cx} y={cy - 42} textAnchor="middle" fontSize={String(op.tag).length > 14 ? 24 : 28} fontWeight={800} fill={C.muted}>
                 {op.tag}
               </text>
             )}
-            <text x={cx} y={cy + 20} textAnchor="middle" fontSize={54} fontWeight={800} fill={rev ? C.amberDark : C.blueDark}>
-              {op.name}
+            <text x={cx} y={cy + 20} textAnchor="middle" fontSize={nameStr.length > 7 ? 40 : 52} fontWeight={800} fill={rev ? C.amberDark : C.blueDark}>
+              {nameStr}
             </text>
-            {/* Valor intermedio si hay 2 máquinas */}
+            {/* Valor intermedio entre máquina i y máquina i+1 */}
             {i < count - 1 && op.out !== undefined && (
               <g opacity={ease(t, LEAD + 22, LEAD + 36)}>
-                <rect x={960 - 60} y={cy - 44} width={120} height={88} rx={20} fill={C.greenSoft} stroke={C.green} strokeWidth={4} />
-                <text x={960} y={cy + 15} textAnchor="middle" fontSize={42} fontWeight={800} fill={C.green}>
-                  {op.out}
+                <rect x={midX - midW / 2} y={cy - 44} width={midW} height={88} rx={20} fill={C.greenSoft} stroke={C.green} strokeWidth={4} />
+                <text x={midX} y={cy + 14} textAnchor="middle" fontSize={midStr.length > 6 ? 32 : 40} fontWeight={800} fill={C.green}>
+                  {midStr}
                 </text>
               </g>
             )}
@@ -179,13 +235,13 @@ export function FunctionMachine({ prev, cur, t, beat }) {
       })}
 
       {/* Ficha de salida */}
-      {ops.length > 0 && ops[ops.length - 1].out !== undefined && (
+      {outStr !== null && (
         <g opacity={p}>
-          <circle cx={rev ? 360 : 1560} cy={cy} r={78} fill={C.greenSoft} stroke={C.green} strokeWidth={6} />
-          <text x={rev ? 360 : 1560} y={cy + 16} textAnchor="middle" fontSize={50} fontWeight={800} fill={C.green}>
-            {ops[ops.length - 1].out}
+          <circle cx={exitX} cy={cy} r={82} fill={C.greenSoft} stroke={C.green} strokeWidth={6} />
+          <text x={exitX} y={cy + 15} textAnchor="middle" fontSize={circleFont(outStr)} fontWeight={800} fill={C.green}>
+            {outStr}
           </text>
-          <text x={rev ? 360 : 1560} y={cy - 108} textAnchor="middle" fontSize={32} fontWeight={700} fill={C.green}>
+          <text x={exitX} y={cy - 110} textAnchor="middle" fontSize={32} fontWeight={700} fill={C.green}>
             Sale
           </text>
         </g>

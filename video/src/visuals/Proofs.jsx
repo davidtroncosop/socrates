@@ -1,6 +1,18 @@
 import { C, ease, lerp } from "../anim.js";
 import { LEAD } from "../timeline.js";
-import { ThreeBox3D, ThreeConeUnroll, ThreeCubeNetViews, ThreePouring3D, ThreeSolidsGallery, ThreeSphereUnroll, ThreeUnitCubes } from "./ThreeScenes.jsx";
+import {
+  ThreeBars3D,
+  ThreeBlocks3D,
+  ThreeBox3D,
+  ThreeConeUnroll,
+  ThreeCubeNetViews,
+  ThreePlanes3D,
+  ThreePouring3D,
+  ThreeProbUrn3D,
+  ThreeSolidsGallery,
+  ThreeSphereUnroll,
+  ThreeUnitCubes,
+} from "./ThreeScenes.jsx";
 
 const svgFill = { position: "absolute", inset: 0 };
 const during = (t, beat, share = 0.65) => ease(t, LEAD, LEAD + Math.max(22, (beat?.speak ?? 50) * share));
@@ -226,6 +238,22 @@ function SingleCone({ cx, topY, w, h, fillFrac = 1, tilt = 0, label }) {
 
 export function Pouring3D({ prev, cur, t, beat }) {
   return <ThreePouring3D prev={prev} cur={cur} t={t} beat={beat} />;
+}
+
+export function Bars3D({ prev, cur, t, beat }) {
+  return <ThreeBars3D prev={prev} cur={cur} t={t} beat={beat} />;
+}
+
+export function ProbUrn3D({ prev, cur, t, beat }) {
+  return <ThreeProbUrn3D prev={prev} cur={cur} t={t} beat={beat} />;
+}
+
+export function Blocks3D({ prev, cur, t, beat }) {
+  return <ThreeBlocks3D prev={prev} cur={cur} t={t} beat={beat} />;
+}
+
+export function Planes3D({ prev, cur, t, beat }) {
+  return <ThreePlanes3D prev={prev} cur={cur} t={t} beat={beat} />;
 }
 
 function _LegacyPouring3D({ prev, cur, t, beat }) {

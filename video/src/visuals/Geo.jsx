@@ -38,6 +38,112 @@ export function Angles({ prev, cur, t, beat }) {
   const cx = 960;
   const cy = cur.kind === "straight" ? 680 : 600;
   const line = (x1, y1, x2, y2) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={C.beam} strokeWidth={7} strokeLinecap="round" />;
+  if (cur.kind === "parallel") {
+    const a = Math.max(35, Math.min(145, cur.a ?? 60));
+    const sup = 180 - a;
+    const y1 = 390;
+    const y2 = 625;
+    const halfDy = (y2 - y1) / 2;
+    const dx = halfDy / Math.tan(rad(a));
+    const p1 = [cx + dx, y1];
+    const p2 = [cx - dx, y2];
+    const [tx1, ty1] = at(p1[0], p1[1], 130, a);
+    const [tx2, ty2] = at(p2[0], p2[1], 130, 180 + a);
+    const defaultLabels = [`${a}°`, `${sup}°`, `${a}°`, `${sup}°`, `${a}°`, `${sup}°`, `${a}°`, `${sup}°`];
+    const lbls = cur.labels ?? defaultLabels;
+    const hiSet =
+      cur.highlight === "F"
+        ? new Set([0, 4])
+        : cur.highlight === "Z"
+          ? new Set([2, 4])
+          : cur.highlight === "C"
+            ? new Set([3, 4])
+            : Array.isArray(cur.highlight)
+              ? new Set(cur.highlight)
+              : null;
+    const eight = [
+      { p: p1, start: 0, span: a, ci: 0 },
+      { p: p1, start: a, span: sup, ci: 1 },
+      { p: p1, start: 180, span: a, ci: 0 },
+      { p: p1, start: 180 + a, span: sup, ci: 1 },
+      { p: p2, start: 0, span: a, ci: 0 },
+      { p: p2, start: a, span: sup, ci: 1 },
+      { p: p2, start: 180, span: a, ci: 0 },
+      { p: p2, start: 180 + a, span: sup, ci: 1 },
+    ];
+    return (
+      <svg width={1920} height={1080} style={svgFill}>
+        {/* Los 8 ángulos en 2 colores (azul = a, ámbar = 180° − a) */}
+        {eight.map((ang, i) => {
+          const dimmed = hiSet && !hiSet.has(i);
+          const lbl = lbls[i];
+          if (lbl === null || lbl === undefined) return null;
+          const r = 60;
+          const [lx, ly] = at(ang.p[0], ang.p[1], r + 46, ang.start + ang.span / 2);
+          return (
+            <g key={i} opacity={o * (dimmed ? 0.22 : 1)}>
+              <path d={arc(ang.p[0], ang.p[1], r, ang.start, ang.span * o)} fill={SOFT[ang.ci]} stroke={PAIR[ang.ci]} strokeWidth={4} />
+              <text x={lx} y={ly + 12} textAnchor="middle" fontSize={36} fontWeight={800} fill={PAIR[ang.ci]}>
+                {lbl}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Dos rectas paralelas horizontales + marcas de paralelismo */}
+        {line(440, y1, 1480, y1)}
+        {line(440, y2, 1480, y2)}
+        {[y1, y2].map((ly, idx) => (
+          <g key={idx}>
+            <path d={`M 510 ${ly - 12} l 14 12 l -14 12 M 528 ${ly - 12} l 14 12 l -14 12`} fill="none" stroke={C.blue} strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" />
+            <text x={1506} y={ly + 12} fontSize={34} fontWeight={800} fill={C.muted}>
+              L{idx === 0 ? "₁" : "₂"}
+            </text>
+          </g>
+        ))}
+
+        {/* Transversal */}
+        <line x1={tx2} y1={ty2} x2={tx1} y2={ty1} stroke={C.beam} strokeWidth={7} strokeLinecap="round" />
+
+        {/* Guía F o Z opcional */}
+        {cur.highlight === "Z" && (
+          <path
+            d={`M ${p1[0] - 240} ${y1} L ${p1[0]} ${y1} L ${p2[0]} ${y2} L ${p2[0] + 240} ${y2}`}
+            fill="none"
+            stroke={C.green}
+            strokeWidth={8}
+            strokeDasharray="16 10"
+            strokeLinecap="round"
+            opacity={o * 0.85}
+          />
+        )}
+        {cur.highlight === "F" && (
+          <path
+            d={`M ${p1[0] + 230} ${y1} L ${p1[0]} ${y1} L ${p2[0]} ${y2} L ${p2[0] + 230} ${y2}`}
+            fill="none"
+            stroke={C.green}
+            strokeWidth={8}
+            strokeDasharray="16 10"
+            strokeLinecap="round"
+            opacity={o * 0.85}
+          />
+        )}
+
+        <circle cx={p1[0]} cy={p1[1]} r={9} fill={C.beam} />
+        <circle cx={p2[0]} cy={p2[1]} r={9} fill={C.beam} />
+
+        {/* Tarjeta resumen opcional */}
+        {cur.badge && (
+          <g opacity={o} transform="translate(960, 792)">
+            <rect x={-Math.max(200, cur.badge.length * 11 + 36)} y={-28} width={Math.max(400, cur.badge.length * 22 + 72)} height={56} rx={16} fill={C.blueSoft} stroke={C.blue} strokeWidth={3} />
+            <text x={0} y={11} textAnchor="middle" fontSize={32} fontWeight={800} fill={C.blueDark}>
+              {cur.badge}
+            </text>
+          </g>
+        )}
+      </svg>
+    );
+  }
   if (cur.kind === "cross" || cur.kind === "straight") {
     const a = cur.a;
     const regions = cur.kind === "cross" ? [[0, a], [a, 180 - a], [180, a], [180 + a, 180 - a]] : [[0, a], [a, 180 - a]];
@@ -51,6 +157,76 @@ export function Angles({ prev, cur, t, beat }) {
         {line(cx - 460, cy, cx + 460, cy)}
         {cur.kind === "cross" ? line(fx, fy, ex, ey) : line(cx, cy, ex, ey)}
         <circle cx={cx} cy={cy} r={9} fill={C.beam} />
+      </svg>
+    );
+  }
+  // Bisectriz: un ángulo de `a` grados con su rayo del medio punteado, que lo
+  // dobla como un abanico en dos ángulos iguales (labels: [mitad, mitad]).
+  if (cur.kind === "bisector") {
+    const a = cur.a;
+    const ox = cx - 320;
+    const oy = cy + 180;
+    const [ex, ey] = at(ox, oy, 620, a);
+    const [mx, my] = at(ox, oy, 560 * o, a / 2);
+    return (
+      <svg width={1920} height={1080} style={svgFill}>
+        <AngleMark cx={ox} cy={oy} start={0} span={a / 2} label={labels[0]} color={PAIR[0]} soft={SOFT[0]} o={o} r={150} />
+        <AngleMark cx={ox} cy={oy} start={a / 2} span={a / 2} label={labels[1]} color={PAIR[1]} soft={SOFT[1]} o={o} r={150} />
+        {line(ox, oy, ox + 680, oy)}
+        {line(ox, oy, ex, ey)}
+        <line x1={ox} y1={oy} x2={mx} y2={my} stroke={C.green} strokeWidth={6} strokeDasharray="16 12" />
+        <circle cx={ox} cy={oy} r={9} fill={C.beam} />
+        {cur.badge && <text x={ox + 700} y={oy - 40} fontSize={44} fontWeight={800} fill={C.green}>{cur.badge}</text>}
+      </svg>
+    );
+  }
+  // Simetral: un segmento cortado por su punto medio con una recta perpendicular
+  // (labels: [mitad izquierda, mitad derecha]).
+  if (cur.kind === "segment") {
+    const half = 380;
+    const h = 260 * o;
+    return (
+      <svg width={1920} height={1080} style={svgFill}>
+        {line(cx - half, cy, cx + half, cy)}
+        <circle cx={cx - half} cy={cy} r={12} fill={C.beam} />
+        <circle cx={cx + half} cy={cy} r={12} fill={C.beam} />
+        <line x1={cx} y1={cy - h} x2={cx} y2={cy + h} stroke={C.green} strokeWidth={6} strokeDasharray="16 12" />
+        <path d={`M ${cx} ${cy - 40} L ${cx + 40} ${cy - 40} L ${cx + 40} ${cy}`} fill="none" stroke={C.green} strokeWidth={4} opacity={o} />
+        {labels.map((lab, i) =>
+          lab ? (
+            <text key={i} x={cx + (i ? half / 2 : -half / 2)} y={cy + 70} textAnchor="middle" fontSize={46} fontWeight={800} fill={PAIR[i]} opacity={o}>
+              {lab}
+            </text>
+          ) : null,
+        )}
+      </svg>
+    );
+  }
+  // Transversales de gravedad: cada vértice unido al punto medio del lado
+  // opuesto; se cruzan en el centro de gravedad G.
+  if (cur.kind === "medians") {
+    const T = [[cx - 400, cy + 200], [cx + 420, cy + 200], [cx - 80, cy - 260]];
+    const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    const G = [(T[0][0] + T[1][0] + T[2][0]) / 3, (T[0][1] + T[1][1] + T[2][1]) / 3];
+    const shown = cur.show ?? 3;
+    return (
+      <svg width={1920} height={1080} style={svgFill}>
+        <polygon points={T.map((p) => p.join(",")).join(" ")} fill="#f1f5f9" stroke={C.beam} strokeWidth={6} strokeLinejoin="round" />
+        {T.slice(0, shown).map((v, i) => {
+          const m = mid(T[(i + 1) % 3], T[(i + 2) % 3]);
+          return (
+            <g key={i} opacity={o}>
+              <line x1={v[0]} y1={v[1]} x2={v[0] + (m[0] - v[0]) * o} y2={v[1] + (m[1] - v[1]) * o} stroke={PAIR[i % 2]} strokeWidth={5} />
+              <circle cx={m[0]} cy={m[1]} r={10} fill={PAIR[i % 2]} />
+            </g>
+          );
+        })}
+        {shown === 3 && (
+          <g opacity={o}>
+            <circle cx={G[0]} cy={G[1]} r={16} fill={C.green} />
+            <text x={G[0] + 28} y={G[1] - 20} fontSize={46} fontWeight={800} fill={C.green}>{cur.badge ?? "G"}</text>
+          </g>
+        )}
       </svg>
     );
   }
@@ -312,6 +488,18 @@ export function Plane({ prev, cur, t, beat }) {
           </g>
         );
       })()}
+      {/* Vectores ya dibujados que se quedan en pantalla (p. ej., el primero de una suma punta con cola);
+          con "result" se dibuja la flecha suma, punteada. */}
+      {(cur.vectors ?? []).map(([from, d, kind], i) => {
+        const [ax, ay] = P(from);
+        const [bx, by] = P([from[0] + d[0], from[1] + d[1]]);
+        const result = kind === "result";
+        return (
+          <line key={`v${i}`} x1={ax} y1={ay} x2={bx} y2={by} stroke={result ? C.amber : C.blue} strokeWidth={7}
+            strokeDasharray={result ? "16 10" : undefined} markerEnd={result ? "url(#arrow-a)" : "url(#arrow-b)"}
+            opacity={result && !prev?.vectors?.[i] ? o : 1} />
+        );
+      })}
       {cur.vector && (() => {
         const [from, d] = cur.vector;
         const [ax, ay] = P(from);
@@ -321,6 +509,12 @@ export function Plane({ prev, cur, t, beat }) {
       <defs>
         <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto">
           <path d="M 0 0 L 10 5 L 0 10 z" fill={C.green} />
+        </marker>
+        <marker id="arrow-b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill={C.blue} />
+        </marker>
+        <marker id="arrow-a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill={C.amber} />
         </marker>
       </defs>
       {(cur.polygons ?? []).map((list, i) => (

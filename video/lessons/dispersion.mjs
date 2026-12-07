@@ -1,4 +1,8 @@
-// Metáfora: dos cursos con el mismo promedio, uno parejo y otro disperso.
+// Metáfora: distancia al promedio sin que se cancelen — si solo promedias las
+// diferencias, positivos y negativos se anulan; al cuadrado todas cuentan, y la
+// raíz devuelve la medida a su unidad.
+const DATA = [2, 6, 8, 12];
+
 export default {
   id: "dispersion",
   title: "Medidas de dispersión",
@@ -13,28 +17,47 @@ export default {
       visual: { type: "cards", items: [{ icon: "🎯", title: "Curso A: parejo", text: "Notas cerca del promedio" }, { icon: "💥", title: "Curso B: disperso", text: "Notas lejos del promedio" }] },
     },
     {
-      say: "La medida más simple es el rango: el mayor menos el menor. En tres, ocho, cinco, doce y siete, el rango es doce menos tres, nueve.",
-      visual: { type: "lines", lines: ["3, 8, 5, 12, 7", "rango = 12 − 3 = {{9}}"] },
+      say: "La medida más simple es el rango: el mayor menos el menor. En dos, once, seis y catorce, el rango es catorce menos dos, doce.",
+      visual: { type: "numberline", min: 0, max: 16, ticks: [2, 6, 11, 14], arrows: [{ from: 2, to: 14, label: "rango = 12", color: "#145ce6", row: 0 }] },
+      eq: "14 − 2 = {{12}}",
     },
     {
-      say: "La desviación estándar mira todos los datos. Resta el promedio a cada uno, eleva al cuadrado, promedia: eso es la varianza. Y saca la raíz.",
-      visual: { type: "lines", lines: ["2, 4, 4, 4, 5, 5, 7, 9 (promedio 5)", "9 + 1 + 1 + 1 + 0 + 0 + 4 + 16 = 32", "varianza = 32 ÷ 8 = [[4]]", "desviación = √4 = {{2}}"] },
+      say: "Para medir mejor, mira cuánto se aleja cada dato del promedio. Con dos, seis, ocho y doce, el promedio es siete. Las distancias son menos cinco, menos uno, más uno y más cinco. Pero si las sumas, dan cero: los de un lado cancelan a los del otro.",
+      visual: {
+        type: "numberline",
+        min: 0,
+        max: 14,
+        ticks: DATA,
+        marker: 7,
+        markerLabel: "promedio",
+        arrows: [
+          { from: 7, to: 2, label: "−5", color: "#dc2626", row: 0 },
+          { from: 7, to: 6, label: "−1", color: "#dc2626", row: 1 },
+          { from: 7, to: 8, label: "+1", color: "#047857", row: 1 },
+          { from: 7, to: 12, label: "+5", color: "#047857", row: 0 },
+        ],
+      },
+      eq: "−5 − 1 + 1 + 5 = 0",
     },
     {
-      say: "Menos desviación significa datos más parejos. Con el mismo promedio, el curso con menor desviación es más parejo.",
-      visual: { type: "lines", lines: ["desviación pequeña → parejo", "desviación grande → disperso"] },
+      say: "Para que no se cancelen, elévalas al cuadrado: todas quedan positivas, y las lejanas pesan más. Su promedio es la varianza: cincuenta y dos dividido en cuatro, trece.",
+      visual: { type: "table", headers: ["Dato", "Distancia", "Al cuadrado"], rows: [["2", "−5", "25"], ["6", "−1", "1"], ["8", "+1", "1"], ["12", "+5", "25"]] },
+      eq: "Varianza = 52 ÷ 4 = {{13}}",
     },
     {
-      say: "Paso a paso, para la desviación estándar de dos, cuatro, seis. Paso uno: calcula el promedio. Paso dos: resta el promedio a cada dato. Paso tres: eleva al cuadrado. Paso cuatro: promedia: es la varianza. Paso cinco: saca la raíz.",
-      visual: { type: "lines", lines: ["1: promedio 4  ·  2: −2, 0, 2", "3: 4, 0, 4", "4: 8 ÷ 3 ≈ 2,67", "5: √2,67 ≈ {{1,63}}"] },
-      eq: "",
+      say: "Pero la varianza quedó en unidades al cuadrado. Sacar la raíz devuelve la medida a la unidad original: la desviación estándar es raíz de trece, cerca de tres coma seis.",
+      visual: { type: "lines", lines: ["σ = √13", "≈ {{3,6}}"] },
     },
     {
-      say: "Recuerda: el promedio dice dónde está el centro y la dispersión, qué tan repartidos están los datos. Rango: mayor menos menor. Desviación: la raíz de la varianza.",
+      say: "Menos desviación significa datos más parejos. Si el curso A tiene desviación cero coma ocho y el B, dos coma cinco, el A es más parejo.",
+      visual: { type: "bars", ymax: 3, ystep: 1, bars: [{ label: "Curso A", values: [0.8] }, { label: "Curso B", values: [2.5] }], highlight: 0 },
+    },
+    {
+      say: "Recuerda: las distancias al promedio se cancelan si solo las sumas; al cuadrado cuentan todas, su promedio es la varianza y la raíz las devuelve a su unidad.",
       visual: {
         type: "list",
-        title: "Dispersión",
-        items: ["📏 Rango: mayor − menor.", "² Varianza: promedio de diferencias al cuadrado.", "√ Desviación: raíz de la varianza."],
+        title: "Distancias que no se cancelan",
+        items: ["📏 Rango: mayor − menor.", "⚖️ Las distancias al promedio suman 0.", "🟥 Al cuadrado y promediadas: varianza.", "√ Desviación estándar: misma unidad que los datos."],
       },
     },
   ],

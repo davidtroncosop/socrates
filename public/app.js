@@ -61,6 +61,7 @@ import {
 } from "./sheets.js";
 import { $, escape, button, heading } from "./ui.js";
 import { lessonRule, IDEA_EXTRAS } from "./lesson-notes.js";
+import { videoCorpus } from "./video-corpus.js";
 import { IDEA_VISUALS } from "./idea-visuals.js";
 export { IDEA_VISUALS } from "./idea-visuals.js";
 import { practiceBlocked, trialBanner, paywallView, plansView, showsPlans } from "./access.js";
@@ -1184,7 +1185,7 @@ function startBoost(id) {
     mode: "boost",
     lesson: l,
     returnTo: session,
-    questions: prepare(freshQuestions(l, questions, [0, 1, 2])),
+    questions: prepare(freshQuestions(l, questions, [0, 1, 2], Math.random, seenIn(l))),
     index: 0,
     hints: 0,
     wrong: 0,
@@ -1296,6 +1297,9 @@ function startDaily() {
   };
   renderExercise();
 }
+// Lo que la lección ya mostró resuelto fuera de la idea clave y el ejemplo:
+// la idea adicional y los números de cada beat de su video.
+const seenIn = (l) => [IDEA_EXTRAS[l.id], ...(videoCorpus[l.id] ?? [])];
 function start(id, mode = "lesson") {
   if (!lessons.length) return;
   const l = lessons.find((l) => l.id === id) || lessons[0];
@@ -1312,9 +1316,9 @@ function start(id, mode = "lesson") {
   else if (mode === "review")
     questions =
       getSubject(l) === "lenguaje" ? [l.review, l.questions[3]] : [l.review];
-  // Nada de ejercicios que la idea clave o el ejemplo ya resolvieron, ni
-  // repetidos en la misma sesión.
-  questions = prepare(freshQuestions(l, questions, mode === "review" ? [3, 3] : [0, 1, 2, 3]));
+  // Nada de ejercicios que la lección ya resolvió (idea clave, ejemplo o
+  // video), ni repetidos en la misma sesión.
+  questions = prepare(freshQuestions(l, questions, mode === "review" ? [3, 3] : [0, 1, 2, 3], Math.random, seenIn(l)));
   session = {
     canConfirm:
       mode === "review" &&

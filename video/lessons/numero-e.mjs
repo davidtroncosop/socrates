@@ -1,4 +1,17 @@
-// Metáfora: un banco que paga cada vez más seguido; el límite es e.
+// Metáfora: El techo del interés infinito — un banco que paga cada vez más
+// seguido hace crecer la barra, pero nunca explota: choca contra un techo, e.
+const banco = (n) => ({
+  type: "bars",
+  ymax: 3,
+  ystep: 0.5,
+  bars: [
+    { label: "1 pago", values: [2] },
+    { label: "2 pagos", values: [2.25] },
+    { label: "12 pagos", values: [2.613] },
+    { label: "365 pagos", values: [2.715] },
+  ].slice(0, n),
+});
+
 export default {
   id: "numero-e",
   title: "El número e y el logaritmo natural",
@@ -6,15 +19,16 @@ export default {
   beats: [
     {
       say: "Imagina un banco muy generoso: paga cien por ciento de interés al año. Un peso se convierte en dos.",
-      visual: { type: "lines", lines: ["1 pago al año:", "1 · 2 = {{2}}"] },
+      visual: banco(1),
     },
     {
-      say: "Si paga en dos mitades, cincuenta por ciento cada semestre: uno coma cinco por uno coma cinco, dos coma veinticinco. Un poco más.",
-      visual: { type: "lines", lines: ["2 pagos: 1,5 · 1,5 = 2,25"] },
+      say: "Si paga en dos mitades, cincuenta por ciento cada semestre, el interés del primer semestre también gana interés: la barra sube un poco más.",
+      visual: banco(2),
     },
     {
-      say: "Si paga cada mes, llega a dos coma sesenta y uno. Y si paga cada día, cada segundo, cada instante, se acerca a un número especial: e, dos coma siete uno ocho.",
-      visual: { type: "lines", lines: ["2 pagos: 2,25", "12 pagos: 2,61", "365 pagos: 2,71", "infinitos: {{e ≈ 2,718}}"] },
+      say: "Si paga cada mes, sube otra vez; y si paga cada día, un poquito más. Pero mira las barras: cada vez crecen menos. Aunque pague cada segundo, cada instante, la barra nunca explota: choca suavemente contra un techo, el número e, dos coma siete uno ocho.",
+      visual: banco(4),
+      eq: "Techo: {{e ≈ 2,718}}",
     },
     {
       say: "e aparece en todo lo que crece de forma continua: poblaciones, interés continuo, enfriamiento de un café.",

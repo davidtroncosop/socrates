@@ -1,35 +1,46 @@
 // Metáfora: una fila ordenada por estatura, partida en cuatro grupos iguales.
+const DATA = [3, 6, 7, 10, 12, 13, 15];
+const line = (marker, markerLabel) => ({ type: "numberline", min: 0, max: 16, ticks: DATA, marker, markerLabel });
+
 export default {
   id: "cuartiles",
   title: "Cuartiles y percentiles",
   grade: "8° Básico",
   beats: [
     {
-      say: "Tenemos siete datos. Lo primero es ordenarlos de menor a mayor, como una fila por estatura.",
-      visual: { type: "lines", lines: ["2, 4, 5, 7, 8, 9, 11"] },
+      say: "Tenemos siete datos: los minutos que siete estudiantes tardan en llegar al colegio. Lo primero es ordenarlos de menor a mayor, como una fila por estatura: tres, seis, siete, diez, doce, trece y quince.",
+      visual: { type: "numberline", min: 0, max: 16, ticks: DATA },
     },
     {
-      say: "El dato del medio es la mediana, o cuartil dos. Aquí es el siete: deja tres datos a cada lado.",
-      visual: { type: "lines", lines: ["2, 4, 5, [[7]], 8, 9, 11", "Q2 = 7"] },
+      say: "El dato del medio parte la fila en dos mitades iguales: es la mediana, o cuartil dos. Aquí es el diez: deja tres datos a cada lado.",
+      visual: line(10, "Q2"),
+      eq: "Q2 = {{10}}",
     },
     {
-      say: "El cuartil uno es la mediana de la mitad de abajo: dos, cuatro, cinco. Es el cuatro.",
-      visual: { type: "lines", lines: ["2, [[4]], 5 | 7 | 8, 9, 11", "Q1 = 4"] },
+      say: "El cuartil uno es la mediana de la mitad de abajo: tres, seis, siete. Es el seis.",
+      visual: line(6, "Q1"),
+      eq: "Q1 = {{6}}",
     },
     {
-      say: "El cuartil tres es la mediana de la mitad de arriba: ocho, nueve, once. Es el nueve.",
-      visual: { type: "lines", lines: ["2, 4, 5 | 7 | 8, [[9]], 11", "Q3 = 9"] },
+      say: "El cuartil tres es la mediana de la mitad de arriba: doce, trece, quince. Es el trece. Los tres cortes parten la fila en cuatro grupos con la misma cantidad de datos.",
+      visual: line(13, "Q3"),
+      eq: "Q3 = {{13}}",
     },
     {
-      say: "Los cuartiles parten la fila en cuatro grupos. Los percentiles la parten en cien. Si estás en el percentil ochenta, superas al ochenta por ciento del grupo.",
-      visual: { type: "bar", total: "100 %", parts: 10, filled: 8, partLabel: "10 %", caption: "Percentil 80: superas al 80 %" },
+      say: "Cada grupo es un cuarto de la fila: el veinticinco por ciento de los datos.",
+      visual: { type: "bar", total: "Todos los datos", parts: 4, filled: 4, partLabel: "25 %", caption: "Q1 · Q2 · Q3 son los tres cortes" },
     },
     {
-      say: "Recuerda: ordena primero. La mediana es el cuartil dos. Q1 y Q3 son las medianas de cada mitad. Y el percentil dice a cuántos superas.",
+      say: "Los percentiles parten la fila en cien. Si estás en el percentil setenta, el setenta por ciento sacó menos que tú: en un curso de cuarenta, veintiocho estudiantes.",
+      visual: { type: "bar", total: "40 estudiantes", parts: 10, filled: 7, partLabel: "10 %", caption: "Percentil 70: 28 de 40 quedan bajo ti" },
+      eq: "0,7 · 40 = {{28}}",
+    },
+    {
+      say: "Recuerda: ordena primero. La mediana es el cuartil dos. Q1 y Q3 son las medianas de cada mitad. Y el percentil dice qué porcentaje queda bajo ti.",
       visual: {
         type: "list",
-        title: "Cuartiles y percentiles",
-        items: ["📏 Ordena de menor a mayor.", "🎯 Q2: la mediana.", "⬇️⬆️ Q1 y Q3: medianas de cada mitad.", "💯 Percentil: a qué % superas."],
+        title: "Cuartiles",
+        items: ["📏 Ordena de menor a mayor.", "✂️ Q2: la mediana.", "⬇️⬆️ Q1 y Q3: medianas de cada mitad.", "💯 Percentil: % que queda abajo."],
       },
     },
   ],

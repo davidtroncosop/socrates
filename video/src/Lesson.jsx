@@ -7,7 +7,7 @@ import { Screen } from "./visuals/Screen.jsx";
 import { Cards, List, Lines, Marked, Passage, Steps, Table } from "./visuals/Text.jsx";
 import { Angles, Bars, Bell, Curve, Galton, Inscribed, Parabola, Pie, Plane, Poly, Sector, Tales, Trapezoid } from "./visuals/Geo.jsx";
 import { Area, Bar, Chart, Circle, Freq, Grid100, NumberLine, Shape, Tokens, Triangle } from "./visuals/Math.jsx";
-import { GeometryProof, Pouring3D } from "./visuals/Proofs.jsx";
+import { Bars3D, Blocks3D, GeometryProof, Planes3D, Pouring3D, ProbUrn3D } from "./visuals/Proofs.jsx";
 import { FunctionMachine, PowerLadder, ProbSpace } from "./visuals/Concepts.jsx";
 
 const { fontFamily } = loadFont("normal", { weights: ["500", "600", "700", "800"], subsets: ["latin"] });
@@ -46,6 +46,10 @@ export const VISUALS = {
   screen: Screen,
   pouring3d: Pouring3D,
   geoproof: GeometryProof,
+  bars3d: Bars3D,
+  prob_urn3d: ProbUrn3D,
+  blocks3d: Blocks3D,
+  planes3d: Planes3D,
   powerladder: PowerLadder,
   machine: FunctionMachine,
   probspace: ProbSpace,

@@ -1,40 +1,85 @@
-// Metáfora: repartir billetes de cien, de diez y monedas de uno.
+// Metáfora: El Reparto de Billetes — reparte primero las centenas ($100), canjea
+// lo que sobra por decenas ($10) y unidades ($1), y escribe 0 si no alcanza.
 export default {
   id: "base-division-larga",
   title: "División larga paso a paso",
-  grade: "Base",
+  grade: "6° Básico",
   beats: [
     {
-      say: "Hay que repartir ochocientos cincuenta y dos pesos entre cuatro amigos. Imagina ocho billetes de cien, cinco monedas de diez y dos de uno.",
-      visual: { type: "lines", lines: ["852 ÷ 4", "8 de cien · 5 de diez · 2 de uno"] },
+      say: "Dividir setecientos treinta y ocho entre tres es repartir por valor posicional de mayor a menor: primero las placas de cien, luego las barras de diez y al final los cubitos de uno.",
+      visual: {
+        type: "blocks3d",
+        mode: "base10",
+        powers: [2, 1, 0],
+        focus: 0,
+      },
+      eq: "738 ÷ 3  (7 de 100 · 3 de 10 · 8 de 1)",
     },
     {
-      say: "Paso uno: reparte los billetes de cien. Ocho dividido en cuatro: dos para cada uno.",
-      visual: { type: "lines", lines: ["Paso 1: 8 ÷ 4 = {{2}}"] },
+      say: "Empezamos con los siete billetes de cien entre tres amigos: tocan dos para cada uno y sobra un billete de cien. Ese billete que sobra no se pierde: se canjea por diez monedas de diez.",
+      visual: {
+        type: "tokens",
+        size: 56,
+        groups: [
+          { tile: "100", count: 2, label: "amigo 1", cols: 2 },
+          { tile: "100", count: 2, label: "amigo 2", cols: 2 },
+          { tile: "100", count: 2, label: "amigo 3", cols: 2 },
+          { tile: "100", count: 1, label: "sobra 1 → canje", debt: true, cols: 1 },
+        ],
+      },
+      eq: "7 ÷ 3 = {{2}} centenas (sobra 1)",
     },
     {
-      say: "Paso dos: reparte las monedas de diez. Cinco dividido en cuatro: una para cada uno, y sobra una moneda de diez.",
-      visual: { type: "lines", lines: ["Paso 1: 8 ÷ 4 = 2", "Paso 2: 5 ÷ 4 = {{1}}, sobra [[1]]"] },
+      say: "Con las diez monedas del canje más las tres que ya había, tenemos trece decenas. Trece entre tres da cuatro para cada amigo, y sobra una decena que se canjea por diez unidades.",
+      visual: {
+        type: "tokens",
+        size: 50,
+        groups: [
+          { tile: "10", count: 4, label: "amigo 1", cols: 2 },
+          { tile: "10", count: 4, label: "amigo 2", cols: 2 },
+          { tile: "10", count: 4, label: "amigo 3", cols: 2 },
+          { tile: "10", count: 1, label: "sobra 1 → canje", debt: true, cols: 1 },
+        ],
+      },
+      eq: "13 ÷ 3 = {{4}} decenas (sobra 1)",
     },
     {
-      say: "Paso tres: la moneda de diez que sobró se cambia por diez de uno, y se junta con las dos que había: doce. Doce dividido en cuatro: tres.",
-      visual: { type: "lines", lines: ["Paso 1: 8 ÷ 4 = 2", "Paso 2: 5 ÷ 4 = 1, sobra 1", "Paso 3: 12 ÷ 4 = {{3}}"] },
+      say: "Ahora juntamos las diez unidades canjeadas con las ocho iniciales: dieciocho entre tres son seis para cada uno, sin resto. Cada amigo recibe doscientos más cuarenta más seis: doscientos cuarenta y seis.",
+      visual: {
+        type: "bars3d",
+        stacked: true,
+        series: ["Centenas (200)", "Decenas (40)", "Unidades (6)"],
+        bars: [
+          { label: "Amigo 1", values: [200, 40, 6], display: "246" },
+          { label: "Amigo 2", values: [200, 40, 6], display: "246" },
+          { label: "Amigo 3", values: [200, 40, 6], display: "246" },
+        ],
+        badgeTitle: "Comprobación",
+        badge: "246 · 3 = 738 ✓",
+      },
+      eq: "738 ÷ 3 = {{246}}",
     },
     {
-      say: "Cada uno recibe dos, uno, tres: doscientos trece. Comprueba: doscientos trece por cuatro es ochocientos cincuenta y dos.",
-      visual: { type: "lines", lines: ["852 ÷ 4 = {{213}}", "213 · 4 = 852 ✓"] },
+      say: "Cuidado con el cero intermedio: al dividir seiscientos dieciocho entre seis, seis centenas dan una por persona; luego una decena entre seis no alcanza, así que escribes cero en las decenas antes de canjear por dieciocho unidades y obtener tres.",
+      visual: {
+        type: "lines",
+        lines: ["618 ÷ 6:", "6 centenas ÷ 6 = 1", "1 decena ÷ 6 = [[0]] (no alcanza)", "18 unidades ÷ 6 = 3  →  {{103}}"],
+      },
+      eq: "618 ÷ 6 = {{103}}",
     },
     {
-      say: "Ojo: si una cifra no alcanza para repartir, se escribe un cero en el resultado. Quinientos veinticinco dividido en cinco es ciento cinco.",
-      visual: { type: "lines", lines: ["525 ÷ 5", "5 ÷ 5 = 1 · 2 ÷ 5 = [[0]] · 25 ÷ 5 = 5", "= {{105}}"] },
-    },
-    {
-      say: "Recuerda: reparte de izquierda a derecha. Lo que sobra se junta con la cifra siguiente. Si no alcanza, escribe cero. Y comprueba multiplicando.",
+      say: "Recuerda el reparto de billetes: parte por las centenas, canjea lo que sobra por diez del lugar siguiente, escribe cero cuando no alcanza y comprueba multiplicando.",
       visual: {
         type: "list",
-        title: "División larga",
-        items: ["⬅️ De izquierda a derecha.", "➡️ Lo que sobra pasa a la cifra siguiente.", "0️⃣ Si no alcanza, escribe 0.", "✅ Comprueba multiplicando."],
+        title: "El Reparto de Billetes",
+        items: [
+          "📦 Reparte de izquierda a derecha: centenas, decenas, unidades.",
+          "🔁 Lo que sobra se canjea por 10 del lugar siguiente.",
+          "0️⃣ Si un lugar no alcanza para repartir, escribe 0.",
+          "✖️ Comprueba siempre: cociente · divisor + resto = dividendo.",
+        ],
       },
+      eq: "",
     },
   ],
 };

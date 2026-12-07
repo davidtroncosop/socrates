@@ -1,38 +1,41 @@
-// Metáfora: desde el borde se ve el arco con la mitad del ángulo.
+// Metáfora: Retroceder al borde del estadio divide el ángulo a la mitad — al
+// alejar el vértice del centro hasta el borde, mirando el mismo arco, el ángulo
+// de visión se achica exactamente a la mitad.
 export default {
   id: "circunferencia-angulos",
   title: "Ángulos y cuerdas en la circunferencia",
   grade: "3° Medio",
   beats: [
     {
-      say: "Un ángulo del centro tiene su vértice en el centro de la circunferencia. Este abarca el arco rojo y mide ochenta grados.",
-      visual: { type: "inscribed", central: 80, show: ["central"] },
+      say: "Imagina un estadio redondo. Desde el centro de la cancha miras un arco de la galería con un ángulo de cien grados: es un ángulo del centro.",
+      visual: { type: "inscribed", central: 100, show: ["central"] },
+      eq: "Ángulo del centro: 100°",
     },
     {
-      say: "Un ángulo inscrito tiene su vértice en la circunferencia. Si abarca el mismo arco, mide la mitad: cuarenta grados.",
-      visual: { type: "inscribed", central: 80, show: ["central", "inscribed"] },
-      eq: "80° ÷ 2 = 40°",
+      say: "Ahora retrocede hasta el borde del estadio y mira el mismo arco. Estás más lejos, así que lo ves más angosto: exactamente la mitad, cincuenta grados. Es un ángulo inscrito.",
+      visual: { type: "inscribed", central: 100, show: ["central", "inscribed"] },
+      eq: "100° ÷ 2 = {{50°}}",
     },
     {
-      say: "Si el arco es media circunferencia, el ángulo del centro mide ciento ochenta. El inscrito, la mitad: noventa. Siempre es un ángulo recto.",
+      say: "¿Por qué justo la mitad? Los dos radios forman un triángulo isósceles con el borde, y el ángulo exterior de ese triángulo es la suma de dos ángulos iguales: el del centro es el doble del inscrito.",
+      visual: { type: "inscribed", central: 100, show: ["central", "inscribed"] },
+    },
+    {
+      say: "Si el arco es media circunferencia, desde el centro lo ves con ciento ochenta grados. Desde el borde, la mitad: noventa. Todo ángulo inscrito en un diámetro es recto.",
       visual: { type: "inscribed", central: 180, show: ["central", "inscribed"] },
-      eq: "180° ÷ 2 = 90°",
+      eq: "180° ÷ 2 = {{90°}}",
     },
     {
-      say: "Ojo: es al revés de lo que parece. El del centro es el doble del inscrito, no la mitad.",
-      visual: { type: "cards", items: [{ icon: "⚠️", title: "Centro = doble del inscrito", text: "Inscrito = mitad del centro" }] },
-      eq: "",
+      say: "Si dos cuerdas se cortan, los trozos cumplen una regla: los productos son iguales. Dos por doce igual tres por equis: veinticuatro igual tres equis, equis es ocho.",
+      visual: { type: "table", headers: ["Cuerda", "Trozos", "Producto"], rows: [["Primera", "2 · 12", "24"], ["Segunda", "3 · x", "24"]] },
+      eq: "2 · 12 = 3 · x → x = {{8}}",
     },
     {
-      say: "Si dos cuerdas se cortan, los trozos cumplen una regla: los productos son iguales. Tres por ocho igual cuatro por equis: veinticuatro igual cuatro equis, equis es seis.",
-      visual: { type: "lines", lines: ["a · b = c · d", "3 · 8 = 4 · x", "x = {{6}}"] },
-    },
-    {
-      say: "Recuerda: el inscrito mide la mitad del ángulo del centro. Sobre un diámetro, noventa grados. Y con dos cuerdas, los productos de sus trozos son iguales.",
+      say: "Recuerda el estadio: desde el borde ves el mismo arco con la mitad del ángulo del centro. Sobre un diámetro, noventa grados. Y con dos cuerdas, los productos de sus trozos son iguales.",
       visual: {
         type: "list",
-        title: "Circunferencia",
-        items: ["⭕ Inscrito = mitad del centro.", "📐 Sobre un diámetro: 90°.", "✖️ Cuerdas: a · b = c · d."],
+        title: "El borde del estadio",
+        items: ["🏟️ Inscrito = mitad del ángulo del centro.", "📐 Sobre un diámetro: 90°.", "✖️ Cuerdas: a · b = c · d."],
       },
     },
   ],

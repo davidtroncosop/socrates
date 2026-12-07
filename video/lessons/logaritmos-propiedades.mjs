@@ -16,6 +16,7 @@ export default {
           { expr: "Piso 2: log₂ 4", val: "2" },
           { expr: "Piso 0: log₂ 1", val: "0" },
         ],
+        arrows: ["× 4", "× 2", "× 4"],
         focus: 0,
         badgeTitle: "Suma pisos",
         badge: "2 + 3 = 5",
@@ -25,12 +26,18 @@ export default {
     {
       say: "Por eso multiplicar números adentro del logaritmo equivale a sumar sus pisos: logaritmo de a por be es logaritmo de a más logaritmo de be. Y dividir equivale a restar pisos.",
       visual: {
-        type: "lines",
-        lines: [
-          "Producto → suma:   log_b(a · c) = {{log_b a + log_b c}}",
-          "División → resta:  log_b(a ÷ c) = {{log_b a − log_b c}}",
-          "Ejemplo:  log₃ 9 + log₃ 3 = log₃ 27 = {{3}}",
+        type: "powerladder",
+        base: "10",
+        direction: "up",
+        steps: [
+          { expr: "log₁₀ 1.000", val: "3" },
+          { expr: "log₁₀ 100", val: "2" },
+          { expr: "log₁₀ 10", val: "1" },
+          { expr: "log₁₀ 1", val: "0" },
         ],
+        focus: 0,
+        badgeTitle: "Producto → suma",
+        badge: "2 + 1 = 3",
       },
       eq: "log(a · c) = log a + log c",
     },

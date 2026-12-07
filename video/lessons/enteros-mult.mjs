@@ -1,40 +1,90 @@
-// Metáfora: cada signo menos es una media vuelta (como en «signs»).
+// Metáfora: Las Medias Vueltas del Menos — multiplicar es repetir saltos en la
+// recta numérica, y cada signo menos da una media vuelta de 180°.
 export default {
   id: "enteros-mult",
   title: "Multiplicar y dividir enteros",
   grade: "8° Básico",
   beats: [
     {
-      say: "Para multiplicar enteros, primero olvida los signos y multiplica los números. Tres por cuatro, doce.",
-      visual: { type: "lines", lines: ["(−3) · 4", "3 · 4 = 12"] },
+      say: "Multiplicar es dar saltos iguales en la recta numérica. Tres por cuatro son tres saltos de cuatro hacia la derecha, mirando hacia adelante: llegas al doce.",
+      visual: {
+        type: "numberline",
+        min: -14,
+        max: 14,
+        every: 2,
+        arrows: [
+          { from: 0, to: 4, label: "+4", color: "#047857", row: 0 },
+          { from: 4, to: 8, label: "+4", color: "#047857", row: 1 },
+          { from: 8, to: 12, label: "+4", color: "#047857", row: 0 },
+        ],
+        marker: 12,
+      },
+      eq: "3 · 4 = {{12}}",
     },
     {
-      say: "Después decide el signo. Imagina que cada signo menos es una media vuelta. Con una sola media vuelta, quedas mirando hacia atrás: negativo.",
-      visual: { type: "lines", lines: ["(−3) · 4", "un signo menos → {{−12}}"] },
+      say: "Cada signo menos es una media vuelta de ciento ochenta grados. En menos cuatro por tres hay un solo signo menos: das una media vuelta, quedas mirando a la izquierda y tres saltos de cuatro te llevan al menos doce.",
+      visual: {
+        type: "numberline",
+        min: -14,
+        max: 14,
+        every: 2,
+        arrows: [
+          { from: 0, to: -4, label: "−4", color: "#dc2626", row: 0 },
+          { from: -4, to: -8, label: "−4", color: "#dc2626", row: 1 },
+          { from: -8, to: -12, label: "−4", color: "#dc2626", row: 0 },
+        ],
+        marker: -12,
+      },
+      eq: "(−4) · 3 = {{−12}}",
     },
     {
-      say: "Con dos signos menos das dos medias vueltas, y vuelves a mirar al frente: positivo. Menos tres por menos cuatro, doce.",
-      visual: { type: "lines", lines: ["(−3) · (−4)", "dos signos menos → {{+12}}"] },
+      say: "¿Y con dos signos menos? Das dos medias vueltas seguidas y vuelves a quedar mirando al frente, hacia la derecha. Por eso menos cuatro por menos tres vuelve a dar doce positivo.",
+      visual: {
+        type: "numberline",
+        min: -14,
+        max: 14,
+        every: 2,
+        arrows: [
+          { from: 0, to: 4, label: "2 medias vueltas", color: "#047857", row: 0 },
+          { from: 4, to: 8, label: "+4", color: "#047857", row: 1 },
+          { from: 8, to: 12, label: "+4", color: "#047857", row: 0 },
+        ],
+        marker: 12,
+      },
+      eq: "(−4) · (−3) = {{+12}}",
     },
     {
-      say: "La regla corta: signos iguales, positivo. Signos distintos, negativo.",
-      visual: { type: "lines", lines: ["+ · + = +", "− · − = +", "+ · − = −", "− · + = −"] },
+      say: "De esas medias vueltas nace la regla de los signos: signos iguales dan cero o dos vueltas y el resultado es positivo; signos distintos dan una vuelta y el resultado es negativo.",
+      visual: {
+        type: "cards",
+        items: [
+          { icon: "➕", title: "Signos iguales → (+)", text: "+ · + = +   y   − · − = + (0 o 2 medias vueltas)" },
+          { icon: "📉", title: "Signos distintos → (−)", text: "+ · − = −   y   − · + = − (1 media vuelta)" },
+        ],
+      },
+      eq: "",
     },
     {
-      say: "Para dividir, la regla es la misma. Menos veinticuatro dividido en seis: cuatro, y como los signos son distintos, menos cuatro.",
-      visual: { type: "lines", lines: ["(−24) ÷ 6", "24 ÷ 6 = 4", "signos distintos → {{−4}}"] },
+      say: "Al dividir vale exactamente la misma regla, y con tres factores basta contar los signos menos: en menos dieciocho dividido en tres, signos distintos dan menos seis; en menos dos por menos cuatro por menos tres, tres medias vueltas dejan el signo negativo: menos veinticuatro.",
+      visual: {
+        type: "lines",
+        lines: ["(−18) ÷ 3 = {{−6}}   (1 signo menos)", "(−2) · (−4) · (−3) = {{−24}}   (3 signos menos)"],
+      },
+      eq: "",
     },
     {
-      say: "Con tres números, ve de a dos. Menos dos por menos tres es seis. Seis por menos cinco, menos treinta.",
-      visual: { type: "lines", lines: ["(−2) · (−3) · (−5)", "= 6 · (−5)", "= {{−30}}"] },
-    },
-    {
-      say: "Recuerda: multiplica los números y después el signo. Iguales, positivo. Distintos, negativo.",
+      say: "Recuerda las medias vueltas del menos: multiplica o divide primero los números, y luego cuenta las medias vueltas: cantidad par da positivo y cantidad impar da negativo.",
       visual: {
         type: "list",
-        title: "Multiplicar enteros",
-        items: ["✖️ Primero los números.", "➕ Signos iguales: positivo.", "➖ Signos distintos: negativo.", "➗ Para dividir, igual."],
+        title: "Las Medias Vueltas del Menos",
+        items: [
+          "✖️ Primero multiplica o divide los números sin signo.",
+          "🧭 Cada signo menos da una media vuelta de 180°.",
+          "➕ Cantidad par de signos menos (signos iguales) → positivo.",
+          "➗ Cantidad impar de signos menos (signos distintos) → negativo.",
+        ],
       },
+      eq: "",
     },
   ],
 };

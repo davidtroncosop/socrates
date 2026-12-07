@@ -1,44 +1,38 @@
-// Metáfora: la etiqueta de la tienda; lo que se descuenta y lo que pagas.
-const bar = (filled, caption) => ({ type: "bar", total: "$10.000", parts: 10, filled, partLabel: "10 %", caption });
-
+// Metáfora: el factor que encoge o estira — un descuento deja una parte del
+// 100 % (× 0,75); un aumento agrega un trozo (× 1,15).
 export default {
   id: "variacion-porcentual",
   title: "Aumentos y descuentos",
   grade: "8° Básico",
   beats: [
     {
-      say: "Una polera cuesta diez mil pesos y tiene treinta por ciento de descuento. ¿Cuánto pagas?",
-      visual: bar(10, "Precio: $10.000"),
+      say: "Una mochila cuesta doce mil pesos: eso es el cien por ciento. Tiene un descuento del veinticinco por ciento.",
+      visual: { type: "bar", total: "$12.000 = 100 %", parts: 4, filled: 4, partLabel: "25 %", caption: "El precio completo" },
     },
     {
-      say: "El treinta por ciento de diez mil es tres mil. Ese es el descuento.",
-      visual: bar(7, "Descuento: 30 % = $3.000"),
-      eq: "10.000 · 0,3 = 3.000",
+      say: "El descuento borra uno de los cuatro trozos. Lo que pagas es lo que queda: el setenta y cinco por ciento. En vez de calcular el descuento y restarlo, multiplicas directo por cero coma setenta y cinco.",
+      visual: { type: "bar", total: "$12.000 = 100 %", parts: 4, filled: 3, partLabel: "25 %", caption: "Pagas el 75 %" },
+      eq: "12.000 · 0,75 = {{9.000}}",
     },
     {
-      say: "Pagas lo que queda: diez mil menos tres mil, siete mil pesos. Es el setenta por ciento del precio.",
-      eq: "10.000 − 3.000 = 7.000",
+      say: "Un aumento estira la barra. Un pasaje de seis mil sube un quince por ciento: al cien por ciento se le pega un trozo de quince. Ahora vale el ciento quince por ciento: multiplicas por uno coma quince.",
+      visual: { type: "bars", ymax: 8000, ystep: 2000, bars: [{ label: "Antes (100 %)", values: [6000] }, { label: "Después (115 %)", values: [6000, 900] }], highlight: 1 },
+      eq: "6.000 · 1,15 = {{6.900}}",
     },
     {
-      say: "Un aumento es al revés: se suma. Un pasaje de cinco mil que sube veinte por ciento: el veinte por ciento es mil, y ahora cuesta seis mil.",
-      visual: { type: "lines", lines: ["20 % de 5.000 = 1.000", "5.000 + 1.000 = {{6.000}}"] },
-      eq: "",
+      say: "El factor lo dice todo: si es menor que uno, el precio baja; si es mayor que uno, sube.",
+      visual: { type: "table", headers: ["Cambio", "Factor"], rows: [["−25 %", "0,75"], ["−10 %", "0,9"], ["+15 %", "1,15"], ["+50 %", "1,5"]] },
     },
     {
-      say: "¿Y en qué porcentaje aumentó algo? Un curso pasó de cuarenta a cincuenta estudiantes. Aumentó diez. Diez de cuarenta es el veinticinco por ciento. Siempre se compara con lo que había antes.",
-      visual: { type: "lines", lines: ["40 → 50: aumentó 10", "10 ÷ [[40]] = 0,25 = {{25 %}}"] },
+      say: "¿Y en qué porcentaje cambió algo? Un club pasó de sesenta a setenta y cinco socios. Aumentó quince, y quince de sesenta es un cuarto: veinticinco por ciento. Siempre se compara con el valor de antes.",
+      visual: { type: "lines", lines: ["75 − 60 = 15", "15 ÷ 60 = 0,25 = {{25 %}}"] },
     },
     {
-      say: "Paso a paso, para un descuento del treinta por ciento sobre diez mil. Paso uno: calcula el porcentaje. Paso dos: réstalo si es descuento, o súmalo si es aumento.",
-      visual: { type: "lines", lines: ["Paso 1: 30 % de 10.000 = 3.000", "Paso 2: 10.000 − 3.000 = {{7.000}}"] },
-      eq: "",
-    },
-    {
-      say: "Recuerda: calcula el porcentaje del precio. En un descuento, réstalo. En un aumento, súmalo. Y para saber el porcentaje de cambio, compara con lo de antes.",
+      say: "Recuerda el factor: un descuento multiplica por menos de uno, un aumento por más de uno, y el porcentaje de cambio se calcula sobre el valor inicial.",
       visual: {
         type: "list",
-        title: "Aumentos y descuentos",
-        items: ["🏷️ Descuento: se resta.", "📈 Aumento: se suma.", "🔍 % de cambio: compara con lo de antes."],
+        title: "El factor que encoge o estira",
+        items: ["⬇️ Descuento de p %: · (1 − p/100).", "⬆️ Aumento de p %: · (1 + p/100).", "📐 % de cambio = cambio ÷ valor inicial."],
       },
     },
   ],

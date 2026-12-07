@@ -1,41 +1,42 @@
-// Metáfora: flechas que se encadenan.
+// Metáfora: flechas que se encadenan, punta con cola.
 const plane = (more) => ({ type: "plane", min: -2, max: 8, ...more });
 
 export default {
   id: "vectores",
   title: "Vectores",
-  grade: "2° Medio",
+  grade: "1° Medio",
   beats: [
     {
-      say: "Un vector es una flecha. El vector dos, tres dice: avanza dos en equis y sube tres.",
-      visual: plane({ vector: [[0, 0], [2, 3]], points: [[0, 0, "inicio"], [2, 3]] }),
-      eq: "(2, 3)",
+      say: "Un vector es una flecha. El vector uno, cuatro dice: avanza uno en equis y sube cuatro.",
+      visual: plane({ vector: [[0, 0], [1, 4]], points: [[0, 0, "inicio"], [1, 4]] }),
+      eq: "(1, 4)",
     },
     {
-      say: "Para sumar vectores, pon uno detrás del otro. Después de dos, tres, sigue el cuatro, menos uno.",
-      visual: plane({ vector: [[2, 3], [4, -1]], points: [[2, 3], [6, 2]] }),
-      eq: "(2, 3) + (4, −1)",
+      say: "Para sumar vectores, pon uno detrás del otro: la cola del segundo en la punta del primero. Desde uno, cuatro, sigue el tres, menos dos.",
+      visual: plane({ vectors: [[[0, 0], [1, 4]]], vector: [[1, 4], [3, -2]], points: [[0, 0, "inicio"], [1, 4], [4, 2]] }),
+      eq: "(1, 4) + (3, −2)",
     },
     {
-      say: "Llegas a seis, dos. Se suman las equis con las equis y las y con las y: dos más cuatro, seis; tres menos uno, dos.",
-      eq: "(2 + 4, 3 − 1) = (6, 2)",
+      say: "La flecha que va directo del inicio al final es la suma: cuatro, dos. Se suman las equis con las equis y las y con las y: uno más tres, cuatro; cuatro menos dos, dos.",
+      visual: plane({ vectors: [[[0, 0], [1, 4]], [[1, 4], [3, -2]], [[0, 0], [4, 2], "result"]], points: [[0, 0, "inicio"], [4, 2]] }),
+      eq: "(1 + 3, 4 − 2) = {{(4, 2)}}",
     },
     {
-      say: "El largo de un vector se llama módulo. El vector tres, cuatro forma un triángulo rectángulo: por Pitágoras, raíz de nueve más dieciséis, cinco.",
-      visual: plane({ vector: [[0, 0], [3, 4]], walk: [3, 4], points: [[0, 0, ""], [3, 4]] }),
-      eq: "|(3, 4)| = √(9 + 16) = 5",
+      say: "El largo de un vector se llama módulo. El vector cinco, doce forma un triángulo rectángulo: por Pitágoras, raíz de veinticinco más ciento cuarenta y cuatro, trece.",
+      visual: { type: "plane", min: -1, max: 13, vector: [[0, 0], [5, 12]], walk: [5, 12], points: [[0, 0, ""], [5, 12]] },
+      eq: "|(5, 12)| = √(25 + 144) = {{13}}",
     },
     {
-      say: "Multiplicar un vector por tres lo hace tres veces más largo: cada componente se multiplica por tres.",
-      visual: { type: "lines", lines: ["3 · (2, −1)", "= (6, {{−3}})"] },
-      eq: "",
+      say: "Multiplicar un vector por dos lo estira al doble, en la misma dirección: cada componente se multiplica por dos. Dos por tres, menos dos es seis, menos cuatro.",
+      visual: { type: "plane", min: -5, max: 7, vectors: [[[0, 0], [3, -2]]], vector: [[0, 0], [6, -4]], points: [[0, 0, ""], [3, -2], [6, -4]] },
+      eq: "2 · (3, −2) = {{(6, −4)}}",
     },
     {
-      say: "Recuerda: suma x con x e y con y. El módulo se calcula con Pitágoras. Y multiplicar por un número estira la flecha.",
+      say: "Recuerda: suma punta con cola, x con x e y con y. El módulo se calcula con Pitágoras. Y multiplicar por un número estira la flecha.",
       visual: {
         type: "list",
         title: "Vectores",
-        items: ["➡️ Suma componente a componente.", "📏 Módulo: √(a² + b²).", "✖️ k · (a, b) = (ka, kb)."],
+        items: ["➡️ Suma punta con cola: componente a componente.", "📏 Módulo: √(a² + b²).", "✖️ k · (a, b) = (ka, kb)."],
       },
     },
   ],

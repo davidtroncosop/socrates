@@ -1,56 +1,84 @@
-// Metáforas: la receta que crece al mismo ritmo y el «valor de uno» (k).
-const H = ["Cuadernos", "Precio"];
-
+// Metáfora: El Valor de Uno (k) — encoge el total a 1 unidad en la barra y luego
+// escala en barras 3D para cualquier cantidad proporcional.
 export default {
   id: "proporciones",
   title: "Proporcionalidad directa y regla de tres",
   grade: "7° Básico",
   beats: [
     {
-      say: "Si una receta de queque es para cuatro personas y llegan ocho, duplicas todos los ingredientes. Cuando dos cantidades crecen juntas, al mismo ritmo, son directamente proporcionales.",
-      visual: { type: "cards", items: [{ icon: "🧁", title: "La receta que crece", text: "El doble de invitados, el doble de ingredientes" }] },
+      say: "Dos cantidades son directamente proporcionales cuando crecen al mismo ritmo. Si tres cuadernos cuestan seis mil pesos, el truco maestro es buscar primero el valor de uno: seis mil dividido en tres da dos mil pesos por cuaderno.",
+      visual: {
+        type: "bar",
+        total: "3 cuadernos = $6.000",
+        parts: 3,
+        filled: 1,
+        partLabel: "$2.000",
+        caption: "Primero encoge a 1 unidad: k = $2.000",
+      },
+      eq: "6.000 ÷ 3 = {{$2.000}}",
     },
     {
-      say: "Ahora, en la librería: dos cuadernos cuestan seis mil pesos.",
-      visual: { type: "table", headers: H, rows: [["2", "$6 000"]] },
+      say: "Con el valor de uno en la mano, calcular cinco cuadernos es inmediato: multiplicas dos mil por cinco y obtienes diez mil pesos. Fíjate cómo las barras crecen en escalera pareja.",
+      visual: {
+        type: "bars3d",
+        bars: [
+          { label: "1 cuaderno", value: 2000, display: "$2.000", color: "amber" },
+          { label: "3 cuadernos", value: 6000, display: "$6.000", color: "blue" },
+          { label: "5 cuadernos", value: 10000, display: "$10.000", color: "green" },
+        ],
+        highlight: 2,
+        badgeTitle: "Constante k",
+        badge: "y = 2.000 · x",
+      },
+      eq: "5 · 2.000 = {{$10.000}}",
     },
     {
-      say: "La clave es averiguar el precio de uno. Si dos cuestan seis mil, uno cuesta la mitad: tres mil. Ese valor de uno es la constante de proporcionalidad: k igual a tres mil.",
-      visual: { type: "table", headers: H, rows: [["2", "$6 000"], ["1", "$3 000"]], arrow: { from: 0, to: 1, label: "÷ 2" } },
+      say: "En una tabla proporcional, el cociente entre el precio y la cantidad nunca cambia: dos mil entre uno, seis mil entre tres y diez mil entre cinco siempre dan la misma constante k igual a dos mil.",
+      visual: {
+        type: "table",
+        headers: ["Cuadernos (x)", "Precio (y)", "Cociente y ÷ x"],
+        rows: [
+          ["1", "$2.000", "$2.000"],
+          ["3", "$6.000", "$2.000"],
+          ["5", "$10.000", "{{$2.000}}"],
+        ],
+        highlight: 2,
+      },
+      eq: "y ÷ x = k = {{2.000}}",
     },
     {
-      say: "¿Cuánto cuestan cinco cuadernos? Cinco veces el precio de uno.",
-      visual: { type: "table", headers: H, rows: [["2", "$6 000"], ["1", "$3 000"], ["5", "?"]], arrow: { from: 1, to: 2, label: "× 5" } },
+      say: "Con ecuaciones funciona igual. Si equis dividido en cinco es siete, significa que una de cinco partes vale siete; entonces el total equis vale cinco veces siete, treinta y cinco.",
+      visual: {
+        type: "bars3d",
+        bars: [
+          { label: "1 parte", value: 7, display: "7", color: "amber" },
+          { label: "5 partes (x)", value: 35, display: "35", color: "blue" },
+        ],
+        highlight: 1,
+        badgeTitle: "x ÷ 5 = 7",
+        badge: "x = 7 · 5 = 35",
+      },
+      eq: "x ÷ 5 = 7  →  x = {{35}}",
     },
     {
-      say: "Cinco por tres mil: quince mil pesos. Así funciona: el precio es k veces la cantidad.",
-      visual: { type: "table", headers: H, rows: [["2", "$6 000"], ["1", "$3 000"], ["5", "$15 000"]], arrow: { from: 1, to: 2, label: "× 5" }, highlight: 2 },
-      eq: "y = k · x = 3 000 · 5 = 15 000",
-    },
-    {
-      say: "Para saber si dos cantidades son proporcionales, divide una por la otra en cada fila. Si siempre da lo mismo, son proporcionales: aquí siempre da tres mil.",
-      visual: { type: "cards", items: [{ icon: "📐", title: "El cociente no cambia", text: "6 000 ÷ 2 = 3 000   ·   15 000 ÷ 5 = 3 000" }] },
+      say: "Y al revés: si seis unidades valen cuarenta y ocho, buscar equis es volver al valor de uno dividiendo por seis. Cuarenta y ocho dividido en seis da ocho.",
+      visual: {
+        type: "lines",
+        lines: ["6x = 48  (6 unidades valen 48)", "Valor de 1:  x = 48 [[÷ 6]] = {{8}}"],
+      },
       eq: "",
     },
     {
-      say: "Con ecuaciones: equis dividido en cuatro, igual a seis. Si cada una de las cuatro partes vale seis, el total es seis por cuatro: veinticuatro.",
-      visual: { type: "lines", lines: ["x ÷ 4 = 6", "x = 6 [[· 4]]", "x = 24"] },
-    },
-    {
-      say: "Y si tres veces equis es cuarenta y cinco, una sola equis es cuarenta y cinco dividido en tres: quince. Es buscar el valor de uno.",
-      visual: { type: "lines", lines: ["3x = 45", "x = 45 [[÷ 3]]", "x = 15"] },
-    },
-    {
-      say: "Paso a paso: si tres cuadernos cuestan seis mil, ¿cuánto cuestan cinco? Paso uno: busca el valor de uno, dividiendo. Paso dos: multiplica por la cantidad que te piden.",
-      visual: { type: "lines", lines: ["Paso 1: 6.000 ÷ 3 = 2.000 cada uno", "Paso 2: 2.000 · 5 = {{10.000}}"] },
-      eq: "",
-    },
-    {
-      say: "Recuerda: busca el valor de uno, multiplícalo por la cantidad que te piden, y si el cociente es siempre igual, la relación es proporcional.",
+      say: "Recuerda el valor de uno: divide primero para encontrar cuánto vale una sola unidad, multiplica por lo que necesites y verifica que el cociente se mantenga constante.",
       visual: {
         type: "list",
-        title: "Proporcionalidad directa",
-        items: ["1️⃣ Busca el valor de uno: k.", "✖️ Multiplica k por la cantidad que te piden.", "➗ Si el cociente es siempre igual, es proporcional."],
+        title: "El Valor de Uno",
+        items: [
+          "1️⃣ Primero busca el valor de 1 unidad (constante k).",
+          "✖️ Multiplica k por la cantidad que te piden.",
+          "➗ En proporcionalidad directa, el cociente y ÷ x no cambia.",
+          "📈 Al doble de unidades le corresponde el doble de valor.",
+        ],
       },
     },
   ],

@@ -1,5 +1,5 @@
-// Metáfora: la misma pizza cortada en más o menos trozos.
-const bar = (parts, filled, partLabel, caption) => ({ type: "bar", total: "1 pizza", parts, filled, partLabel, caption });
+// Metáfora: la misma barra de chocolate cortada en más o menos trozos.
+const bar = (parts, filled, partLabel, caption) => ({ type: "bar", total: "1 barra de chocolate", parts, filled, partLabel, caption });
 
 export default {
   id: "base-fracciones-equivalentes",
@@ -7,37 +7,38 @@ export default {
   grade: "Base",
   beats: [
     {
-      say: "Un medio de pizza.",
+      say: "Media barra de chocolate.",
       visual: bar(2, 1, "1/2", "1/2"),
     },
     {
-      say: "Si cortas cada trozo en dos, la misma cantidad de pizza son dos cuartos. Un medio y dos cuartos son equivalentes: valen lo mismo.",
+      say: "Si cortas cada trozo en dos, la misma cantidad de chocolate son dos cuartos. Un medio y dos cuartos son equivalentes: valen lo mismo, solo cambian los cortes.",
       visual: bar(4, 2, "1/4", "1/2 = 2/4"),
+      eq: "1/2 = {{2/4}}",
     },
     {
-      say: "Y si cortas cada trozo en tres, son tres sextos. La regla: multiplica arriba y abajo por el mismo número.",
-      visual: bar(6, 3, "1/6", "1/2 = 3/6"),
-      eq: "(1 · 3)/(2 · 3) = 3/6",
+      say: "Y si vuelves a cortar cada trozo en dos, son cuatro octavos. Cada corte multiplica por el mismo número los trozos que tienes y los trozos del total.",
+      visual: bar(8, 4, "1/8", "1/2 = 2/4 = 4/8"),
+      eq: "(1 · 4)/(2 · 4) = {{4/8}}",
     },
     {
-      say: "Para encontrar el número que falta: un medio igual a cuántos sextos. Abajo, el dos se multiplicó por tres. Arriba también: uno por tres, tres.",
-      visual: { type: "lines", lines: ["1/2 = ?/6", "2 · [[3]] = 6", "1 · [[3]] = {{3}}"] },
-      eq: "",
+      say: "La regla para amplificar: multiplica arriba y abajo por el mismo número. Tres cuartos, por cinco arriba y abajo: quince veinteavos.",
+      visual: { type: "lines", lines: ["3/4", "= (3 · 5)/(4 · 5)", "= {{15/20}}"] },
     },
     {
-      say: "Simplificar es al revés: divide arriba y abajo por el mismo número. Seis octavos, dividido en dos: tres cuartos.",
-      visual: { type: "lines", lines: ["6/8", "6 ÷ 2 = 3 · 8 ÷ 2 = 4", "= {{3/4}}"] },
+      say: "Simplificar es juntar trozos. Quince veinteavos: si juntas los trozos de a cinco, quedan cuatro bloques grandes y tienes tres. Quince veinteavos es tres cuartos.",
+      visual: bar(4, 3, "5/20", "15/20 = 3/4 (bloques de a 5)"),
+      eq: "(15 ÷ 5)/(20 ÷ 5) = {{3/4}}",
     },
     {
       say: "Ojo: arriba y abajo no se suma ni se resta lo mismo. Se multiplica o se divide.",
-      visual: { type: "cards", items: [{ icon: "⚠️", title: "Multiplica o divide", text: "Nunca sumes ni restes lo mismo arriba y abajo" }] },
+      visual: { type: "cards", items: [{ icon: "⚠️", title: "No se suma", text: "1/2 no es (1 + 2)/(2 + 2)" }] },
     },
     {
-      say: "Recuerda: fracciones equivalentes valen lo mismo. Multiplica o divide arriba y abajo por el mismo número.",
+      say: "Recuerda: fracciones equivalentes son la misma barra con otros cortes. Multiplica o divide arriba y abajo por el mismo número.",
       visual: {
         type: "list",
         title: "Fracciones equivalentes",
-        items: ["🍕 Misma pizza, otro corte.", "✖️ Amplificar: multiplica arriba y abajo.", "➗ Simplificar: divide arriba y abajo."],
+        items: ["🍫 Misma barra, distintos cortes.", "✖️ Amplificar: · arriba y abajo.", "➗ Simplificar: ÷ arriba y abajo.", "🚫 Nunca sumes lo mismo."],
       },
     },
   ],

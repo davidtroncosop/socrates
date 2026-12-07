@@ -32,7 +32,7 @@ export default {
         stage: "parts",
         solid: "prism",
       },
-      eq: "5 caras · 9 aristas · 6 vértices",
+      eq: "Caras · Aristas · Vértices",
     },
     {
       say: "Un truco muy rápido para los vértices: un prisma tiene dos bases iguales, así que sus vértices son el doble de los lados de la base. Una pirámide tiene una base y una sola punta arriba, así que suma uno.",

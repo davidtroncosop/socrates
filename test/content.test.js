@@ -253,3 +253,140 @@ test("all video lesson visual types exist in Lesson.jsx VISUALS registry", async
     }
   }
 });
+
+test("math videos show the lesson's grade and none is text-only", async () => {
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const { pathToFileURL } = await import("node:url");
+  const GRADE = { "5b": "5° Básico", "6b": "6° Básico", "7b": "7° Básico", "8b": "8° Básico", "1m": "1° Medio", "2m": "2° Medio", "3m": "3° Medio", "4m": "4° Medio" };
+  // Rótulos sin curso: las lecciones base de 6° y los electivos de 3° y 4° medio.
+  const LABEL = { "6b": "Base", "3m": "Electivo", "4m": "Electivo" };
+  const TEXT = new Set(["lines", "cards", "list", "steps", "table", "passage"]);
+  for (const l of seedCatalog().lessons.filter((l) => l.subject === "matematica")) {
+    const file = path.resolve("video/lessons", `${l.id}.mjs`);
+    if (!fs.existsSync(file)) continue;
+    const video = (await import(pathToFileURL(file).href)).default;
+    assert.ok([GRADE[l.grade], LABEL[l.grade]].includes(video.grade), `${l.id}: el video dice «${video.grade}» y la lección es ${l.grade}`);
+    assert.ok(video.beats.some((b) => b.visual && !TEXT.has(b.visual.type)), `${l.id}: el video es solo texto`);
+  }
+});
+
+test("public/video-corpus.js está al día con los guiones de video", async () => {
+  const { readBeats } = await import("../scripts/video-corpus.mjs");
+  const { numbersIn } = await import("../public/generators.js");
+  const { videoCorpus } = await import("../public/video-corpus.js");
+  const beats = await readBeats();
+  const round = (n) => Math.round(n * 1e6) / 1e6;
+  for (const [id, list] of Object.entries(beats))
+    assert.deepEqual(videoCorpus[id], list.map((t) => [...new Set(numbersIn(t).map(round))]), `${id}: corre node scripts/video-corpus.mjs`);
+});
+
+test("Ola 1A critical lessons have zero example/video collisions and preserve pedagogical fixes", async () => {
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const { pathToFileURL } = await import("node:url");
+  const { solvedIn } = await import("../public/generators.js");
+
+  const ola1a = [
+    "base-graficos-barras",
+    "base-posibilidad",
+    "base-fracciones-recta",
+    "angulos-paralelas",
+    "base-simetria",
+    "base-cuerpos",
+    "despejar-formulas",
+    "inversa-formula",
+    "potencias-negativas",
+    "segmentos-circulares",
+    "notacion-cientifica",
+    "logaritmos-propiedades",
+    "ipc-uf",
+    "racionales-propiedades",
+    "ecuacion-cuadratica",
+  ];
+  const catalog = seedCatalog();
+  const norm = (s) =>
+    String(s || "")
+      .toLowerCase()
+      .replace(/[−–—]/g, "-")
+      .replace(/\s+/g, " ")
+      .trim();
+
+  for (const id of ola1a) {
+    const lesson = catalog.lessons.find((l) => l.id === id);
+    assert.ok(lesson, `missing Ola 1A lesson ${id}`);
+    const vidFile = path.resolve("video/lessons", `${id}.mjs`);
+    let beatTexts = [];
+    if (fs.existsSync(vidFile)) {
+      const mod = (await import(pathToFileURL(vidFile).href)).default;
+      const visualText = (v) => {
+        if (!v) return "";
+        const parts = [];
+        for (const k of ["title", "caption", "label", "total", "result", "heading", "badge", "badgeTitle"]) {
+          if (typeof v[k] === "string") parts.push(v[k]);
+        }
+        for (const arrKey of ["lines", "steps"]) {
+          if (Array.isArray(v[arrKey])) parts.push(...v[arrKey].map((x) => (typeof x === "string" ? x : `${x.expr || ""} ${x.val || ""}`)));
+        }
+        if (Array.isArray(v.items)) {
+          parts.push(...v.items.map((x) => (typeof x === "string" ? x : `${x.title || ""} ${x.text || ""}`)));
+        }
+        if (Array.isArray(v.rows)) {
+          parts.push(...v.rows.flat().map(String));
+        }
+        if (Array.isArray(v.arrows)) {
+          parts.push(...v.arrows.map((a) => a.label || ""));
+        }
+        if (Array.isArray(v.bars)) {
+          parts.push(...v.bars.map((b) => `${b.label || ""} ${(b.values || []).join(" ")}`));
+        }
+        return parts.join(" ");
+      };
+      beatTexts = (mod.beats || []).map((b) => `${b.say || ""} ${b.eq || ""} ${visualText(b.visual)}`);
+    }
+    const exNorm = norm(lesson.examples);
+    const vidNorm = norm(beatTexts.join(" "));
+    for (const q of [...lesson.questions, lesson.review]) {
+      assert.equal(solvedIn(lesson.examples, q), false, `${id}: "${q[0]}" colisiona con examples`);
+      assert.equal(solvedIn(lesson.concept, q), false, `${id}: "${q[0]}" colisiona con concept`);
+      for (const bt of beatTexts) {
+        assert.equal(solvedIn(bt, q), false, `${id}: "${q[0]}" colisiona con beat de video`);
+      }
+      const expr = norm(String(q[0]).split("\n")[0]);
+      if (expr.length >= 6) {
+        assert.equal(exNorm.includes(expr), false, `${id}: "${q[0]}" aparece literal en examples`);
+        assert.equal(vidNorm.includes(expr), false, `${id}: "${q[0]}" aparece literal en video`);
+      }
+    }
+  }
+
+  // Regresiones específicas de app corregidas en Ola 1A.
+  const potNeg = catalog.lessons.find((l) => l.id === "potencias-negativas");
+  assert.doesNotMatch(potNeg.questions[1][2], /1\/3/, "potencias-negativas Q2 no regala 1/3");
+
+  const seg = catalog.lessons.find((l) => l.id === "segmentos-circulares");
+  assert.doesNotMatch(seg.questions[3][0], /Segmento circular de 180°/i);
+  assert.doesNotMatch(seg.review[0], /Segmento circular de 180°/i);
+
+  const racProp = catalog.lessons.find((l) => l.id === "racionales-propiedades");
+  assert.doesNotMatch(racProp.questions[3][0], /aumentada en/i, "racionales-propiedades Q4 no es ecuación lineal");
+  assert.doesNotMatch(racProp.review[0], /aumentada en/i, "racionales-propiedades Rev no es ecuación lineal");
+
+  const sim = catalog.lessons.find((l) => l.id === "base-simetria");
+  assert.doesNotMatch(JSON.stringify(sim.questions[0][5]), /diagonales/i, "base-simetria Q1 triángulo sin 'diagonales'");
+
+  const cuerpos = catalog.lessons.find((l) => l.id === "base-cuerpos");
+  assert.doesNotMatch(JSON.stringify(cuerpos.questions), /Cuántas vértices/i, "base-cuerpos género correcto");
+  assert.match(cuerpos.concept, /Euler/i, "base-cuerpos incluye Euler en concept");
+
+  const pos = catalog.lessons.find((l) => l.id === "base-posibilidad");
+  for (const q of [...pos.questions, pos.review]) {
+    assert.ok(Array.isArray(q[5]) && q[5].length >= 1, `base-posibilidad "${q[0]}" tiene mistakes`);
+  }
+
+  const cuad = catalog.lessons.find((l) => l.id === "ecuacion-cuadratica");
+  assert.match(cuad.concept, /−b/, "ecuacion-cuadratica aclara que las soluciones suman −b");
+
+  const rac = catalog.lessons.find((l) => l.id === "racionales");
+  assert.doesNotMatch(rac.review[0], /0\.5/, "racionales review usa coma decimal chilena");
+});

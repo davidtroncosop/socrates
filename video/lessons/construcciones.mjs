@@ -1,42 +1,46 @@
-// Metáfora: rectas que cortan justo por la mitad.
+// Metáforas: la simetral es la frontera justa entre dos puntos; la bisectriz,
+// el doblez exacto de un abanico; la transversal de gravedad, la línea de
+// equilibrio hacia el punto donde el triángulo se sostiene en un dedo.
 export default {
   id: "construcciones",
   title: "Elementos del triángulo",
   grade: "7° Básico",
   beats: [
     {
-      say: "Algunas rectas tienen nombre propio. La simetral corta un segmento justo por la mitad, formando un ángulo recto.",
-      visual: { type: "angles", kind: "straight", a: 90, labels: ["90°", "90°"] },
-      eq: "Simetral: mitad + ángulo recto",
+      say: "La simetral es la frontera justa entre dos puntos: corta el segmento justo por la mitad, en ángulo recto. Cualquier punto de la simetral está a la misma distancia de los dos extremos.",
+      visual: { type: "angles", kind: "segment", labels: ["mitad", "mitad"] },
+      eq: "Simetral: mitad + 90°",
     },
     {
-      say: "Si el segmento mide diez centímetros, la simetral lo deja en dos partes de cinco.",
-      visual: { type: "lines", lines: ["10 cm ÷ 2 = {{5 cm}}"] },
-      eq: "",
+      say: "Si el segmento mide doce centímetros, la simetral lo deja en dos partes de seis.",
+      visual: { type: "angles", kind: "segment", labels: ["6 cm", "6 cm"] },
+      eq: "12 ÷ 2 = {{6 cm}}",
     },
     {
-      say: "La bisectriz parte un ángulo en dos iguales. La bisectriz de ochenta grados deja dos ángulos de cuarenta.",
-      visual: { type: "angles", kind: "straight", a: 40, labels: ["40°", null] },
-      eq: "80° ÷ 2 = 40°",
+      say: "La bisectriz es el doblez exacto de un abanico: parte un ángulo en dos iguales. La bisectriz de setenta grados deja dos ángulos de treinta y cinco.",
+      visual: { type: "angles", kind: "bisector", a: 70, labels: ["35°", "35°"], badge: "bisectriz" },
+      eq: "70° ÷ 2 = {{35°}}",
     },
     {
-      say: "La transversal de gravedad va de un vértice al punto medio del lado de enfrente. Las tres transversales se cruzan en el centro de gravedad: el punto donde el triángulo se equilibra en un dedo.",
-      visual: { type: "angles", kind: "triangle", a: 60, b: 60, labels: [null, null, null] },
-      eq: "",
+      say: "La transversal de gravedad va de un vértice al punto medio del lado de enfrente. Es una línea de equilibrio: si apoyas el triángulo sobre ella, no se cae hacia ningún lado.",
+      visual: { type: "angles", kind: "medians", show: 1 },
     },
     {
-      say: "El centro de gravedad queda a dos tercios del vértice. Si la transversal mide nueve, está a seis del vértice.",
-      visual: { type: "lines", lines: ["9 ÷ 3 = 3", "3 · 2 = {{6}}"] },
-      eq: "2/3 de 9 = 6",
+      say: "Las tres transversales se cruzan en un solo punto: el centro de gravedad. Ahí el triángulo se sostiene en equilibrio sobre la punta de un dedo.",
+      visual: { type: "angles", kind: "medians", show: 3, badge: "G" },
     },
     {
-      say: "Recuerda: simetral, mitad del segmento en ángulo recto. Bisectriz, mitad del ángulo. Transversal de gravedad, del vértice al punto medio, y el centro a dos tercios.",
+      say: "El centro de gravedad queda a dos tercios del vértice. Si la transversal mide doce centímetros, está a ocho del vértice y a cuatro del lado.",
+      visual: { type: "bar", total: "Transversal de 12 cm", parts: 3, filled: 2, partLabel: "4 cm", caption: "Desde el vértice: 2/3 = 8 cm" },
+      eq: "2/3 de 12 = {{8 cm}}",
+    },
+    {
+      say: "Recuerda: la simetral es la frontera justa, la bisectriz es el doblez del abanico y la transversal de gravedad es la línea de equilibrio.",
       visual: {
         type: "list",
         title: "Elementos del triángulo",
-        items: ["📏 Simetral: mitad del segmento, 90°.", "📐 Bisectriz: mitad del ángulo.", "⚖️ Centro de gravedad: a 2/3 del vértice."],
+        items: ["📏 Simetral: mitad del segmento, en 90°.", "🪭 Bisectriz: dobla el ángulo en dos iguales.", "⚖️ Transversales: se cruzan en el centro de gravedad, a 2/3 del vértice."],
       },
-      eq: "",
     },
   ],
 };

@@ -1,5 +1,6 @@
-// Metáfora: mesas que se juntan; cada mesa nueva agrega 2 sillas.
-const mesas = (n) => ({ icon: "🪑", count: 2 * n + 2, cols: n + 1, label: `${n} ${n === 1 ? "mesa" : "mesas"}: ${2 * n + 2} sillas` });
+// Metáfora: el detective de saltos — mira cuánto cambia en cada paso. Con
+// fósforos: cada triángulo nuevo necesita 2 fósforos más (regla 2n + 1).
+const sticks = (n) => ({ icon: "🥢", count: 2 * n + 1, cols: Math.min(2 * n + 1, 7), label: `${n} ${n === 1 ? "triángulo" : "triángulos"}: ${2 * n + 1} fósforos` });
 
 export default {
   id: "patrones",
@@ -7,35 +8,64 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Un patrón sigue una regla. Mira: tres, siete, once, quince. ¿Qué número sigue?",
-      visual: { type: "lines", lines: ["3, 7, 11, 15, ?"] },
+      say: "Un patrón sigue una regla. Mira: cuatro, nueve, catorce, diecinueve. Para descubrir qué sigue, mide cada salto en la recta.",
+      visual: {
+        type: "numberline",
+        min: 0,
+        max: 25,
+        every: 5,
+        arrows: [
+          { from: 4, to: 9, label: "+5", color: "#145ce6", row: 0 },
+          { from: 9, to: 14, label: "+5", color: "#145ce6", row: 1 },
+          { from: 14, to: 19, label: "+5", color: "#145ce6", row: 0 },
+        ],
+      },
+      eq: "4, 9, 14, 19, ?",
     },
     {
-      say: "Mira cuánto cambia: de tres a siete hay cuatro, de siete a once, cuatro. Siempre se suma cuatro. Sigue el diecinueve.",
-      visual: { type: "lines", lines: ["3 → 7 → 11 → 15 → {{19}}", "[[+4]] cada vez"] },
+      say: "Todos los saltos son de cinco. Un salto más desde el diecinueve: veinticuatro.",
+      visual: {
+        type: "numberline",
+        min: 0,
+        max: 25,
+        every: 5,
+        arrows: [{ from: 19, to: 24, label: "+5", color: "#047857", row: 0 }],
+        marker: 24,
+      },
+      eq: "19 + 5 = {{24}}",
     },
     {
-      say: "Ahora, mesas para un cumpleaños. Una mesa tiene cuatro sillas.",
-      visual: { type: "tokens", size: 54, groups: [mesas(1)] },
+      say: "Ahora con fósforos. Un triángulo usa tres fósforos.",
+      visual: { type: "tokens", size: 58, groups: [sticks(1)] },
     },
     {
-      say: "Si juntas dos mesas, hay seis sillas. Con tres mesas, ocho. Cada mesa nueva suma dos sillas.",
-      visual: { type: "tokens", size: 54, groups: [mesas(2), mesas(3)] },
+      say: "Para dos triángulos pegados, comparten un lado: bastan cinco fósforos. Con tres triángulos, siete. Cada triángulo nuevo agrega solo dos fósforos.",
+      visual: { type: "tokens", size: 50, groups: [sticks(2), sticks(3)] },
     },
     {
-      say: "Una tabla ayuda a ver la regla. Uno da cuatro, dos da seis, tres da ocho. La salida es el doble de la entrada, más dos.",
-      visual: { type: "lines", lines: ["1 → 4", "2 → 6", "3 → 8", "Regla: {{2 · mesas + 2}}"] },
+      say: "Una tabla deja ver la regla: uno da tres, dos da cinco, tres da siete. La salida es el doble de la entrada, más uno.",
+      visual: { type: "table", headers: ["Triángulos", "Fósforos"], rows: [["1", "3"], ["2", "5"], ["3", "7"], ["n", "{{2n + 1}}"]] },
+      eq: "Fósforos = 2 · triángulos + 1",
     },
     {
-      say: "Con la regla puedes saber lo que viene sin dibujar todo. Diez mesas: dos por diez más dos, veintidós sillas.",
-      visual: { type: "lines", lines: ["10 mesas", "2 · 10 + 2 = {{22}} sillas"] },
+      say: "Con la regla sabes lo que viene sin dibujar todo. Diez triángulos: dos por diez, más uno, veintiún fósforos.",
+      visual: {
+        type: "machine",
+        input: "10",
+        ops: [
+          { tag: "1º", name: "· 2", out: "20" },
+          { tag: "2º", name: "+ 1", out: "21" },
+        ],
+        label: "La regla 2n + 1",
+      },
+      eq: "2 · 10 + 1 = {{21}}",
     },
     {
-      say: "Recuerda: mira cuánto cambia de un paso al siguiente. Escribe la regla y úsala para encontrar lo que falta.",
+      say: "Recuerda al detective de saltos: mira cuánto cambia de un paso al siguiente, escribe la regla y úsala para encontrar lo que falta.",
       visual: {
         type: "list",
-        title: "Patrones",
-        items: ["🔎 Mira cuánto cambia cada vez.", "📋 Ordena los datos en una tabla.", "✍️ Escribe la regla y úsala."],
+        title: "El detective de saltos",
+        items: ["🔎 Mide el salto entre un paso y el siguiente.", "📋 Ordena los datos en una tabla.", "🧮 Escribe la regla y úsala sin dibujar todo."],
       },
     },
   ],

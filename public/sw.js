@@ -5,7 +5,7 @@
 //   mezclaba código viejo y nuevo); sin conexión, la copia guardada.
 // - /api/*: siempre la red (el progreso se sincroniza desde la app).
 // - /media/*: siempre la red; los videos se piden por rangos y no se guardan.
-const CACHE = "socatres-v5";
+const CACHE = "socatres-v6";
 const SHELL = [
   "/",
   "/aprender",
@@ -24,7 +24,7 @@ const SHELL = [
   ...[
     "access", "admin", "api", "app", "auth", "coach", "content", "csv", "curriculum", "daily",
     "dialogs", "family-view", "generators", "idea-visuals", "landing", "learning", "lesson-videos", "mistakes", "sheets", "subjects",
-    "metrics", "minigames", "notify", "lesson-notes", "mastery", "session", "skills", "speak", "stats", "teacher-analytics", "teacher-view", "ui", "units", "video", "weekly", "work-photo",
+    "metrics", "minigames", "notify", "lesson-notes", "mastery", "session", "skills", "speak", "stats", "teacher-analytics", "teacher-view", "ui", "units", "video", "video-corpus", "weekly", "work-photo",
   ].map((name) => `/${name}.js`),
 ];
 

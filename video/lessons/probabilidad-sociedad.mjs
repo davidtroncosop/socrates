@@ -1,35 +1,42 @@
-// Metáfora: traducir los números de las noticias a personas concretas.
+// Metáfora: La sala de 100 personas — cualquier porcentaje de una noticia se
+// traduce a cuántas personas de una sala de 100 se ven afectadas.
+const sala = (filled, label) => ({ type: "grid100", filled, label });
+
 export default {
   id: "probabilidad-sociedad",
   title: "La probabilidad en las noticias",
   grade: "2° Medio",
   beats: [
     {
-      say: "Las noticias están llenas de probabilidades: uno de cada cuatro jóvenes, un riesgo del dos por ciento, setenta por ciento de lluvia.",
-      visual: { type: "cards", items: [{ icon: "📰", title: "«1 de cada 4»", text: "" }, { icon: "⚠️", title: "«Riesgo de 2 %»", text: "" }] },
+      say: "Las noticias están llenas de probabilidades: tres de cada diez jóvenes, un riesgo del tres por ciento, sesenta por ciento de lluvia. Para entenderlas, imagina una sala con cien personas.",
+      visual: sala(0, "Una sala de 100 personas"),
     },
     {
-      say: "Pásalas al mismo idioma. Uno de cada cuatro es uno dividido en cuatro: el veinticinco por ciento.",
-      visual: { type: "lines", lines: ["1 de cada 4", "= 1 ÷ 4 = {{25 %}}"] },
+      say: "Tres de cada diez es lo mismo que treinta de cada cien: en la sala, treinta personas. El treinta por ciento.",
+      visual: sala(30, "3 de cada 10 = 30 de cada 100"),
+      eq: "3/10 = {{30 %}}",
     },
     {
-      say: "Después, piensa en personas concretas. Un riesgo del dos por ciento en quinientas personas son unas diez.",
-      visual: { type: "lines", lines: ["2 % de 500", "= 500 · 0,02 = {{10}} personas"] },
+      say: "Un riesgo del tres por ciento son tres personas de la sala. En una ciudad pequeña de cuatrocientas personas, son cuatro salas: unas doce personas.",
+      visual: sala(3, "3 % = 3 de cada 100"),
+      eq: "3 % de 400 = {{12}}",
     },
     {
-      say: "Cuidado con los titulares. Si un riesgo pasa del uno al dos por ciento, se duplica, pero sigue siendo pequeño: dos de cada cien.",
-      visual: { type: "lines", lines: ["1 % → 2 %", "«¡El doble!»", "pero son 2 de cada 100"] },
+      say: "Cuidado con los titulares: «¡el riesgo se duplicó!». Si pasa del dos al cuatro por ciento, se duplicó, pero en la sala son apenas cuatro personas de cien en vez de dos.",
+      visual: sala(4, "De 2 a 4 personas de 100"),
+      eq: "2 % → 4 %: el doble, pero solo +2 personas",
     },
     {
-      say: "Y lo que no pasa es el resto hasta cien. Con setenta por ciento de lluvia, hay treinta por ciento de que no llueva.",
-      visual: { type: "bar", total: "100 %", parts: 10, filled: 7, partLabel: "10 %", caption: "Lluvia 70 % · No llueve 30 %" },
+      say: "Y lo que no pasa es el resto de la sala. Con sesenta por ciento de lluvia, en cuarenta de cada cien días así no llueve.",
+      visual: sala(60, "Llueve en 60 de 100 · no llueve en 40"),
+      eq: "100 − 60 = {{40 %}}",
     },
     {
-      say: "Recuerda: traduce los porcentajes a personas concretas, compara con cuidado los aumentos y recuerda que todo suma cien por ciento.",
+      say: "Recuerda la sala de cien personas: traduce cada porcentaje a personas concretas, compara los aumentos con cuidado y recuerda que lo que pasa y lo que no pasa suman cien.",
       visual: {
         type: "list",
-        title: "Probabilidad en las noticias",
-        items: ["🔁 1 de cada n = 100 ÷ n %.", "👥 Piensa en personas concretas.", "🔍 Doble no siempre es mucho."],
+        title: "La sala de 100 personas",
+        items: ["👥 Traduce el % a personas de una sala de 100.", "📰 «Se duplicó» puede ser de 2 a 4 personas.", "💯 Lo que pasa + lo que no pasa = 100 %."],
       },
     },
   ],

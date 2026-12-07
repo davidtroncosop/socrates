@@ -1,43 +1,51 @@
-// Metáfora: las décimas son monedas de 10 pesos de un billete de 100.
+// Metáfora: Monedas de 10 centavos (décimas) y el Ascensor de la Coma — una
+// décima es una moneda de 0,1; diez monedas forman un entero. Por 10, cada
+// moneda sube un piso y la coma se corre.
+const coins = (count, label) => ({ icon: "🪙", count, cols: Math.min(count, 5), label });
+
 export default {
   id: "decimales-mult",
   title: "Multiplicar y dividir decimales",
   grade: "6° Básico",
   beats: [
     {
-      say: "Cero coma cuatro es cuatro décimas. Si lo multiplicas por tres, tienes tres veces cuatro décimas: doce décimas.",
-      visual: { type: "bar", total: "1 entero", parts: 10, filled: 4, partLabel: "0,1", caption: "0,4 = 4 décimas" },
-      eq: "0,4 · 3",
+      say: "Piensa en las décimas como monedas de diez centavos: cero coma tres son tres monedas. Cero coma tres por cinco son cinco grupos de tres monedas: quince monedas.",
+      visual: { type: "tokens", size: 46, groups: [coins(3, "0,3"), coins(3, "0,3"), coins(3, "0,3"), coins(3, "0,3"), coins(3, "0,3")] },
+      eq: "0,3 · 5 = 15 décimas",
     },
     {
-      say: "Doce décimas es un entero y dos décimas: uno coma dos.",
-      visual: { type: "lines", lines: ["4 · 3 = 12 décimas", "12 décimas = {{1,2}}"] },
-      eq: "0,4 · 3 = 1,2",
+      say: "Diez monedas de diez centavos forman un peso entero. Con quince monedas armas un entero y te sobran cinco décimas: uno coma cinco.",
+      visual: { type: "bar", total: "1 entero = 10 décimas", parts: 10, filled: 10, partLabel: "0,1", caption: "15 décimas = 1 entero y 5 décimas" },
+      eq: "0,3 · 5 = {{1,5}}",
     },
     {
-      say: "El truco: multiplica sin la coma, cuatro por tres, doce. Después pon la coma: cero coma cuatro tenía un decimal, así que el resultado también tiene uno.",
-      visual: { type: "lines", lines: ["0,4 → 4", "4 · 3 = 12", "1 decimal → {{1,2}}"] },
-      eq: "",
+      say: "Por eso funciona el truco: multiplica sin la coma, tres por cinco, quince. Como cero coma tres tenía un decimal, el resultado también: uno coma cinco.",
+      visual: { type: "lines", lines: ["3 · 5 = 15", "1 decimal → {{1,5}}"] },
     },
     {
-      say: "Multiplicar por diez es más fácil: la coma se corre un lugar a la derecha. Dos coma cinco por diez es veinticinco.",
-      visual: { type: "lines", lines: ["2,5 · 10", "= {{25}}"] },
+      say: "Por diez, cada moneda sube un piso en el ascensor de la coma: las décimas se vuelven unidades y las unidades, decenas. Tres coma siete por diez es treinta y siete: la coma se corrió un lugar a la derecha.",
+      visual: { type: "table", headers: ["", "D", "U", ",", "d"], rows: [["3,7", "", "3", ",", "7"], ["· 10", "3", "7", ",", ""]] },
+      eq: "3,7 · 10 = {{37}}",
     },
     {
-      say: "Para dividir, reparte. Cuatro coma ocho dividido en cuatro: cuatro enteros dan uno para cada uno, y ocho décimas dan dos décimas. Uno coma dos.",
-      visual: { type: "lines", lines: ["4 enteros ÷ 4 = 1", "8 décimas ÷ 4 = 2 décimas", "4,8 ÷ 4 = {{1,2}}"] },
+      say: "Para dividir, reparte. Seis coma tres entre tres: seis enteros dan dos para cada uno, y tres monedas de diez centavos dan una para cada uno. Dos coma uno.",
+      visual: {
+        type: "tokens",
+        size: 50,
+        groups: [
+          { icon: "🟦", count: 2, label: "2 enteros", cols: 2 },
+          { op: "+" },
+          coins(1, "1 décima"),
+        ],
+      },
+      eq: "6,3 ÷ 3 = {{2,1}}",
     },
     {
-      say: "Paso a paso, para uno coma cinco por tres. Paso uno: multiplica sin la coma. Paso dos: cuenta los decimales. Paso tres: pon la coma.",
-      visual: { type: "lines", lines: ["Paso 1: 15 · 3 = 45", "Paso 2: 1,5 tiene 1 decimal", "Paso 3: {{4,5}}"] },
-      eq: "",
-    },
-    {
-      say: "Recuerda: multiplica como si no hubiera coma y después pon la coma con los mismos decimales. Por diez, corre la coma a la derecha.",
+      say: "Recuerda las monedas y el ascensor: multiplica como si no hubiera coma y pon tantos decimales como tenías. Por diez, la coma sube un lugar a la derecha. Para dividir, reparte enteros y décimas.",
       visual: {
         type: "list",
-        title: "Decimales",
-        items: ["✖️ Multiplica sin la coma.", "📍 Pon la coma con los mismos decimales.", "➡️ Por 10, la coma va a la derecha.", "➗ Para dividir, reparte."],
+        title: "Monedas y el Ascensor de la Coma",
+        items: ["🪙 Una décima = una moneda de 0,1.", "🔟 10 décimas = 1 entero.", "🛗 · 10: la coma se corre un lugar a la derecha.", "➗ Para dividir, reparte enteros y décimas."],
       },
     },
   ],

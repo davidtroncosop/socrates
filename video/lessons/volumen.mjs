@@ -1,6 +1,5 @@
-// Metáfora: el volumen cuenta cubitos, capa por capa.
-const layer = (label) => ({ icon: "🧊", count: 12, cols: 4, label });
-
+// Metáfora: el volumen cuenta cubitos, capa por capa: el piso (área de la base)
+// se apila tantas veces como la altura.
 export default {
   id: "volumen",
   title: "Volumen de prismas y cilindros",
@@ -11,34 +10,35 @@ export default {
       visual: { type: "cards", items: [{ icon: "📦", title: "Volumen", text: "Cuántos cubitos caben adentro" }] },
     },
     {
-      say: "Esta caja mide cuatro por tres en el piso. En el piso caben doce cubitos: es el área de la base.",
-      visual: { type: "tokens", size: 52, groups: [layer("piso: 4 · 3 = 12")] },
-      eq: "4 · 3 = 12",
+      say: "Esta caja mide seis por tres en el piso. En el piso caben dieciocho cubitos: es el área de la base.",
+      visual: { type: "blocks3d", mode: "grid", cols: 6, rows: 3, layers: 1 },
+      eq: "6 · 3 = 18",
     },
     {
-      say: "La caja tiene dos de alto, así que hay dos capas iguales. Doce más doce: veinticuatro cubitos.",
-      visual: { type: "tokens", size: 52, groups: [layer("capa 1"), layer("capa 2")] },
-      eq: "12 · 2 = 24 cm³",
+      say: "La caja tiene dos de alto, así que se apilan dos capas iguales. Dieciocho más dieciocho: treinta y seis cubitos.",
+      visual: { type: "blocks3d", mode: "grid", cols: 6, rows: 3, layers: 2 },
+      eq: "18 · 2 = {{36 cm³}}",
     },
     {
-      say: "Por eso el volumen es el área de la base por la altura. Sirve para cualquier prisma, sin importar la forma de la base.",
-      visual: { type: "lines", lines: ["Volumen = {{base}} · {{altura}}", "Caja: 4 · 3 · 2 = 24 cm³"] },
-      eq: "",
+      say: "Por eso el volumen es el área de la base por la altura. Sirve para cualquier prisma, sin importar la forma del piso: solo hay que saber cuántos cubitos tiene una capa.",
+      visual: { type: "cards", items: [{ icon: "🧱", title: "V = área de la base · altura", text: "una capa · cuántas capas" }] },
     },
     {
-      say: "Si la base es un triángulo, primero calcula su área: base por altura, dividido en dos. Después multiplica por el largo.",
-      visual: { type: "lines", lines: ["Triángulo: 4 · 3 ÷ 2 = [[6]] cm²", "Largo 10 cm", "6 · 10 = {{60}} cm³"] },
+      say: "Si el piso es un triángulo de base seis y altura cuatro, una capa tiene seis por cuatro dividido en dos: doce. Si el prisma mide ocho de largo, hay ocho capas: noventa y seis.",
+      visual: { type: "shape", kind: "triangle", base: 6, height: 4, labels: { base: "6 cm", height: "4 cm" } },
+      eq: "(6 · 4 ÷ 2) · 8 = 12 · 8 = {{96 cm³}}",
     },
     {
-      say: "Un cilindro, como un vaso, tiene un círculo de base. Su área es pi por radio por radio. Con radio dos y altura cinco: tres coma catorce por cuatro, por cinco. Sesenta y dos coma ocho.",
-      visual: { type: "lines", lines: ["Base: 3,14 · 2 · 2 = 12,56", "12,56 · 5 = {{62,8}} cm³"] },
+      say: "Un cilindro, como un tarro, tiene un círculo de piso. Con radio tres, una capa mide tres coma catorce por nueve: veintiocho coma veintiséis. Con cuatro de alto: ciento trece coma cero cuatro.",
+      visual: { type: "sector", angle: 360, r: "3 cm", label: "base: 3,14 · 9 = 28,26 cm²" },
+      eq: "28,26 · 4 = {{113,04 cm³}}",
     },
     {
-      say: "Recuerda: cuenta el piso, que es el área de la base, y multiplica por la altura, que son las capas. Las medidas no se suman.",
+      say: "Recuerda: cuenta el piso, que es el área de la base, y multiplícalo por la altura, que son las capas. Las medidas en centímetros dan centímetros cúbicos.",
       visual: {
         type: "list",
-        title: "Volumen",
-        items: ["🧊 Piso: el área de la base.", "📚 Capas: multiplica por la altura.", "🥤 Cilindro: la base es 3,14 · r · r.", "🚫 Las medidas no se suman."],
+        title: "Capas de cubitos",
+        items: ["🟦 Piso: área de la base.", "📚 Capas: la altura.", "✖️ V = base · altura.", "🥫 Cilindro: base = π · r²."],
       },
     },
   ],
