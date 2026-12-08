@@ -1,38 +1,41 @@
-// Metáfora: El Faro y el Espectador — sobre el mismo arco, el ángulo del centro dobla al del borde.
+// Metáfora: Retroceder al borde del estadio divide el ángulo a la mitad — al
+// alejar el vértice del centro hasta el borde, mirando el mismo arco, el ángulo
+// de visión se achica exactamente a la mitad.
 export default {
   id: "circunferencia-angulos",
   title: "Ángulos y cuerdas en la circunferencia",
   grade: "3° Medio",
   beats: [
     {
-      say: "Imagina un estadio circular con un faro justo en el centro iluminando el arco rojo de la cancha. Como el faro está cerca del arco, abre un ángulo ancho de ochenta grados: es el ángulo del centro.",
-      visual: { type: "inscribed", central: 80, show: ["central"] },
+      say: "Imagina un estadio redondo. Desde el centro de la cancha miras un arco de la galería con un ángulo de cien grados: es un ángulo del centro.",
+      visual: { type: "inscribed", central: 100, show: ["central"] },
+      eq: "Ángulo del centro: 100°",
     },
     {
-      say: "Ahora mira el mismo arco rojo como un espectador sentado en el borde del estadio. Como estás más lejos, tu ángulo inscrito se estrecha a exactamente la mitad: cuarenta grados.",
-      visual: { type: "inscribed", central: 80, show: ["central", "inscribed"] },
-      eq: "80° ÷ 2 = 40°",
+      say: "Ahora retrocede hasta el borde del estadio y mira el mismo arco. Estás más lejos, así que lo ves más angosto: exactamente la mitad, cincuenta grados. Es un ángulo inscrito.",
+      visual: { type: "inscribed", central: 100, show: ["central", "inscribed"] },
+      eq: "100° ÷ 2 = {{50°}}",
     },
     {
-      say: "Si el arco ilumina media circunferencia, el faro del centro abre ciento ochenta grados. Entonces el espectador en el borde siempre mira justo la mitad: noventa grados, un ángulo recto.",
+      say: "¿Por qué justo la mitad? Los dos radios forman un triángulo isósceles con el borde, y el ángulo exterior de ese triángulo es la suma de dos ángulos iguales: el del centro es el doble del inscrito.",
+      visual: { type: "inscribed", central: 100, show: ["central", "inscribed"] },
+    },
+    {
+      say: "Si el arco es media circunferencia, desde el centro lo ves con ciento ochenta grados. Desde el borde, la mitad: noventa. Todo ángulo inscrito en un diámetro es recto.",
       visual: { type: "inscribed", central: 180, show: ["central", "inscribed"] },
-      eq: "180° ÷ 2 = 90°",
+      eq: "180° ÷ 2 = {{90°}}",
     },
     {
-      say: "Ojo con no invertirlo: el faro en el centro siempre mide el doble que el espectador en el borde, nunca al revés.",
-      visual: { type: "cards", items: [{ icon: "⚠️", title: "Faro (centro) = doble del espectador", text: "Inscrito en el borde = mitad del centro" }] },
-      eq: "",
+      say: "Si dos cuerdas se cortan, los trozos cumplen una regla: los productos son iguales. Dos por doce igual tres por equis: veinticuatro igual tres equis, equis es ocho.",
+      visual: { type: "table", headers: ["Cuerda", "Trozos", "Producto"], rows: [["Primera", "2 · 12", "24"], ["Segunda", "3 · x", "24"]] },
+      eq: "2 · 12 = 3 · x → x = {{8}}",
     },
     {
-      say: "Y si dos cuerdas se cruzan dentro de la circunferencia, los productos de sus trozos siempre son iguales. Tres por ocho igual cuatro por equis: veinticuatro igual cuatro equis, así que equis vale seis.",
-      visual: { type: "lines", lines: ["a · b = c · d", "3 · 8 = 4 · x", "x = {{6}}"] },
-    },
-    {
-      say: "Recuerda el faro y el espectador: mirando el mismo arco, el ángulo del centro dobla al del borde; sobre un diámetro el inscrito siempre mide noventa grados, y en dos cuerdas cruzadas los productos de sus trozos son iguales.",
+      say: "Recuerda el estadio: desde el borde ves el mismo arco con la mitad del ángulo del centro. Sobre un diámetro, noventa grados. Y con dos cuerdas, los productos de sus trozos son iguales.",
       visual: {
         type: "list",
-        title: "El Faro y el Espectador",
-        items: ["🔦 Centro (faro) = doble del borde (espectador).", "📐 Sobre un diámetro: inscrito = 90°.", "✖️ Cuerdas cruzadas: a · b = c · d."],
+        title: "El borde del estadio",
+        items: ["🏟️ Inscrito = mitad del ángulo del centro.", "📐 Sobre un diámetro: 90°.", "✖️ Cuerdas: a · b = c · d."],
       },
     },
   ],

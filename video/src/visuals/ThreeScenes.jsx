@@ -1712,4 +1712,1115 @@ export function ThreeUnitCubes({ cur, t, beat }) {
   );
 }
 
+// ============================================================================
+// Helpers compartidos para los primitivos 3D de datos, azar, bloques y planos
+// ============================================================================
+const PALETTE_3D = [
+  { name: "blue", hex: 0x2563eb, emissive: 0x1d4ed8, css: C.blueDark, soft: C.blueSoft, border: "#bfdbfe" },
+  { name: "amber", hex: 0xf59e0b, emissive: 0xb45309, css: C.amberDark, soft: C.amberSoft, border: "#fde68a" },
+  { name: "green", hex: 0x10b981, emissive: 0x047857, css: C.green, soft: C.greenSoft, border: "#a7f3d0" },
+  { name: "purple", hex: 0x7c3aed, emissive: 0x5b21b6, css: "#5b21b6", soft: "#f3e8ff", border: "#ddd6fe" },
+  { name: "red", hex: 0xef4444, emissive: 0xb91c1c, css: C.red, soft: C.redSoft, border: "#fecaca" },
+  { name: "slate", hex: 0x64748b, emissive: 0x334155, css: C.ink, soft: "#f1f5f9", border: C.line },
+];
+
+function resolveColor3D(color, fallbackIndex = 0) {
+  if (typeof color === "string") {
+    const key = color.toLowerCase().trim();
+    const named = PALETTE_3D.find((p) => p.name === key);
+    if (named) return named;
+    if (key === "orange" || key === "naranja" || key === "amarillo") return PALETTE_3D[1];
+    if (key === "verde") return PALETTE_3D[2];
+    if (key === "azul") return PALETTE_3D[0];
+    if (key === "rojo") return PALETTE_3D[4];
+    if (key === "morado" || key === "violeta") return PALETTE_3D[3];
+    if (key.startsWith("#")) {
+      const parsed = parseInt(key.slice(1), 16);
+      if (Number.isFinite(parsed)) {
+        return { name: key, hex: parsed, emissive: parsed, css: key, soft: "#ffffff", border: C.line };
+      }
+    }
+  }
+  if (typeof color === "number" && Number.isFinite(color)) {
+    const css = `#${color.toString(16).padStart(6, "0")}`;
+    return { name: css, hex: color, emissive: color, css, soft: "#ffffff", border: C.line };
+  }
+  return PALETTE_3D[fallbackIndex % PALETTE_3D.length];
+}
+
+function fmtNumCL(v) {
+  if (typeof v !== "number" || !Number.isFinite(v)) return String(v ?? "");
+  const abs = Math.abs(v);
+  const rounded = Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : Number(v.toFixed(2));
+  const [intPart, decPart] = String(Math.abs(rounded)).split(".");
+  const withDots = abs >= 1000 ? intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ".") : intPart;
+  const sign = rounded < 0 ? "−" : "";
+  return decPart ? `${sign}${withDots},${decPart}` : `${sign}${withDots}`;
+}
+
+const clampSafeY = (y, hasEq, maxY = 788) => Math.max(hasEq ? 285 : 185, Math.min(maxY, y));
+const clampSafeX = (x) => Math.max(150, Math.min(W - 150, x));
+
+// ============================================================================
+// 8. ThreeBars3D (`bars3d`): Gráfico de barras 3D extruidas (simple, agrupado o apilado)
+//    Props en cur:
+//      bars: [{ label, value?, values?, display?, displays?, color?, sub? }, ...]
+//      series?: string[]          (leyenda cuando hay múltiples series o barras apiladas)
+//      stacked?: boolean          (apila `values` en una sola columna segmentada)
+//      ymax?: number              (escala máxima; automático si se omite)
+//      highlight?: number         (índice de barra destacada)
+//      unit?: string              (sufijo opcional, ej. "%")
+//      prefix?: string            (prefijo opcional, ej. "$")
+//      badgeTitle?, badge?: string (tarjeta flotante superior derecha)
+// ============================================================================
+export function ThreeBars3D({ prev, cur, t, beat }) {
+  const frame = useCurrentFrame();
+  const hasEq = Boolean(beat?.eq);
+  const bars = cur.bars ?? [];
+  const series = cur.series ?? null;
+  const stacked = Boolean(cur.stacked);
+  const highlight = cur.highlight;
+  const prefix = cur.prefix ?? "";
+  const unit = cur.unit ?? "";
+
+  const formatDisplay = (val, custom) => (custom !== undefined && custom !== null ? String(custom) : `${prefix}${fmtNumCL(val)}${unit}`);
+
+  // Normaliza cada barra a arreglo de valores
+  const normBars = bars.map((b, i) => {
+    const vals = Array.isArray(b.values) ? b.values : [b.value ?? 0];
+    const disps = Array.isArray(b.displays)
+      ? b.displays
+      : b.display !== undefined
+        ? [b.display]
+        : vals.map((v) => formatDisplay(v));
+    return { ...b, vals, disps, idx: i };
+  });
+
+  const maxVal =
+    cur.ymax ??
+    Math.max(
+      1,
+      ...normBars.map((b) => (stacked ? b.vals.reduce((s, v) => s + Math.max(0, v), 0) : Math.max(0, ...b.vals))),
+    ) * 1.15;
+
+  const { canvasRef, overlay } = useThreeRenderer(
+    (scene, camera) => {
+      const orbit = 0.24 + Math.sin(frame * 0.018) * 0.06;
+      const dist = hasEq ? 13.1 : 12.2;
+      camera.position.set(Math.sin(orbit) * dist, 3.05, Math.cos(orbit) * dist);
+      camera.lookAt(0, hasEq ? -0.18 : -0.38, 0);
+
+      const floorY = -1.55;
+      const maxH = hasEq ? 2.85 : 3.35;
+      const n = Math.max(1, normBars.length);
+      const totalSpan = Math.min(7.8, Math.max(3.6, n * 1.75));
+      const catStep = n > 1 ? totalSpan / (n - 1) : 0;
+
+      // Pedestal editorial limpio bajo las barras
+      const pedW = totalSpan + 2.4;
+      const pedGeo = new THREE.BoxGeometry(pedW, 0.16, 2.3);
+      const pedMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.55, metalness: 0.05 });
+      const pedestal = new THREE.Mesh(pedGeo, pedMat);
+      pedestal.position.set(0, floorY + 0.08, 0);
+      pedestal.receiveShadow = true;
+      scene.add(pedestal);
+
+      // Líneas guía sutiles detrás de las barras
+      const gridMat = new THREE.LineBasicMaterial({ color: 0xcbd5e1, transparent: true, opacity: 0.65 });
+      for (const frac of [0.25, 0.5, 0.75, 1]) {
+        const gy = floorY + 0.16 + maxH * frac;
+        const pts = [new THREE.Vector3(-pedW / 2 + 0.2, gy, -0.85), new THREE.Vector3(pedW / 2 - 0.2, gy, -0.85)];
+        scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), gridMat));
+      }
+
+      const topLabels = [];
+      const botLabels = [];
+      const baseTopY = floorY + 0.16;
+
+      normBars.forEach((b, ci) => {
+        const cx = n === 1 ? 0 : -totalSpan / 2 + ci * catStep;
+        const grow = ease(t, LEAD + ci * 7, LEAD + 26 + ci * 7);
+        const isHi = highlight === ci;
+
+        if (stacked) {
+          const bw = Math.min(1.15, (totalSpan / Math.max(1, n)) * 0.64);
+          let accH = 0;
+          b.vals.forEach((v, si) => {
+            const h = Math.max(0.06, (Math.max(0, v) / maxVal) * maxH * grow);
+            const col = resolveColor3D(Array.isArray(b.colors) ? b.colors[si] : si === 0 && b.color ? b.color : undefined, si);
+            const geo = new THREE.BoxGeometry(bw, h, bw * 0.78);
+            const mesh = new THREE.Mesh(geo, makeLiquidMat(col.hex, col.emissive, 0.9, isHi));
+            mesh.position.set(cx, baseTopY + accH + h / 2, 0);
+            mesh.castShadow = true;
+            mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.25 })));
+            scene.add(mesh);
+            accH += h;
+          });
+          const totalV = b.vals.reduce((s, v) => s + v, 0);
+          const topPt = projectTo2D(new THREE.Vector3(cx, baseTopY + accH + 0.34, 0), camera);
+          const col0 = resolveColor3D(b.color, ci);
+          topLabels.push({
+            x: clampSafeX(topPt.x),
+            y: clampSafeY(topPt.y, hasEq),
+            text: b.display ?? formatDisplay(totalV),
+            color: isHi ? C.blueDark : col0.css,
+            bg: isHi ? C.blueSoft : "#ffffff",
+            border: isHi ? C.blue : C.soft,
+          });
+        } else {
+          const m = b.vals.length;
+          const groupW = Math.min(1.35, (totalSpan / Math.max(1, n)) * 0.72);
+          const bw = m === 1 ? Math.min(1.05, groupW) : (groupW - (m - 1) * 0.14) / m;
+          b.vals.forEach((v, si) => {
+            const h = Math.max(0.06, (Math.max(0, v) / maxVal) * maxH * grow);
+            const offset = m === 1 ? 0 : -groupW / 2 + bw / 2 + si * (bw + 0.14);
+            const col = resolveColor3D(m === 1 ? b.color : undefined, m === 1 ? (isHi ? 1 : ci) : si);
+            const geo = new THREE.BoxGeometry(bw, h, Math.min(0.82, bw * 0.85));
+            const mesh = new THREE.Mesh(geo, makeLiquidMat(col.hex, col.emissive, isHi ? 0.96 : 0.88, isHi));
+            mesh.position.set(cx + offset, baseTopY + h / 2, 0);
+            mesh.castShadow = true;
+            mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.28 })));
+            scene.add(mesh);
+
+            const topPt = projectTo2D(new THREE.Vector3(cx + offset, baseTopY + h + 0.32, 0), camera);
+            topLabels.push({
+              x: clampSafeX(topPt.x),
+              y: clampSafeY(topPt.y, hasEq),
+              text: b.disps[si] ?? formatDisplay(v),
+              color: col.css,
+              bg: isHi ? col.soft : "#ffffff",
+              border: isHi ? col.css : col.border,
+              compact: m > 1 || n > 5,
+            });
+          });
+        }
+
+        const botPt = projectTo2D(new THREE.Vector3(cx, floorY - 0.18, 1.15), camera);
+        botLabels.push({
+          x: clampSafeX(botPt.x),
+          y: clampSafeY(botPt.y, hasEq, b.sub ? 768 : 792),
+          text: b.label,
+          sub: b.sub,
+          isHi,
+        });
+      });
+
+      return { topLabels, botLabels };
+    },
+    [cur, t, beat, frame, hasEq, stacked, maxVal],
+  );
+
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <canvas ref={canvasRef} width={W} height={H} style={{ width: W, height: H, display: "block" }} />
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+        <defs>
+          <filter id="pill-shadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="#0f172a" floodOpacity="0.1" />
+          </filter>
+        </defs>
+
+        {overlay?.topLabels.map((lbl, i) => {
+          const fs = lbl.compact ? 26 : 30;
+          const pw = Math.max(92, lbl.text.length * (lbl.compact ? 15.5 : 18) + 34);
+          return (
+            <g key={`t-${i}`}>
+              <rect x={lbl.x - pw / 2} y={lbl.y - 24} width={pw} height={46} rx={14} fill={lbl.bg} stroke={lbl.border} strokeWidth={2.5} filter="url(#pill-shadow)" />
+              <text x={lbl.x} y={lbl.y + 8} textAnchor="middle" fontSize={fs} fontWeight={800} fill={lbl.color}>
+                {lbl.text}
+              </text>
+            </g>
+          );
+        })}
+
+        {overlay?.botLabels.map((lbl, i) => (
+          <g key={`b-${i}`}>
+            <text x={lbl.x} y={lbl.y} textAnchor="middle" fontSize={normBars.length > 5 ? 26 : 31} fontWeight={800} fill={lbl.isHi ? C.blueDark : C.ink}>
+              {lbl.text}
+            </text>
+            {lbl.sub && (
+              <text x={lbl.x} y={lbl.y + 30} textAnchor="middle" fontSize={23} fontWeight={700} fill={C.muted}>
+                {lbl.sub}
+              </text>
+            )}
+          </g>
+        ))}
+
+        {/* Leyenda de series múltiples / apiladas */}
+        {Array.isArray(series) && series.length > 0 && (
+          <g transform={`translate(110, ${hasEq ? 275 : 165})`}>
+            {series.map((sName, si) => {
+              const col = resolveColor3D(undefined, si);
+              return (
+                <g key={sName} transform={`translate(0, ${si * 46})`}>
+                  <rect x={0} y={0} width={28} height={28} rx={7} fill={col.css} />
+                  <text x={40} y={24} fontSize={28} fontWeight={800} fill={C.ink}>
+                    {sName}
+                  </text>
+                </g>
+              );
+            })}
+          </g>
+        )}
+
+        {/* Tarjeta resumen opcional */}
+        {cur.badge && (
+          <g transform={`translate(${W - 430}, ${hasEq ? 275 : 170})`}>
+            <rect x={0} y={0} width={350} height={cur.badgeTitle ? 114 : 76} rx={20} fill={C.amberSoft} stroke={C.amber} strokeWidth={3.5} filter="url(#pill-shadow)" />
+            {cur.badgeTitle && (
+              <text x={175} y={40} textAnchor="middle" fontSize={26} fontWeight={800} fill={C.amberDark}>
+                {cur.badgeTitle}
+              </text>
+            )}
+            <text x={175} y={cur.badgeTitle ? 86 : 48} textAnchor="middle" fontSize={String(cur.badge).length > 16 ? 26 : 32} fontWeight={800} fill={C.ink}>
+              {cur.badge}
+            </text>
+          </g>
+        )}
+      </svg>
+    </div>
+  );
+}
+
+// ============================================================================
+// 9. ThreeProbUrn3D (`prob_urn3d`): Frasco/urna de cristal 3D con bolitas exactas
+//    Props en cur:
+//      groups: [{ color: "green"|"amber"|"blue"|"red"|"#hex", count: number, label?: string, highlight?: boolean }, ...]
+//      picked?: string | number   (color o índice de grupo: 1 bolita asciende fuera del frasco)
+//      badgeTitle?, badge?: string (tarjeta lateral con conclusión, ej. "7 de 9 (más probable)")
+//      caption?: string            (etiqueta bajo el frasco)
+// ============================================================================
+export function ThreeProbUrn3D({ cur, t, beat }) {
+  const frame = useCurrentFrame();
+  const hasEq = Boolean(beat?.eq);
+  const groups = cur.groups ?? [
+    { color: "green", count: 5, label: "5 verdes", highlight: true },
+    { color: "amber", count: 1, label: "1 naranja" },
+  ];
+  const totalCount = groups.reduce((s, g) => s + Math.max(0, Math.round(g.count ?? 0)), 0);
+
+  // Construye lista plana de bolitas con su grupo
+  const balls = [];
+  groups.forEach((g, gi) => {
+    const col = resolveColor3D(g.color, gi);
+    const cnt = Math.max(0, Math.round(g.count ?? 0));
+    for (let k = 0; k < cnt; k++) balls.push({ gi, col });
+  });
+
+  // Determina si hay una bolita extraída flotando arriba del frasco
+  let pickedIdx = -1;
+  if (cur.picked !== undefined && cur.picked !== null) {
+    if (typeof cur.picked === "number") {
+      pickedIdx = balls.findIndex((b) => b.gi === cur.picked);
+    } else {
+      const targetCol = resolveColor3D(cur.picked, 0).hex;
+      pickedIdx = balls.findIndex((b) => b.col.hex === targetCol);
+    }
+  }
+
+  const { canvasRef, overlay } = useThreeRenderer(
+    (scene, camera) => {
+      const orbit = Math.sin(frame * 0.022) * 0.12;
+      camera.position.set(orbit * 5.2, 2.25, hasEq ? 11.8 : 11.0);
+      camera.lookAt(0.45, hasEq ? -0.22 : -0.38, 0);
+
+      const floorY = -1.55;
+      const urnX = -1.45;
+      const urnR = 1.42;
+      const urnH = 2.65;
+
+      // Urna de cristal translúcida
+      const urn = new THREE.Group();
+      urn.position.set(urnX, floorY, 0);
+
+      const wall = new THREE.Mesh(
+        new THREE.CylinderGeometry(urnR, urnR * 0.96, urnH, 56, 1, true),
+        makeGlassMat(0.22),
+      );
+      wall.position.y = urnH / 2;
+      wall.renderOrder = 4;
+      urn.add(wall);
+
+      const base = new THREE.Mesh(new THREE.CircleGeometry(urnR * 0.96, 56), makeGlassMat(0.35));
+      base.rotation.x = -Math.PI / 2;
+      base.position.y = 0.01;
+      base.receiveShadow = true;
+      urn.add(base);
+
+      for (const [ry, rr] of [
+        [0.02, urnR * 0.96],
+        [urnH, urnR],
+      ]) {
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.036, 16, 64), makeRimMat(0x1e293b, 0.88));
+        rim.rotation.x = Math.PI / 2;
+        rim.position.y = ry;
+        urn.add(rim);
+      }
+      scene.add(urn);
+
+      // Empaquetado determinista por capas sin solapamientos dentro del cilindro
+      const rBall = totalCount <= 6 ? 0.39 : totalCount <= 12 ? 0.34 : totalCount <= 20 ? 0.29 : 0.24;
+      const perRing = totalCount <= 6 ? 5 : totalCount <= 12 ? 6 : 7;
+      const ringR = Math.min(urnR - rBall - 0.12, rBall * (1 / Math.sin(Math.PI / perRing)) * 0.98);
+      const layerH = rBall * 1.72;
+
+      let slot = 0;
+      balls.forEach((ball, bi) => {
+        const dropP = ease(t, LEAD + bi * 3, LEAD + 18 + bi * 3);
+        const geo = new THREE.SphereGeometry(rBall, 36, 28);
+        const isPicked = bi === pickedIdx;
+        const mat = makeLiquidMat(ball.col.hex, ball.col.emissive, 0.94, isPicked);
+        const sphere = new THREE.Mesh(geo, mat);
+        sphere.castShadow = true;
+
+        if (isPicked) {
+          const riseP = ease(t, LEAD + 14, LEAD + 42);
+          sphere.position.set(
+            urnX,
+            floorY + lerp(urnH * 0.65, urnH + 0.82, riseP) + Math.sin(frame * 0.06) * 0.06,
+            0.1,
+          );
+          // Halo sutil alrededor de la bolita elegida
+          const halo = new THREE.Mesh(
+            new THREE.TorusGeometry(rBall * 1.35, 0.025, 12, 48),
+            makeRimMat(ball.col.hex, 0.7),
+          );
+          halo.position.copy(sphere.position);
+          halo.rotation.x = Math.PI / 2.4;
+          scene.add(halo);
+        } else {
+          const layer = Math.floor(slot / (perRing + 1));
+          const inLayer = slot % (perRing + 1);
+          let bx = 0;
+          let bz = 0;
+          if (inLayer > 0) {
+            const ang = ((inLayer - 1) / perRing) * Math.PI * 2 + layer * 0.55;
+            bx = Math.cos(ang) * ringR;
+            bz = Math.sin(ang) * ringR;
+          }
+          const targetY = floorY + rBall + 0.04 + layer * layerH;
+          sphere.position.set(urnX + bx, targetY + (1 - dropP) * 2.2, bz);
+          slot++;
+        }
+        scene.add(sphere);
+      });
+
+      return {
+        pUrnBot: projectTo2D(new THREE.Vector3(urnX, floorY - 0.42, urnR * 0.8), camera),
+        pPicked: pickedIdx >= 0 ? projectTo2D(new THREE.Vector3(urnX, floorY + urnH + 1.45, 0), camera) : null,
+      };
+    },
+    [cur, t, beat, frame, hasEq, totalCount, pickedIdx],
+  );
+
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <canvas ref={canvasRef} width={W} height={H} style={{ width: W, height: H, display: "block" }} />
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+        <defs>
+          <filter id="pill-shadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="#0f172a" floodOpacity="0.1" />
+          </filter>
+        </defs>
+
+        {overlay && (
+          <CalloutPill
+            x={clampSafeX(overlay.pUrnBot.x)}
+            y={clampSafeY(overlay.pUrnBot.y, hasEq)}
+            text={cur.caption ?? `Total: ${totalCount} bolitas`}
+            color={C.ink}
+            bg="#ffffff"
+            border={C.line}
+          />
+        )}
+
+        {/* Panel lateral derecho: conteos exactos por color + conclusión */}
+        <g transform={`translate(1060, ${hasEq ? 285 : 225})`}>
+          {groups.map((g, gi) => {
+            const col = resolveColor3D(g.color, gi);
+            const y = gi * 102;
+            const txt = g.label ?? `${g.count} ${col.name}`;
+            const isHi = Boolean(g.highlight);
+            return (
+              <g key={gi} transform={`translate(0, ${y})`}>
+                <rect
+                  x={0}
+                  y={0}
+                  width={680}
+                  height={88}
+                  rx={22}
+                  fill={isHi ? col.soft : "#ffffff"}
+                  stroke={isHi ? col.css : C.soft}
+                  strokeWidth={isHi ? 4.5 : 3}
+                  filter="url(#pill-shadow)"
+                />
+                <circle cx={52} cy={44} r={24} fill={col.css} />
+                <text x={98} y={56} fontSize={36} fontWeight={800} fill={isHi ? col.css : C.ink}>
+                  {txt}
+                </text>
+                <text x={644} y={56} textAnchor="end" fontSize={34} fontWeight={800} fill={C.muted}>
+                  {g.count}/{totalCount}
+                </text>
+              </g>
+            );
+          })}
+
+          {cur.badge && (
+            <g transform={`translate(0, ${groups.length * 102 + 16})`}>
+              <rect x={0} y={0} width={680} height={126} rx={24} fill={C.amberSoft} stroke={C.amber} strokeWidth={4.5} filter="url(#pill-shadow)" />
+              <text x={340} y={48} textAnchor="middle" fontSize={30} fontWeight={800} fill={C.amberDark}>
+                {cur.badgeTitle ?? "Resultado"}
+              </text>
+              <text x={340} y={98} textAnchor="middle" fontSize={38} fontWeight={800} fill={C.ink}>
+                {cur.badge}
+              </text>
+            </g>
+          )}
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+// ============================================================================
+// 10. ThreeBlocks3D (`blocks3d`): Bloques 3D para áreas, raíces, base 10 y mallas
+//     Modos (`cur.mode`):
+//       - "squares": cuadrados perfectos side×side (× copies) para `raices-simplificar`
+//       - "regions": 4 losas 3D en cuadrícula 2×2 (cols, rows, cells, highlightCell)
+//                    para `base-mult-dos-cifras`, `complejos-mult`, `base-division-larga`
+//       - "base10":  potencias de 10 en 3D (powers: [0,1,2,3], focus) para `potencias-10`
+//       - "grid":    arreglo general cols × rows × layers con highlightCount
+// ============================================================================
+export function ThreeBlocks3D({ cur, t, beat }) {
+  const frame = useCurrentFrame();
+  const hasEq = Boolean(beat?.eq);
+  const mode = cur.mode ?? (cur.cells ? "regions" : cur.powers ? "base10" : cur.side ? "squares" : "grid");
+  const p = during(t, beat, 0.7);
+
+  const { canvasRef, overlay } = useThreeRenderer(
+    (scene, camera) => {
+      const floorY = -1.55;
+      const orbit = 0.28 + Math.sin(frame * 0.02) * 0.06;
+
+      // ----- MODO A: "squares" (ej. √50 = 2 cuadrados de 5×5 → lado 5 sale de la raíz) -----
+      if (mode === "squares") {
+        const side = Math.max(2, Math.min(8, cur.side ?? 5));
+        const copies = Math.max(1, Math.min(3, cur.copies ?? 2));
+        const extract = Boolean(cur.extractSide);
+        camera.position.set(Math.sin(orbit) * 12.2, 5.1, Math.cos(orbit) * 12.2);
+        camera.lookAt(0, hasEq ? -0.78 : -0.92, 0);
+
+        const u = Math.min(0.62, 2.7 / side);
+        const sqW = side * u;
+        const gap = 1.0;
+        const totalW = copies * sqW + (copies - 1) * gap;
+
+        const sqCenters = [];
+        for (let c = 0; c < copies; c++) {
+          const sx = -totalW / 2 + sqW / 2 + c * (sqW + gap);
+          sqCenters.push(sx);
+          const col = resolveColor3D(c === 0 ? "blue" : "amber", c);
+          for (let ix = 0; ix < side; ix++) {
+            for (let iz = 0; iz < side; iz++) {
+              const isEdge = extract && c === 0 && iz === side - 1;
+              const tileH = isEdge ? 0.42 : 0.24;
+              const lift = isEdge ? 0.14 * p : 0;
+              const geo = new THREE.BoxGeometry(u * 0.91, tileH, u * 0.91);
+              const mat = makeLiquidMat(isEdge ? 0x10b981 : col.hex, isEdge ? 0x047857 : col.emissive, 0.9, isEdge);
+              const m = new THREE.Mesh(geo, mat);
+              m.position.set(
+                sx + (ix - (side - 1) / 2) * u,
+                floorY + tileH / 2 + lift + (1 - p) * 0.8,
+                (iz - (side - 1) / 2) * u,
+              );
+              m.castShadow = true;
+              m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.25 })));
+              scene.add(m);
+            }
+          }
+        }
+
+        return {
+          mode: "squares",
+          pSide: projectTo2D(new THREE.Vector3(sqCenters[0], floorY + 0.15, sqW / 2 + 0.65), camera),
+          pCenters: sqCenters.map((sx, idx) => ({
+            pos: projectTo2D(new THREE.Vector3(sx, floorY + 0.55, -sqW / 2 - 0.5), camera),
+            label: cur.labels?.areas?.[idx] ?? `${side}×${side} = ${side * side}`,
+          })),
+          sideLabel: cur.labels?.side ?? `lado = ${side}`,
+          totalLabel: cur.labels?.total ?? null,
+        };
+      }
+
+      // ----- MODO B: "regions" (4 losas 3D en cuadrícula 2×2 para productos/complejos) -----
+      if (mode === "regions") {
+        camera.position.set(Math.sin(orbit * 0.75) * 11.4, 5.8, Math.cos(orbit * 0.75) * 11.4);
+        camera.lookAt(0, hasEq ? -0.88 : -1.02, 0.15);
+
+        const [cr0, cr1] = cur.colRatios ?? [0.64, 0.36];
+        const [rr0, rr1] = cur.rowRatios ?? [0.64, 0.36];
+        const Wtot = 5.4;
+        const Dtot = 3.6;
+        const w0 = Wtot * cr0;
+        const w1 = Wtot * cr1;
+        const d0 = Dtot * rr0;
+        const d1 = Dtot * rr1;
+        const gap = 0.14;
+        const hi = cur.highlightCell;
+
+        const cells = cur.cells ?? ["a·c", "a·d", "b·c", "b·d"];
+        const specs = [
+          { x: -Wtot / 2 + w0 / 2, z: -Dtot / 2 + d0 / 2, w: w0 - gap, d: d0 - gap, col: "blue" },
+          { x: -Wtot / 2 + w0 + w1 / 2, z: -Dtot / 2 + d0 / 2, w: w1 - gap, d: d0 - gap, col: "amber" },
+          { x: -Wtot / 2 + w0 / 2, z: -Dtot / 2 + d0 + d1 / 2, w: w0 - gap, d: d1 - gap, col: "amber" },
+          { x: -Wtot / 2 + w0 + w1 / 2, z: -Dtot / 2 + d0 + d1 / 2, w: w1 - gap, d: d1 - gap, col: "green" },
+        ];
+
+        const cellPills = [];
+        specs.forEach((sp, i) => {
+          const reveal = ease(t, LEAD + i * 8, LEAD + 22 + i * 8);
+          const isHi = hi === i;
+          const h = isHi ? 0.56 : 0.3;
+          const lift = isHi ? 0.18 * p : 0;
+          const col = resolveColor3D(cur.cellColors?.[i] ?? sp.col, i);
+          const geo = new THREE.BoxGeometry(sp.w, h, sp.d);
+          const mesh = new THREE.Mesh(geo, makeLiquidMat(col.hex, col.emissive, 0.9, isHi));
+          mesh.position.set(sp.x, floorY + h / 2 + lift + (1 - reveal) * 1.2, sp.z);
+          mesh.castShadow = true;
+          mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.32 })));
+          scene.add(mesh);
+
+          const pt = projectTo2D(new THREE.Vector3(sp.x, floorY + h + lift + 0.18, sp.z), camera);
+          cellPills.push({ x: clampSafeX(pt.x), y: clampSafeY(pt.y, hasEq), text: String(cells[i] ?? ""), col, isHi });
+        });
+
+        const cols = cur.cols ?? ["a", "b"];
+        const rows = cur.rows ?? ["c", "d"];
+        const colHdrs = [
+          { ...projectTo2D(new THREE.Vector3(-Wtot / 2 + w0 / 2, floorY + 0.35, -Dtot / 2 - 0.55), camera), text: String(cols[0]) },
+          { ...projectTo2D(new THREE.Vector3(-Wtot / 2 + w0 + w1 / 2, floorY + 0.35, -Dtot / 2 - 0.55), camera), text: String(cols[1]) },
+        ];
+        const rowHdrs = [
+          { ...projectTo2D(new THREE.Vector3(-Wtot / 2 - 0.72, floorY + 0.35, -Dtot / 2 + d0 / 2), camera), text: String(rows[0]) },
+          { ...projectTo2D(new THREE.Vector3(-Wtot / 2 - 0.72, floorY + 0.35, -Dtot / 2 + d0 + d1 / 2), camera), text: String(rows[1]) },
+        ];
+        const pTotal = projectTo2D(new THREE.Vector3(0, floorY - 0.2, Dtot / 2 + 0.75), camera);
+
+        return { mode: "regions", cellPills, colHdrs, rowHdrs, pTotal };
+      }
+
+      // ----- MODO C: "base10" (10⁰ = 1, 10¹ = 10, 10² = 100, 10³ = 1.000) -----
+      if (mode === "base10") {
+        const powers = cur.powers ?? [0, 1, 2, 3];
+        const focus = cur.focus;
+        camera.position.set(Math.sin(orbit) * 13.0, 3.5, Math.cos(orbit) * 13.0);
+        camera.lookAt(0, hasEq ? -0.32 : -0.48, 0);
+
+        const n = powers.length;
+        const span = Math.min(8.2, Math.max(3.5, (n - 1) * 2.5));
+        const items = [];
+
+        powers.forEach((pw, i) => {
+          const cx = n === 1 ? 0 : -span / 2 + (i / (n - 1)) * span;
+          const isFocus = focus === i;
+          const appear = ease(t, LEAD + i * 8, LEAD + 24 + i * 8);
+          const col = resolveColor3D(undefined, i);
+          const g = new THREE.Group();
+          g.position.set(cx, floorY + (1 - appear) * 1.4, 0);
+
+          if (pw <= 0) {
+            // 1 cubito unidad
+            const geo = new THREE.BoxGeometry(0.56, 0.56, 0.56);
+            const m = new THREE.Mesh(geo, makeLiquidMat(col.hex, col.emissive, 0.92, isFocus));
+            m.position.y = 0.28;
+            m.castShadow = true;
+            m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x0f172a })));
+            g.add(m);
+          } else if (pw === 1) {
+            // Barra de 10 unidades apiladas verticalmente
+            const sh = 0.22;
+            for (let k = 0; k < 10; k++) {
+              const geo = new THREE.BoxGeometry(0.46, sh * 0.92, 0.46);
+              const m = new THREE.Mesh(geo, makeLiquidMat(col.hex, col.emissive, 0.9, isFocus));
+              m.position.y = k * sh + sh / 2;
+              m.castShadow = true;
+              m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.3 })));
+              g.add(m);
+            }
+          } else if (pw === 2) {
+            // Placa 10×10 estilizada (5×5 visual de alta nitidez)
+            const plate = new THREE.BoxGeometry(1.75, 1.75, 0.24);
+            const m = new THREE.Mesh(plate, makeLiquidMat(col.hex, col.emissive, 0.88, isFocus));
+            m.position.y = 0.88;
+            m.castShadow = true;
+            m.add(new THREE.LineSegments(new THREE.EdgesGeometry(plate), new THREE.LineBasicMaterial({ color: 0x0f172a })));
+            g.add(m);
+            // Rejilla 10×10 sobre la cara frontal
+            const lineMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 });
+            for (let k = 1; k < 10; k++) {
+              const off = -0.875 + (k / 10) * 1.75;
+              g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(off, 0.01, 0.13), new THREE.Vector3(off, 1.75, 0.13)]), lineMat));
+              g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-0.875, k * 0.175, 0.13), new THREE.Vector3(0.875, k * 0.175, 0.13)]), lineMat));
+            }
+          } else {
+            // Cubo 10×10×10 (1.000)
+            const cube = new THREE.BoxGeometry(1.9, 1.9, 1.9);
+            const m = new THREE.Mesh(cube, makeLiquidMat(col.hex, col.emissive, 0.88, isFocus));
+            m.position.y = 0.95;
+            m.castShadow = true;
+            m.add(new THREE.LineSegments(new THREE.EdgesGeometry(cube), new THREE.LineBasicMaterial({ color: 0x0f172a })));
+            g.add(m);
+          }
+
+          scene.add(g);
+          const sup = ["⁰", "¹", "²", "³", "⁴", "⁵"][pw] ?? `^${pw}`;
+          const val = fmtNumCL(Math.pow(10, pw));
+          const bot = projectTo2D(new THREE.Vector3(cx, floorY - 0.35, 1.05), camera);
+          items.push({
+            x: clampSafeX(bot.x),
+            y: clampSafeY(bot.y, hasEq),
+            text: `10${sup} = ${val}`,
+            col,
+            isFocus,
+          });
+        });
+
+        return { mode: "base10", items };
+      }
+
+      // ----- MODO D: "grid" (arreglo general cols × rows × layers) -----
+      const cols = Math.max(1, Math.min(8, cur.cols ?? 4));
+      const rows = Math.max(1, Math.min(8, cur.rows ?? 3));
+      const layers = Math.max(1, Math.min(5, cur.layers ?? 1));
+      const hiCount = cur.highlightCount ?? 0;
+      camera.position.set(Math.sin(orbit + 0.3) * 12.2, 4.3, Math.cos(orbit + 0.3) * 12.2);
+      camera.lookAt(0, -0.75, 0);
+
+      const u = Math.min(0.76, 4.2 / Math.max(cols, rows));
+      let idx = 0;
+      const mainCol = resolveColor3D(cur.color ?? "blue", 0);
+      for (let ly = 0; ly < layers; ly++) {
+        for (let iz = 0; iz < rows; iz++) {
+          for (let ix = 0; ix < cols; ix++) {
+            const isHi = hiCount > 0 && idx < hiCount;
+            const col = isHi ? PALETTE_3D[1] : mainCol;
+            const geo = new THREE.BoxGeometry(u * 0.92, u * 0.92, u * 0.92);
+            const m = new THREE.Mesh(geo, makeLiquidMat(col.hex, col.emissive, 0.9, isHi));
+            m.position.set(
+              (ix - (cols - 1) / 2) * u,
+              floorY + u / 2 + ly * u + (1 - p) * 1.4,
+              (iz - (rows - 1) / 2) * u,
+            );
+            m.castShadow = true;
+            m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.3 })));
+            scene.add(m);
+            idx++;
+          }
+        }
+      }
+
+      return {
+        mode: "grid",
+        pBot: projectTo2D(new THREE.Vector3(0, floorY - 0.35, (rows * u) / 2 + 0.6), camera),
+        caption: cur.caption ?? `${cols} × ${rows}${layers > 1 ? ` × ${layers}` : ""} = ${cols * rows * layers}`,
+      };
+    },
+    [cur, t, beat, frame, hasEq, mode, p],
+  );
+
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <canvas ref={canvasRef} width={W} height={H} style={{ width: W, height: H, display: "block" }} />
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+        <defs>
+          <filter id="pill-shadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="#0f172a" floodOpacity="0.1" />
+          </filter>
+        </defs>
+
+        {overlay?.mode === "squares" && (
+          <>
+            <CalloutPill x={clampSafeX(overlay.pSide.x)} y={clampSafeY(overlay.pSide.y, hasEq)} text={overlay.sideLabel} color={C.green} bg={C.greenSoft} border="#a7f3d0" />
+            {overlay.pCenters.map((c, i) => (
+              <CalloutPill key={i} x={clampSafeX(c.pos.x)} y={clampSafeY(c.pos.y, hasEq)} text={c.label} color={i === 0 ? C.blueDark : C.amberDark} bg={i === 0 ? C.blueSoft : C.amberSoft} border={i === 0 ? "#bfdbfe" : "#fde68a"} />
+            ))}
+            {overlay.totalLabel && (
+              <CalloutPill x={960} y={785} text={overlay.totalLabel} color={C.ink} bg="#ffffff" border={C.line} />
+            )}
+          </>
+        )}
+
+        {overlay?.mode === "regions" && (
+          <>
+            {overlay.colHdrs.map((h, i) => (
+              <text key={`ch-${i}`} x={clampSafeX(h.x)} y={clampSafeY(h.y, hasEq)} textAnchor="middle" fontSize={38} fontWeight={800} fill={C.blueDark}>
+                {h.text}
+              </text>
+            ))}
+            {overlay.rowHdrs.map((h, i) => (
+              <text key={`rh-${i}`} x={clampSafeX(h.x)} y={clampSafeY(h.y, hasEq)} textAnchor="end" fontSize={38} fontWeight={800} fill={C.amberDark}>
+                {h.text}
+              </text>
+            ))}
+            {overlay.cellPills.map((c, i) => (
+              <CalloutPill
+                key={`cp-${i}`}
+                x={c.x}
+                y={c.y}
+                text={c.text}
+                color={c.isHi ? C.red : c.col.css}
+                bg={c.isHi ? C.redSoft : "#ffffff"}
+                border={c.isHi ? C.red : c.col.border}
+              />
+            ))}
+            {cur.total && (
+              <CalloutPill x={clampSafeX(overlay.pTotal.x)} y={clampSafeY(overlay.pTotal.y, hasEq)} text={cur.total} color={C.green} bg={C.greenSoft} border="#a7f3d0" />
+            )}
+          </>
+        )}
+
+        {overlay?.mode === "base10" &&
+          overlay.items.map((it, i) => (
+            <CalloutPill
+              key={i}
+              x={it.x}
+              y={it.y}
+              text={it.text}
+              color={it.col.css}
+              bg={it.isFocus ? it.col.soft : "#ffffff"}
+              border={it.isFocus ? it.col.css : it.col.border}
+            />
+          ))}
+
+        {overlay?.mode === "grid" && (
+          <CalloutPill x={clampSafeX(overlay.pBot.x)} y={clampSafeY(overlay.pBot.y, hasEq)} text={overlay.caption} color={C.blueDark} bg={C.blueSoft} border="#bfdbfe" />
+        )}
+      </svg>
+    </div>
+  );
+}
+
+// ============================================================================
+// 11. ThreePlanes3D (`planes3d`): Superficie/plano 3D (`funcion-dos-variables`)
+//     y dos rectas en plano 3D con intersección (`sistemas`)
+//     Modos (`cur.mode`, autodetectado):
+//       - "surface": fn: { a, b, c? } -> z = a*x + b*y + c; point?: [x, y]; pointLabel?; axisLabels?
+//       - "lines":   lines: [{ m, b, color?, label? }, ...]; min?, max?; intersection?: [x, y]; intersectionLabel?
+// ============================================================================
+export function ThreePlanes3D({ cur, t, beat }) {
+  const frame = useCurrentFrame();
+  const hasEq = Boolean(beat?.eq);
+  const mode = cur.mode ?? (cur.lines ? "lines" : "surface");
+  const p = during(t, beat, 0.72);
+
+  const { canvasRef, overlay } = useThreeRenderer(
+    (scene, camera) => {
+      const floorY = -1.55;
+
+      // ----- MODO A: "surface" (z = ax + by + c sobre rejilla xy) -----
+      if (mode === "surface") {
+        const fn = cur.fn ?? { a: 2, b: 1, c: 0 };
+        const a = fn.a ?? 1;
+        const b = fn.b ?? 1;
+        const c = fn.c ?? 0;
+        const maxX = cur.maxX ?? 5;
+        const maxY = cur.maxY ?? 5;
+        const evalZ = (x, y) => a * x + b * y + c;
+        const corners = [evalZ(0, 0), evalZ(maxX, 0), evalZ(0, maxY), evalZ(maxX, maxY)];
+        const minZ = Math.min(0, ...corners);
+        const maxZ = cur.maxZ ?? Math.max(1, ...corners);
+        const spanZ = Math.max(1, maxZ - minZ);
+
+        const orbit = 0.68 + Math.sin(frame * 0.018) * 0.08;
+        camera.position.set(Math.sin(orbit) * 13.2, 4.35, Math.cos(orbit) * 13.2);
+        camera.lookAt(0, hasEq ? -0.45 : -0.58, 0);
+
+        const S = 4.3;
+        const Hmax = hasEq ? 2.25 : 2.65;
+        const mapPt = (x, y, z) =>
+          new THREE.Vector3(
+            (x / maxX - 0.5) * S,
+            floorY + 0.05 + ((z - minZ) / spanZ) * Hmax,
+            (y / maxY - 0.5) * S,
+          );
+
+        // Piso cartesiano xy con grilla
+        const floorGrid = new THREE.GridHelper(S, 5, 0x94a3b8, 0xcbd5e1);
+        floorGrid.position.set(0, floorY + 0.02, 0);
+        scene.add(floorGrid);
+
+        // Ejes 3D (x, y, z)
+        const origin = mapPt(0, 0, minZ);
+        const xEnd = mapPt(maxX * 1.12, 0, minZ);
+        const yEnd = mapPt(0, maxY * 1.12, minZ);
+        const zEnd = mapPt(0, 0, minZ + spanZ * 1.05);
+        const addAxis = (to, hex) => {
+          const dir = new THREE.Vector3().subVectors(to, origin);
+          const len = dir.length();
+          const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, len, 12), makeRimMat(hex, 0.9));
+          cyl.position.copy(origin).addScaledVector(dir, 0.5);
+          cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+          scene.add(cyl);
+        };
+        addAxis(xEnd, 0x2563eb);
+        addAxis(yEnd, 0xd97706);
+        addAxis(zEnd, 0x047857);
+
+        // Superficie 3D translúcida z = ax + by + c (animada subiendo desde el piso)
+        const segs = 10;
+        const surfGeo = new THREE.PlaneGeometry(1, 1, segs, segs);
+        const posAttr = surfGeo.attributes.position;
+        for (let i = 0; i < posAttr.count; i++) {
+          const ux = posAttr.getX(i) + 0.5;
+          const uy = posAttr.getY(i) + 0.5;
+          const vx = ux * maxX;
+          const vy = uy * maxY;
+          const vz = lerp(minZ, evalZ(vx, vy), p);
+          const pt = mapPt(vx, vy, vz);
+          posAttr.setXYZ(i, pt.x, pt.y, pt.z);
+        }
+        surfGeo.computeVertexNormals();
+        const surfMesh = new THREE.Mesh(
+          surfGeo,
+          new THREE.MeshPhysicalMaterial({
+            color: 0x3b82f6,
+            emissive: 0x1d4ed8,
+            emissiveIntensity: 0.12,
+            transparent: true,
+            opacity: 0.48,
+            roughness: 0.18,
+            side: THREE.DoubleSide,
+          }),
+        );
+        scene.add(surfMesh);
+        scene.add(
+          new THREE.LineSegments(
+            new THREE.WireframeGeometry(surfGeo),
+            new THREE.LineBasicMaterial({ color: 0x1d4ed8, transparent: true, opacity: 0.35 }),
+          ),
+        );
+
+        // Punto destacado (x0, y0) → pilar vertical hasta la superficie
+        let pPoint = null;
+        let defaultPointLabel = null;
+        if (Array.isArray(cur.point) && cur.point.length >= 2) {
+          const [px, py] = cur.point;
+          const pz = evalZ(px, py);
+          const baseV = mapPt(px, py, minZ);
+          const topV = mapPt(px, py, lerp(minZ, pz, p));
+          const pillarH = Math.max(0.05, topV.y - baseV.y);
+          const pillar = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.08, 0.08, pillarH, 20),
+            makeLiquidMat(0xf59e0b, 0xb45309, 0.94, true),
+          );
+          pillar.position.set(baseV.x, baseV.y + pillarH / 2, baseV.z);
+          pillar.castShadow = true;
+          scene.add(pillar);
+
+          const dot = new THREE.Mesh(
+            new THREE.SphereGeometry(0.2, 28, 24),
+            makeLiquidMat(0x10b981, 0x047857, 0.98, true),
+          );
+          dot.position.copy(topV);
+          dot.castShadow = true;
+          scene.add(dot);
+
+          pPoint = projectTo2D(topV.clone().add(new THREE.Vector3(0, 0.45, 0)), camera);
+          defaultPointLabel = `f(${fmtNumCL(px)}, ${fmtNumCL(py)}) = ${fmtNumCL(pz)}`;
+        }
+
+        const ax = cur.axisLabels ?? {};
+        return {
+          mode: "surface",
+          pX: projectTo2D(xEnd.clone().add(new THREE.Vector3(0.55, 0, 0)), camera),
+          pY: projectTo2D(yEnd.clone().add(new THREE.Vector3(0, 0, 0.55)), camera),
+          pZ: projectTo2D(zEnd.clone().add(new THREE.Vector3(0, 0.08, 0)), camera),
+          axisLabels: { x: ax.x ?? "x", y: ax.y ?? "y", z: ax.z ?? "z" },
+          pPoint,
+          pointLabel: cur.pointLabel ?? defaultPointLabel,
+        };
+      }
+
+      // ----- MODO B: "lines" (dos rectas 3D en un plano cartesiano en perspectiva para `sistemas`) -----
+      const lines = cur.lines ?? [
+        { m: 1, b: 1, color: "blue", label: "y = x + 1" },
+        { m: -1, b: 5, color: "amber", label: "y = 5 − x" },
+      ];
+      const min = cur.min ?? 0;
+      const max = cur.max ?? 6;
+      const span = Math.max(1, max - min);
+
+      // Calcula intersección si no se entrega explícita
+      let inter = cur.intersection ?? null;
+      if (!inter && lines.length >= 2) {
+        const dm = lines[0].m - lines[1].m;
+        if (Math.abs(dm) > 1e-6) {
+          const ix = (lines[1].b - lines[0].b) / dm;
+          const iy = lines[0].m * ix + lines[0].b;
+          inter = [Number(ix.toFixed(3)), Number(iy.toFixed(3))];
+        }
+      }
+
+      const orbit = Math.sin(frame * 0.018) * 0.08;
+      camera.position.set(orbit * 5.2, 5.4, hasEq ? 11.2 : 10.4);
+      camera.lookAt(0, hasEq ? -0.88 : -1.02, 0.15);
+
+      const S = 5.4;
+      const map2D = (x, y, elev = 0.08) =>
+        new THREE.Vector3(
+          ((x - min) / span - 0.5) * S,
+          floorY + elev,
+          (0.5 - (y - min) / span) * S,
+        );
+
+      // Tablero cartesiano 3D
+      const board = new THREE.Mesh(
+        new THREE.BoxGeometry(S + 0.5, 0.12, S + 0.5),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0.04 }),
+      );
+      board.position.set(0, floorY - 0.02, 0);
+      board.receiveShadow = true;
+      scene.add(board);
+
+      const grid = new THREE.GridHelper(S, Math.min(10, Math.max(4, Math.round(span))), 0x94a3b8, 0xe2e8f0);
+      grid.position.set(0, floorY + 0.05, 0);
+      scene.add(grid);
+
+      // Recorta cada recta a la caja [min, max] × [min, max] y la dibuja como tubo 3D
+      const linePills = [];
+      lines.forEach((ln, li) => {
+        const col = resolveColor3D(ln.color, li);
+        const pts = [];
+        // Intersecciones con bordes de [min, max]
+        const candidates = [
+          [min, ln.m * min + ln.b],
+          [max, ln.m * max + ln.b],
+        ];
+        if (Math.abs(ln.m) > 1e-6) {
+          candidates.push([(min - ln.b) / ln.m, min], [(max - ln.b) / ln.m, max]);
+        }
+        candidates.forEach(([cx, cy]) => {
+          if (cx >= min - 1e-4 && cx <= max + 1e-4 && cy >= min - 1e-4 && cy <= max + 1e-4) {
+            if (!pts.some((q) => Math.hypot(q[0] - cx, q[1] - cy) < 1e-3)) pts.push([cx, cy]);
+          }
+        });
+        if (pts.length >= 2) {
+          pts.sort((u, v) => u[0] - v[0]);
+          const startV = map2D(pts[0][0], pts[0][1], 0.14);
+          const fullEndV = map2D(pts[1][0], pts[1][1], 0.14);
+          const drawP = ease(t, LEAD + li * 10, LEAD + 28 + li * 10);
+          const endV = startV.clone().lerp(fullEndV, Math.max(0.04, drawP));
+          const tubeCurve = new THREE.LineCurve3(startV, endV);
+          const tube = new THREE.Mesh(
+            new THREE.TubeGeometry(tubeCurve, 12, 0.068, 14, false),
+            makeLiquidMat(col.hex, col.emissive, 0.94, true),
+          );
+          tube.castShadow = true;
+          scene.add(tube);
+
+          if (ln.label) {
+            const anchorV = li === 0 ? fullEndV : startV;
+            const proj = projectTo2D(anchorV.clone().add(new THREE.Vector3(0, 0.4, 0)), camera);
+            linePills.push({ x: clampSafeX(proj.x), y: clampSafeY(proj.y, hasEq), text: ln.label, col });
+          }
+        }
+      });
+
+      // Baliza 3D brillante en la intersección (solución del sistema)
+      let pInter = null;
+      if (inter && inter[0] >= min - 0.5 && inter[0] <= max + 0.5 && inter[1] >= min - 0.5 && inter[1] <= max + 0.5) {
+        const popP = ease(t, LEAD + 22, LEAD + 40);
+        const baseV = map2D(inter[0], inter[1], 0.08);
+        const pinH = 1.25 * Math.max(0.05, popP);
+        const pin = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.055, 0.055, pinH, 16),
+          makeLiquidMat(0x10b981, 0x047857, 0.92, true),
+        );
+        pin.position.set(baseV.x, baseV.y + pinH / 2, baseV.z);
+        pin.castShadow = true;
+        scene.add(pin);
+
+        const beacon = new THREE.Mesh(
+          new THREE.SphereGeometry(0.22 * Math.max(0.1, popP), 32, 24),
+          makeLiquidMat(0x10b981, 0x047857, 0.98, true),
+        );
+        beacon.position.set(baseV.x, baseV.y + pinH, baseV.z);
+        beacon.castShadow = true;
+        scene.add(beacon);
+
+        pInter = projectTo2D(new THREE.Vector3(baseV.x, baseV.y + pinH + 0.45, baseV.z), camera);
+      }
+
+      return {
+        mode: "lines",
+        linePills,
+        pInter,
+        interLabel: cur.intersectionLabel ?? (inter ? `Cruce: (${fmtNumCL(inter[0])}, ${fmtNumCL(inter[1])})` : cur.parallelLabel ?? null),
+      };
+    },
+    [cur, t, beat, frame, hasEq, mode, p],
+  );
+
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <canvas ref={canvasRef} width={W} height={H} style={{ width: W, height: H, display: "block" }} />
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+        <defs>
+          <filter id="pill-shadow" x="-15%" y="-15%" width="130%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="#0f172a" floodOpacity="0.1" />
+          </filter>
+        </defs>
+
+        {overlay?.mode === "surface" && (
+          <>
+            <text x={clampSafeX(overlay.pX.x + 14)} y={clampSafeY(overlay.pX.y + 8, hasEq)} textAnchor="start" fontSize={34} fontWeight={800} fill={C.blueDark}>
+              {overlay.axisLabels.x}
+            </text>
+            <text x={clampSafeX(overlay.pY.x - 14)} y={clampSafeY(overlay.pY.y + 10, hasEq)} textAnchor="end" fontSize={34} fontWeight={800} fill={C.amberDark}>
+              {overlay.axisLabels.y}
+            </text>
+            <text x={clampSafeX(overlay.pZ.x + 28)} y={clampSafeY(overlay.pZ.y + 10, hasEq)} textAnchor="start" fontSize={34} fontWeight={800} fill={C.green}>
+              {overlay.axisLabels.z}
+            </text>
+            {overlay.pPoint && overlay.pointLabel && (
+              <CalloutPill
+                x={clampSafeX(overlay.pPoint.x)}
+                y={clampSafeY(overlay.pPoint.y, hasEq)}
+                text={overlay.pointLabel}
+                color={C.green}
+                bg={C.greenSoft}
+                border="#a7f3d0"
+              />
+            )}
+            {cur.caption && (
+              <CalloutPill x={960} y={785} text={cur.caption} color={C.ink} bg="#ffffff" border={C.line} />
+            )}
+          </>
+        )}
+
+        {overlay?.mode === "lines" && (
+          <>
+            {overlay.linePills.map((lp, i) => (
+              <CalloutPill key={i} x={lp.x} y={lp.y} text={lp.text} color={lp.col.css} bg={lp.col.soft} border={lp.col.border} />
+            ))}
+            {overlay.pInter && overlay.interLabel && (
+              <CalloutPill
+                x={clampSafeX(overlay.pInter.x)}
+                y={clampSafeY(overlay.pInter.y, hasEq)}
+                text={overlay.interLabel}
+                color={C.green}
+                bg={C.greenSoft}
+                border="#a7f3d0"
+              />
+            )}
+            {!overlay.pInter && overlay.interLabel && (
+              <CalloutPill x={960} y={785} text={overlay.interLabel} color={C.red} bg={C.redSoft} border="#fecaca" />
+            )}
+          </>
+        )}
+      </svg>
+    </div>
+  );
+}
+
 

@@ -1,44 +1,85 @@
-// Metáfora: Las Dos Bandejas del Almuerzo — dos bandejas son dos pistas: combínalas para despejar una letra y comprobar ambas.
+// Metáfora: Las Dos Bandejas y el Cruce de Caminos — comparar dos pistas tacha
+// lo repetido; en 3D, las dos ecuaciones son rectas que se cruzan en la solución.
 export default {
   id: "sistemas",
   title: "Sistemas de dos ecuaciones",
   grade: "1° Medio",
   beats: [
     {
-      say: "Imagina dos bandejas del almuerzo en el casino con precios distintos. Un sistema de ecuaciones es eso: dos bandejas que actúan como dos pistas para descubrir dos precios escondidos.",
-      visual: { type: "cards", items: [{ icon: "🍽️", title: "Las Dos Bandejas del Almuerzo", text: "Dos pistas a la vez para descubrir dos incógnitas" }] },
+      say: "Un sistema son dos pistas a la vez. Si un completo más un jugo cuestan tres mil pesos, y dos completos más un jugo cuestan cinco mil, compara las dos bandejas: la diferencia es un completo de dos mil pesos, y el jugo vale mil.",
+      visual: {
+        type: "bars3d",
+        stacked: true,
+        series: ["Jugo", "Completo(s)"],
+        bars: [
+          { label: "Bandeja 1", values: [1000, 2000], display: "$3.000" },
+          { label: "Bandeja 2", values: [1000, 4000], display: "$5.000" },
+        ],
+        highlight: 1,
+        badgeTitle: "Diferencia",
+        badge: "1 completo = $2.000",
+      },
+      eq: "2C + J = 5.000  y  C + J = 3.000",
     },
     {
-      say: "Primera bandeja: un completo y un jugo cuestan tres mil pesos. Segunda bandeja: dos completos y un jugo cuestan cinco mil.",
-      visual: { type: "lines", lines: ["🌭 + 🧃 = $3.000", "🌭 🌭 + 🧃 = $5.000"] },
+      say: "En el plano cartesiano, cada ecuación con equis e y dibuja una recta completa de puntos posibles. Resolver el sistema equis más y igual ocho y equis menos y igual dos es encontrar el punto exacto donde las dos rectas se cruzan.",
+      visual: {
+        type: "planes3d",
+        mode: "lines",
+        min: 0,
+        max: 8,
+        lines: [
+          { m: -1, b: 8, color: "blue", label: "x + y = 8" },
+          { m: 1, b: -2, color: "amber", label: "x − y = 2" },
+        ],
+        intersection: [5, 3],
+        intersectionLabel: "Cruce: (5, 3)",
+      },
+      eq: "x + y = 8   y   x − y = 2",
     },
     {
-      say: "Combina las dos bandejas comparando su diferencia: la segunda trae un completo más y cuesta dos mil pesos más. Al restar desaparece el jugo y sabes que el completo vale dos mil.",
-      visual: { type: "lines", lines: ["🌭 + 🧃 = $3.000", "🌭 🌭 + 🧃 = $5.000", "Diferencia: 🌭 = {{$2.000}}"] },
+      say: "Con álgebra, sumamos las dos ecuaciones columna por columna: más y con menos y se cancelan. Queda dos equis igual diez, así que equis vale cinco.",
+      visual: {
+        type: "lines",
+        lines: ["  x + y = 8", "+ x − y = 2", "2x = [[10]]  →  x = {{5}}"],
+      },
+      eq: "Suma las pistas: la y desaparece",
     },
     {
-      say: "Ahora reemplaza en la primera bandeja: si el completo cuesta dos mil y juntos suman tres mil, el jugo cuesta mil pesos.",
-      visual: { type: "lines", lines: ["🌭 = $2.000", "2.000 + 🧃 = 3.000", "🧃 = {{$1.000}}"] },
+      say: "Ahora reemplazamos equis igual cinco en la primera pista: cinco más y igual ocho, entonces y vale tres. Fíjate en la baliza verde del tablero: el punto cinco coma tres está sobre ambas rectas al mismo tiempo.",
+      visual: {
+        type: "planes3d",
+        mode: "lines",
+        min: 0,
+        max: 8,
+        lines: [
+          { m: -1, b: 8, color: "blue", label: "5 + 3 = 8 ✓" },
+          { m: 1, b: -2, color: "amber", label: "5 − 3 = 2 ✓" },
+        ],
+        intersection: [5, 3],
+        intersectionLabel: "Solución: x = 5, y = 3",
+      },
+      eq: "5 + y = 8  →  y = {{3}}",
     },
     {
-      say: "Con letras funciona igual: equis más ye es diez, y equis menos ye es cuatro. Si sumas las dos ecuaciones, la ye desaparece de golpe y queda dos equis igual a catorce.",
-      visual: { type: "lines", lines: ["x + y = 10", "x − y = 4", "2x = [[14]]"] },
-    },
-    {
-      say: "Entonces equis vale siete. Reemplazas en la primera y sale ye igual a tres. Nunca olvides comprobar en ambas ecuaciones: siete más tres es diez y siete menos tres es cuatro.",
-      visual: { type: "lines", lines: ["x = {{7}}", "7 + y = 10 → y = {{3}}", "7 − 3 = 4 ✓"] },
-    },
-    {
-      say: "Paso a paso, con equis más y igual doce y equis menos y igual cuatro. Paso uno: suma las ecuaciones para que la y desaparezca. Paso dos: despeja equis. Paso tres: reemplaza para encontrar y. Paso cuatro: comprueba en las dos.",
-      visual: { type: "lines", lines: ["Paso 1: 2x = 16", "Paso 2: x = 8", "Paso 3: 8 + y = 12 → y = 4", "Paso 4: 8 − 4 = 4 ✓"] },
+      say: "Siempre comprueba en las dos ecuaciones: si un par solo cumple una, está en una recta pero no en el cruce. Cinco más tres es ocho, y cinco menos tres es dos.",
+      visual: {
+        type: "cards",
+        items: [{ icon: "⚠️", title: "Comprueba en las dos pistas", text: "x = 5, y = 3 cumple 5 + 3 = 8 ✓  y  5 − 3 = 2 ✓" }],
+      },
       eq: "",
     },
     {
-      say: "Recuerda las dos bandejas del almuerzo: dos bandejas son dos pistas; combínalas sumando o restando para despejar una letra, reemplaza para hallar la otra y comprueba siempre en ambas ecuaciones.",
+      say: "Recuerda las dos bandejas y el cruce de caminos: suma o resta las ecuaciones para eliminar una letra, reemplaza para hallar la otra y comprueba que el punto cumpla ambas pistas.",
       visual: {
         type: "list",
-        title: "Las Dos Bandejas del Almuerzo",
-        items: ["🍽️ Combina ambas pistas sumando o restando para eliminar una letra.", "🔁 Reemplaza para despejar la segunda incógnita.", "✅ Comprueba siempre el resultado en ambas ecuaciones."],
+        title: "Sistemas de Ecuaciones",
+        items: [
+          "⚖️ Dos ecuaciones son dos pistas que se cumplen a la vez.",
+          "➕ Suma o resta las ecuaciones para que una letra desaparezca.",
+          "🎯 Gráficamente, la solución es el cruce de las dos rectas.",
+          "🔁 Reemplaza y comprueba siempre en las dos ecuaciones.",
+        ],
       },
     },
   ],

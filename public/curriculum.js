@@ -11,27 +11,6 @@ export const curriculumLessons = [
     "status": "published",
     "questions": [
       [
-        "10 % de 250",
-        25,
-        "Calcula la cantidad. Escribe solo el número.",
-        "El 10 % es la décima parte.",
-        "250 ÷ 10 = 25.",
-        [
-          [
-            2.5,
-            "Dividiste por 100 (ese es el 1 %). El 10 % es dividir por 10."
-          ],
-          [
-            240,
-            "Restaste 10 en vez de calcular el 10 %. Divide 250 por 10."
-          ],
-          [
-            2500,
-            "Multiplicaste por 10 en vez de dividir por 10."
-          ]
-        ]
-      ],
-      [
         "35 de 100 casillas están pintadas.",
         35,
         "¿Qué porcentaje está pintado? Escribe sin %.",
@@ -40,11 +19,28 @@ export const curriculumLessons = [
         [
           [
             65,
-            "Esas son las casillas sin pintar (100 − 35). Te piden las pintadas."
+            "Ese es el porcentaje sin pintar. Pintadas hay 35 de cada 100: 35 %."
           ],
           [
             0.35,
-            "Ese es el decimal; te piden el porcentaje sin el signo %."
+            "Como fracción es 0,35, pero se pide el porcentaje: 35 %."
+          ]
+        ]
+      ],
+      [
+        "10 % de 340",
+        34,
+        "Calcula la cantidad. Escribe solo el número.",
+        "El 10 % es la décima parte.",
+        "340 ÷ 10 = 34.",
+        [
+          [
+            3400,
+            "Multiplicaste por 10. El 10 % es dividir por 10: 34."
+          ],
+          [
+            330,
+            "Restaste 10. El 10 % es la décima parte: 340 ÷ 10 = 34."
           ]
         ]
       ],
@@ -57,15 +53,11 @@ export const curriculumLessons = [
         [
           [
             3000,
-            "Calculaste solo el descuento (15 %). Falta restárselo a $20 000."
+            "Ese es el descuento. El precio final es 20 000 − 3000 = 17 000."
           ],
           [
             23000,
-            "Sumaste el descuento en vez de restarlo al precio original."
-          ],
-          [
-            18500,
-            "Restaste $1500 (que es el 15 % de 10 000, no de 20 000)."
+            "Sumaste el descuento. Un descuento se resta: 17 000."
           ]
         ]
       ],
@@ -78,15 +70,11 @@ export const curriculumLessons = [
         [
           [
             10,
-            "Esa es la diferencia de participantes, no el porcentaje. Divide 10 por 40 y multiplica por 100."
+            "Ese es el aumento en personas. En porcentaje: 10 ÷ 40 × 100 = 25 %."
           ],
           [
             20,
-            "Dividiste por 50 (el final) en vez de 40 (el inicial). Siempre compara con el inicio."
-          ],
-          [
-            125,
-            "125 % es el total nuevo respecto del inicial; el aumento es solo lo que subió sobre 100 %."
+            "Dividiste por 50 (la cantidad final). Se divide por la inicial, 40: 25 %."
           ]
         ]
       ]
@@ -100,15 +88,11 @@ export const curriculumLessons = [
       [
         [
           1600,
-          "Ese es el descuento (20 % de 8000). Falta restárselo al precio."
+          "Ese es el descuento. El precio final es 8000 − 1600 = 6400."
         ],
         [
           9600,
-          "Sumaste el 20 % en vez de descontarlo."
-        ],
-        [
-          7980,
-          "Restaste 20 pesos en vez del 20 % de 8000."
+          "Sumaste el descuento. Un descuento se resta: 6400."
         ]
       ]
     ]
@@ -119,8 +103,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "7b",
     "description": "MA07 OA 11 · La cabra, la cuerda y el pasto",
-    "concept": "Piensa en una rueda y una pizza: el radio es la cuerda desde el centro hasta el borde, y el diámetro son dos radios. Una vuelta completa de rueda es el perímetro (el borde): 2 · π · r. La superficie de la pizza completa es el área (lo de adentro): π · r². Usa π ≈ 3,14.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-11\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Con radio 3 cm: diámetro 6 cm, perímetro 2 · 3,14 · 3 = 18,84 cm y área 3,14 · 9 = 28,26 cm².",
+    "concept": "Imagina una cabra amarrada a una estaca. La cuerda es el radio. El diámetro son dos radios. El camino que recorre alrededor es el perímetro: si desenrollas esa vuelta como una rueda, mide 2 · π · r. El pasto de adentro es el área: π · r², como una pizza cortada en trozos que se reordena casi como un rectángulo. Usa π ≈ 3,14.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-11\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Con radio 4 cm: diámetro 8 cm, perímetro 2 · 3,14 · 4 = 25,12 cm y área 3,14 · 16 = 50,24 cm².",
     "status": "published",
     "questions": [
       [
@@ -132,11 +116,7 @@ export const curriculumLessons = [
         [
           [
             3.5,
-            "Dividiste por 2 en vez de multiplicar: el diámetro es el doble del radio."
-          ],
-          [
-            49,
-            "Elevaste el radio al cuadrado. El diámetro son solo dos radios: 2 × 7."
+            "Dividiste. El diámetro son dos radios: 2 · 7 = 14."
           ]
         ]
       ],
@@ -149,32 +129,24 @@ export const curriculumLessons = [
         [
           [
             36,
-            "Multiplicaste por 2 en vez de dividir: el radio es la mitad del diámetro."
-          ],
-          [
-            81,
-            "Elevaste el radio al cuadrado. Aquí solo te piden el radio."
+            "Multiplicaste. El radio es la mitad del diámetro: 9."
           ]
         ]
       ],
       [
-        "Una rueda tiene radio 5 cm. Usa π = 3,14.",
-        31.4,
+        "Una rueda tiene radio 6 cm. Usa π = 3,14.",
+        37.68,
         "Calcula su perímetro en cm.",
         "Aplica 2 × π × r.",
-        "2 × 3,14 × 5 = 31,4 cm.",
+        "2 × 3,14 × 6 = 37,68 cm.",
         [
           [
-            15.7,
-            "Usaste π · r y faltó multiplicar por 2: una vuelta completa es 2 · π · r."
+            18.84,
+            "Te faltó multiplicar por 2: el perímetro es 2 · π · r = 37,68."
           ],
           [
-            78.5,
-            "Calculaste el área (π · r²) en vez del perímetro (el borde: 2 · π · r)."
-          ],
-          [
-            10,
-            "Calculaste solo el diámetro (2 · r); falta multiplicar por π = 3,14."
+            113.04,
+            "Ese es el área (π · r²). El perímetro es 2 · π · r = 37,68."
           ]
         ]
       ],
@@ -187,37 +159,29 @@ export const curriculumLessons = [
         [
           [
             18.84,
-            "Calculaste el perímetro (2 · π · r) en vez del área de la pizza (π · r²)."
+            "Usaste 2 · π · r (perímetro). El área es π · r² = 28,26."
           ],
           [
             9.42,
-            "Multiplicaste π por 3 sin elevar el radio al cuadrado: 3² = 9."
-          ],
-          [
-            9,
-            "Elevaste el radio al cuadrado (3² = 9), pero faltó multiplicar por π = 3,14."
+            "Multiplicaste π por el radio sin elevarlo al cuadrado: 3,14 · 9 = 28,26."
           ]
         ]
       ]
     ],
     "review": [
-      "Una mesa circular tiene diámetro 10 dm. Usa π = 3,14.",
-      78.5,
+      "Una mesa circular tiene diámetro 12 dm. Usa π = 3,14.",
+      113.04,
       "Calcula el área en dm².",
       "Primero encuentra el radio.",
-      "r = 5; área = 3,14 × 25 = 78,5 dm².",
+      "r = 6; área = 3,14 × 36 = 113,04 dm².",
       [
         [
-          314,
-          "Usaste el diámetro (10) como si fuera el radio. Primero saca la mitad: r = 5."
+          452.16,
+          "Usaste el diámetro como radio. Primero r = 12 ÷ 2 = 6: 3,14 · 36 = 113,04."
         ],
         [
-          31.4,
-          "Calculaste el perímetro (π · d) en vez del área (π · r²)."
-        ],
-        [
-          15.7,
-          "Multiplicaste π por r sin elevar r al cuadrado: 5² = 25."
+          37.68,
+          "Ese es el perímetro. El área es π · r² = 113,04."
         ]
       ]
     ]
@@ -228,70 +192,62 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "8b",
     "description": "MA08 OA 12 · Triángulos con una esquina recta",
-    "concept": "Imagina tres cuadrados de agua sobre los lados de un triángulo con una esquina recta: el agua de los dos cuadrados chicos (catetos) llena justo el grande (hipotenusa). La regla es a² + b² = c², donde c es siempre el lado más largo.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/614/w3-article-70561.html\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Sirve solo en triángulos con una esquina recta. Los dos lados de esa esquina son los catetos. El lado más largo es la hipotenusa. Imagina un cuadrado de baldosas pegado a cada lado: las baldosas de los dos catetos juntas llenan exactamente el cuadrado de la hipotenusa. Por eso a² + b² = c², donde c es la hipotenusa.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/614/w3-article-70561.html\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "Con catetos 3 y 4: c² = 9 + 16 = 25; c = 5.",
     "status": "published",
     "questions": [
       [
-        "Catetos de 6 cm y 8 cm",
-        10,
+        "Catetos de 5 cm y 12 cm",
+        13,
         "Calcula la hipotenusa en cm.",
         "Suma los cuadrados y busca la raíz cuadrada.",
-        "36 + 64 = 100; √100 = 10.",
+        "25 + 144 = 169; √169 = 13.",
         [
           [
-            14,
-            "Sumaste los catetos (6 + 8) sin elevar al cuadrado. Primero calcula 6² + 8² y luego saca raíz."
+            17,
+            "Sumaste los catetos. Se suman los cuadrados: 25 + 144 = 169 y √169 = 13."
           ],
           [
-            100,
-            "Sumaste bien los cuadrados (36 + 64 = 100), pero falta sacar la raíz cuadrada."
-          ],
-          [
-            48,
-            "Multiplicaste los catetos en vez de sumar sus cuadrados."
+            169,
+            "Falta sacar la raíz: √169 = 13."
           ]
         ]
       ],
       [
-        "Hipotenusa de 13 cm y un cateto de 5 cm",
-        12,
+        "Hipotenusa de 25 cm y un cateto de 7 cm",
+        24,
         "Calcula el otro cateto en cm.",
-        "Resta 5² a 13².",
-        "169 − 25 = 144; √144 = 12.",
+        "Resta 7² a 25².",
+        "625 − 49 = 576; √576 = 24.",
         [
-          [
-            8,
-            "Restaste 13 − 5 sin elevar al cuadrado. Resta 13² − 5² y luego saca raíz."
-          ],
-          [
-            144,
-            "Restaste bien los cuadrados (169 − 25 = 144), pero falta sacar la raíz cuadrada."
-          ],
           [
             18,
-            "Sumaste los lados. Cuando conoces la hipotenusa (13), debes restar los cuadrados."
+            "Restaste los lados. Se restan los cuadrados: 625 − 49 = 576 y √576 = 24."
+          ],
+          [
+            576,
+            "Falta sacar la raíz: √576 = 24."
+          ],
+          [
+            26,
+            "Para un cateto se resta: 25² − 7²."
           ]
         ]
       ],
       [
-        "Una escalera de 5 m llega a 4 m de altura en un muro vertical.",
-        3,
+        "Una escalera de 13 m llega a 12 m de altura en un muro vertical.",
+        5,
         "¿A qué distancia del muro está su base, en m, sobre suelo horizontal?",
         "La escalera es la hipotenusa.",
-        "5² − 4² = 9; la distancia es 3 m.",
+        "13² − 12² = 169 − 144 = 25; la distancia es 5 m.",
         [
           [
             1,
-            "Restaste 5 − 4 sin elevar al cuadrado. Usa 5² − 4² y luego saca raíz."
+            "Restaste los lados. Se restan los cuadrados: 169 − 144 = 25 y √25 = 5."
           ],
           [
-            9,
-            "Calculaste bien 5² − 4² = 9, pero falta sacar la raíz cuadrada."
-          ],
-          [
-            6.4,
-            "Sumaste 5² + 4², pero la escalera (5 m) es la hipotenusa: debes restar."
+            25,
+            "Falta sacar la raíz: √25 = 5."
           ]
         ]
       ],
@@ -304,15 +260,11 @@ export const curriculumLessons = [
         [
           [
             21,
-            "Sumaste 9 + 12 sin elevar al cuadrado. Usa √(9² + 12²)."
+            "Sumaste los lados. Se suman los cuadrados: 81 + 144 = 225 y √225 = 15."
           ],
           [
             225,
-            "Calculaste bien 9² + 12² = 225, pero falta sacar la raíz cuadrada."
-          ],
-          [
-            108,
-            "Calculaste el área del rectángulo (9 × 12), no su diagonal."
+            "Falta sacar la raíz: √225 = 15."
           ]
         ]
       ]
@@ -326,15 +278,11 @@ export const curriculumLessons = [
       [
         [
           23,
-          "Sumaste 8 + 15 sin elevar al cuadrado. Usa √(8² + 15²)."
+          "Sumaste los catetos. Se suman los cuadrados: 64 + 225 = 289 y √289 = 17."
         ],
         [
           289,
-          "Sumaste bien 64 + 225 = 289, pero falta sacar la raíz cuadrada."
-        ],
-        [
-          7,
-          "Restaste 15 − 8. Como te piden la hipotenusa, suma los cuadrados y saca raíz."
+          "Falta sacar la raíz: √289 = 17."
         ]
       ]
     ]
@@ -357,58 +305,46 @@ export const curriculumLessons = [
         "28/50 = 0,56.",
         [
           [
-            28,
-            "Esa es la frecuencia absoluta (cantidad de caras). Divide 28 por los 50 lanzamientos."
-          ],
-          [
-            0.44,
-            "Esa es la frecuencia relativa de sello (22/50). Te piden la de cara (28/50)."
+            1.7857142857142858,
+            "Dividiste al revés. Es caras ÷ total: 28/50 = 0,56."
           ],
           [
             56,
-            "Escribiste el porcentaje (56 %); aquí piden decimal o fracción (0,56)."
+            "Eso es el porcentaje. Como decimal: 0,56."
           ]
         ]
       ],
       [
-        "En 80 giros de una ruleta, 20 terminan en azul.",
-        25,
+        "En 40 giros de una ruleta, 14 terminan en azul.",
+        35,
         "¿Qué porcentaje de los giros terminó en azul? Escribe sin %.",
-        "Multiplica 20/80 por 100.",
-        "20/80 = 0,25 = 25 %.",
+        "Multiplica 14/40 por 100.",
+        "14/40 = 0,35 = 35 %.",
         [
           [
-            20,
-            "20 es la cantidad de giros en azul, no el porcentaje. Calcula 20 ÷ 80 × 100."
+            0.35,
+            "Esa es la frecuencia relativa. En porcentaje: 0,35 · 100 = 35."
           ],
           [
-            0.25,
-            "Ese es el decimal; para pasarlo a porcentaje multiplica por 100."
-          ],
-          [
-            75,
-            "75 % son los giros que NO cayeron en azul."
+            26,
+            "Restaste. Divide 14 por 40 y multiplica por 100: 35 %."
           ]
         ]
       ],
       [
-        "En 60 lanzamientos de dado, 12 muestran un seis.",
-        0.2,
+        "En 40 lanzamientos de dado, 6 muestran un seis.",
+        0.15,
         "Estima la probabilidad de seis usando estos datos.",
         "Usa la frecuencia observada, no el valor teórico.",
-        "12/60 = 0,2; es una estimación experimental.",
+        "6/40 = 0,15; es una estimación experimental.",
         [
           [
-            12,
-            "12 son las veces que salió seis; falta dividir por los 60 lanzamientos."
+            0.16666666666666666,
+            "Ese es el valor teórico (1/6). Se pide la estimación con los datos: 6/40 = 0,15."
           ],
           [
-            0.17,
-            "Usaste la probabilidad teórica (1/6). Aquí piden estimar con los datos observados: 12/60."
-          ],
-          [
-            5,
-            "Dividiste al revés (60 ÷ 12). La frecuencia relativa siempre es casos ÷ total."
+            6.666666666666667,
+            "Dividiste al revés. Es veces que pasó ÷ total: 6/40 = 0,15."
           ]
         ]
       ],
@@ -420,16 +356,12 @@ export const curriculumLessons = [
         "Hay 40 extracciones; 12/40 = 0,3.",
         [
           [
-            12,
-            "12 son las bolitas azules; falta dividir por el total de 40 extracciones."
+            0.42857142857142855,
+            "Dividiste por las que no son azules. El total es 18 + 12 + 10 = 40: 12/40 = 0,3."
           ],
           [
-            0.45,
-            "Esa es la probabilidad de roja (18/40), no de azul (12/40)."
-          ],
-          [
-            0.25,
-            "Esa es la probabilidad de verde (10/40), no de azul (12/40)."
+            30,
+            "Eso es el porcentaje. Como decimal: 0,3."
           ]
         ]
       ]
@@ -442,16 +374,12 @@ export const curriculumLessons = [
       "42/120 = 0,35.",
       [
         [
-          42,
-          "42 son las veces que salió amarillo; falta dividir por los 120 giros."
-        ],
-        [
-          0.65,
-          "Esa es la probabilidad de que NO salga amarillo (78/120)."
+          2.857142857142857,
+          "Dividiste al revés. Es veces que pasó ÷ total: 42/120 = 0,35."
         ],
         [
           35,
-          "Escribiste el porcentaje (35 %); aquí piden decimal o fracción (0,35)."
+          "Eso es el porcentaje. Como decimal: 0,35."
         ]
       ]
     ]
@@ -1438,41 +1366,41 @@ export const curriculumLessons = [
     "status": "published",
     "questions": [
       [
-        "3 + 4 · 2",
-        11,
+        "6 + 2 · 5",
+        16,
         "Calcula respetando la jerarquía de operaciones.",
-        "📦 Primero el paquete: 4 · 2. Después suma lo suelto.",
-        "4 · 2 = 8; 3 + 8 = 11.",
+        "📦 Primero el paquete: 2 · 5. Después suma lo suelto.",
+        "2 · 5 = 10; 6 + 10 = 16.",
         [
           [
-            14,
-            "Sumaste primero (3 + 4 = 7) y después multiplicaste. La multiplicación va antes: 4 · 2 = 8, y luego 3 + 8 = 11."
+            40,
+            "Sumaste primero (6 + 2 = 8) y después multiplicaste. La multiplicación va antes: 2 · 5 = 10, y luego 6 + 10 = 16."
           ]
         ]
       ],
       [
-        "20 − 12 ÷ 4",
-        17,
+        "30 − 15 ÷ 3",
+        25,
         "Calcula respetando la jerarquía de operaciones.",
-        "La división va antes que la resta: calcula 12 ÷ 4.",
-        "12 ÷ 4 = 3; 20 − 3 = 17.",
+        "La división va antes que la resta: calcula 15 ÷ 3.",
+        "15 ÷ 3 = 5; 30 − 5 = 25.",
         [
           [
-            2,
-            "Restaste primero (20 − 12 = 8) y después dividiste. La división va antes: 12 ÷ 4 = 3, y luego 20 − 3 = 17."
+            5,
+            "Restaste primero (30 − 15 = 15) y después dividiste. La división va antes: 15 ÷ 3 = 5, y luego 30 − 5 = 25."
           ]
         ]
       ],
       [
-        "5 · 3 + 2 · 6",
-        27,
+        "4 · 6 + 3 · 5",
+        39,
         "Hay dos multiplicaciones: resuélvelas antes de sumar.",
-        "Calcula cada paquete por separado: 5 · 3 y 2 · 6.",
-        "5 · 3 = 15; 2 · 6 = 12; 15 + 12 = 27.",
+        "Calcula cada paquete por separado: 4 · 6 y 3 · 5.",
+        "4 · 6 = 24; 3 · 5 = 15; 24 + 15 = 39.",
         [
           [
-            102,
-            "Operaste de izquierda a derecha: (5 · 3 + 2) · 6. Primero las dos multiplicaciones: 15 y 12."
+            135,
+            "Operaste de izquierda a derecha: (4 · 6 + 3) · 5. Primero las dos multiplicaciones: 24 y 15."
           ]
         ]
       ],
@@ -1491,19 +1419,19 @@ export const curriculumLessons = [
       ]
     ],
     "review": [
-      "18 − 2 · 5 + 4",
-      12,
+      "22 − 3 · 4 + 5",
+      15,
       "Calcula respetando la jerarquía de operaciones.",
       "Primero la multiplicación; después resta y suma, de izquierda a derecha.",
-      "2 · 5 = 10; 18 − 10 = 8; 8 + 4 = 12.",
+      "3 · 4 = 12; 22 − 12 = 10; 10 + 5 = 15.",
       [
         [
-          84,
-          "Operaste de izquierda a derecha sin respetar la jerarquía: primero va 2 · 5 = 10."
+          81,
+          "Operaste de izquierda a derecha sin respetar la jerarquía: primero va 3 · 4 = 12."
         ],
         [
-          4,
-          "Después de multiplicar, la resta y la suma van de izquierda a derecha: 18 − 10 = 8 y luego 8 + 4 = 12."
+          5,
+          "Después de multiplicar, la resta y la suma van de izquierda a derecha: 22 − 12 = 10 y luego 10 + 5 = 15."
         ]
       ]
     ]
@@ -1515,8 +1443,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA05 OA 05 · Lo de adentro va primero",
-    "concept": "Lo que está dentro del paréntesis va primero. Si hay cajas dentro de cajas, empieza por la de más adentro. El orden completo es PAPOMUDAS: Paréntesis, Potencias, Multiplicación y División, Adición y Sustracción.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/5-basico/ma05-oa-05\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "(3 + 4) · 2 = 7 · 2 = 14, mientras que 3 + 4 · 2 = 11.",
+    "concept": "Un paréntesis es una caja cerrada: lo que está adentro se resuelve primero. Con corchetes hay cajas dentro de cajas, como muñecas rusas: se abre primero la más pequeña. Después sigue la regla de siempre: multiplicar y dividir antes de sumar y restar.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/5-basico/ma05-oa-05\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "(2 + 5) · 3 = 7 · 3 = 21, mientras que 2 + 5 · 3 = 17.",
     "status": "published",
     "questions": [
       [
@@ -1602,66 +1530,70 @@ export const curriculumLessons = [
     "status": "published",
     "questions": [
       [
-        "−8 + 2 · 6",
-        4,
+        "−9 + 3 · 4",
+        3,
         "Calcula respetando la jerarquía de operaciones.",
-        "📦 Primero el paquete 2 · 6; después sube desde el −8.",
-        "2 · 6 = 12; −8 + 12 = 4.",
+        "📦 Primero el paquete 3 · 4; después sube desde el −9.",
+        "3 · 4 = 12; −9 + 12 = 3.",
         [
           [
-            -36,
-            "Sumaste −8 + 2 antes de multiplicar. Primero el paquete: 2 · 6 = 12."
-          ]
-        ]
-      ],
-      [
-        "10 − 3 · 5",
-        -5,
-        "Calcula respetando la jerarquía de operaciones.",
-        "Multiplica primero: 3 · 5 = 15. ¿Qué pasa si al 10 le quitas 15?",
-        "3 · 5 = 15; 10 − 15 = −5.",
-        [
-          [
-            35,
-            "Restaste primero (10 − 3 = 7). La multiplicación va antes: 3 · 5 = 15, y 10 − 15 = −5."
+            -24,
+            "Sumaste −9 + 3 antes de multiplicar. Primero el paquete: 3 · 4 = 12."
           ],
           [
-            5,
-            "10 − 15 queda bajo cero: es −5. Si estás en el piso 10 y bajas 15, llegas al subterráneo −5."
+            -3,
+            "Desde el −9 subes 12 pisos: llegas al 3."
           ]
         ]
       ],
       [
-        "−6 − (4 − 9)",
-        -1,
+        "8 − 2 · 7",
+        -6,
         "Calcula respetando la jerarquía de operaciones.",
-        "Primero el paréntesis: 4 − 9 = −5. Después, restar −5 es quitar una deuda.",
-        "4 − 9 = −5; −6 − (−5) = −6 + 5 = −1.",
+        "Multiplica primero: 2 · 7 = 14. ¿Qué pasa si al 8 le quitas 14?",
+        "2 · 7 = 14; 8 − 14 = −6.",
+        [
+          [
+            42,
+            "Restaste primero (8 − 2 = 6). La multiplicación va antes: 2 · 7 = 14, y 8 − 14 = −6."
+          ],
+          [
+            6,
+            "8 − 14 queda bajo cero: es −6. Si estás en el piso 8 y bajas 14, llegas al subterráneo −6."
+          ]
+        ]
+      ],
+      [
+        "−5 − (2 − 8)",
+        1,
+        "Calcula respetando la jerarquía de operaciones.",
+        "Primero el paréntesis: 2 − 8 = −6. Después, restar −6 es quitar una deuda.",
+        "2 − 8 = −6; −5 − (−6) = −5 + 6 = 1.",
         [
           [
             -11,
-            "Restar un negativo es sumar: −6 − (−5) = −6 + 5 = −1."
+            "Restar un negativo es sumar: −5 − (−6) = −5 + 6 = 1."
           ],
           [
-            -19,
-            "Revisa el paréntesis: 4 − 9 = −5, no 13."
+            -15,
+            "Revisa el paréntesis: 2 − 8 = −6, no 10."
           ]
         ]
       ],
       [
-        "(−3 + 7) · 2 − 10",
-        -2,
+        "(−2 + 6) · 3 − 15",
+        -3,
         "Calcula respetando la jerarquía de operaciones.",
         "Paréntesis, multiplicación y al final la resta.",
-        "−3 + 7 = 4; 4 · 2 = 8; 8 − 10 = −2.",
+        "−2 + 6 = 4; 4 · 3 = 12; 12 − 15 = −3.",
         [
           [
             1,
-            "Ignoraste el paréntesis: primero −3 + 7 = 4."
+            "Ignoraste el paréntesis: primero −2 + 6 = 4."
           ],
           [
-            2,
-            "8 − 10 queda bajo cero: es −2."
+            3,
+            "12 − 15 queda bajo cero: es −3."
           ]
         ]
       ]
@@ -1691,8 +1623,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "8b",
     "description": "MA08 OA 03 · Las potencias van segundas",
-    "concept": "La potencia funciona como un imán pegado a su número y va justo después de los paréntesis: en 2 + 3², solo el 3 se eleva (3² = 3 · 3 = 9), y en −3² el signo queda afuera (−9). Recuerda el orden PAPOMUDAS.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-03\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "2 + 3² = 2 + 9 = 11; en cambio, (2 + 3)² = 5² = 25.",
+    "concept": "Las potencias van justo después de los paréntesis. La potencia solo afecta a su número: en 2 + 3², solo el 3 se eleva. 3² = 3 · 3 = 9. Recuerda el orden PAPOMUDAS.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-03\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "5 + 4² = 5 + 16 = 21: la potencia se pega solo al 4. En cambio, (5 + 4)² = 9² = 81.",
     "status": "published",
     "questions": [
       [
@@ -1781,8 +1713,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA04 OA 01 · Monedas de $1, $10 y $100",
-    "concept": "Cada cifra vale según el lugar donde está, como monedas. En 482 hay 4 monedas de $100, 8 de $10 y 2 de $1. Por eso el 4 vale 400.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/4-basico/ma04-oa-01\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "En 482, el 4 está en el lugar de las centenas: vale 4 · 100 = 400. Y 482 = 400 + 80 + 2.",
+    "concept": "Cada cifra vale según el lugar donde está, como monedas. En 375 hay 3 monedas de $100, 7 de $10 y 5 de $1. Por eso el 3 vale 300.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/4-basico/ma04-oa-01\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "En 375, el 3 está en el lugar de las centenas: vale 3 · 100 = 300. Y 375 = 300 + 70 + 5.",
     "status": "published",
     "questions": [
       [
@@ -1816,19 +1748,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "46 · 10",
-        460,
+        "53 · 10",
+        530,
         "Multiplica por 10.",
         "Por 10, cada moneda se cambia por una que vale 10 veces más: todo sube un lugar.",
-        "46 · 10 = 460: se agrega un cero a la derecha.",
+        "53 · 10 = 530: se agrega un cero a la derecha.",
         [
           [
-            56,
-            "Sumaste 10. Multiplicar por 10 es tener 10 veces lo mismo: 460."
+            63,
+            "Sumaste 10. Multiplicar por 10 es tener 10 veces lo mismo: 530."
           ],
           [
-            4600,
-            "Por 10 se agrega un solo cero: 460."
+            5300,
+            "Por 10 se agrega un solo cero: 530."
           ]
         ]
       ],
@@ -1876,19 +1808,19 @@ export const curriculumLessons = [
     "status": "published",
     "questions": [
       [
-        "47 + 38",
-        85,
+        "58 + 26",
+        84,
         "Suma con canje.",
-        "7 + 8 = 15: deja el 5 y lleva 1 decena.",
-        "7 + 8 = 15 (dejo 5, llevo 1); 4 + 3 + 1 = 8. Resultado: 85.",
+        "8 + 6 = 14: deja el 4 y lleva 1 decena.",
+        "8 + 6 = 14 (dejo 4, llevo 1); 5 + 2 + 1 = 8. Resultado: 84.",
         [
           [
-            715,
-            "Escribiste el 15 completo. Deja el 5 y lleva 1 decena: 4 + 3 + 1 = 8. Resultado: 85."
+            714,
+            "Escribiste el 14 completo. Deja el 4 y lleva 1 decena: 5 + 2 + 1 = 8. Resultado: 84."
           ],
           [
-            75,
-            "Olvidaste la decena que llevabas: 4 + 3 + 1 = 8. Resultado: 85."
+            74,
+            "Olvidaste la decena que llevabas: 5 + 2 + 1 = 8. Resultado: 84."
           ]
         ]
       ],
@@ -1906,15 +1838,15 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "52 − 27",
-        25,
+        "63 − 28",
+        35,
         "Resta con canje.",
-        "2 − 7 no alcanza: cambia una decena por 10 unidades. Ahora tienes 12 − 7.",
-        "12 − 7 = 5; quedan 4 decenas: 4 − 2 = 2. Resultado: 25.",
+        "3 − 8 no alcanza: cambia una decena por 10 unidades. Ahora tienes 13 − 8.",
+        "13 − 8 = 5; quedan 5 decenas: 5 − 2 = 3. Resultado: 35.",
         [
           [
-            35,
-            "Restaste al revés en las unidades (7 − 2). Cambia una decena: 12 − 7 = 5, y 4 − 2 = 2. Resultado: 25."
+            45,
+            "Restaste al revés en las unidades (8 − 3). Cambia una decena: 13 − 8 = 5, y 5 − 2 = 3. Resultado: 35."
           ]
         ]
       ],
@@ -1953,8 +1885,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA04 OA 05 · Grupos iguales y atajos",
-    "concept": "Imagina un rectángulo de filas iguales (4 · 3 son 4 grupos de 3) y usa atajos sin memorizar todas las tablas: por 2 es el doble, por 4 es el doble del doble, por 5 es la mitad de por 10, y por 9 es por 10 menos una vez.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/4-basico/ma04-oa-05\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "9 · 8 = 10 · 8 − 8 = 80 − 8 = 72.",
+    "concept": "Multiplicar es juntar grupos iguales: 4 · 3 son 4 grupos de 3. Imagina una parrilla de filas iguales: no necesitas saber todas las tablas. Por 2 la doblas. Por 4 la doblas dos veces. Por 5 es la mitad de la parrilla de por 10. Por 9 es la parrilla de por 10 con una columna menos.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/4-basico/ma04-oa-05\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "9 · 6 = 10 · 6 − 6 = 60 − 6 = 54: a la parrilla de 10 columnas le recortas una.",
     "status": "published",
     "questions": [
       [
@@ -2078,32 +2010,32 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "30 láminas ÷ 4 amigos",
+        "26 láminas ÷ 4 amigos",
         2,
-        "Reparte 30 láminas entre 4 amigos, todos con la misma cantidad. ¿Cuántas sobran?",
-        "4 · 7 = 28. ¿Cuánto falta de 28 a 30?",
-        "A cada amigo le tocan 7 (4 · 7 = 28) y sobran 30 − 28 = 2.",
+        "Reparte 26 láminas entre 4 amigos, todos con la misma cantidad. ¿Cuántas sobran?",
+        "4 · 6 = 24. ¿Cuánto falta de 24 a 26?",
+        "A cada amigo le tocan 6 (4 · 6 = 24) y sobran 26 − 24 = 2.",
         [
           [
-            7,
-            "7 es lo que le toca a cada uno. La pregunta es cuántas sobran: 30 − 28 = 2."
+            6,
+            "6 es lo que le toca a cada uno. La pregunta es cuántas sobran: 26 − 24 = 2."
           ],
           [
-            7.5,
-            "Las láminas no se parten: a cada uno le tocan 7 y sobran 2."
+            6.5,
+            "Las láminas no se parten: a cada uno le tocan 6 y sobran 2."
           ]
         ]
       ],
       [
-        "84 ÷ 4",
-        21,
+        "96 ÷ 3",
+        32,
         "Divide por partes.",
-        "Reparte primero 80 y después 4: 80 ÷ 4 y 4 ÷ 4.",
-        "80 ÷ 4 = 20; 4 ÷ 4 = 1; 20 + 1 = 21.",
+        "Reparte primero 90 y después 6: 90 ÷ 3 y 6 ÷ 3.",
+        "90 ÷ 3 = 30; 6 ÷ 3 = 2; 30 + 2 = 32.",
         [
           [
-            336,
-            "Multiplicaste. Dividir es repartir: 80 ÷ 4 = 20 y 4 ÷ 4 = 1, en total 21."
+            288,
+            "Multiplicaste. Dividir es repartir: 90 ÷ 3 = 30 y 6 ÷ 3 = 2, en total 32."
           ]
         ]
       ]
@@ -2147,49 +2079,49 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "1/4 de 20",
-        5,
+        "1/4 de 28",
+        7,
         "Calcula la parte.",
         "Un cuarto es dividir en 4 partes iguales.",
-        "20 ÷ 4 = 5.",
+        "28 ÷ 4 = 7.",
         [
           [
-            80,
-            "Multiplicaste por 4. Un cuarto es dividir en 4 partes: 20 ÷ 4 = 5."
+            112,
+            "Multiplicaste por 4. Un cuarto es dividir en 4 partes: 28 ÷ 4 = 7."
           ],
           [
-            16,
-            "Restaste 4. Un cuarto es dividir en 4 partes iguales: 5."
+            24,
+            "Restaste 4. Un cuarto es dividir en 4 partes iguales: 7."
           ]
         ]
       ],
       [
-        "3/4 de 20",
+        "3/5 de 25",
         15,
         "Calcula la parte.",
-        "Primero divide 20 en 4 partes. Después toma 3 de esas partes.",
-        "20 ÷ 4 = 5; 3 · 5 = 15.",
+        "Primero divide 25 en 5 partes. Después toma 3 de esas partes.",
+        "25 ÷ 5 = 5; 3 · 5 = 15.",
         [
           [
             5,
             "Esa es una sola parte. Necesitas 3 partes: 3 · 5 = 15."
           ],
           [
-            60,
-            "Te faltó dividir en 4 partes: 60 ÷ 4 = 15."
+            75,
+            "Te faltó dividir en 5 partes: 75 ÷ 5 = 15."
           ]
         ]
       ],
       [
-        "1/2 = ?/8",
-        4,
+        "1/2 = ?/6",
+        3,
         "Encuentra la fracción equivalente.",
-        "8 octavos forman la pizza entera. ¿Cuántos octavos son la mitad?",
-        "La mitad de 8 es 4: 1/2 = 4/8.",
+        "6 sextos forman el entero. ¿Cuántos sextos son la mitad?",
+        "La mitad de 6 es 3: 1/2 = 3/6.",
         [
           [
             2,
-            "La mitad no son 2 octavos: 8 octavos forman el entero, y la mitad son 4."
+            "La mitad no son 2 sextos: 6 sextos forman el entero, y la mitad son 3."
           ]
         ]
       ]
@@ -2219,8 +2151,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA05 OA 12 · Metros, centímetros y la coma",
-    "concept": "Piensa en una huincha de medir de 1 metro: tiene 100 centímetros, así que 0,5 m es media huincha (50 cm). Para sumar o restar decimales, alinea la coma debajo de la coma. Si falta una cifra, agrega un cero: 0,5 = 0,50.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/5-basico/ma05-oa-12\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "2,5 + 1,25: escribe 2,50 + 1,25 = 3,75.",
+    "concept": "Los decimales son partes de una unidad, como los centímetros de un metro. Un metro tiene 100 centímetros: 0,4 m son 4 tiras de 10 cm, 40 cm. Para sumar o restar decimales, pon la coma debajo de la coma: así sumas décimas con décimas y centésimas con centésimas. Si falta una cifra, agrega un cero: 1,6 = 1,60.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/5-basico/ma05-oa-12\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "1,6 + 2,35: escribe 1,60 + 2,35 = 3,95.",
     "status": "published",
     "questions": [
       [
@@ -2323,19 +2255,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "¿Cuántos divisores tiene el 12?",
+        "¿Cuántos divisores tiene el 20?",
         6,
-        "Busca todos los números que dividen a 12 sin que sobre nada.",
-        "Busca parejas que multiplicadas den 12: 1 · 12, 2 · 6, 3 · 4.",
-        "Las parejas 1 · 12, 2 · 6 y 3 · 4 dan 6 divisores: 1, 2, 3, 4, 6 y 12.",
+        "Busca todos los números que dividen a 20 sin que sobre nada.",
+        "Busca parejas que multiplicadas den 20: 1 · 20, 2 · 10, 4 · 5.",
+        "Las parejas 1 · 20, 2 · 10 y 4 · 5 dan 6 divisores: 1, 2, 4, 5, 10 y 20.",
         [
           [
             4,
-            "Te faltaron el 1 y el 12: también dividen a 12."
+            "Te faltaron el 1 y el 20: también dividen a 20."
           ],
           [
             3,
-            "Cada pareja tiene dos números: 1 y 12, 2 y 6, 3 y 4. Son 6 divisores."
+            "Cada pareja tiene dos números: 1 y 20, 2 y 10, 4 y 5. Son 6 divisores."
           ]
         ]
       ],
@@ -2357,37 +2289,37 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Buses cada 4 y cada 6 minutos",
-        12,
-        "Dos buses salen juntos. Uno pasa cada 4 minutos y el otro cada 6. ¿En cuántos minutos vuelven a pasar juntos?",
+        "Buses cada 6 y cada 8 minutos",
+        24,
+        "Dos buses salen juntos. Uno pasa cada 6 minutos y el otro cada 8. ¿En cuántos minutos vuelven a pasar juntos?",
         "Escribe los múltiplos de cada uno y busca el primero que se repite.",
-        "Múltiplos de 4: 4, 8, 12. Múltiplos de 6: 6, 12. El primero en común es 12.",
+        "Múltiplos de 6: 6, 12, 18, 24. Múltiplos de 8: 8, 16, 24. El primero en común es 24.",
         [
           [
-            24,
-            "24 también es común, pero hay uno antes: 12."
+            48,
+            "48 también es común, pero hay uno antes: 24."
           ],
           [
-            10,
-            "Sumaste 4 + 6. Busca el primer múltiplo común: 12."
+            14,
+            "Sumaste 6 + 8. Busca el primer múltiplo común: 24."
           ],
           [
             2,
-            "El 2 es un divisor común, no un múltiplo. Buscamos cuándo coinciden: 12."
+            "El 2 es un divisor común, no un múltiplo. Buscamos cuándo coinciden: 24."
           ]
         ]
       ]
     ],
     "review": [
-      "¿Cuántos divisores tiene el 18?",
+      "¿Cuántos divisores tiene el 28?",
       6,
-      "Busca todos los números que dividen a 18 sin que sobre nada.",
-      "Busca parejas: 1 · 18, 2 · 9, 3 · 6.",
-      "1, 2, 3, 6, 9 y 18: son 6 divisores.",
+      "Busca todos los números que dividen a 28 sin que sobre nada.",
+      "Busca parejas: 1 · 28, 2 · 14, 4 · 7.",
+      "1, 2, 4, 7, 14 y 28: son 6 divisores.",
       [
         [
           4,
-          "Te faltaron el 1 y el 18: también dividen a 18."
+          "Te faltaron el 1 y el 28: también dividen a 28."
         ],
         [
           3,
@@ -2408,15 +2340,15 @@ export const curriculumLessons = [
     "status": "published",
     "questions": [
       [
-        "1/5 + 2/5",
-        0.6,
+        "2/7 + 3/7",
+        0.7142857142857143,
         "Suma las fracciones. Puedes responder como fracción, por ejemplo 3/5.",
-        "🍕 Las partes ya son del mismo tamaño: suma solo los de arriba.",
-        "1/5 + 2/5 = 3/5.",
+        "🍫 Las partes ya son del mismo tamaño: suma solo los de arriba.",
+        "2/7 + 3/7 = 5/7.",
         [
           [
-            0.3,
-            "Sumaste también los de abajo (3/10). El de abajo dice el tamaño de las partes: se queda en 5. Resultado: 3/5."
+            0.35714285714285715,
+            "Sumaste también los de abajo (5/14). El de abajo dice el tamaño de las partes: se queda en 7. Resultado: 5/7."
           ]
         ]
       ],
@@ -2442,15 +2374,15 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "1/2 + 1/4",
-        0.75,
+        "1/2 + 1/8",
+        0.625,
         "Suma las fracciones.",
-        "Corta la mitad en dos: 1/2 = 2/4.",
-        "1/2 = 2/4; 2/4 + 1/4 = 3/4.",
+        "Corta la mitad en cuatro: 1/2 = 4/8.",
+        "1/2 = 4/8; 4/8 + 1/8 = 5/8.",
         [
           [
-            0.3333333333333333,
-            "Sumaste arriba con arriba y abajo con abajo (2/6). Primero haz partes del mismo tamaño: 1/2 = 2/4. Resultado: 3/4."
+            0.2,
+            "Sumaste arriba con arriba y abajo con abajo (2/10). Primero haz partes del mismo tamaño: 1/2 = 4/8. Resultado: 5/8."
           ]
         ]
       ],
@@ -2469,15 +2401,15 @@ export const curriculumLessons = [
       ]
     ],
     "review": [
-      "3/4 − 1/2",
-      0.25,
+      "7/8 − 3/4",
+      0.125,
       "Resta las fracciones.",
-      "Escribe 1/2 como 2/4.",
-      "3/4 − 2/4 = 1/4.",
+      "Escribe 3/4 como 6/8.",
+      "7/8 − 6/8 = 1/8.",
       [
         [
           1,
-          "Restaste arriba y abajo por separado (2/2). Primero 1/2 = 2/4: 3/4 − 2/4 = 1/4."
+          "Restaste arriba y abajo por separado (4/4). Primero 3/4 = 6/8: 7/8 − 6/8 = 1/8."
         ]
       ]
     ]
@@ -2489,8 +2421,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "7b",
     "description": "MA07 OA 02 · Una parte de una parte",
-    "concept": "Multiplicar fracciones es tomar un trozo de otro trozo: 1/2 · 1/3 es la mitad de un tercio. Multiplica arriba con arriba y abajo con abajo. Dividir por una fracción es contar cuántas veces cabe: 3 ÷ 1/2 es cuántas mitades caben en 3.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "2/3 · 3/4 = 6/12 = 1/2. Y 3 ÷ 1/2 = 6, porque en 3 pizzas hay 6 mitades.",
+    "concept": "Multiplicar por una fracción es tomar una parte de algo: 1/2 · 1/4 es la mitad de un cuarto, 1/8. Para multiplicar, se multiplica arriba con arriba y abajo con abajo. Dividir por una fracción es contar cuántas veces cabe: 2 ÷ 1/4 es cuántos cuartos caben en 2 pizzas, 8. Por eso dividir es multiplicar por la fracción dada vuelta.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "2/3 · 4/5 = 8/15. Y 2/5 ÷ 1/10 = 2/5 · 10 = 4: en dos quintos caben cuatro décimos.",
     "status": "published",
     "questions": [
       [
@@ -2572,58 +2504,70 @@ export const curriculumLessons = [
     "status": "published",
     "questions": [
       [
-        "Promedio de 4, 6 y 8",
-        6,
+        "Promedio de 2, 5 y 8",
+        5,
         "Calcula el promedio.",
         "📊 Suma los tres y divide por 3.",
-        "4 + 6 + 8 = 18; 18 ÷ 3 = 6.",
+        "2 + 5 + 8 = 15; 15 ÷ 3 = 5.",
         [
           [
-            18,
-            "Esa es la suma. Falta repartirla en 3: 18 ÷ 3 = 6."
+            15,
+            "Esa es la suma. Falta repartirla en 3: 15 ÷ 3 = 5."
           ]
         ]
       ],
       [
-        "Mediana de 7, 2, 9, 4, 5",
-        5,
+        "Mediana de 8, 1, 3, 9, 6",
+        6,
         "Encuentra el dato del medio.",
         "Primero ordénalos de menor a mayor.",
-        "Ordenados: 2, 4, 5, 7, 9. El del medio es 5.",
+        "Ordenados: 1, 3, 6, 8, 9. El del medio es 6.",
+        [
+          [
+            3,
+            "Tomaste el del medio sin ordenar. Ordena primero: 1, 3, 6, 8, 9. La mediana es 6."
+          ],
+          [
+            5.4,
+            "Ese es el promedio. La mediana es el dato del medio ya ordenado: 6."
+          ]
+        ]
+      ],
+      [
+        "Moda de 5, 9, 5, 1, 5, 9",
+        5,
+        "Encuentra el dato que más se repite.",
+        "Cuenta cuántas veces aparece cada número.",
+        "El 5 aparece 3 veces y el 9, dos. La moda es 5.",
         [
           [
             9,
-            "Tomaste el del medio sin ordenar. Ordena primero: 2, 4, 5, 7, 9. La mediana es 5."
-          ]
-        ]
-      ],
-      [
-        "Moda de 3, 5, 3, 6, 3, 5",
-        3,
-        "Encuentra el dato que más se repite.",
-        "Cuenta cuántas veces aparece cada número.",
-        "El 3 aparece 3 veces y el 5, dos. La moda es 3.",
-        [
-          [
-            5,
-            "El 5 aparece 2 veces; el 3 aparece 3 veces. La moda es 3."
-          ]
-        ]
-      ],
-      [
-        "Notas: 5,0; 6,0; 4,0; 5,0",
-        5,
-        "Tienes las notas 5,0, 6,0, 4,0 y 5,0. ¿Cuál es tu promedio?",
-        "Suma las cuatro y divide por 4.",
-        "5 + 6 + 4 + 5 = 20; 20 ÷ 4 = 5,0.",
-        [
-          [
-            20,
-            "Esa es la suma. Divide por 4: 5,0."
+            "El 9 aparece 2 veces; el 5 aparece 3 veces. La moda es 5."
           ],
           [
-            6.666666666666667,
-            "Son 4 notas: divide por 4, no por 3. Resultado: 5,0."
+            3,
+            "Esas son las veces que se repite el 5. La moda es el dato: 5."
+          ]
+        ]
+      ],
+      [
+        "Notas: 4,5; 5,5; 6,0; 6,0",
+        5.5,
+        "Tienes las notas 4,5, 5,5, 6,0 y 6,0. ¿Cuál es tu promedio?",
+        "Suma las cuatro y divide por 4.",
+        "4,5 + 5,5 + 6 + 6 = 22; 22 ÷ 4 = 5,5.",
+        [
+          [
+            22,
+            "Esa es la suma. Divide por 4: 5,5."
+          ],
+          [
+            7.333333333333333,
+            "Son 4 notas: divide por 4, no por 3. Resultado: 5,5."
+          ],
+          [
+            6,
+            "Esa es la moda. El promedio es 22 ÷ 4 = 5,5."
           ]
         ]
       ]
@@ -2658,49 +2602,49 @@ export const curriculumLessons = [
     "status": "published",
     "questions": [
       [
-        "Rectángulo de 5 cm por 3 cm",
-        15,
+        "Rectángulo de 7 cm por 4 cm",
+        28,
         "Calcula el área en cm².",
-        "🟦 Cuenta cuadraditos: 5 por fila y 3 filas.",
-        "5 · 3 = 15 cm².",
+        "🟦 Cuenta cuadraditos: 7 por fila y 4 filas.",
+        "7 · 4 = 28 cm².",
         [
           [
-            16,
-            "Ese es el perímetro (5 + 3 + 5 + 3). El área es 5 · 3 = 15."
+            22,
+            "Ese es el perímetro (7 + 4 + 7 + 4). El área es 7 · 4 = 28."
           ],
           [
-            8,
-            "Sumaste los lados. El área es 5 · 3 = 15."
+            11,
+            "Sumaste los lados. El área es 7 · 4 = 28."
           ]
         ]
       ],
       [
-        "Triángulo: base 6 cm, altura 4 cm",
-        12,
+        "Triángulo: base 9 cm, altura 4 cm",
+        18,
         "Calcula el área en cm².",
-        "Es la mitad de un rectángulo de 6 por 4.",
-        "6 · 4 = 24; 24 ÷ 2 = 12 cm².",
+        "Es la mitad de un rectángulo de 9 por 4.",
+        "9 · 4 = 36; 36 ÷ 2 = 18 cm².",
         [
           [
-            24,
-            "Ese es el rectángulo completo. El triángulo es la mitad: 12."
+            36,
+            "Ese es el rectángulo completo. El triángulo es la mitad: 18."
           ],
           [
-            10,
-            "Sumaste base y altura. Es base por altura, dividido en 2: 12."
+            13,
+            "Sumaste base y altura. Es base por altura, dividido en 2: 18."
           ]
         ]
       ],
       [
-        "Paralelogramo: base 7 cm, altura 3 cm",
-        21,
+        "Paralelogramo: base 11 cm, altura 3 cm",
+        33,
         "Calcula el área en cm².",
         "Mueve el triángulo de un lado al otro: queda un rectángulo.",
-        "7 · 3 = 21 cm².",
+        "11 · 3 = 33 cm².",
         [
           [
-            10.5,
-            "Dividiste por 2, pero eso es para triángulos. El paralelogramo es base por altura: 21."
+            16.5,
+            "Dividiste por 2, pero eso es para triángulos. El paralelogramo es base por altura: 33."
           ]
         ]
       ],
@@ -2744,15 +2688,15 @@ export const curriculumLessons = [
     "status": "published",
     "questions": [
       [
-        "√49",
-        7,
+        "√36",
+        6,
         "Calcula la raíz cuadrada.",
-        "🟦 ¿Qué número por sí mismo da 49?",
-        "7 · 7 = 49, así que √49 = 7.",
+        "🟦 ¿Qué número por sí mismo da 36?",
+        "6 · 6 = 36, así que √36 = 6.",
         [
           [
-            24.5,
-            "Dividiste por 2. La raíz busca un número que por sí mismo dé 49: 7 · 7 = 49."
+            18,
+            "Dividiste por 2. La raíz busca un número que por sí mismo dé 36: 6 · 6 = 36."
           ]
         ]
       ],
@@ -2770,36 +2714,36 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Entero más cercano a √50",
-        7,
-        "√50 no es exacta. ¿A qué número entero está más cerca?",
-        "7 · 7 = 49 y 8 · 8 = 64. ¿A cuál está más cerca el 50?",
-        "50 está muy cerca de 49 = 7 · 7. Por eso √50 es un poco más que 7.",
+        "Entero más cercano a √27",
+        5,
+        "√27 no es exacta. ¿A qué número entero está más cerca?",
+        "5 · 5 = 25 y 6 · 6 = 36. ¿A cuál está más cerca el 27?",
+        "27 está muy cerca de 25 = 5 · 5. Por eso √27 es un poco más que 5.",
         [
           [
-            25,
-            "Dividiste por 2. Busca qué número por sí mismo da cerca de 50: 7 · 7 = 49."
+            13.5,
+            "Dividiste por 2. Busca qué número por sí mismo da cerca de 27: 5 · 5 = 25."
           ],
           [
-            8,
-            "8 · 8 = 64 queda lejos de 50. 7 · 7 = 49 está más cerca."
+            6,
+            "6 · 6 = 36 queda lejos de 27. 5 · 5 = 25 está más cerca."
           ]
         ]
       ],
       [
-        "Cuadrado de 64 m²",
-        8,
-        "Un patio cuadrado tiene 64 m² de área. ¿Cuánto mide cada lado, en metros?",
-        "El área es lado · lado. ¿Qué número por sí mismo da 64?",
-        "8 · 8 = 64: cada lado mide 8 m.",
+        "Cuadrado de 144 m²",
+        12,
+        "Un patio cuadrado tiene 144 m² de área. ¿Cuánto mide cada lado, en metros?",
+        "El área es lado · lado. ¿Qué número por sí mismo da 144?",
+        "12 · 12 = 144: cada lado mide 12 m.",
         [
           [
-            16,
-            "Dividiste por 4, como si fuera el perímetro. El área es lado · lado: 8 · 8 = 64. Cada lado mide 8 m."
+            36,
+            "Dividiste por 4, como si fuera el perímetro. El área es lado · lado: 12 · 12 = 144."
           ],
           [
-            32,
-            "Dividiste por 2. Busca un número que por sí mismo dé 64: 8."
+            72,
+            "Dividiste por 2. Busca un número que por sí mismo dé 144: 12."
           ]
         ]
       ]
@@ -2825,8 +2769,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "8b",
     "description": "MA08 OA 11 · Cubitos por capas",
-    "concept": "Piensa en un edificio por pisos: el volumen cuenta cuántos cubitos caben adentro. Primero calcula un piso (área de la base) y multiplica por la cantidad de pisos (altura). En un cilindro, la base es un círculo: π · r², con π ≈ 3,14.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-11\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Caja de 4 cm, 3 cm y 2 cm: el piso tiene 4 · 3 = 12 cubitos y hay 2 capas. 12 · 2 = 24 cm³.",
+    "concept": "El volumen cuenta cuántos cubitos caben adentro. Primero cuenta los cubitos del piso: es el área de la base. Después multiplica por cuántas capas hay: es la altura. Volumen = área de la base · altura. En un cilindro, la base es un círculo: π · r², con π ≈ 3,14.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-11\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Caja de 6 cm, 3 cm y 2 cm: el piso tiene 6 · 3 = 18 cubitos y hay 2 capas. 18 · 2 = 36 cm³.",
     "status": "published",
     "questions": [
       [
@@ -2903,8 +2847,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "8b",
     "description": "MA08 OA 17 · Multiplicar las opciones",
-    "concept": "Para contar todas las combinaciones, multiplica las opciones de cada elección. Con 3 poleras y 2 pantalones, cada polera puede ir con los 2 pantalones: 3 · 2 = 6 tenidas. Si hay una elección más, también se multiplica.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-17\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "3 poleras y 2 pantalones: 3 · 2 = 6 tenidas. Si además eliges entre 2 zapatillas: 6 · 2 = 12.",
+    "concept": "Para contar todas las combinaciones, dibuja un árbol: cada elección abre ramas, y se multiplican las opciones de cada elección. Con 4 poleras y 3 pantalones, cada polera abre 3 ramas: 4 · 3 = 12 tenidas. Si hay una elección más, también se multiplica.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-17\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "4 poleras y 3 pantalones: 4 · 3 = 12 tenidas. Si además eliges entre 5 pares de zapatillas: 12 · 5 = 60.",
     "status": "published",
     "questions": [
       [
@@ -2985,8 +2929,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "1m",
     "description": "MA1M OA 02 · Seguir el patrón hacia abajo",
-    "concept": "Imagina un ascensor bajando más allá del piso 0: 2³ = 8, 2² = 4, 2¹ = 2. Cada piso que bajas divides por la base: 2⁰ = 1 y 2⁻¹ = 1/2. Un exponente negativo da una fracción, nunca un número negativo: 2⁻³ = 1/2³ = 1/8.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "7⁰ = 1. 4⁻² = 1/16. 10⁻³ = 1/1.000 = 0,001.",
+    "concept": "Mira el patrón: 2³ = 8, 2² = 4, 2¹ = 2. Cada vez que el exponente baja 1, se divide por 2. Si sigues: 2⁰ = 1 y 2⁻¹ = 1/2. Un número elevado a 0 da 1. Un exponente negativo da una fracción, no un número negativo: 2⁻³ = 1/2³ = 1/8.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "7⁰ = 1. 6⁻² = 1/6² = 1/36. 10⁻⁴ = 1/10.000 = 0,0001.",
     "status": "published",
     "questions": [
       [
@@ -3009,7 +2953,7 @@ export const curriculumLessons = [
       [
         "3⁻¹",
         0.3333333333333333,
-        "Calcula la potencia. Responde como fracción (por ejemplo 1/3).",
+        "Calcula la potencia. Responde como fracción (por ejemplo 1/5).",
         "Sigue la escalera: 3¹ = 3, 3⁰ = 1, 3⁻¹ = 1 ÷ 3.",
         "3⁻¹ = 1/3.",
         [
@@ -3055,15 +2999,15 @@ export const curriculumLessons = [
       ]
     ],
     "review": [
-      "4⁻¹",
-      0.25,
-      "Calcula la potencia. Puedes responder como fracción.",
+      "10⁻¹",
+      0.1,
+      "Calcula la potencia. Puedes responder como fracción o decimal.",
       "Exponente −1: es 1 dividido por la base.",
-      "4⁻¹ = 1/4 = 0,25.",
+      "10⁻¹ = 1/10 = 0,1.",
       [
         [
-          -4,
-          "El exponente negativo da una fracción, no un negativo: 4⁻¹ = 1/4."
+          -10,
+          "El exponente negativo da una fracción, no un negativo: 10⁻¹ = 1/10."
         ]
       ]
     ]
@@ -3161,8 +3105,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA06 OA 03 · Por cada 2, hay 3",
-    "concept": "Piensa en una mezcla de pintura: «por cada 2 medidas rojas hay 3 azules» se escribe 2 : 3. Si duplicas un color, debes duplicar el otro para mantener el mismo tono. Las razones se multiplican, nunca se suman.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-03\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Por cada 2 rojas hay 3 azules. Con 4 rojas (el doble), hay 6 azules (el doble).",
+    "concept": "Una razón es una receta que mantiene el sabor: «por cada 2 vasos de jugo, 5 de agua» se escribe 2 : 5. Para hacer más, repite la tanda completa: las dos cantidades se multiplican por el mismo número. Si sumas lo mismo a cada ingrediente, el sabor cambia.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-03\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Por cada 2 vasos de jugo van 5 de agua. Con 4 de jugo (dos tandas) van 10 de agua.",
     "status": "published",
     "questions": [
       [
@@ -3244,45 +3188,49 @@ export const curriculumLessons = [
     "status": "published",
     "questions": [
       [
-        "¿Cuántos enteros completos hay en 7/4?",
-        1,
-        "Responde cuántos enteros completos se arman.",
-        "🍕 Con 4 cuartos se arma 1 entero.",
-        "7 ÷ 4 = 1 y sobran 3: hay 1 entero y 3/4.",
-        [
-          [
-            3,
-            "Ese es lo que sobra. Con 4 cuartos armas 1 entero; los 3 cuartos que sobran no alcanzan para otro."
-          ]
-        ]
-      ],
-      [
-        "7/4 = 1 entero y ¿cuántos cuartos?",
+        "¿Cuántos enteros completos hay en 10/3?",
         3,
-        "Responde cuántos cuartos sobran.",
-        "Saca los 4 cuartos del entero. ¿Cuántos quedan?",
-        "7 − 4 = 3: 7/4 = 1 3/4.",
+        "Responde cuántos enteros completos se arman.",
+        "🍫 Con 3 tercios se arma 1 entero.",
+        "10 ÷ 3 = 3 y sobra 1: hay 3 enteros y 1/3.",
         [
           [
-            7,
-            "Ese es el total. Quita los 4 cuartos que forman el entero: quedan 3."
-          ]
-        ]
-      ],
-      [
-        "2 1/3 = ?/3",
-        7,
-        "Escribe 2 1/3 como fracción impropia. ¿Cuántos tercios son?",
-        "Cada entero tiene 3 tercios.",
-        "2 enteros = 6 tercios; 6 + 1 = 7 tercios: 7/3.",
-        [
-          [
-            3,
-            "Sumaste 2 + 1. Cada entero tiene 3 tercios: 2 · 3 + 1 = 7."
+            1,
+            "Ese es lo que sobra. Con 3 tercios armas 1 entero: 9 tercios son 3 enteros."
           ],
           [
-            6,
-            "Te faltó sumar el tercio que sobra: 6 + 1 = 7."
+            10,
+            "Esos son los tercios. Con 3 tercios se arma 1 entero: hay 3 enteros."
+          ]
+        ]
+      ],
+      [
+        "13/5 = 2 enteros y ¿cuántos quintos?",
+        3,
+        "Responde cuántos quintos sobran.",
+        "Dos enteros son 10 quintos.",
+        "13 − 10 = 3: 13/5 = 2 3/5.",
+        [
+          [
+            13,
+            "Ese es el total. Quita los 10 quintos de los 2 enteros: quedan 3."
+          ]
+        ]
+      ],
+      [
+        "3 1/4 = ?/4",
+        13,
+        "Escribe 3 1/4 como fracción impropia. ¿Cuántos cuartos son?",
+        "Cada entero tiene 4 cuartos.",
+        "3 enteros = 12 cuartos; 12 + 1 = 13 cuartos: 13/4.",
+        [
+          [
+            4,
+            "Sumaste 3 + 1. Cada entero tiene 4 cuartos: 3 · 4 + 1 = 13."
+          ],
+          [
+            12,
+            "Te faltó sumar el cuarto que sobra: 12 + 1 = 13."
           ]
         ]
       ],
@@ -3325,8 +3273,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA06 OA 07 · Como con dinero",
-    "concept": "Usa el tobogán de la coma: al multiplicar por 10 la coma se desliza un lugar a la derecha (2,5 · 10 = 25), y al dividir por 10, a la izquierda. Para multiplicar un decimal, calcula sin coma y ubícala al final: 0,4 · 3 → 4 · 3 = 12 → 1,2. Para dividir por un entero, reparte: 4,8 ÷ 4 = 1,2.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-07\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "1,5 · 3: 15 · 3 = 45, y con un decimal: 4,5. Tres botellas de 1,5 litros son 4,5 litros.",
+    "concept": "Una décima es como una moneda de 10 centavos: 10 décimas forman un entero. Por eso 0,3 · 5 son 15 monedas de 0,1: 1 entero y 5 décimas, 1,5. Truco: multiplica sin la coma (3 · 5 = 15) y pon los mismos decimales. Por 10, la coma se corre un lugar a la derecha: 3,7 · 10 = 37. Para dividir, reparte enteros y décimas: 6,3 ÷ 3 = 2,1.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-07\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "4 vasos de 0,25 litros: 25 · 4 = 100, y con dos decimales, 1,00: un litro.",
     "status": "published",
     "questions": [
       [
@@ -3415,8 +3363,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA06 OA 09 · Descubre la regla",
-    "concept": "Piensa en una máquina de mesas y sillas donde cada mesa nueva agrega las mismas sillas: un patrón repite una regla constante. Mira cuánto salta de un número al siguiente (en 3, 7, 11, 15 siempre se suma 4) o busca qué le pasa a la entrada en una tabla para llegar a la salida.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-09\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "1 mesa tiene 4 sillas, 2 mesas tienen 6, 3 mesas tienen 8: cada mesa suma 2 sillas.",
+    "concept": "Un patrón sigue una regla. Sé un detective de saltos: mira cuánto cambia de un número al siguiente. En 4, 9, 14, 19 siempre se suma 5. En una tabla, busca qué le pasa a la entrada para llegar a la salida.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-09\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "1 triángulo usa 3 fósforos, 2 triángulos pegados usan 5 y 3 usan 7: cada triángulo nuevo suma 2 fósforos (regla 2n + 1).",
     "status": "published",
     "questions": [
       [
@@ -3505,8 +3453,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA06 OA 10 · La letra guarda un número",
-    "concept": "Cada letra es un sobre cerrado que guarda un número que puede cambiar: «3n + 2» son tres sobres iguales y dos fichas sueltas. Si n = 4, entonces 3 · 4 + 2 = 14. «El doble de un número» se escribe 2n.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-10\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Si n = 5: 2n + 1 = 2 · 5 + 1 = 11. «Un número más 7 es 15»: n + 7 = 15, así que n = 8.",
+    "concept": "Una letra guarda un número que puede cambiar, y una expresión es una máquina: «4n + 3» dice multiplica el número por 4 y súmale 3. Si n = 6, entonces 4 · 6 + 3 = 27. «El doble de un número» se escribe 2n.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-10\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Si n = 3: 3n + 4 = 3 · 3 + 4 = 13. «Un número más 6 es 19»: n + 6 = 19, así que n = 13.",
     "status": "published",
     "questions": [
       [
@@ -3600,45 +3548,45 @@ export const curriculumLessons = [
     "status": "published",
     "questions": [
       [
-        "Opuesto a 40°",
-        40,
-        "Dos rectas se cruzan. Un ángulo mide 40°. ¿Cuánto mide el ángulo opuesto por el vértice?",
+        "Opuesto a 55°",
+        55,
+        "Dos rectas se cruzan. Un ángulo mide 55°. ¿Cuánto mide el ángulo opuesto por el vértice?",
         "📐 Los ángulos opuestos son iguales.",
-        "Opuestos por el vértice: los dos miden 40°.",
+        "Opuestos por el vértice: los dos miden 55°.",
         [
           [
-            140,
-            "Ese es el ángulo de al lado (suman 180°). El opuesto es igual: 40°."
+            125,
+            "Ese es el ángulo de al lado (suman 180°). El opuesto es igual: 55°."
           ]
         ]
       ],
       [
-        "110° + ? = 180°",
-        70,
-        "Dos ángulos juntos forman una recta. Uno mide 110°. ¿Cuánto mide el otro?",
+        "135° + ? = 180°",
+        45,
+        "Dos ángulos juntos forman una recta. Uno mide 135°. ¿Cuánto mide el otro?",
         "Una recta mide 180°.",
-        "180 − 110 = 70°.",
+        "180 − 135 = 45°.",
         [
           [
-            250,
-            "Sumaste. Juntos suman 180°: 180 − 110 = 70."
+            315,
+            "Sumaste. Juntos suman 180°: 180 − 135 = 45."
           ]
         ]
       ],
       [
-        "Triángulo: 50°, 60° y ?",
-        70,
-        "Un triángulo tiene ángulos de 50° y 60°. ¿Cuánto mide el tercero?",
+        "Triángulo: 45°, 75° y ?",
+        60,
+        "Un triángulo tiene ángulos de 45° y 75°. ¿Cuánto mide el tercero?",
         "Los tres ángulos suman 180°.",
-        "50 + 60 = 110; 180 − 110 = 70°.",
+        "45 + 75 = 120; 180 − 120 = 60°.",
         [
           [
-            250,
-            "Usaste 360°, que es para cuadriláteros. En un triángulo suman 180°: 70°."
+            240,
+            "Usaste 360°, que es para cuadriláteros. En un triángulo suman 180°: 60°."
           ],
           [
-            110,
-            "Esa es la suma de los dos. Resta de 180: 70°."
+            120,
+            "Esa es la suma de los dos. Resta de 180: 60°."
           ]
         ]
       ],
@@ -3678,7 +3626,7 @@ export const curriculumLessons = [
     "grade": "6b",
     "description": "MA06 OA 18 · Cuánto papel para envolver",
     "concept": "El área de la superficie es cuánto papel necesitas para envolver una caja. Una caja tiene 6 caras, en pares iguales: adelante y atrás, arriba y abajo, izquierda y derecha. Calcula cada cara y suma las 6. Un cubo tiene 6 caras iguales.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-18\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Cubo de arista 3 cm: cada cara mide 3 · 3 = 9 cm², y 6 caras son 6 · 9 = 54 cm².",
+    "examples": "Cubo de arista 4 cm: cada cara mide 4 · 4 = 16 cm², y 6 caras son 6 · 16 = 96 cm².",
     "status": "published",
     "questions": [
       [
@@ -3772,15 +3720,15 @@ export const curriculumLessons = [
     "status": "published",
     "questions": [
       [
-        "Mitad de 40",
-        20,
-        "En un gráfico circular de 40 mascotas, la mitad del círculo son perros. ¿Cuántos perros hay?",
+        "Mitad de 60",
+        30,
+        "En un gráfico circular de 60 mascotas, la mitad del círculo son perros. ¿Cuántos perros hay?",
         "🥧 La mitad del círculo es la mitad del total.",
-        "40 ÷ 2 = 20 perros.",
+        "60 ÷ 2 = 30 perros.",
         [
           [
-            40,
-            "Ese es el total. La mitad del círculo es la mitad: 20."
+            60,
+            "Ese es el total. La mitad del círculo es la mitad: 30."
           ]
         ]
       ],
@@ -3798,15 +3746,15 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Barras: 12 y 9",
-        3,
-        "En un gráfico de barras dobles, el 6°A tiene 12 votos por fútbol y el 6°B tiene 9. ¿Cuántos votos más tiene el 6°A?",
+        "Barras: 14 y 8",
+        6,
+        "En un gráfico de barras dobles, el 6°A tiene 14 votos por fútbol y el 6°B tiene 8. ¿Cuántos votos más tiene el 6°A?",
         "Resta las dos barras.",
-        "12 − 9 = 3 votos más.",
+        "14 − 8 = 6 votos más.",
         [
           [
-            21,
-            "Sumaste. «Cuántos más» es la diferencia: 12 − 9 = 3."
+            22,
+            "Sumaste. «Cuántos más» es la diferencia: 14 − 8 = 6."
           ]
         ]
       ],
@@ -3845,24 +3793,24 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "7b",
     "description": "MA07 OA 05 · Contar los ceros",
-    "concept": "Usa el zoom de los ceros: una potencia de 10 es un 1 seguido de tantos ceros como dice el exponente (10³ = 1.000, tres ceros). Sirve para escribir números gigantes en corto: 4.000 = 4 · 10³ (notación científica).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-05\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "10⁵ = 100.000 (cinco ceros). 3.000.000 = 3 · 10⁶, porque 1.000.000 tiene seis ceros.",
+    "concept": "Una potencia de 10 es un zoom ×10: cada vez que el exponente sube en 1, el número se multiplica por 10 y gana un cero. 10² = 100 (dos ceros) y 10⁵ = 100.000 (cinco ceros). Sirve para escribir números muy grandes en corto: 800.000 = 8 · 10⁵. Eso se llama notación científica.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-05\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "10⁷ = 10.000.000 (siete ceros). 50.000.000 = 5 · 10⁷, porque 10.000.000 tiene siete ceros.",
     "status": "published",
     "questions": [
       [
-        "10³",
-        1000,
+        "10⁸",
+        100000000,
         "Calcula la potencia.",
-        "🔟 El 3 dice cuántos ceros van después del 1.",
-        "10³ = 10 · 10 · 10 = 1.000 (tres ceros).",
+        "🔟 El 8 dice cuántos ceros van después del 1.",
+        "10⁸ = 100.000.000 (ocho ceros).",
         [
           [
-            30,
-            "No es 10 · 3. Es 10 · 10 · 10: un 1 con tres ceros, 1.000."
+            80,
+            "No es 10 · 8. Es un 1 con ocho ceros: 100.000.000."
           ],
           [
-            13,
-            "No se suma. Es un 1 con tres ceros: 1.000."
+            18,
+            "No se suma. Es un 1 con ocho ceros: 100.000.000."
           ]
         ]
       ],
@@ -3932,15 +3880,19 @@ export const curriculumLessons = [
     "status": "published",
     "questions": [
       [
-        "x + 3 > 7",
-        5,
+        "x + 4 > 9",
+        6,
         "¿Cuál es el menor número entero que cumple la inecuación?",
-        "⚖️ Resta 3 en los dos lados: x > 4.",
-        "x > 4. El 4 no sirve (4 + 3 = 7, no es mayor que 7). El menor entero es 5.",
+        "⚖️ Resta 4 en los dos lados: x > 5.",
+        "x > 5. El 5 no sirve (5 + 4 = 9, no es mayor que 9). El menor entero es 6.",
         [
           [
-            4,
-            "4 + 3 = 7, y 7 no es mayor que 7. El menor entero que sirve es 5."
+            5,
+            "5 + 4 = 9, y 9 no es mayor que 9. El menor entero que sirve es 6."
+          ],
+          [
+            13,
+            "Para deshacer «+ 4» se resta 4: x > 5, y el menor entero es 6."
           ]
         ]
       ],
@@ -3975,15 +3927,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "500x ≤ 3000",
-        6,
-        "Cada helado cuesta $500 y tienes $3.000. ¿Cuántos helados puedes comprar como máximo?",
-        "Divide los dos lados por 500.",
-        "x ≤ 6. Puedes comprar hasta 6 helados.",
+        "800x ≤ 4000",
+        5,
+        "Cada cuaderno cuesta $800 y tienes $4.000. ¿Cuántos cuadernos puedes comprar como máximo?",
+        "Divide los dos lados por 800.",
+        "x ≤ 5. Puedes comprar hasta 5 cuadernos.",
         [
           [
-            2500,
-            "Restaste. Divide: 3.000 ÷ 500 = 6."
+            3200,
+            "Restaste. Divide: 4.000 ÷ 800 = 5."
+          ],
+          [
+            4,
+            "Con 5 cuadernos gastas 800 · 5 = 4.000: justo alcanza (≤). El máximo es 5."
           ]
         ]
       ]
@@ -4100,19 +4056,19 @@ export const curriculumLessons = [
     "status": "published",
     "questions": [
       [
-        "Trapecio: bases 8 cm y 4 cm, altura 3 cm",
-        18,
+        "Trapecio: bases 11 cm y 5 cm, altura 3 cm",
+        24,
         "Calcula el área en cm².",
         "🔁 Suma las bases, multiplica por la altura y divide por 2.",
-        "(8 + 4) · 3 ÷ 2 = 36 ÷ 2 = 18 cm².",
+        "(11 + 5) · 3 ÷ 2 = 48 ÷ 2 = 24 cm².",
         [
           [
-            36,
-            "Falta dividir por 2: dos trapecios forman el paralelogramo. 18."
+            48,
+            "Falta dividir por 2: dos trapecios forman el paralelogramo. 24."
           ],
           [
-            96,
-            "Multiplicaste todo. Primero suma las bases: (8 + 4) · 3 ÷ 2 = 18."
+            165,
+            "Multiplicaste todo. Primero suma las bases: (11 + 5) · 3 ÷ 2 = 24."
           ]
         ]
       ],
@@ -4143,15 +4099,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Trapecio: bases 12 m y 8 m, altura 6 m",
-        60,
-        "Un jardín tiene forma de trapecio con bases de 12 m y 8 m, y 6 m de altura. ¿Cuántos m² tiene?",
-        "Suma las bases y sigue la fórmula.",
-        "(12 + 8) · 6 ÷ 2 = 120 ÷ 2 = 60 m².",
+        "Trapecio: bases 12 m y 8 m, área 70 m²: altura",
+        7,
+        "Un jardín con forma de trapecio tiene bases de 12 m y 8 m, y un área de 70 m². ¿Cuánto mide su altura?",
+        "Plantea (12 + 8) · h ÷ 2 = 70: 10 · h = 70.",
+        "(12 + 8) ÷ 2 = 10; 10 · h = 70, así que h = 7 m.",
         [
           [
-            120,
-            "Falta dividir por 2: 60 m²."
+            3.5,
+            "Falta considerar el ÷ 2: (12 + 8) · h ÷ 2 = 10 · h. Así 10 · h = 70 y h = 7."
+          ],
+          [
+            700,
+            "Multiplicaste. Despeja: 10 · h = 70, h = 70 ÷ 10 = 7."
           ]
         ]
       ]
@@ -4195,19 +4155,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "(3, 2) + vector (4, 1): ¿x?",
-        7,
-        "Mueves el punto (3, 2) con el vector (4, 1). ¿Cuál es la nueva coordenada x?",
+        "(2, 5) + vector (6, 1): ¿x?",
+        8,
+        "Mueves el punto (2, 5) con el vector (6, 1). ¿Cuál es la nueva coordenada x?",
         "Suma el primer número del vector a la x.",
-        "3 + 4 = 7. El punto llega a (7, 3).",
+        "2 + 6 = 8. El punto llega a (8, 6).",
         [
           [
-            3,
-            "Esa es la nueva y (2 + 1). La x es 3 + 4 = 7."
+            6,
+            "Esa es la nueva y (5 + 1). La x es 2 + 6 = 8."
           ],
           [
-            6,
-            "Sumaste 3 + 2 + 1. A la x solo se suma el 4: 7."
+            13,
+            "Sumaste 2 + 5 + 6. A la x solo se suma el 6: 8."
           ]
         ]
       ],
@@ -4271,8 +4231,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "7b",
     "description": "MA07 OA 16 · Contar y comparar con el total",
-    "concept": "Imagina que traduces los datos a un curso de 100: la frecuencia absoluta cuenta cuántos casos hubo, y la relativa los compara con el total (veces ÷ total). Al multiplicar por 100 ves cuántos serían de cada 100.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-16\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "De 20 estudiantes, 5 llegan en bus. Frecuencia relativa: 5 ÷ 20 = 0,25, que es el 25 %.",
+    "concept": "La frecuencia absoluta cuenta cuántas veces aparece algo. Pero 5 goles no dicen nada sin saber cuántos partidos jugaste: la frecuencia relativa lo compara con el total, veces ÷ total. Multiplicada por 100 da el porcentaje.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-16\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "De 25 estudiantes, 10 llegan en bicicleta. Frecuencia relativa: 10 ÷ 25 = 0,4, que es el 40 %.",
     "status": "published",
     "questions": [
       [
@@ -4353,24 +4313,24 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "7b",
     "description": "MA07 OA 19 · Casos favorables ÷ casos posibles",
-    "concept": "Imagina puertas cerradas todas igual de probables: la probabilidad divide las puertas ganadoras (casos favorables) por el total de puertas (casos posibles). En un dado de 6 caras, sacar un 3 es 1/6, y sacar par (2, 4, 6) es 3/6 = 1/2.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-19\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Una bolsa tiene 3 rojas y 2 azules. La probabilidad de sacar roja es 3/5.",
+    "concept": "Si todos los resultados tienen la misma oportunidad, como las tajadas iguales de una ruleta pareja, la probabilidad es: casos favorables ÷ casos posibles. En un dado hay 6 caras. Sacar un 5 tiene 1 caso favorable: 1/6. Sacar un múltiplo de 3 tiene 2 casos (3 y 6): 2/6 = 1/3.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-19\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Una bolsa tiene 2 verdes y 5 negras. La probabilidad de sacar verde es 2/7.",
     "status": "published",
     "questions": [
       [
-        "Dado: sacar 4",
-        0.16666666666666666,
-        "Lanzas un dado. ¿Cuál es la probabilidad de sacar un 4? Responde como fracción.",
-        "🎲 Casos favorables: 1. Casos posibles: 6.",
-        "1 caso favorable de 6: 1/6.",
+        "Dado de 8 caras: sacar 4",
+        0.125,
+        "Lanzas un dado de 8 caras (del 1 al 8). ¿Cuál es la probabilidad de sacar un 4? Responde como fracción.",
+        "Un caso sirve. ¿Cuántos casos posibles hay?",
+        "1 caso de 8: 1/8.",
         [
           [
-            4,
-            "La probabilidad es una fracción: casos favorables ÷ posibles = 1/6."
+            0.16666666666666666,
+            "Este dado tiene 8 caras, no 6: 1/8."
           ],
           [
-            0.25,
-            "El dado tiene 6 caras, no 4: 1/6."
+            0.5,
+            "Solo sirve una cara, el 4: 1/8."
           ]
         ]
       ],
@@ -4401,15 +4361,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Moneda: sacar cara",
-        0.5,
-        "Lanzas una moneda. ¿Cuál es la probabilidad de que salga cara?",
-        "Una moneda tiene 2 caras.",
-        "1 caso de 2: 1/2.",
+        "Ruleta de 8 partes, 3 azules: P(no azul)",
+        0.625,
+        "Una ruleta tiene 8 partes iguales y 3 son azules. ¿Cuál es la probabilidad de que NO salga azul? Responde como fracción.",
+        "Cuenta las partes que no son azules.",
+        "8 − 3 = 5 partes no azules: 5/8.",
         [
           [
-            1,
-            "La probabilidad de 1 es «seguro». Hay 2 resultados: 1/2."
+            0.375,
+            "Esa es la probabilidad de azul. La de no azul es 5/8."
+          ],
+          [
+            0.6,
+            "Divide por el total de partes (8), no por las azules: 5/8."
           ]
         ]
       ]
@@ -4436,22 +4400,9 @@ export const curriculumLessons = [
     "grade": "7b",
     "description": "MA07 OA 15 · Probar una cucharada de la olla",
     "concept": "Para saber cómo es un grupo grande, se estudia una parte: una muestra. Es como probar una cucharada para saber cómo está la sopa. Si en la muestra 1 de cada 5 usa lentes, en el grupo grande también será cerca de 1 de cada 5.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-15\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "En una muestra de 50 estudiantes, 10 usan lentes (10 de 50 = 20 %). En un colegio de 600, se estiman 600 · 0,2 = 120.",
+    "examples": "En una muestra de 40 estudiantes, 8 practican natación (8 de 40 = 20 %). En un colegio de 700, se estiman 700 · 0,2 = 140.",
     "status": "published",
     "questions": [
-      [
-        "Muestra: 10 de 50; colegio de 600",
-        120,
-        "En una muestra de 50 estudiantes, 10 usan lentes. Si el colegio tiene 600 estudiantes, ¿cuántos usarían lentes aproximadamente?",
-        "🥄 10 de 50 es 1 de cada 5. ¿Cuánto es 1 de cada 5 de 600?",
-        "10 ÷ 50 = 1/5; 600 ÷ 5 = 120.",
-        [
-          [
-            560,
-            "Sumaste o restaste. Usa la proporción: 1 de cada 5, así que 600 ÷ 5 = 120."
-          ]
-        ]
-      ],
       [
         "Muestra: 30 de 100",
         30,
@@ -4466,19 +4417,6 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Muestra: 30 % de 2000",
-        600,
-        "Si el 30 % de una muestra prefiere té, ¿cuántos de 2.000 personas lo preferirían aproximadamente?",
-        "30 % es 30 de cada 100.",
-        "2.000 · 0,3 = 600.",
-        [
-          [
-            60,
-            "Eso sería el 3 %. El 30 % de 2.000 es 2.000 · 0,3 = 600."
-          ]
-        ]
-      ],
-      [
         "Muestra: 4 de 20; curso de 40",
         8,
         "En una muestra de 20 estudiantes, 4 llegan en bicicleta. ¿Cuántos de 40 estudiantes llegarían en bicicleta aproximadamente?",
@@ -4488,6 +4426,32 @@ export const curriculumLessons = [
           [
             24,
             "Sumaste 20. 40 es el doble de 20, así que el doble de 4: 8."
+          ]
+        ]
+      ],
+      [
+        "Muestra: 10 de 50; colegio de 600",
+        120,
+        "En una muestra de 50 estudiantes, 10 usan lentes. Si el colegio tiene 600 estudiantes, ¿cuántos usarían lentes aproximadamente?",
+        "🥄 10 de 50 es 1 de cada 5. ¿Cuánto es 1 de cada 5 de 600?",
+        "10 ÷ 50 = 1/5; 600 ÷ 5 = 120.",
+        [
+          [
+            560,
+            "Sumaste o restaste. Usa la proporción: 1 de cada 5, así que 600 ÷ 5 = 120."
+          ]
+        ]
+      ],
+      [
+        "Muestra: 30 % de 2000",
+        600,
+        "Si el 30 % de una muestra prefiere té, ¿cuántos de 2.000 personas lo preferirían aproximadamente?",
+        "30 % es 30 de cada 100.",
+        "2.000 · 0,3 = 600.",
+        [
+          [
+            60,
+            "Eso sería el 3 %. El 30 % de 2.000 es 2.000 · 0,3 = 600."
           ]
         ]
       ]
@@ -4513,8 +4477,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "7b",
     "description": "MA07 OA 08 · Más personas, menos tiempo",
-    "concept": "En una proporción inversa, cuando una cantidad aumenta, la otra disminuye. Si 2 pintores tardan 6 días, 4 pintores tardan la mitad: 3 días. El producto se mantiene: 2 · 6 = 4 · 3 = 12.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-08\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "3 amigos se reparten una pizza de 12 trozos: 4 cada uno. Si son 6 amigos, 2 cada uno (3 · 4 = 6 · 2 = 12).",
+    "concept": "En una proporción inversa, cuando una cantidad aumenta, la otra disminuye: el trabajo total es una barra fija que se reparte. Si 5 técnicos tardan 6 horas, 10 técnicos tardan la mitad: 3 horas. El producto se mantiene: 5 · 6 = 10 · 3 = 30.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-08\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "3 amigos se reparten 30 galletas: 10 cada uno. Si son 5 amigos, 6 cada uno (3 · 10 = 5 · 6 = 30).",
     "status": "published",
     "questions": [
       [
@@ -4595,24 +4559,24 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "8b",
     "description": "MA08 OA 01 · Signos iguales, resultado positivo",
-    "concept": "Piensa en el espejo de los signos: primero multiplica o divide los números sin signo; después decide el signo: signos iguales dan positivo y signos distintos dan negativo. (−3) · (−4) = 12 y (−3) · 4 = −12.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-01\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "(−20) ÷ 5 = −4, porque los signos son distintos. (−20) ÷ (−5) = 4, porque son iguales.",
+    "concept": "Multiplicar es repetir saltos en la recta, y cada signo menos es una media vuelta. Con una media vuelta (signos distintos) quedas mirando hacia los negativos: (−4) · 3 = −12. Con dos medias vueltas (signos iguales) vuelves a mirar al frente: (−4) · (−3) = 12. Para dividir, la regla de signos es la misma.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-01\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "(−18) ÷ 3 = −6, porque los signos son distintos. (−18) ÷ (−3) = 6, porque son iguales.",
     "status": "published",
     "questions": [
       [
-        "(−3) · 4",
-        -12,
-        "Multiplica.",
-        "➖➕ Signos distintos: el resultado es negativo.",
-        "3 · 4 = 12; signos distintos: −12.",
+        "(−5) · 4",
+        -20,
+        "Calcula el producto.",
+        "Un solo signo menos: una media vuelta.",
+        "5 · 4 = 20, y con un signo menos queda −20.",
         [
           [
-            12,
-            "Los signos son distintos (− y +): el resultado es negativo, −12."
+            20,
+            "Hay un signo menos: una media vuelta te deja mirando hacia los negativos. −20."
           ],
           [
-            1,
-            "Sumaste. Es multiplicar: 3 · 4 = 12, con signo menos."
+            -1,
+            "Sumaste. Es una multiplicación: (−5) · 4 = −20."
           ]
         ]
       ],
@@ -4681,8 +4645,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "8b",
     "description": "MA08 OA 02 · Fracciones y decimales con signo",
-    "concept": "Signo primero, trozos después: con fracciones y decimales positivos o negativos, decide primero el signo con la regla de enteros (iguales da +, distintos da −) y luego multiplica como siempre (arriba por arriba, abajo por abajo).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "−1/2 · 3/4 = −3/8. Y −0,5 · (−4) = 2.",
+    "concept": "Los números racionales son fracciones y decimales, positivos o negativos. El número sale de tomar una parte de una parte (arriba por arriba, abajo por abajo) o de contar cuántas veces cabe; el signo sigue la regla de las medias vueltas: iguales da positivo, distintos da negativo.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "−1/2 · 2/3 = −2/6 = −1/3. Y −0,25 · (−8) = 2.",
     "status": "published",
     "questions": [
       [
@@ -4767,8 +4731,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "8b",
     "description": "MA08 OA 05 · Cuánto sube, cuánto baja",
-    "concept": "Imagina el precio inicial como una barra elástica del 100 %: un aumento del 20 % la estira al 120 % (multiplicas por 1,2) y un descuento del 20 % la recorta al 80 % (multiplicas por 0,8).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-05\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Una polera de $10.000 con 30 % de descuento: el 30 % es $3.000, y pagas $7.000 (10.000 · 0,7).",
+    "concept": "Un descuento encoge el precio y un aumento lo estira, y el factor lo dice todo. Con un descuento del 25 % pagas el 75 %: multiplicas por 0,75. Con un aumento del 15 % pagas el 115 %: multiplicas por 1,15. Para saber en qué porcentaje cambió algo, divide el cambio por el valor inicial.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-05\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Una mochila de $16.000 con 25 % de descuento: pagas el 75 %, 16.000 · 0,75 = $12.000.",
     "status": "published",
     "questions": [
       [
@@ -4857,8 +4821,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "8b",
     "description": "MA08 OA 06 · Rectángulos de área",
-    "concept": "Imagina el plano de una casa con 4 piezas: multiplicar (x + 3)(x + 2) es sumar el área de cada pieza de un rectángulo de lados x + 3 y x + 2: x · x = x², x · 2 = 2x, 3 · x = 3x y 3 · 2 = 6. Juntas: x² + 5x + 6.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-06\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "2(x + 4) = 2x + 8. (x + 1)(x + 4) = x² + 4x + x + 4 = x² + 5x + 4.",
+    "concept": "Para multiplicar (x + 5)(x + 2), piensa en un rectángulo de lados x + 5 y x + 2. Se divide en 4 partes: x · x = x², x · 5 = 5x, x · 2 = 2x y 5 · 2 = 10. Juntas: x² + 7x + 10.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-06\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "4(x + 3) = 4x + 12. (x + 2)(x + 6) = x² + 6x + 2x + 12 = x² + 8x + 12.",
     "status": "published",
     "questions": [
       [
@@ -4951,8 +4915,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "8b",
     "description": "MA08 OA 13 · Mover sin deformar",
-    "concept": "Las isometrías mueven una figura como un molde rígido que nunca se deforma ni cambia de tamaño. Trasladar es deslizar (sumar un vector); reflejar es mirarse al espejo (en el eje y cambia el signo de x; en el eje x, el de y); rotar media vuelta (180°) cambia ambos signos.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-13\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "El punto (3, 2) reflejado en el eje y llega a (−3, 2). Rotado 180°, llega a (−3, −2).",
+    "concept": "Las isometrías mueven una figura sin cambiar su forma ni su tamaño. Trasladar es deslizar: se suma un vector. Reflejar es mirarse en un espejo: en el eje y, la x cambia de signo; en el eje x, la y cambia de signo. Rotar media vuelta (180°) cambia el signo de las dos.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-13\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "El punto (3, 2) reflejado en el eje y llega a (−3, 2). Rotado 180°, llega a (−3, −2). La figura entera se mueve igual: no se deforma.",
     "status": "published",
     "questions": [
       [
@@ -5007,19 +4971,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "(1, 4) trasladado con (3, −2): ¿y?",
-        2,
-        "Trasladas el punto (1, 4) con el vector (3, −2). ¿Cuál es la nueva y?",
-        "Suma el segundo número del vector a la y.",
-        "4 + (−2) = 2. El punto llega a (4, 2).",
+        "(2, 3) reflejado en eje y y trasladado con (5, −1): ¿x?",
+        3,
+        "Reflejas el punto (2, 3) en el eje y, y después lo trasladas con el vector (5, −1). ¿Cuál es la nueva x?",
+        "Primero el espejo: (2, 3) → (−2, 3). Después suma el vector a la x.",
+        "(2, 3) → (−2, 3) → (−2 + 5, 3 − 1) = (3, 2). La nueva x es 3.",
         [
           [
-            6,
-            "−2 es bajar: 4 − 2 = 2."
+            7,
+            "Te faltó el espejo: en el eje y la x cambia de signo, −2. Después −2 + 5 = 3."
           ],
           [
-            4,
-            "Esa es la nueva x. La y es 4 − 2 = 2."
+            -7,
+            "Primero −2, y después se suma 5: −2 + 5 = 3."
           ]
         ]
       ]
@@ -5046,7 +5010,7 @@ export const curriculumLessons = [
     "grade": "8b",
     "description": "MA08 OA 15 · Partir la fila en cuatro",
     "concept": "Ordena los datos de menor a mayor y pártelos en cuatro grupos iguales. Los cortes son los cuartiles: Q1 deja abajo un cuarto de los datos, Q2 es la mediana y Q3 deja abajo tres cuartos.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-15\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Datos 2, 4, 5, 7, 8, 9, 11: la mediana Q2 es 7; Q1 es la mediana de 2, 4, 5 (4) y Q3 la de 8, 9, 11 (9).",
+    "examples": "Datos 1, 3, 4, 6, 9, 12, 14: la mediana Q2 es 6; Q1 es la mediana de 1, 3, 4 (3) y Q3 la de 9, 12, 14 (12).",
     "status": "published",
     "questions": [
       [
@@ -5131,8 +5095,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "1m",
     "description": "MA1M OA 01 · Todo como fracción",
-    "concept": "Usa un idioma común antes de operar: si hay fracciones y decimales mezclados, pásalos todos a fracción (0,5 = 1/2 y 0,25 = 1/4) o todos a decimal. Después respeta PAPOMUDAS: paréntesis, potencias, multiplicación/división y al final suma/resta.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-01\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "0,5 + 1/4 = 1/2 + 1/4 = 2/4 + 1/4 = 3/4. Y 1/2 + 1/3 · 3/2 = 1/2 + 1/2 = 1.",
+    "concept": "Si hay fracciones y decimales mezclados, pásalos todos a un solo idioma, las fracciones: 0,5 = 1/2 y 0,25 = 1/4. Para sumar, usa trozos del mismo tamaño. Después respeta el orden de siempre (PAPOMUDAS): primero paréntesis y potencias, que son paquetes cerrados; luego multiplicación y división, y al final suma y resta.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-01\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "0,75 + 1/6 = 9/12 + 2/12 = 11/12. Y 2/5 + 3/5 · 1/3 = 2/5 + 1/5 = 3/5.",
     "status": "published",
     "questions": [
       [
@@ -5213,24 +5177,28 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "1m",
     "description": "MA1M OA 02 · Se duplica cada vez",
-    "concept": "Algo crece exponencialmente cuando se multiplica por el mismo número en cada paso. Si 3 bacterias se duplican cada hora, después de 4 horas hay 3 · 2 · 2 · 2 · 2 = 3 · 2⁴ = 48. Si se divide en cada paso, decrece: la mitad, la mitad…\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Algo crece exponencialmente cuando se multiplica por el mismo número en cada paso. Si 2 bacterias se triplican cada hora, después de 3 horas hay 2 · 3 · 3 · 3 = 2 · 3³ = 54. Si se divide en cada paso, decrece: la mitad, la mitad…\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "Un rumor: 1 persona se lo cuenta a 3, cada una a otras 3… En el paso 4 lo saben 3⁴ = 81 personas nuevas.",
     "status": "published",
     "questions": [
       [
-        "3 · 2⁴",
-        48,
-        "Hay 3 bacterias y se duplican cada hora. ¿Cuántas hay después de 4 horas?",
-        "📈 Se multiplica por 2 cuatro veces.",
-        "3 → 6 → 12 → 24 → 48.",
+        "7 · 2³",
+        56,
+        "Hay 7 bacterias y se duplican cada hora. ¿Cuántas hay después de 3 horas?",
+        "📈 Se multiplica por 2 tres veces.",
+        "7 → 14 → 28 → 56.",
         [
           [
-            11,
-            "Sumaste 2 cuatro veces. Se duplica: se multiplica por 2: 48."
+            13,
+            "Sumaste 2 tres veces. Se duplica: se multiplica por 2: 56."
           ],
           [
-            24,
-            "Esa es la hora 3. Una vez más: 48."
+            28,
+            "Esa es la hora 2. Una vez más: 56."
+          ],
+          [
+            42,
+            "7 · 2³ no es 7 · 6. Es 7 · 8 = 56."
           ]
         ]
       ],
@@ -5248,19 +5216,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "800 · (1/2)³",
-        100,
-        "Un remedio se reduce a la mitad cada 6 horas. Si hay 800 mg, ¿cuánto queda después de 3 mitades?",
-        "800 → 400 → 200 → …",
-        "800 → 400 → 200 → 100 mg.",
+        "640 · (1/2)³",
+        80,
+        "Un remedio se reduce a la mitad cada 6 horas. Si hay 640 mg, ¿cuánto queda después de 3 mitades?",
+        "640 → 320 → 160 → …",
+        "640 → 320 → 160 → 80 mg.",
         [
           [
-            200,
-            "Esa es la segunda mitad. Una vez más: 100."
+            160,
+            "Esa es la segunda mitad. Una vez más: 80."
           ],
           [
-            266.6666666666667,
-            "No se divide por 3: se parte por la mitad 3 veces. 100."
+            213.33333333333334,
+            "No se divide por 3: se parte por la mitad 3 veces. 80."
           ]
         ]
       ],
@@ -5303,8 +5271,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "1m",
     "description": "MA1M OA 05 · Dos cantidades a la vez",
-    "concept": "Piensa en una máquina de dos entradas independientes: si la entrada de adulto cuesta $2.000 y la de niño $1.000, el total es f(x, y) = 2.000x + 1.000y, con x adultos e y niños. Reemplaza cada letra por su valor sin mezclarlas.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-05\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "f(2, 3) = 2.000 · 2 + 1.000 · 3 = 4.000 + 3.000 = $7.000.",
+    "concept": "Algunas cuentas dependen de dos cantidades, como una máquina con dos perillas. Si la entrada de adulto cuesta $3.000 y la de niño $1.500, el total es f(x, y) = 3.000x + 1.500y, con x adultos e y niños. Para calcular, gira cada perilla: reemplaza cada letra por su número.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-05\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "f(2, 4) = 3.000 · 2 + 1.500 · 4 = 6.000 + 6.000 = $12.000.",
     "status": "published",
     "questions": [
       [
@@ -5319,8 +5287,8 @@ export const curriculumLessons = [
             "Sumaste 2.000 + 1.000 + 2. Reemplaza: 2.000 · 2 + 1.000 · 3 = 7.000."
           ],
           [
-            15000,
-            "Cruzaste los números: x son adultos (2) e y niños (3). 7.000."
+            8000,
+            "Cruzaste los números: x son adultos (2) e y niños (3). 2.000 · 2 + 1.000 · 3 = 7.000."
           ]
         ]
       ],
@@ -5338,15 +5306,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "2x + 3y = 12 con x = 3",
+        "3x + 2y = 16 con x = 4",
         2,
-        "Si 2x + 3y = 12 y x = 3, ¿cuánto vale y?",
-        "Reemplaza x: 6 + 3y = 12.",
-        "6 + 3y = 12; 3y = 6; y = 2.",
+        "Si 3x + 2y = 16 y x = 4, ¿cuánto vale y?",
+        "Reemplaza x: 12 + 2y = 16.",
+        "12 + 2y = 16; 2y = 4; y = 2.",
         [
           [
-            6,
-            "Ese es 3y. Divide por 3: y = 2."
+            4,
+            "Ese es 2y. Divide por 2: y = 2."
+          ],
+          [
+            14,
+            "Para despejar se resta: 2y = 16 − 12 = 4, y = 2."
           ]
         ]
       ],
@@ -5385,8 +5357,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "1m",
     "description": "MA1M OA 06 · Un trozo de pizza",
-    "concept": "Un sector circular es un trozo de pizza. Si el ángulo es 90°, es un cuarto del círculo (90 ÷ 360 = 1/4). Su área es un cuarto del área del círculo: π · r² ÷ 4. Con 180° es la mitad; con 120°, un tercio; con 60°, un sexto. Usa π ≈ 3,14.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-06\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Sector de 90° y radio 4: el círculo tiene 3,14 · 16 = 50,24, y un cuarto es 12,56.",
+    "concept": "Un sector circular es un trozo de pizza. Su ángulo dice qué parte del círculo es: un sector de 60° es 60 ÷ 360 = 1/6 del círculo, y uno de 180° es la mitad. Su área es esa parte del área del círculo: con 60°, π · r² ÷ 6. Usa π ≈ 3,14.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-06\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Sector de 60° y radio 6: el círculo tiene 3,14 · 36 = 113,04, y un sexto es 113,04 ÷ 6 = 18,84.",
     "status": "published",
     "questions": [
       [
@@ -5407,15 +5379,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "¿Qué parte del círculo es 120°?",
-        0.3333333333333333,
-        "¿Qué fracción del círculo es un sector de 120°? Responde como fracción.",
+        "¿Qué parte del círculo es 45°?",
+        0.125,
+        "¿Qué fracción del círculo es un sector de 45°? Responde como fracción.",
         "Un círculo completo tiene 360°.",
-        "120 ÷ 360 = 1/3.",
+        "45 ÷ 360 = 1/8.",
         [
           [
-            3,
-            "Dividiste al revés. 120 ÷ 360 = 1/3."
+            8,
+            "Dividiste al revés. 45 ÷ 360 = 1/8."
+          ],
+          [
+            0.25,
+            "Un cuarto es 90°. 45° es la mitad de eso: 1/8."
           ]
         ]
       ],
@@ -5554,7 +5530,7 @@ export const curriculumLessons = [
     "grade": "1m",
     "description": "MA1M OA 08 · Agrandar o achicar desde un punto",
     "concept": "Una homotecia agranda o achica una figura desde un punto, como una linterna que proyecta una sombra. La razón k dice cuántas veces: con k = 2 todo mide el doble; con k = 1/2, la mitad. Desde el origen, el punto (x, y) llega a (k · x, k · y).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-08\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Un segmento de 5 cm con k = 4 mide 20 cm. El punto (1, 4) con k = 3 desde el origen llega a (3, 12).",
+    "examples": "Un segmento de 5 cm con k = 4 mide 20 cm. El punto (1, 5) con k = 4 desde el origen llega a (4, 20).",
     "status": "published",
     "questions": [
       [
@@ -5601,15 +5577,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Triángulo de área 6 cm², k = 3: ¿nueva área?",
-        54,
-        "Un triángulo tiene área 6 cm² y se le aplica una homotecia de razón k = 3. ¿Cuál es el área de la figura imagen en cm²?",
-        "El área se multiplica por k² (no por k): 6 · 3².",
-        "k² = 3² = 9; nueva área = 6 · 9 = 54 cm².",
+        "Lado de 6 cm, imagen de 15 cm: k",
+        2.5,
+        "Una figura tiene un lado de 6 cm y, después de una homotecia, ese lado mide 15 cm. ¿Cuál es la razón k?",
+        "La imagen es k veces el original: 6 · k = 15.",
+        "k = 15 ÷ 6 = 2,5.",
         [
           [
-            18,
-            "Multiplicaste por k = 3 (eso vale para lados). El área crece como k²: 6 · 9 = 54 cm²."
+            9,
+            "Restaste. La homotecia multiplica: 6 · k = 15, así que k = 15 ÷ 6 = 2,5."
+          ],
+          [
+            0.4,
+            "Dividiste al revés: k = imagen ÷ original = 15 ÷ 6 = 2,5."
           ]
         ]
       ]
@@ -5635,8 +5615,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "1m",
     "description": "MA1M OA 09 · Las paralelas cortan en la misma proporción",
-    "concept": "Como la sombra del sol mantiene la misma proporción entre alturas y sombras, si rectas paralelas cortan dos rectas, sus trozos quedan proporcionales: si en una miden 2 y 4, y en la otra el primero mide 3, el segundo mide 6 (2/4 = 3/x).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-09\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "2/4 = 3/x: 4 es el doble de 2, así que x es el doble de 3: x = 6.",
+    "concept": "Si dos rectas son cortadas por rectas paralelas, los trozos quedan en la misma proporción. Si en una recta los trozos miden 3 y 9, y en la otra el primero mide 2, el segundo mide 6: se multiplicó por 3 en las dos. Se escribe 3/9 = 2/x.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-09\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "5/10 = 7/x: 10 es el doble de 5, así que x es el doble de 7: x = 14.",
     "status": "published",
     "questions": [
       [
@@ -5721,8 +5701,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "1m",
     "description": "MA1M OA 10 · Misma forma, otro tamaño",
-    "concept": "Piensa en una fotocopia ampliada o reducida: dos figuras semejantes conservan la misma forma sin deformarse porque todos sus lados se multiplican por la misma escala. En escala 1 : 100, 1 cm del dibujo equivale a 100 cm (1 m) reales.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-10\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "En un plano 1 : 100, una pieza de 4 cm mide 400 cm = 4 m reales.",
+    "concept": "Dos figuras son semejantes si tienen la misma forma pero distinto tamaño: todos sus lados se multiplican por el mismo número. Una escala 1 : 100 dice que 1 cm del dibujo son 100 cm (1 m) reales.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-10\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "En un plano 1 : 200, una cancha de 6 cm mide 1.200 cm = 12 m reales.",
     "status": "published",
     "questions": [
       [
@@ -5769,15 +5749,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Mapa 1 : 100000, 5 cm",
-        5,
-        "En un mapa a escala 1 : 100.000, dos pueblos están a 5 cm. ¿Cuántos km los separan?",
-        "1 cm del mapa son 100.000 cm = 1 km.",
-        "5 · 1 km = 5 km.",
+        "Triángulo de lados 4, 6 y 8 con k = 1,5: lado mayor",
+        12,
+        "Un triángulo de lados 4 cm, 6 cm y 8 cm se amplía a uno semejante con razón k = 1,5. ¿Cuánto mide el lado mayor del triángulo nuevo?",
+        "Todos los lados se multiplican por 1,5. El mayor es el de 8 cm.",
+        "8 · 1,5 = 12 cm.",
         [
           [
-            500000,
-            "Esos son centímetros. 100.000 cm = 1 km, así que son 5 km."
+            9.5,
+            "Sumaste 1,5. En figuras semejantes se multiplica: 8 · 1,5 = 12."
+          ],
+          [
+            6,
+            "Ese es el lado de 4 cm ampliado. El mayor es 8 · 1,5 = 12."
           ]
         ]
       ]
@@ -5803,8 +5787,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "1m",
     "description": "MA1M OA 12 · Filas y columnas",
-    "concept": "Una tabla de doble entrada es como un cruce de calles: cada casilla vive donde se juntan su fila (ej. curso) y su columna (ej. deporte favorito), contando a quienes cumplen ambas condiciones. Los totales de fila y columna suman todo.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-12\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Si en 1°A hay 8 de fútbol y 7 de básquetbol, el total de 1°A es 15.",
+    "concept": "Una tabla de doble entrada cruza dos características: por ejemplo, curso (filas) y deporte favorito (columnas). Cada casilla cuenta a quienes cumplen las dos. Los totales de fila y columna suman todo.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-12\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Si en 1°A hay 12 de fútbol y 8 de básquetbol, el total de la fila 1°A es 20, y fútbol es 12 de 20: el 60 % de la fila.",
     "status": "published",
     "questions": [
       [
@@ -5881,33 +5865,37 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "1m",
     "description": "MA1M OA 14 · «O» suma, «y» multiplica",
-    "concept": "Usa el árbol «Y» y «O»: cuando dos resultados no pueden pasar a la vez, «o» suma ramas distintas (sacar 1 o 2 en un dado: 1/6 + 1/6 = 2/6). Si son independientes, «y» avanza por la misma rama multiplicando (cara y un 6: 1/2 · 1/6 = 1/12).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-14\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Lanzar dos monedas y sacar dos caras: 1/2 · 1/2 = 1/4.",
+    "concept": "Si dos resultados no pueden pasar a la vez, la probabilidad de uno «o» el otro es la suma: sacar 1 o 2 en un dado es 1/6 + 1/6 = 2/6. Si dos sucesos no se afectan, la probabilidad de uno «y» el otro es el producto: cara y un 6 es 1/2 · 1/6 = 1/12.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-14\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Dos ruletas de 5 colores iguales: sacar rojo en las dos es 1/5 · 1/5 = 1/25.",
     "status": "published",
     "questions": [
       [
-        "Dado: 1 o 2",
-        0.3333333333333333,
-        "Lanzas un dado. ¿Cuál es la probabilidad de sacar 1 o 2? Responde como fracción.",
-        "🎲 «O» se suma: 1/6 + 1/6.",
-        "1/6 + 1/6 = 2/6 = 1/3.",
+        "Dado: 4, 5 o 6",
+        0.5,
+        "Lanzas un dado. ¿Cuál es la probabilidad de sacar 4, 5 o 6? Responde como fracción.",
+        "🎲 «O» se suma: 1/6 + 1/6 + 1/6.",
+        "1/6 + 1/6 + 1/6 = 3/6 = 1/2.",
         [
           [
-            0.027777777777777776,
-            "Multiplicaste. «O» se suma: 2/6 = 1/3."
+            3,
+            "Contaste los casos, pero se pide la probabilidad: 3 de 6 = 1/2."
+          ],
+          [
+            0.16666666666666666,
+            "Es uno de tres resultados posibles: suma los tres, 3/6."
           ]
         ]
       ],
       [
-        "Moneda y dado: cara y 6",
-        0.08333333333333333,
-        "Lanzas una moneda y un dado. ¿Cuál es la probabilidad de cara y un 6?",
-        "«Y» se multiplica: 1/2 · 1/6.",
-        "1/2 · 1/6 = 1/12.",
+        "Moneda y ruleta de 4 colores: sello y azul",
+        0.125,
+        "Lanzas una moneda y giras una ruleta de 4 colores iguales. ¿Cuál es la probabilidad de sello y azul?",
+        "«Y» se multiplica: 1/2 · 1/4.",
+        "1/2 · 1/4 = 1/8.",
         [
           [
-            0.6666666666666666,
-            "Sumaste. «Y» se multiplica: 1/12."
+            0.75,
+            "Sumaste. «Y» se multiplica: 1/8."
           ]
         ]
       ],
@@ -5929,15 +5917,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Dado: par o 5",
-        0.6666666666666666,
-        "Lanzas un dado. ¿Cuál es la probabilidad de sacar un par o un 5?",
-        "Par: 3/6. Un 5: 1/6. Súmalas.",
-        "3/6 + 1/6 = 4/6 = 2/3.",
+        "Dado de 8 caras: par o 7",
+        0.625,
+        "Lanzas un dado de 8 caras (del 1 al 8). ¿Cuál es la probabilidad de sacar un par o un 7?",
+        "Par: 4/8. Un 7: 1/8. Súmalas.",
+        "4/8 + 1/8 = 5/8.",
         [
           [
-            0.08333333333333333,
-            "Multiplicaste. «O» se suma: 4/6."
+            0.0625,
+            "Multiplicaste. «O» se suma: 5/8."
+          ],
+          [
+            0.5,
+            "Falta sumar el 7: 4/8 + 1/8 = 5/8."
           ]
         ]
       ]
@@ -5963,8 +5955,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "1m",
     "description": "MA1M OA 15 · Izquierda o derecha en cada clavo",
-    "concept": "En el tablero de Galton cae una lluvia de bolitas: cada una rebota al azar a izquierda o derecha en cada clavo, pero juntas forman una campana porque al centro llegan más caminos. Con 3 filas hay 2 · 2 · 2 = 8 caminos, y solo 1 de 8 llega al extremo izquierdo.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-15\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Con 2 filas hay 4 caminos: II, ID, DI, DD. Al centro llegan 2 (ID y DI): probabilidad 2/4 = 1/2.",
+    "concept": "En un tablero de Galton, una bolita cae y en cada clavo va a la izquierda o a la derecha, con la misma probabilidad. Cada fila duplica los caminos: con 4 filas hay 2 · 2 · 2 · 2 = 16. Llegar a un extremo exige ir siempre hacia el mismo lado: 1 solo camino. Al centro llegan más caminos.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-15\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Con 4 filas, al extremo derecho llega 1 camino de 16 (DDDD): probabilidad 1/16.",
     "status": "published",
     "questions": [
       [
@@ -5994,28 +5986,36 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Galton: 2 filas, centro",
-        0.5,
-        "Con 2 filas, ¿cuál es la probabilidad de caer en el centro?",
-        "Caminos: II, ID, DI, DD. ¿Cuántos llegan al centro?",
-        "ID y DI: 2 de 4 = 1/2.",
+        "Galton: 4 filas, segunda casilla desde la izquierda",
+        0.25,
+        "Con 4 filas hay 5 casillas abajo. ¿Cuál es la probabilidad de caer en la segunda desde la izquierda (exactamente una vuelta a la derecha)? Responde como fracción.",
+        "Cuenta los caminos con una sola D: IIID, IIDI, IDII y DIII.",
+        "4 caminos de 16: 4/16 = 1/4.",
         [
           [
-            0.25,
-            "Al centro llegan 2 caminos (ID y DI), no 1: 2/4 = 1/2."
+            0.0625,
+            "Ese es un extremo: 1 camino. A la segunda casilla llegan 4 caminos: 4/16 = 1/4."
+          ],
+          [
+            0.2,
+            "Las 5 casillas no son igual de probables: cuenta los 16 caminos. 4/16."
           ]
         ]
       ],
       [
-        "Galton: 4 filas, ¿caminos?",
-        16,
-        "Con 4 filas de clavos, ¿cuántos caminos posibles hay?",
-        "2 · 2 · 2 · 2.",
-        "2⁴ = 16 caminos.",
+        "Galton: 5 filas, ¿caminos?",
+        32,
+        "Con 5 filas de clavos, ¿cuántos caminos posibles hay?",
+        "2 · 2 · 2 · 2 · 2.",
+        "2⁵ = 32 caminos.",
         [
           [
-            8,
-            "Esas son 3 filas. Con 4: 16."
+            10,
+            "Sumaste 2 cinco veces. Se multiplica: 32."
+          ],
+          [
+            16,
+            "Esas son 4 filas. Con 5: 32."
           ]
         ]
       ]
@@ -6041,8 +6041,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "2m",
     "description": "MA2M OA 01 · Sacar los cuadrados",
-    "concept": "Algunas raíces no son exactas, como √2: son números irracionales, con infinitos decimales sin patrón. Para simplificar una raíz, busca un cuadrado escondido adentro: √50 = √(25 · 2) = 5√2. Y √a · √b = √(a · b): √2 · √8 = √16 = 4.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-01\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "√12 = √(4 · 3) = 2√3. √3 · √12 = √36 = 6.",
+    "concept": "Algunas raíces no son exactas, como √2: son números irracionales, con infinitos decimales sin patrón. Para simplificar una raíz, arma un mosaico con cuadrados exactos: √32 = √(16 · 2), y el cuadrado de 16 baldosas tiene lado 4, así que √32 = 4√2. Además √a · √b = √(a · b): √2 · √32 = √64 = 8.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-01\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "√75 = √(25 · 3) = 5√3. √3 · √27 = √81 = 9.",
     "status": "published",
     "questions": [
       [
@@ -6063,19 +6063,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "√2 · √8",
-        4,
+        "√3 · √12",
+        6,
         "Calcula.",
-        "Junta las raíces: √(2 · 8).",
-        "√2 · √8 = √16 = 4.",
+        "Junta las raíces: √(3 · 12).",
+        "√3 · √12 = √36 = 6.",
         [
           [
-            16,
-            "Falta la raíz: √16 = 4."
+            36,
+            "Falta la raíz: √36 = 6."
           ],
           [
-            10,
-            "Sumaste 2 + 8. Adentro de la raíz se multiplica: √16 = 4."
+            15,
+            "Sumaste 3 + 12. Adentro de la raíz se multiplica: √36 = 6."
           ]
         ]
       ],
@@ -6127,8 +6127,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "2m",
     "description": "MA2M OA 02 · La potencia al revés",
-    "concept": "Piensa en los medios pisos del ascensor de potencias: un exponente fraccionario es una raíz. La raíz cúbica pregunta qué número multiplicado 3 veces da ese valor: ∛8 = 2, porque 2 · 2 · 2 = 8. Así 8^(1/3) = ∛8 = 2 y 8^(2/3) = (∛8)² = 4.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "∜81 = 3, porque 3 · 3 · 3 · 3 = 81. 27^(2/3) = (∛27)² = 3² = 9.",
+    "concept": "La raíz cúbica pregunta qué número multiplicado 3 veces por sí mismo da el número: ∛27 = 3, porque 3 · 3 · 3 = 27. Un exponente fraccionario corta un salto multiplicativo en pasos iguales: 27^(1/3) = ∛27 = 3. Con 2/3, primero se saca la raíz cúbica y después se eleva al cuadrado.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "∜81 = 3, porque 3 · 3 · 3 · 3 = 81. 1.000^(2/3) = (∛1.000)² = 10² = 100.",
     "status": "published",
     "questions": [
       [
@@ -6158,32 +6158,32 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "16^(1/2)",
-        4,
+        "36^(1/2)",
+        6,
         "Calcula. El exponente 1/2 es la raíz cuadrada.",
-        "16^(1/2) = √16.",
-        "√16 = 4.",
+        "36^(1/2) = √36.",
+        "√36 = 6.",
         [
           [
-            8,
-            "No es la mitad de 16. Exponente 1/2 es raíz cuadrada: 4."
+            18,
+            "No es la mitad de 36. Exponente 1/2 es raíz cuadrada: 6."
           ]
         ]
       ],
       [
-        "27^(2/3)",
-        9,
+        "8^(2/3)",
+        4,
         "Calcula.",
-        "Primero la raíz cúbica de 27; después al cuadrado.",
-        "∛27 = 3; 3² = 9.",
+        "Primero la raíz cúbica de 8; después al cuadrado.",
+        "∛8 = 2; 2² = 4.",
         [
           [
-            18,
-            "No es 27 · 2/3. Primero ∛27 = 3, después 3² = 9."
+            5.333333333333333,
+            "No es 8 · 2/3. Primero ∛8 = 2, después 2² = 4."
           ],
           [
-            3,
-            "Falta elevar al cuadrado: 3² = 9."
+            2,
+            "Falta elevar al cuadrado: 2² = 4."
           ]
         ]
       ]
@@ -6381,50 +6381,54 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "2m",
     "description": "MA2M OA 03 · La parábola",
-    "concept": "El arco de un balón lanzado dibuja una parábola, el gráfico de f(x) = ax² + bx + c. Si a es positivo abre hacia arriba (como una sonrisa); si es negativo, hacia abajo. El vértice es la punta y está en x = −b ÷ (2a); la curva corta el eje y en c.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-03\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "En f(x) = ax² + bx + c, la x está al cuadrado y el gráfico es una curva llamada parábola. Si a es positivo, se abre hacia arriba (como una sonrisa); si es negativo, hacia abajo. La curva corta el eje y en c. El vértice es la punta: como la parábola es simétrica y pasa a la misma altura en x = 0 y en x = −b ÷ a, el vértice queda justo a la mitad, en x = −b ÷ (2a).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-03\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "f(x) = x² − 6x + 5: vértice en x = 6 ÷ 2 = 3, y f(3) = 9 − 18 + 5 = −4. Corta el eje y en 5.",
     "status": "published",
     "questions": [
       [
-        "f(3) con f(x) = x² − 4",
-        5,
-        "Calcula f(3).",
-        "📈 Reemplaza x por 3: 3² − 4.",
-        "3² = 9; 9 − 4 = 5.",
+        "f(5) con f(x) = x² − 7",
+        18,
+        "Calcula f(5).",
+        "📈 Reemplaza x por 5: 5² − 7.",
+        "5² = 25; 25 − 7 = 18.",
         [
           [
-            2,
-            "3² no es 3 · 2. Es 3 · 3 = 9; 9 − 4 = 5."
+            3,
+            "5² no es 5 · 2. Es 5 · 5 = 25; 25 − 7 = 18."
           ]
         ]
       ],
       [
-        "Vértice de x² − 6x + 5: ¿x?",
-        3,
-        "¿En qué x está el vértice de f(x) = x² − 6x + 5?",
-        "x = −b ÷ (2a), con a = 1 y b = −6.",
-        "x = 6 ÷ 2 = 3.",
+        "Vértice de x² − 10x + 9: ¿x?",
+        5,
+        "¿En qué x está el vértice de f(x) = x² − 10x + 9?",
+        "x = −b ÷ (2a), con a = 1 y b = −10.",
+        "x = 10 ÷ 2 = 5.",
         [
           [
-            -3,
-            "Cuidado con el signo: −b = −(−6) = 6. x = 6 ÷ 2 = 3."
+            -5,
+            "Cuidado con el signo: −b = −(−10) = 10. x = 10 ÷ 2 = 5."
           ],
           [
-            6,
-            "Falta dividir por 2a = 2: x = 3."
+            10,
+            "Falta dividir por 2a = 2: x = 5."
           ]
         ]
       ],
       [
-        "f(x) = 2x² − 3x + 7: corte con eje y",
-        7,
-        "¿En qué valor corta el eje y la parábola f(x) = 2x² − 3x + 7?",
+        "f(x) = 2x² + 5x − 8: corte con eje y",
+        -8,
+        "¿En qué valor corta el eje y la parábola f(x) = 2x² + 5x − 8?",
         "En el eje y, x = 0.",
-        "f(0) = 0 − 0 + 7 = 7.",
+        "f(0) = 0 + 0 − 8 = −8.",
         [
           [
             2,
-            "Ese es a. Con x = 0 queda solo c: 7."
+            "Ese es a. Con x = 0 queda solo c: −8."
+          ],
+          [
+            8,
+            "Revisa el signo de c: −8."
           ]
         ]
       ],
@@ -6467,81 +6471,81 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "2m",
     "description": "MA2M OA 04 · Dos soluciones",
-    "concept": "Resolver una ecuación cuadrática es hallar los aterrizajes del balón en el suelo (y = 0): puede haber 2, 1 o 0 soluciones. En x² = 49 hay dos (7 y −7); en (x − 3)(x + 5) = 0, un paréntesis vale 0 (x = 3 o x = −5). Si no, factoriza o usa la fórmula general.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-04\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "x² − 5x + 6 = 0: dos números que sumen 5 y multipliquen 6 son 2 y 3, así que (x − 2)(x − 3) = 0 y x = 2 o x = 3.",
+    "concept": "Una ecuación cuadrática tiene x². Puede tener dos soluciones: x² = 36 tiene x = 6 y x = −6. Si está factorizada, (x − 2)(x + 7) = 0, uno de los paréntesis vale 0: x = 2 o x = −7. Si tiene la forma x² + bx + c = 0, busca dos números que sumen b y multipliquen c para factorizar (x + p)(x + q) = 0 (así las soluciones son −p y −q, cuya suma es −b), o usa la fórmula general.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-04\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "x² − 7x + 12 = 0: dos números que sumen −7 y multipliquen 12 son −3 y −4, así que (x − 3)(x − 4) = 0 y las soluciones son x = 3 y x = 4 (suman −b = 7).",
     "status": "published",
     "questions": [
       [
-        "x² = 49, solución positiva",
-        7,
-        "Resuelve x² = 49. Escribe la solución positiva.",
-        "🔁 ¿Qué número al cuadrado da 49?",
-        "x = 7 o x = −7. La positiva es 7.",
+        "x² = 64, solución positiva",
+        8,
+        "Resuelve x² = 64. Escribe la solución positiva.",
+        "🔁 ¿Qué número al cuadrado da 64?",
+        "x = 8 o x = −8. La positiva es 8.",
         [
           [
-            24.5,
-            "No es dividir por 2. Busca un número que al cuadrado dé 49: 7."
+            32,
+            "No es dividir por 2. Busca un número que al cuadrado dé 64: 8."
           ]
         ]
       ],
       [
-        "(x − 3)(x + 5) = 0, solución positiva",
-        3,
+        "(x − 5)(x + 9) = 0, solución positiva",
+        5,
         "Resuelve. Escribe la solución positiva.",
         "Uno de los paréntesis vale 0.",
-        "x − 3 = 0 → x = 3; x + 5 = 0 → x = −5. La positiva es 3.",
+        "x − 5 = 0 → x = 5; x + 9 = 0 → x = −9. La positiva es 5.",
         [
           [
-            -3,
-            "Si x − 3 = 0, entonces x = 3 (positivo)."
+            -5,
+            "Si x − 5 = 0, entonces x = 5 (positivo)."
           ],
           [
-            5,
-            "x + 5 = 0 da x = −5, que es negativa. La positiva es 3."
+            9,
+            "x + 9 = 0 da x = −9, que es negativa. La positiva es 5."
           ]
         ]
       ],
       [
-        "x² − 5x + 6 = 0, solución mayor",
-        3,
+        "x² − 9x + 20 = 0, solución mayor",
+        5,
         "Resuelve. Escribe la solución mayor.",
-        "Busca dos números que sumen 5 y multipliquen 6.",
-        "2 y 3: (x − 2)(x − 3) = 0. Las soluciones son 2 y 3; la mayor es 3.",
+        "Busca dos números que sumen −9 y multipliquen 20 (sus soluciones suman −b = 9).",
+        "−4 y −5: (x − 4)(x − 5) = 0. Las soluciones son 4 y 5; la mayor es 5.",
         [
           [
-            2,
-            "Esa es la menor. La mayor es 3."
+            4,
+            "Esa es la menor. La mayor es 5."
           ],
           [
-            6,
-            "Ese es c. Las soluciones son 2 y 3."
+            20,
+            "Ese es c. Las soluciones son 4 y 5."
           ]
         ]
       ],
       [
-        "x² + 3x = 0, solución distinta de 0",
-        -3,
-        "Resuelve x² + 3x = 0. Una solución es 0; ¿cuál es la otra?",
-        "Saca x factor común: x(x + 3) = 0.",
-        "x = 0 o x + 3 = 0 → x = −3.",
+        "x² + 8x = 0, solución distinta de 0",
+        -8,
+        "Resuelve x² + 8x = 0. Una solución es 0; ¿cuál es la otra?",
+        "Saca x factor común: x(x + 8) = 0.",
+        "x = 0 o x + 8 = 0 → x = −8.",
         [
           [
-            3,
-            "x + 3 = 0 da x = −3, con signo menos."
+            8,
+            "x + 8 = 0 da x = −8, con signo menos."
           ]
         ]
       ]
     ],
     "review": [
-      "x² = 81, solución positiva",
-      9,
-      "Resuelve x² = 81. Escribe la solución positiva.",
-      "¿Qué número al cuadrado da 81?",
-      "x = 9 o x = −9. La positiva es 9.",
+      "x² = 100, solución positiva",
+      10,
+      "Resuelve x² = 100. Escribe la solución positiva.",
+      "¿Qué número al cuadrado da 100?",
+      "x = 10 o x = −10. La positiva es 10.",
       [
         [
-          40.5,
-          "No es dividir por 2: 9 · 9 = 81."
+          50,
+          "No es dividir por 2: 10 · 10 = 100."
         ]
       ]
     ]
@@ -6553,37 +6557,20 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "2m",
     "description": "MA2M OA 05 · La máquina al revés",
-    "concept": "Como con los zapatos y los calcetines —al desvestirte inviertes el orden: primero zapatos, después calcetines—, la función inversa recorre la máquina al revés. Para f(x) = 2x + 3, primero resta 3 y después divide por 2.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-05\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "f(x) = 2x + 3 y f(4) = 11. La inversa: f⁻¹(11) = (11 − 3) ÷ 2 = 4.",
+    "concept": "Una función es una máquina: entra un número y sale otro. La función inversa es la máquina al revés: entra el resultado y sale el número original. Para f(x) = 2x + 3, la inversa deshace en orden contrario: primero resta 3, después divide por 2.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-05\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "f(x) = 3x + 2 y f(4) = 14. La inversa: f⁻¹(14) = (14 − 2) ÷ 3 = 4.",
     "status": "published",
     "questions": [
       [
-        "f(x) = 2x + 3; f⁻¹(11)",
-        4,
-        "La máquina f(x) = 2x + 3 entregó 11. ¿Qué número entró? Es decir, calcula f⁻¹(11).",
-        "⚙️ Deshaz al revés: primero resta 3, después divide por 2.",
-        "11 − 3 = 8; 8 ÷ 2 = 4.",
-        [
-          [
-            25,
-            "Aplicaste f otra vez. La inversa deshace: (11 − 3) ÷ 2 = 4."
-          ],
-          [
-            7,
-            "Deshaz en orden contrario: primero resta 3, después divide: 4."
-          ]
-        ]
-      ],
-      [
-        "f(x) = x − 5; f⁻¹(2)",
-        7,
-        "Calcula f⁻¹(2) para f(x) = x − 5.",
-        "La inversa de restar 5 es sumar 5.",
-        "2 + 5 = 7.",
+        "f(x) = x − 6; f⁻¹(3)",
+        9,
+        "Calcula f⁻¹(3) para f(x) = x − 6.",
+        "⚙️ La inversa de restar 6 es sumar 6.",
+        "3 + 6 = 9.",
         [
           [
             -3,
-            "Restaste otra vez. La inversa suma 5: 7."
+            "Restaste otra vez. La inversa suma 6: 9."
           ]
         ]
       ],
@@ -6597,6 +6584,23 @@ export const curriculumLessons = [
           [
             36,
             "Multiplicaste. La inversa divide: 4."
+          ]
+        ]
+      ],
+      [
+        "f(x) = 2x + 5; f⁻¹(17)",
+        6,
+        "La máquina f(x) = 2x + 5 entregó 17. ¿Qué número entró? Es decir, calcula f⁻¹(17).",
+        "Deshaz al revés: primero resta 5, después divide por 2.",
+        "17 − 5 = 12; 12 ÷ 2 = 6.",
+        [
+          [
+            39,
+            "Aplicaste f otra vez. La inversa deshace: (17 − 5) ÷ 2 = 6."
+          ],
+          [
+            3.5,
+            "Deshaz en orden contrario: primero resta 5, después divide: 6."
           ]
         ]
       ],
@@ -6803,8 +6807,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "2m",
     "description": "MA2M OA 08 · Razones en el triángulo rectángulo",
-    "concept": "En un triángulo rectángulo, mirando desde un ángulo: el cateto opuesto está enfrente, el adyacente está al lado y la hipotenusa es el lado mayor. Seno = opuesto ÷ hipotenusa. Coseno = adyacente ÷ hipotenusa. Tangente = opuesto ÷ adyacente. Se recuerda como SOH-CAH-TOA.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-08\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Triángulo 3-4-5, desde el ángulo frente al 3: seno = 3/5 = 0,6; coseno = 4/5 = 0,8; tangente = 3/4 = 0,75.",
+    "concept": "En un triángulo rectángulo, mirando desde un ángulo: el cateto opuesto está enfrente, el adyacente está al lado y la hipotenusa es el lado mayor. Si haces zoom al triángulo sin cambiar el ángulo, todos los lados crecen igual, así que sus razones no cambian: dependen solo del ángulo. Seno = opuesto ÷ hipotenusa. Coseno = adyacente ÷ hipotenusa. Tangente = opuesto ÷ adyacente (SOH-CAH-TOA).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-08\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Triángulo 8-15-17, desde el ángulo frente al 8: seno = 8/17; coseno = 15/17; tangente = 8/15. Un triángulo 16-30-34 tiene las mismas razones.",
     "status": "published",
     "questions": [
       [
@@ -6886,7 +6890,7 @@ export const curriculumLessons = [
     "grade": "1m",
     "description": "MA1M OA 11 · Flechas que se suman",
     "concept": "Un vector es una flecha: dice cuánto avanzar en x y cuánto en y. Para sumar vectores, suma las x con las x y las y con las y. El largo (módulo) de (a, b) se calcula con Pitágoras: √(a² + b²).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-11\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "(2, 3) + (4, −1) = (6, 2). El módulo de (3, 4) es √(9 + 16) = 5.",
+    "examples": "(1, 4) + (3, −2) = (4, 2): punta con cola. El módulo de (5, 12) es √(25 + 144) = 13.",
     "status": "published",
     "questions": [
       [
@@ -6920,36 +6924,36 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Módulo de (3, 4)",
-        5,
-        "¿Cuánto mide el vector (3, 4)?",
-        "Pitágoras: √(3² + 4²).",
-        "√(9 + 16) = √25 = 5.",
+        "Módulo de (9, 12)",
+        15,
+        "¿Cuánto mide el vector (9, 12)?",
+        "Pitágoras: √(9² + 12²).",
+        "√(81 + 144) = √225 = 15.",
         [
           [
-            7,
-            "No se suman directo. Es √(9 + 16) = 5."
+            21,
+            "No se suman directo. Es √(81 + 144) = 15."
           ],
           [
-            25,
-            "Falta la raíz: √25 = 5."
+            225,
+            "Falta la raíz: √225 = 15."
           ]
         ]
       ],
       [
-        "3 · (2, −1): ¿y?",
-        -3,
-        "Multiplica el vector (2, −1) por 3. ¿Cuál es la componente y?",
-        "Multiplica cada componente por 3.",
-        "3 · (2, −1) = (6, −3).",
+        "5 · (2, −3): ¿y?",
+        -15,
+        "Multiplica el vector (2, −3) por 5. ¿Cuál es la componente y?",
+        "Multiplica cada componente por 5.",
+        "5 · (2, −3) = (10, −15).",
         [
           [
             2,
-            "Sumaste 3. Se multiplica: 3 · (−1) = −3."
+            "Sumaste 5. Se multiplica: 5 · (−3) = −15."
           ],
           [
-            3,
-            "Cuidado con el signo: 3 · (−1) = −3."
+            15,
+            "Cuidado con el signo: 5 · (−3) = −15."
           ]
         ]
       ]
@@ -7041,15 +7045,19 @@ export const curriculumLessons = [
       ]
     ],
     "review": [
-      "2 monedas: P(X = 2)",
-      0.25,
-      "Lanzas 2 monedas. ¿Cuál es la probabilidad de 2 caras?",
-      "Solo CC.",
-      "1 de 4: 1/4.",
+      "4 monedas: P(X = 2 caras)",
+      0.375,
+      "Lanzas 4 monedas y X es el número de caras. ¿Cuál es P(X = 2)? Responde como fracción.",
+      "Hay 16 casos. Cuenta los que tienen exactamente 2 caras.",
+      "CCSS, CSCS, CSSC, SCCS, SCSC y SSCC: 6 de 16 = 3/8.",
       [
         [
-          0.5,
-          "Solo CC tiene 2 caras: 1/4."
+          0.2,
+          "Los valores 0 a 4 no son igual de probables: cuenta los 16 casos. 6/16 = 3/8."
+        ],
+        [
+          0.25,
+          "Hay 6 casos con 2 caras, no 4: 6/16 = 3/8."
         ]
       ]
     ]
@@ -7061,8 +7069,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "2m",
     "description": "MA2M OA 11 · ¿Importa el orden?",
-    "concept": "Para ordenar 4 personas en una fila: el primer lugar tiene 4 opciones, el segundo 3, el tercero 2 y el último 1. 4 · 3 · 2 · 1 = 24 (se escribe 4!, «4 factorial»). Si el orden no importa, como elegir 2 de 5 para un equipo, divide por las formas de ordenar a los elegidos: 5 · 4 ÷ 2 = 10.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-11\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Podio de 3 entre 5 corredores (importa el orden): 5 · 4 · 3 = 60. Elegir 3 de 5 sin orden: 60 ÷ 6 = 10.",
+    "concept": "Para ordenar 5 personas en una fila, cada persona que se sienta ocupa un asiento: el primero tiene 5 opciones, el segundo 4, y así hasta 1. 5 · 4 · 3 · 2 · 1 = 120 (se escribe 5!, «5 factorial»). Si el orden no importa, como elegir 2 de 6 para un equipo, cada pareja sale en 2 fotos iguales: divide por las formas de reordenar a los elegidos, 6 · 5 ÷ 2 = 15.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-11\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Podio de 3 entre 6 corredores (importa el orden): 6 · 5 · 4 = 120. Elegir 3 de 6 sin orden: 120 ÷ 6 = 20.",
     "status": "published",
     "questions": [
       [
@@ -7147,8 +7155,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "3m",
     "description": "FG-3M OA 1 · Un número con dos partes",
-    "concept": "Imagina i como un giro de 90°: dos giros te dejan mirando atrás, por eso i² = −1. Un número complejo tiene dos partes: 3 + 2i tiene parte real 3 e imaginaria 2. Al sumar, junta reales con reales e imaginarios con imaginarios.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "(3 + 2i) + (1 + 4i) = 4 + 6i. (5 + 3i) − (2 + i) = 3 + 2i.",
+    "concept": "No hay número real que al cuadrado dé −1. Piensa en giros: multiplicar por −1 es dar media vuelta (180°), y multiplicar por i es girar solo 90°. Dos giros de 90° son media vuelta: por eso i² = −1, y los complejos viven en un plano. Un número complejo tiene dos partes: 3 + 2i tiene parte real 3 y parte imaginaria 2. Para sumar, junta reales con reales e imaginarios con imaginarios.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "(6 + i) + (2 + 7i) = 8 + 8i. (9 + 6i) − (1 + 4i) = 8 + 2i.",
     "status": "published",
     "questions": [
       [
@@ -7237,8 +7245,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "3m",
     "description": "FG-3M OA 1 · Cada parte con cada parte",
-    "concept": "Multiplicar complejos es como una brújula que gira y estira: multiplica cada parte por cada parte como en álgebra y reemplaza siempre i² por −1. En (2 + i)(3 + i) = 6 + 5i + i² = 6 + 5i − 1 = 5 + 5i.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "(1 + 2i)(1 − 2i) = 1 − 4i² = 1 + 4 = 5. Un número por su conjugado da un número real.",
+    "concept": "Para multiplicar complejos, arma una grilla de 2 × 2 y multiplica cada parte por cada parte, como en álgebra: (3 + 2i)(4 + i) = 12 + 3i + 8i + 2i². La casilla i² voltea el signo, porque i² = −1: queda 12 + 11i − 2 = 10 + 11i.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "(4 + i)(4 − i) = 16 − i² = 16 + 1 = 17. Un número por su conjugado da un número real.",
     "status": "published",
     "questions": [
       [
@@ -7272,19 +7280,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Conjugado de 3 + 4i: parte imaginaria",
-        -4,
-        "¿Cuál es la parte imaginaria del conjugado de 3 + 4i?",
+        "Conjugado de 5 − 2i: parte imaginaria",
+        2,
+        "¿Cuál es la parte imaginaria del conjugado de 5 − 2i?",
         "El conjugado cambia el signo de la parte imaginaria.",
-        "Conjugado: 3 − 4i. La parte imaginaria es −4.",
+        "Conjugado: 5 + 2i. La parte imaginaria es 2.",
         [
           [
-            4,
-            "El conjugado cambia el signo: −4."
+            -2,
+            "El conjugado cambia el signo: −2 pasa a +2."
           ],
           [
-            -3,
-            "Solo cambia la parte imaginaria: 3 − 4i."
+            -5,
+            "Solo cambia la parte imaginaria: 5 + 2i."
           ]
         ]
       ],
@@ -7323,8 +7331,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "3m",
     "description": "FG-3M OA 2 · ¿Qué tan repartidos están?",
-    "concept": "El promedio dice dónde está el centro; la dispersión dice qué tan repartidos están los datos. El rango es el mayor menos el menor. La desviación estándar mide cuánto se alejan, en promedio, del promedio: se restan, se elevan al cuadrado, se promedian (varianza) y se saca la raíz.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Datos 2, 4, 4, 4, 5, 5, 7, 9: promedio 5. Diferencias al cuadrado: 9, 1, 1, 1, 0, 0, 4, 16, que suman 32. Varianza 32 ÷ 8 = 4; desviación estándar √4 = 2.",
+    "concept": "El promedio dice dónde está el centro; la dispersión dice qué tan repartidos están los datos. El rango es el mayor menos el menor. Para la desviación estándar, mira la distancia de cada dato al promedio: si solo las sumas, se cancelan y dan 0; por eso se elevan al cuadrado, se promedian (varianza) y al final se saca la raíz para volver a la unidad original.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Datos 1, 4, 4, 7: promedio 4. Distancias al cuadrado: 9, 0, 0, 9, que suman 18. Varianza 18 ÷ 4 = 4,5; desviación estándar √4,5 ≈ 2,12.",
     "status": "published",
     "questions": [
       [
@@ -7409,8 +7417,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "3m",
     "description": "FG-3M OA 2 · Sabiendo que…",
-    "concept": "«Sabiendo que…» funciona como una lupa que apaga los casos imposibles y reduce el total: P(A | B) = casos con A y B ÷ casos con B. Ya no divides por todos, solo por los que cumplen B.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "En un curso de 30, 12 juegan fútbol y 8 de ellos son mujeres. P(mujer | juega fútbol) = 8 ÷ 12 = 2/3.",
+    "concept": "La probabilidad condicional usa una información que ya sabes. «La probabilidad de A sabiendo que pasó B» se calcula mirando solo los casos de B: P(A | B) = casos con A y B ÷ casos con B. El total cambia: ya no son todos, solo los que cumplen B.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "En un curso de 32, 10 juegan básquetbol y 4 de ellos son mujeres. P(mujer | juega básquetbol) = 4 ÷ 10 = 2/5.",
     "status": "published",
     "questions": [
       [
@@ -7427,15 +7435,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Dado: 6 sabiendo que salió par",
-        0.3333333333333333,
-        "Lanzas un dado y te dicen que salió par. ¿Cuál es la probabilidad de que sea 6?",
-        "Los pares son 2, 4 y 6: ahora solo hay 3 casos.",
-        "1 de 3: 1/3.",
+        "Dado: 4 sabiendo que salió mayor que 2",
+        0.25,
+        "Lanzas un dado y te dicen que salió mayor que 2. ¿Cuál es la probabilidad de que sea 4?",
+        "Mayores que 2: 3, 4, 5 y 6. Ahora solo hay 4 casos.",
+        "1 de 4: 1/4.",
         [
           [
             0.16666666666666666,
-            "Ya sabes que salió par: solo quedan 2, 4 y 6. 1/3."
+            "Ya sabes que salió mayor que 2: solo quedan 3, 4, 5 y 6. 1/4."
+          ],
+          [
+            0.3333333333333333,
+            "Los mayores que 2 son 4 números: 3, 4, 5 y 6. 1/4."
           ]
         ]
       ],
@@ -7467,15 +7479,19 @@ export const curriculumLessons = [
       ]
     ],
     "review": [
-      "Dado: 5 sabiendo que salió impar",
-      0.3333333333333333,
-      "Lanzas un dado y salió impar. ¿Cuál es la probabilidad de que sea 5?",
-      "Impares: 1, 3, 5.",
-      "1 de 3: 1/3.",
+      "Dado: par sabiendo que salió mayor que 3",
+      0.6666666666666666,
+      "Lanzas un dado y salió mayor que 3. ¿Cuál es la probabilidad de que sea par? Responde como fracción.",
+      "Mayores que 3: 4, 5, 6. ¿Cuántos son pares?",
+      "4 y 6: 2 de 3 = 2/3.",
       [
         [
-          0.16666666666666666,
-          "Ya sabes que es impar: solo 3 casos. 1/3."
+          0.5,
+          "Ya sabes que salió mayor que 3: solo 4, 5 y 6. Pares: 2 de 3."
+        ],
+        [
+          0.3333333333333333,
+          "Pares hay dos (4 y 6), no uno: 2/3."
         ]
       ]
     ]
@@ -7487,8 +7503,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "3m",
     "description": "FG-3M OA 3 · Cuántas veces y cuánto tiempo",
-    "concept": "Piensa en un ascensor exprés: el modelo exponencial multiplica pisos a toda velocidad (f(t) = a · bᵗ) y el logaritmo cuenta cuántos pasos van. Escalas como Richter o el pH son logarítmicas: subir 1 punto multiplica por 10.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Algo que se duplica cada hora pasa de 100 a 800 en log₂ 8 = 3 horas. Un sismo de magnitud 7 tiene una amplitud 10 veces mayor que uno de 6.",
+    "concept": "Un modelo exponencial multiplica por el mismo número cada vez: f(t) = a · bᵗ. El logaritmo responde la pregunta al revés: ¿cuántos pasos faltan? Las escalas logarítmicas, como la de Richter o el pH, son un acordeón: pliegan cada multiplicación por 10 en un solo paso de 1 punto.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Algo que se triplica cada hora pasa de 20 a 180 en 2 horas, porque 180 ÷ 20 = 9 = 3². Un sismo de magnitud 8 tiene una amplitud 10 veces mayor que uno de 7.",
     "status": "published",
     "questions": [
       [
@@ -7577,8 +7593,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "3m",
     "description": "FG-3M OA 3 · El crecimiento continuo",
-    "concept": "Si un banco te diera 100 % de interés al año, $1 llegaría a $2. Si lo pagara en dos mitades, (1 + 1/2)² = 2,25. En 12 meses, (1 + 1/12)¹² ≈ 2,61. Mientras más seguido, más se acerca a un número especial: e ≈ 2,718. El logaritmo en base e se llama logaritmo natural y se escribe ln: ln e³ = 3. Se usa para el crecimiento continuo, como poblaciones o interés continuo.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "ln(e⁴) = 4. ln 1 = 0, porque e⁰ = 1. Con e ≈ 2,7, e² ≈ 2,7 · 2,7 = 7,29.",
+    "concept": "Si un banco te diera 100 % de interés al año, $1 llegaría a $2. Si pagara en más partes, cada vez un poco más: en 12 meses ≈ 2,61 y cada día ≈ 2,71. Pero nunca explota: choca contra un techo, el número e ≈ 2,718. El logaritmo en base e se llama logaritmo natural y se escribe ln. Se usa para el crecimiento continuo, como poblaciones o interés continuo.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "ln(e⁵) = 5. ln 1 = 0, porque e⁰ = 1. Con e ≈ 2,7, e³ ≈ 19,7.",
     "status": "published",
     "questions": [
       [
@@ -7667,8 +7683,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "3m",
     "description": "FG-3M OA 4 · El inscrito es la mitad",
-    "concept": "Imagina un faro en el centro y un espectador en el borde mirando el mismo arco: el ángulo del centro (faro) mide el doble que el inscrito (espectador). Además, si dos cuerdas se cortan, a · b = c · d.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Ángulo del centro de 80° → inscrito de 40°. Un inscrito que abarca un diámetro mide 90°. Cuerdas: 3 · 8 = 4 · x → x = 6.",
+    "concept": "Un ángulo del centro tiene su vértice en el centro. Un ángulo inscrito tiene su vértice en la circunferencia: es como retroceder hasta el borde de un estadio para mirar el mismo arco, y se ve con la mitad del ángulo. Si dos cuerdas se cortan, los productos de sus trozos son iguales: a · b = c · d.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Ángulo del centro de 140° → inscrito de 70°. Un inscrito que abarca un diámetro mide 90°. Cuerdas: 5 · 6 = 3 · x → x = 10.",
     "status": "published",
     "questions": [
       [
@@ -7921,8 +7937,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "4m",
     "description": "FG-4M OA 1 · Lo que pagas de más",
-    "concept": "Ojo con la trampa de la cuota chica y el precio grande: al pedir un crédito, multiplica la cuota por el total de cuotas y réstale lo prestado para saber el costo real. Para comparar créditos usa la CAE (Carga Anual Equivalente): menor CAE, crédito más barato.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Te prestan $100.000 y pagas 12 cuotas de $10.000: pagas $120.000, así que el crédito costó $20.000 (el 20 % de lo prestado).",
+    "concept": "Al pedir un crédito, devuelves más de lo que te prestaron. El costo real es la diferencia entre la torre de cuotas que pagas y el billete que recibiste. Para comparar créditos se usa la CAE (Carga Anual Equivalente): como la etiqueta de precio por kilo del supermercado, pone créditos con distintos plazos y comisiones en la misma unidad. Menor CAE, crédito más barato.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Te prestan $200.000 y pagas 10 cuotas de $25.000: pagas $250.000, así que el crédito costó $50.000 (el 25 % de lo prestado).",
     "status": "published",
     "questions": [
       [
@@ -7939,15 +7955,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Costo $20.000 de $100.000: %",
-        20,
-        "Si el crédito de $100.000 costó $20.000, ¿qué porcentaje de lo prestado pagaste de más?",
-        "20.000 de 100.000.",
-        "20.000 ÷ 100.000 = 0,2 = 20 %.",
+        "Costo $18.000 de $120.000: %",
+        15,
+        "Si un crédito de $120.000 costó $18.000, ¿qué porcentaje de lo prestado pagaste de más?",
+        "18.000 de 120.000.",
+        "18.000 ÷ 120.000 = 0,15 = 15 %.",
         [
           [
-            0.2,
-            "En porcentaje: 0,2 · 100 = 20."
+            0.15,
+            "En porcentaje: 0,15 · 100 = 15."
+          ],
+          [
+            18,
+            "Ese es el costo en miles de pesos. En porcentaje: 18.000 ÷ 120.000 = 15 %."
           ]
         ]
       ],
@@ -8163,7 +8183,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "4m",
     "description": "FG-4M OA 2 · La campana",
-    "concept": "Muchas medidas (estaturas, notas) forman una campana: la mayoría cerca del promedio y pocos en los extremos. Regla útil: el 68 % está a menos de 1 desviación estándar del promedio, y el 95 %, a menos de 2. El valor z dice a cuántas desviaciones está un dato: z = (dato − promedio) ÷ desviación.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Muchas medidas (estaturas, notas) forman una campana: la mayoría cerca del promedio y pocos en los extremos. Regla útil: el 68 % está a menos de 1 desviación estándar del promedio, y el 95 %, a menos de 2. El valor z es una regla en pasos de desviación: dice a cuántos pasos del promedio está un dato, sin importar la unidad. z = (dato − promedio) ÷ desviación.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "Notas con promedio 50 y desviación 5: el 68 % está entre 45 y 55. Una nota 65 tiene z = (65 − 50) ÷ 5 = 3.",
     "status": "published",
     "questions": [
@@ -8185,15 +8205,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "z de 190 con promedio 170 y desv. 10",
-        2,
-        "¿Cuál es el valor z de una estatura de 190 cm (promedio 170, desviación 10)?",
-        "(190 − 170) ÷ 10.",
-        "20 ÷ 10 = 2.",
+        "z de 185 con promedio 170 y desv. 10",
+        1.5,
+        "¿Cuál es el valor z de una estatura de 185 cm (promedio 170, desviación 10)?",
+        "(185 − 170) ÷ 10.",
+        "15 ÷ 10 = 1,5.",
         [
           [
-            20,
-            "Falta dividir por la desviación: 20 ÷ 10 = 2."
+            15,
+            "Falta dividir por la desviación: 15 ÷ 10 = 1,5."
+          ],
+          [
+            -1.5,
+            "185 está sobre el promedio: z es positivo, 1,5."
           ]
         ]
       ],
@@ -8249,24 +8273,24 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "4m",
     "description": "FG-4M OA 3 · x elevado a un número",
-    "concept": "La función potencia f(x) = a · xⁿ abre una galería de curvas: si n es par (x², x⁴) forma una U simétrica en el eje y; si es impar (x³), una S; y si es negativo (x⁻¹ = 1/x), una hipérbola que se acerca a los ejes sin tocarlos.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Una función potencia es f(x) = a · xⁿ. Si n es par (x², x⁴), f(−x) = f(x): la curva es un espejo vertical en el eje y. Si n es impar (x³), f(−x) = −f(x): es como un molino que gira media vuelta. Con exponente negativo, como x⁻¹ = 1/x, la curva es un imán que se acerca a los ejes sin tocarlos.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "f(x) = 3x³: f(2) = 3 · 8 = 24 y f(−2) = −24. g(x) = x⁴: g(2) = g(−2) = 16.",
     "status": "published",
     "questions": [
       [
-        "f(2) con f(x) = 2x³",
-        16,
+        "f(2) con f(x) = 5x³",
+        40,
         "Calcula f(2).",
         "📈 Primero la potencia: 2³ = 8.",
-        "2 · 8 = 16.",
+        "5 · 8 = 40.",
         [
           [
-            12,
-            "2³ no es 2 · 3: es 8. 2 · 8 = 16."
+            30,
+            "2³ no es 2 · 3: es 8. 5 · 8 = 40."
           ],
           [
-            64,
-            "Primero 2³ = 8 y después por 2: 16."
+            1000,
+            "Primero 2³ = 8 y después por 5: 40."
           ]
         ]
       ],
@@ -8339,24 +8363,24 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "4m",
     "description": "FG-4M OA 3 · Lo que se repite",
-    "concept": "Las funciones seno y coseno suben y bajan una y otra vez, como las mareas o una rueda de la fortuna. sen(x) va de −1 a 1. En f(x) = A · sen(x) + D, A es la amplitud (cuánto sube y baja) y D mueve la curva hacia arriba. El período es lo que tarda en repetirse: 360° para sen(x) y 180° para sen(2x).\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Una marea h(t) = 2 · sen(t) + 5: la amplitud es 2, la altura máxima 5 + 2 = 7 y la mínima 5 − 2 = 3.",
+    "concept": "Las funciones seno y coseno suben y bajan una y otra vez, como las mareas o una rueda de la fortuna. sen(x) va de −1 a 1. El coseno es la misma rueda, pero partiendo desde arriba: cos 0° = 1 y sen 0° = 0. En f(x) = A · sen(x) + D, A es la amplitud (cuánto sube y baja) y D mueve la curva hacia arriba. El período es lo que tarda en repetirse: 360° para sen(x) y 180° para sen(2x).\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Una rueda h(t) = 3 · sen(t) + 8: la amplitud es 3, la altura máxima 8 + 3 = 11 y la mínima 8 − 3 = 5.",
     "status": "published",
     "questions": [
       [
-        "sen 90°",
+        "Valor máximo de cos(x)",
         1,
-        "¿Cuánto vale sen 90°?",
-        "🎡 Es el punto más alto de la rueda.",
-        "sen 90° = 1.",
+        "¿Cuál es el valor más alto que alcanza f(x) = cos(x)?",
+        "🎡 El coseno es la misma rueda que el seno, partiendo desde arriba.",
+        "cos(x) va de −1 a 1: su máximo es 1 (por ejemplo, cos 0° = 1).",
         [
           [
-            90,
-            "El seno va de −1 a 1: sen 90° = 1."
+            360,
+            "360° es cuánto tarda en repetirse (el período). El valor máximo es 1."
           ],
           [
-            0,
-            "sen 0° = 0; sen 90° = 1, el punto más alto."
+            90,
+            "Eso es un ángulo. El coseno, como el seno, sube como máximo hasta 1."
           ]
         ]
       ],
@@ -8374,46 +8398,50 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Máximo de 2 · sen(t) + 5",
-        7,
-        "Una marea sigue h(t) = 2 · sen(t) + 5 metros. ¿Cuál es la altura máxima?",
+        "Máximo de 4 · sen(t) + 6",
+        10,
+        "Una marea sigue h(t) = 4 · sen(t) + 6 metros. ¿Cuál es la altura máxima?",
         "El seno llega hasta 1.",
-        "2 · 1 + 5 = 7 m.",
+        "4 · 1 + 6 = 10 m.",
         [
           [
-            5,
-            "Ese es el centro. Sube 2 más: 7."
+            6,
+            "Ese es el centro. Sube 4 más: 10."
           ],
           [
-            10,
-            "El seno vale como máximo 1, no 2,5: 2 · 1 + 5 = 7."
+            24,
+            "El seno vale como máximo 1: 4 · 1 + 6 = 10."
           ]
         ]
       ],
       [
-        "Período de sen(2x)",
-        180,
-        "¿Cuál es el período (en grados) de f(x) = sen(2x)?",
-        "El 2 hace que vaya el doble de rápido.",
-        "360° ÷ 2 = 180°.",
+        "Período de sen(3x)",
+        120,
+        "¿Cuál es el período (en grados) de f(x) = sen(3x)?",
+        "El 3 hace que vaya el triple de rápido.",
+        "360° ÷ 3 = 120°.",
         [
           [
-            720,
-            "Al revés: va más rápido, se repite antes. 360 ÷ 2 = 180°."
+            1080,
+            "Al revés: va más rápido, se repite antes. 360 ÷ 3 = 120°."
           ]
         ]
       ]
     ],
     "review": [
-      "Mínimo de 2 · sen(t) + 5",
-      3,
-      "Con h(t) = 2 · sen(t) + 5, ¿cuál es la altura mínima?",
+      "Mínimo de 4 · sen(t) + 6",
+      2,
+      "Con h(t) = 4 · sen(t) + 6, ¿cuál es la altura mínima?",
       "El seno baja hasta −1.",
-      "2 · (−1) + 5 = 3 m.",
+      "4 · (−1) + 6 = 2 m.",
       [
         [
-          5,
-          "Ese es el centro. Baja 2: 3."
+          6,
+          "Ese es el centro. Baja 4: 2."
+        ],
+        [
+          -10,
+          "El seno baja hasta −1 y la curva está 6 arriba: −4 + 6 = 2."
         ]
       ]
     ]
@@ -8425,8 +8453,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA06 OA 22 · Las decenas a la izquierda",
-    "concept": "Un diagrama de tallo y hojas ordena datos de dos cifras como un árbol de decenas: el tronco (tallo, a la izquierda) muestra la decena y cada hoja (a la derecha) es una unidad. Así, 2 | 3 5 8 representa 23, 25 y 28.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-22\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "3 | 1 4 6 son los datos 31, 34 y 36. Contando todas las hojas sabes cuántos datos hay.",
+    "concept": "Un diagrama de tallo y hojas es un edificio de decenas: el tallo es el piso (la decena, a la izquierda) y cada hoja es un dato (su unidad, a la derecha). La fila 4 | 2 5 9 representa los datos 42, 45 y 49. Cada fila de hojas funciona como una barra: más hojas, más datos en ese piso.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-22\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "4 | 2 5 9 son los datos 42, 45 y 49: el tallo es el piso de las decenas y cada hoja, un dato. Contando todas las hojas sabes cuántos datos hay.",
     "status": "published",
     "questions": [
       [
@@ -8515,20 +8543,24 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA06 OA 14 · Baldosas sin huecos",
-    "concept": "Un teselado cubre el piso con figuras sin dejar huecos ni encimarse, como las baldosas. En cada esquina donde se juntan las figuras, los ángulos deben sumar 360°. Por eso teselan los cuadrados (4 · 90°), los triángulos equiláteros (6 · 60°) y los hexágonos regulares (3 · 120°).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-14\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Un hexágono regular tiene ángulos de 120°: 360 ÷ 120 = 3 hexágonos se juntan en cada esquina.",
+    "concept": "Un teselado cubre el piso con figuras sin dejar huecos ni encimarse, como las baldosas. En cada esquina donde se juntan las figuras, los ángulos deben sumar 360°: si suman menos queda un hueco, y si suman más se enciman. Solo teselan solos los polígonos regulares cuyo ángulo cabe un número exacto de veces en 360°; también se pueden mezclar figuras.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-14\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Un octágono regular tiene ángulos de 135°: dos suman 270° y queda un hueco de 90°, justo la esquina de un cuadrado. Por eso 2 octágonos y 1 cuadrado teselan: 135° + 135° + 90° = 360°.",
     "status": "published",
     "questions": [
       [
-        "Cuadrados en una esquina",
-        4,
-        "En un piso de baldosas cuadradas (ángulos de 90°), ¿cuántas baldosas se juntan en cada esquina?",
-        "🧱 Alrededor de un punto hay 360°.",
-        "360 ÷ 90 = 4 baldosas.",
+        "2 cuadrados + ? triángulos equiláteros",
+        3,
+        "En una esquina se juntan 2 baldosas cuadradas (90° cada una) y triángulos equiláteros (60° cada uno). ¿Cuántos triángulos completan la vuelta?",
+        "Los 2 cuadrados suman 180°. ¿Cuántos ángulos de 60° faltan para 360°?",
+        "2 · 90° = 180°; faltan 180°, y 180 ÷ 60 = 3 triángulos.",
         [
           [
-            3,
-            "3 · 90 = 270: quedaría un hueco. 360 ÷ 90 = 4."
+            6,
+            "6 triángulos solos cierran la esquina, pero aquí ya hay 2 cuadrados (180°): faltan 180°, 3 triángulos."
+          ],
+          [
+            4,
+            "4 · 60° = 240°, y con 180° se pasa de 360°. Son 3."
           ]
         ]
       ],
@@ -8573,15 +8605,19 @@ export const curriculumLessons = [
       ]
     ],
     "review": [
-      "Ángulos de 90° y 4 figuras",
-      360,
-      "En una esquina se juntan 4 baldosas cuadradas. ¿Cuántos grados suman sus ángulos?",
-      "4 · 90.",
-      "4 · 90 = 360°.",
+      "120° + 90° + 90° + ? = 360°",
+      60,
+      "En una esquina se juntan un hexágono (120°) y dos cuadrados (90° cada uno). ¿Cuántos grados mide el ángulo que falta para cerrar la vuelta?",
+      "Suma los ángulos que ya están y resta de 360°.",
+      "120 + 90 + 90 = 300; 360 − 300 = 60°: cabe un triángulo equilátero.",
       [
         [
-          180,
-          "Alrededor de un punto se completa una vuelta: 360°."
+          300,
+          "Esa es la suma de los que ya están. Falta 360 − 300 = 60°."
+        ],
+        [
+          -120,
+          "Una vuelta completa es 360°, no 180°: 360 − 300 = 60°."
         ]
       ]
     ]
@@ -8593,8 +8629,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "7b",
     "description": "MA07 OA 12 · Rectas especiales",
-    "concept": "En el triángulo hay cuatro cruces especiales: la simetral corta un segmento por la mitad en ángulo recto, la bisectriz parte un ángulo en dos iguales, la altura baja perpendicular al lado opuesto y la transversal de gravedad une un vértice con el punto medio del lado opuesto.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-12\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Bisectriz de un ángulo de 80°: dos ángulos de 40°. Simetral de un segmento de 10 cm: lo corta en dos de 5 cm.",
+    "concept": "Algunas rectas tienen nombre. La simetral es la frontera justa entre los extremos de un segmento: lo corta por la mitad, en ángulo recto, y cada punto suyo está a igual distancia de los dos extremos. La bisectriz es el doblez exacto de un abanico: parte un ángulo en dos iguales. La transversal de gravedad va de un vértice al punto medio del lado opuesto; las tres se cruzan en el punto donde el triángulo se sostiene en un dedo.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-12\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Bisectriz de un ángulo de 50°: dos ángulos de 25°. Simetral de un segmento de 14 cm: lo corta en dos de 7 cm.",
     "status": "published",
     "questions": [
       [
@@ -8676,7 +8712,7 @@ export const curriculumLessons = [
     "grade": "8b",
     "description": "MA08 OA 12 · La diagonal de una caja",
     "concept": "Para la diagonal de una caja usas Pitágoras dos veces. Primero la diagonal del piso: √(largo² + ancho²). Después esa diagonal y la altura forman otro triángulo rectángulo. Atajo: diagonal = √(largo² + ancho² + alto²).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-12\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Caja de 3, 4 y 12: el piso tiene diagonal √(9 + 16) = 5, y la caja √(25 + 144) = 13.",
+    "examples": "Caja de 6, 8 y 24: el piso tiene diagonal √(36 + 64) = 10, y la caja √(100 + 576) = 26.",
     "status": "published",
     "questions": [
       [
@@ -8761,8 +8797,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "8b",
     "description": "MA08 OA 16 · Mira dónde parte el eje",
-    "concept": "Un gráfico puede engañar si su eje no parte en cero: una barra de 100 puede verse el doble que una de 98, aunque la diferencia es solo 2. Antes de concluir, lee los números del eje y calcula la diferencia real.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-16\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Barras de 98 y 100 con un eje que parte en 96: la segunda se ve el doble de alta, pero 100 − 98 = 2, apenas un 2 % más.",
+    "concept": "Un gráfico puede engañar si su eje no parte en cero: es como mirar con lupa solo la punta de las barras. Una barra de 50 puede verse el triple que una de 48 aunque la diferencia es solo 2. Antes de concluir, lee los números del eje y calcula la diferencia real.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-16\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Barras de 48 y 50 con un eje que parte en 47: se dibujan de 1 y 3 unidades de alto, pero 50 − 48 = 2.",
     "status": "published",
     "questions": [
       [
@@ -8809,15 +8845,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Eje que parte en: ¿qué valor es honesto?",
-        0,
-        "Para que la altura de las barras se pueda comparar, ¿en qué valor debe partir el eje?",
-        "Si parte en cero, la altura es proporcional al valor.",
-        "En 0.",
+        "Eje desde 40: barras de 45 y 60, ¿veces más alta?",
+        4,
+        "Un gráfico con el eje partiendo en 40 muestra barras de 45 y 60. ¿Cuántas veces más alta se DIBUJA la barra de 60 que la de 45?",
+        "Calcula cuánto se dibuja cada barra: valor − 40.",
+        "Se dibujan 60 − 40 = 20 y 45 − 40 = 5: la de 60 se ve 20 ÷ 5 = 4 veces más alta, aunque en realidad 60 es solo 1,33 veces 45.",
         [
           [
-            1,
-            "Debe partir en 0."
+            1.3333333333333333,
+            "Esa es la proporción real (60 ÷ 45). Se pregunta cuánto más alta se dibuja: 20 ÷ 5 = 4."
+          ],
+          [
+            15,
+            "Esa es la diferencia. Compara las alturas dibujadas: 20 ÷ 5 = 4."
           ]
         ]
       ]
@@ -8929,20 +8969,24 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "1m",
     "description": "MA1M OA 13 · Una recta que pasa por el medio",
-    "concept": "En una nube de puntos, a veces los puntos siguen una tendencia: cuando uno sube, el otro también. Una recta de ajuste pasa por el medio de la nube y sirve para estimar. Si la recta es y = 2x + 1, para x = 5 se estima y = 11.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-13\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Horas de estudio (x) y nota (y): con la recta y = 0,5x + 4, quien estudia 4 horas tendría cerca de 6,0.",
+    "concept": "En una nube de puntos, a veces los puntos siguen una tendencia: cuando uno sube, el otro también. Una recta de ajuste pasa por el medio de la nube y sirve para estimar. Si la recta es y = 3x + 2, para x = 4 se estima y = 14; y al revés, si y = 20, entonces 3x + 2 = 20 y x = 6.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-13\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Temperatura (x) y helados vendidos (y): con la recta y = 10x + 20, a 25 °C se estiman 270 helados.",
     "status": "published",
     "questions": [
       [
-        "y = 2x + 1 con x = 5",
-        11,
-        "La recta de ajuste es y = 2x + 1. ¿Qué y estimas para x = 5?",
-        "📈 Reemplaza x por 5.",
-        "2 · 5 + 1 = 11.",
+        "y = 2x + 1 con x = 6",
+        13,
+        "La recta de ajuste es y = 2x + 1. ¿Qué y estimas para x = 6?",
+        "Reemplaza x por 6.",
+        "2 · 6 + 1 = 13.",
         [
           [
-            8,
-            "2x es 2 · 5 = 10, más 1: 11."
+            9,
+            "Sumaste 2 + 6 + 1. Se multiplica: 2 · 6 + 1 = 13."
+          ],
+          [
+            12,
+            "Falta sumar 1: 12 + 1 = 13."
           ]
         ]
       ],
@@ -8960,32 +9004,36 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Pendiente de (1, 3) a (3, 7)",
-        2,
-        "Una recta de ajuste pasa por (1, 3) y (3, 7). ¿Cuál es su pendiente?",
-        "Cuánto sube y ÷ cuánto avanza x.",
-        "(7 − 3) ÷ (3 − 1) = 4 ÷ 2 = 2.",
+        "Pendiente de (2, 5) a (4, 11)",
+        3,
+        "Una recta de ajuste pasa por (2, 5) y (4, 11). ¿Cuál es su pendiente?",
+        "Cuánto sube ÷ cuánto avanza.",
+        "(11 − 5) ÷ (4 − 2) = 6 ÷ 2 = 3.",
         [
           [
-            0.5,
-            "Al revés: lo que sube (4) ÷ lo que avanza (2) = 2."
+            6,
+            "Eso es lo que sube. Divide por lo que avanza (2): 3."
           ],
           [
-            4,
-            "Falta dividir por lo que avanza x (2): 2."
+            0.3333333333333333,
+            "Al revés: es sube ÷ avanza = 6 ÷ 2 = 3."
           ]
         ]
       ],
       [
-        "y = 3x con x = 7",
-        21,
-        "Si la recta de ajuste es y = 3x, ¿qué y estimas para x = 7?",
-        "3 · 7.",
-        "21.",
+        "y = 2x + 3; y = 17: ¿x?",
+        7,
+        "La recta de ajuste es y = 2x + 3. Si el puntaje estimado fue 17, ¿cuántas horas x sugiere el modelo?",
+        "Plantea 2x + 3 = 17 y despeja x.",
+        "2x = 14; x = 7.",
         [
           [
-            10,
-            "3x es multiplicar: 21."
+            37,
+            "Reemplazaste 17 en x. Aquí 17 es la y: 2x + 3 = 17, x = 7."
+          ],
+          [
+            14,
+            "Ese es 2x. Divide por 2: x = 7."
           ]
         ]
       ]
@@ -9011,8 +9059,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "2m",
     "description": "MA2M OA 12 · Leer con cuidado los números",
-    "concept": "Sé un traductor de titulares: cuando una noticia dice «riesgo de 2 %» o «duplica el riesgo», llévalo a personas concretas y pide el número real. Un riesgo de 2 % en 500 personas son unas 10 personas.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-12\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "«1 de cada 4 jóvenes» es el 25 %. Si un riesgo pasa de 1 % a 2 %, se duplica, aunque solo sube 1 punto.",
+    "concept": "Las noticias usan probabilidades y porcentajes: «3 de cada 10», «riesgo de 3 %». Para entenderlas, imagina una sala de 100 personas y piensa en cantidades concretas. Un riesgo de 3 % en 400 personas son unas 12 personas. Y lo que pasa más lo que no pasa siempre suma 100 %.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-12\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "«3 de cada 10 jóvenes» es el 30 %. Si un riesgo pasa de 2 % a 4 %, se duplica, aunque en una sala de 100 son solo 2 personas más.",
     "status": "published",
     "questions": [
       [
@@ -9093,7 +9141,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "3m",
     "description": "Electivo · Distancia al cero",
-    "concept": "El valor absoluto es la distancia al cero, y una distancia nunca es negativa: |−5| = 5 y |5| = 5. Una función por tramos usa reglas distintas según el valor de x: por ejemplo, un estacionamiento cobra $1.000 la primera hora y $500 cada hora siguiente.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación Diferenciada Humanista-Científica, electivo «Límites, derivadas e integrales» (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "El valor absoluto es la distancia al cero, y una distancia nunca es negativa: |−5| = 5 y |5| = 5. En la gráfica de |x − c| el eje x funciona como un espejo en el suelo: la parte que iba a quedar bajo cero rebota hacia arriba y forma una «V». Una función por tramos usa reglas distintas según el valor de x: por ejemplo, un estacionamiento cobra $1.000 la primera hora y $500 cada hora siguiente.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación Diferenciada Humanista-Científica, electivo «Límites, derivadas e integrales» (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "|3 − 8| = |−5| = 5. Con f(x) = |x − 3|, f(1) = |−2| = 2.",
     "status": "published",
     "questions": [
@@ -9111,53 +9159,53 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "|3 − 8|",
-        5,
+        "|4 − 11|",
+        7,
         "Calcula.",
-        "Primero lo de adentro: 3 − 8.",
-        "|−5| = 5.",
+        "Primero lo de adentro: 4 − 11.",
+        "|−7| = 7.",
         [
           [
-            -5,
-            "El valor absoluto quita el signo: 5."
+            -7,
+            "El valor absoluto quita el signo: 7."
           ],
           [
-            11,
-            "Primero resta adentro: 3 − 8 = −5; |−5| = 5."
+            15,
+            "Primero resta adentro: 4 − 11 = −7; |−7| = 7."
           ]
         ]
       ],
       [
-        "f(1) con f(x) = |x − 3|",
-        2,
-        "Calcula f(1).",
-        "|1 − 3|.",
-        "|−2| = 2.",
+        "f(2) con f(x) = |x − 6|",
+        4,
+        "Calcula f(2).",
+        "|2 − 6|.",
+        "|−4| = 4.",
         [
           [
-            -2,
-            "El valor absoluto es positivo: 2."
+            -4,
+            "El valor absoluto es positivo: 4."
           ],
           [
-            4,
-            "Adentro es 1 − 3 = −2: |−2| = 2."
+            8,
+            "Adentro es 2 − 6 = −4: |−4| = 4."
           ]
         ]
       ],
       [
-        "Estacionamiento: 3 horas",
-        2000,
-        "Un estacionamiento cobra $1.000 la primera hora y $500 cada hora siguiente. ¿Cuánto pagas por 3 horas?",
-        "Primer tramo: 1 hora. Segundo tramo: 2 horas más.",
-        "1.000 + 2 · 500 = $2.000.",
+        "Estacionamiento: 4 horas",
+        2500,
+        "Un estacionamiento cobra $1.000 la primera hora y $500 cada hora siguiente. ¿Cuánto pagas por 4 horas?",
+        "Primer tramo: 1 hora. Segundo tramo: 3 horas más.",
+        "1.000 + 3 · 500 = $2.500.",
         [
-          [
-            1500,
-            "Son 2 horas después de la primera: 1.000 + 500 + 500 = 2.000."
-          ],
           [
             3000,
-            "Solo la primera hora cuesta 1.000: 2.000."
+            "Solo la primera hora cuesta 1.000: 1.000 + 3 · 500 = 2.500."
+          ],
+          [
+            2000,
+            "Son 3 horas después de la primera: 1.000 + 1.500 = 2.500."
           ]
         ]
       ]
@@ -9184,49 +9232,49 @@ export const curriculumLessons = [
     "grade": "3m",
     "description": "Electivo · Una máquina después de otra",
     "concept": "Componer es pasar un número por una máquina y el resultado por otra. f(g(x)) se lee «f de g de x»: primero g, después f. El orden importa: f(g(2)) y g(f(2)) suelen dar distinto.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación Diferenciada Humanista-Científica, electivo «Límites, derivadas e integrales» (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "f(x) = x + 1 y g(x) = 2x. f(g(3)) = f(6) = 7. g(f(3)) = g(4) = 8.",
+    "examples": "f(x) = x + 4 y g(x) = 3x. f(g(2)) = f(6) = 10. g(f(2)) = g(6) = 18. Con f(x) = x² y g(x) = x + 1: f(g(3)) = f(4) = 16.",
     "status": "published",
     "questions": [
       [
-        "f(x) = x + 1, g(x) = 2x: f(g(3))",
-        7,
+        "f(x) = x + 2, g(x) = 4x: f(g(3))",
+        14,
         "Calcula f(g(3)).",
         "⚙️ Primero g(3), después f de ese resultado.",
-        "g(3) = 6; f(6) = 7.",
+        "g(3) = 12; f(12) = 14.",
         [
           [
-            8,
-            "Ese es g(f(3)). Primero g: g(3) = 6, f(6) = 7."
+            20,
+            "Ese es g(f(3)). Primero g: g(3) = 12, f(12) = 14."
           ],
           [
-            4,
-            "Falta aplicar g primero: g(3) = 6, f(6) = 7."
+            5,
+            "Falta aplicar g primero: g(3) = 12, f(12) = 14."
           ]
         ]
       ],
       [
-        "f(x) = x + 1, g(x) = 2x: g(f(3))",
-        8,
+        "f(x) = x + 2, g(x) = 4x: g(f(3))",
+        20,
         "Calcula g(f(3)).",
         "Primero f(3).",
-        "f(3) = 4; g(4) = 8.",
+        "f(3) = 5; g(5) = 20.",
         [
           [
-            7,
-            "Ese es f(g(3)). Primero f: f(3) = 4, g(4) = 8."
+            14,
+            "Ese es f(g(3)). Primero f: f(3) = 5, g(5) = 20."
           ]
         ]
       ],
       [
-        "f(x) = x², g(x) = x − 2: f(g(5))",
-        9,
-        "Calcula f(g(5)).",
-        "Primero g(5).",
-        "g(5) = 3; f(3) = 9.",
+        "f(x) = x², g(x) = x − 3: f(g(8))",
+        25,
+        "Calcula f(g(8)).",
+        "Primero g(8).",
+        "g(8) = 5; f(5) = 25.",
         [
           [
-            23,
-            "Ese es g(f(5)). Primero g: g(5) = 3, f(3) = 9."
+            61,
+            "Ese es g(f(8)). Primero g: g(8) = 5, f(5) = 25."
           ]
         ]
       ],
@@ -9245,15 +9293,15 @@ export const curriculumLessons = [
       ]
     ],
     "review": [
-      "f(x) = x + 2, g(x) = 3x: f(g(2))",
-      8,
-      "Calcula f(g(2)).",
-      "Primero g(2).",
-      "g(2) = 6; f(6) = 8.",
+      "f(x) = x + 5, g(x) = 2x: f(g(4))",
+      13,
+      "Calcula f(g(4)).",
+      "Primero g(4).",
+      "g(4) = 8; f(8) = 13.",
       [
         [
-          12,
-          "Ese es g(f(2)). Primero g: 6, después f: 8."
+          18,
+          "Ese es g(f(4)). Primero g: 8, después f: 13."
         ]
       ]
     ]
@@ -9437,7 +9485,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "4m",
     "description": "Electivo · El área bajo la curva",
-    "concept": "La integral entre dos valores mide el área bajo la curva. Si la función es constante, f(x) = 2 entre 0 y 4, el área es un rectángulo: 2 · 4 = 8. Si es f(x) = x entre 0 y 2, es un triángulo: 2 · 2 ÷ 2 = 2. Si la función es velocidad, la integral es la distancia recorrida.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación Diferenciada Humanista-Científica, electivo «Límites, derivadas e integrales» (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "La integral entre dos valores mide el área bajo la curva. Imagina rebanar esa área en tiras muy delgadas y sumarlas: por eso el símbolo ∫ es una «S» estirada, de Suma. Si la función es constante, f(x) = 2 entre 0 y 4, el área es un rectángulo: 2 · 4 = 8. Si es f(x) = x entre 0 y 2, es un triángulo: 2 · 2 ÷ 2 = 2. Si la función es velocidad, la integral es la distancia recorrida.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación Diferenciada Humanista-Científica, electivo «Límites, derivadas e integrales» (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "∫ de 0 a 3 de 5 dx = 5 · 3 = 15. ∫ de 0 a 6 de x dx = 6 · 6 ÷ 2 = 18.",
     "status": "published",
     "questions": [
@@ -9468,15 +9516,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "∫₀⁸ x dx",
-        32,
-        "Calcula el área bajo f(x) = x entre 0 y 8.",
-        "Triángulo de base 8 y altura 8.",
-        "8 · 8 ÷ 2 = 32.",
+        "∫₀⁴ (x + 1) dx",
+        12,
+        "Calcula el área bajo f(x) = x + 1 entre 0 y 4.",
+        "Es un trapecio: lados paralelos f(0) = 1 y f(4) = 5, ancho 4.",
+        "(1 + 5) ÷ 2 · 4 = 12.",
         [
           [
-            64,
-            "Es un triángulo: 64 ÷ 2 = 32."
+            20,
+            "Ese es el rectángulo de alto 5. La figura es un trapecio: (1 + 5) ÷ 2 · 4 = 12."
+          ],
+          [
+            8,
+            "Ese es solo el triángulo de f(x) = x. Falta la franja de alto 1: 8 + 4 = 12."
           ]
         ]
       ],
@@ -9495,15 +9547,15 @@ export const curriculumLessons = [
       ]
     ],
     "review": [
-      "∫₀⁵ 3 dx",
-      15,
-      "Calcula el área bajo f(x) = 3 entre 0 y 5.",
-      "Rectángulo 3 por 5.",
-      "15.",
+      "∫₀⁴ 6 dx",
+      24,
+      "Calcula el área bajo f(x) = 6 entre 0 y 4.",
+      "Rectángulo 6 por 4.",
+      "6 · 4 = 24.",
       [
         [
-          8,
-          "Es un rectángulo: 3 · 5 = 15."
+          10,
+          "Es un rectángulo: 6 · 4 = 24."
         ]
       ]
     ]
@@ -9515,8 +9567,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA05 OA 03 · Por partes, como un rectángulo",
-    "concept": "Para multiplicar 23 · 14, separa el 14 en 10 y 4. Paso 1: 23 · 10 = 230. Paso 2: 23 · 4 = 92. Paso 3: suma las partes: 230 + 92 = 322. Es como partir un rectángulo de 23 por 14 en dos rectángulos más fáciles.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/5-basico/ma05-oa-03\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "15 · 12: 15 · 10 = 150 y 15 · 2 = 30; 150 + 30 = 180.",
+    "concept": "Multiplicar por dos cifras es medir una cancha partida en dos franjas. Para 26 · 13, separa el 13 en 10 y 3. Paso 1: 26 · 10 = 260 (la franja grande). Paso 2: 26 · 3 = 78 (la franja chica). Paso 3: suma los pedazos: 260 + 78 = 338.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/5-basico/ma05-oa-03\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "26 · 13 es una cancha partida en dos franjas: 26 · 10 = 260 y 26 · 3 = 78; 260 + 78 = 338.",
     "status": "published",
     "questions": [
       [
@@ -9605,8 +9657,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA05 OA 04 · Reparte de izquierda a derecha",
-    "concept": "Piensa en el reparto de billetes: para dividir 852 ÷ 4, reparte de izquierda a derecha. Paso 1: 8 centenas ($100) ÷ 4 = 2. Paso 2: 5 decenas ($10) ÷ 4 = 1 y sobra 1 decena. Paso 3: cámbiala por 10 de $1 y júntala con las 2: 12 ÷ 4 = 3. Resultado: 213. Comprueba: 213 · 4 = 852.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/5-basico/ma05-oa-04\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "936 ÷ 3: 9 ÷ 3 = 3; 3 ÷ 3 = 1; 6 ÷ 3 = 2. Resultado 312.",
+    "concept": "Dividir es repartir billetes de mayor a menor. Para 738 ÷ 3: Paso 1: 7 billetes de $100 ÷ 3 = 2 y sobra 1. Paso 2: ese billete se cambia por 10 monedas de $10; con las 3 que había son 13: 13 ÷ 3 = 4 y sobra 1. Paso 3: esa moneda se cambia por 10 de $1; con las 8 son 18: 18 ÷ 3 = 6. Resultado: 246. Si en un lugar no alcanza para repartir, escribe 0.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/5-basico/ma05-oa-04\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "738 ÷ 3: se reparten primero los billetes de $100: 7 ÷ 3 = 2 y sobra 1; ese billete se cambia por 10 de $10: 13 ÷ 3 = 4 y sobra 1; después 18 ÷ 3 = 6. Resultado 246.",
     "status": "published",
     "questions": [
       [
@@ -9683,63 +9735,67 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA04 OA 03 · ¿Más cerca de cuál?",
-    "concept": "Imagina la loma del 5: del 5 en adelante la pelota rueda a la decena de arriba; antes del 5, vuelve atrás. Para redondear a la decena mira la unidad: 47 → 50 y 43 → 40.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/4-basico/ma04-oa-03\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Redondear es buscar el número «redondo» más cercano. Imagina la colina del 5: del 1 al 4 la bolita rueda hacia atrás y se queda; desde el 5 rueda hacia adelante y sube. Para redondear a la decena, mira la unidad: 47 → 50 y 43 → 40.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/4-basico/ma04-oa-03\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "362 redondeado a la centena: mira la decena (6), es 5 o más, sube: 400.",
     "status": "published",
     "questions": [
       [
-        "47 a la decena",
-        50,
+        "68 a la decena",
+        70,
         "Redondea a la decena.",
-        "🎯 Mira la unidad: 7. ¿Es 5 o más?",
-        "7 es 5 o más: sube a 50.",
+        "🎯 Mira la unidad: 8. ¿Es 5 o más?",
+        "8 es 5 o más: sube a 70.",
         [
           [
-            40,
-            "La unidad es 7 (5 o más): sube a 50."
+            60,
+            "La unidad es 8 (5 o más): sube a 70."
           ]
         ]
       ],
       [
-        "43 a la decena",
-        40,
+        "62 a la decena",
+        60,
         "Redondea a la decena.",
-        "La unidad es 3.",
-        "3 es menos de 5: se queda en 40.",
+        "La unidad es 2.",
+        "2 es menos de 5: se queda en 60.",
         [
           [
-            50,
-            "La unidad es 3 (menos de 5): baja a 40."
+            70,
+            "La unidad es 2 (menos de 5): baja a 60."
           ]
         ]
       ],
       [
-        "362 a la centena",
-        400,
+        "473 a la centena",
+        500,
         "Redondea a la centena.",
-        "Mira la decena: 6.",
-        "6 es 5 o más: sube a 400.",
+        "Mira la decena: 7.",
+        "7 es 5 o más: sube a 500.",
         [
           [
-            300,
-            "La decena es 6 (5 o más): sube a 400."
+            400,
+            "La decena es 7 (5 o más): sube a 500."
           ],
           [
-            360,
-            "Eso es a la decena. A la centena: 400."
+            470,
+            "Eso es a la decena. A la centena: 500."
           ]
         ]
       ],
       [
-        "Estimar 198 + 304",
-        500,
+        "Estimar 295 + 408",
+        700,
         "Estima la suma redondeando a la centena.",
-        "198 ≈ 200 y 304 ≈ 300.",
-        "200 + 300 = 500.",
+        "295 ≈ 300 y 408 ≈ 400.",
+        "300 + 400 = 700.",
         [
           [
-            502,
-            "Esa es la suma exacta. La estimación con números redondos es 500."
+            703,
+            "Esa es la suma exacta. La estimación con números redondos es 700."
+          ],
+          [
+            600,
+            "295 está más cerca de 300 que de 200: 300 + 400 = 700."
           ]
         ]
       ]
@@ -9765,8 +9821,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA05 OA 20 · km, m, cm y mm",
-    "concept": "Piensa en la escalera de medidas (km, m, cm y mm): al bajar a una unidad más chica caben más (multiplicas); al subir a una más grande caben menos (divides). 1 km = 1.000 m, 1 m = 100 cm y 1 cm = 10 mm.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/5-basico/ma05-oa-20\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "3 km = 3 · 1.000 = 3.000 m. 250 cm = 250 ÷ 100 = 2,5 m.",
+    "concept": "Las medidas de longitud van de 10 en 10, de 100 en 100 o de 1.000 en 1.000. 1 km = 1.000 m. 1 m = 100 cm. 1 cm = 10 mm. Paso a paso: si vas de una unidad grande a una chica, multiplicas (hay más); si vas de chica a grande, divides.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/5-basico/ma05-oa-20\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "5 km = 5 · 1.000 = 5.000 m (unidad más chica: más pasos). 340 cm = 340 ÷ 100 = 3,4 m (unidad más grande: menos pasos).",
     "status": "published",
     "questions": [
       [
@@ -9851,8 +9907,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA04 OA 21 · Horas, minutos y relojes",
-    "concept": "Recuerda el reloj de 60, nunca de 100: 1 hora = 60 minutos y 1 minuto = 60 segundos (así 1,5 h son 90 min, no 150). Para calcular cuánto dura algo, avanza hasta la hora en punto y luego hasta el final.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/4-basico/ma04-oa-21\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "De 9:40 a 10:15: hasta las 10:00 son 20 minutos y después 15 más: 35 minutos.",
+    "concept": "1 hora = 60 minutos y 1 minuto = 60 segundos. El tiempo no va de 10 en 10, va de 60 en 60. Para calcular cuánto dura algo: cuenta desde el inicio hasta la hora en punto, y después hasta el final.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/4-basico/ma04-oa-21\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "De 8:45 a 9:25: hasta la hora en punto (9:00) son 15 minutos y después 25 más: 40 minutos.",
     "status": "published",
     "questions": [
       [
@@ -9933,20 +9989,24 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA03 OA 22 · Gramos y kilogramos",
-    "concept": "La masa se mide en gramos (g) y kilogramos (kg). 1 kg = 1.000 g. Un paquete de azúcar pesa 1 kg; un clip, cerca de 1 g. Para pasar de kg a g multiplica por 1.000; de g a kg, divide por 1.000. Medio kilo es 500 g.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/3-basico/ma03-oa-22\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "2 kg = 2.000 g. 750 g + 250 g = 1.000 g = 1 kg.",
+    "concept": "La masa se mide en gramos (g) y kilogramos (kg). 1 kg = 1.000 g: un paquete de azúcar pesa 1 kg y un clip, cerca de 1 g. Para pasar de kg a g multiplica por 1.000; de g a kg, divide por 1.000. Un cuarto de kilo es 1.000 ÷ 4 = 250 g. Antes de sumar o restar, usa la misma unidad.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/3-basico/ma03-oa-22\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "4 kg = 4.000 g. 2 kg − 350 g = 2.000 g − 350 g = 1.650 g.",
     "status": "published",
     "questions": [
       [
-        "2 kg = ? g",
-        2000,
+        "6 kg = ? g",
+        6000,
         "Convierte a gramos.",
-        "⚖️ 1 kg = 1.000 g.",
-        "2 · 1.000 = 2.000 g.",
+        "🍚 1 kg = 1.000 g: multiplica por 1.000.",
+        "6 · 1.000 = 6.000 g.",
         [
           [
-            200,
-            "1 kg son 1.000 g: 2.000."
+            600,
+            "Un kilo son mil gramos, no cien: 6 · 1.000 = 6.000."
+          ],
+          [
+            6,
+            "Esos son los kilos. En gramos hay mil veces más: 6.000."
           ]
         ]
       ],
@@ -10011,8 +10071,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA03 OA 21 · La vuelta completa",
-    "concept": "El perímetro es la reja del patio: mide el borde completo al dar la vuelta, nunca lo de adentro. Suma todos los lados: en un rectángulo es (largo + ancho) · 2, y en un cuadrado, lado · 4.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/3-basico/ma03-oa-21\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Rectángulo de 5 por 3: 5 + 3 + 5 + 3 = 16. Cuadrado de lado 6: 6 · 4 = 24.",
+    "concept": "El perímetro es el largo del borde: lo que caminas al dar una vuelta completa a la figura. Paso a paso: anota todos los lados y súmalos. En un rectángulo hay dos largos y dos anchos: (largo + ancho) · 2. En un cuadrado, los 4 lados son iguales: lado · 4.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/3-basico/ma03-oa-21\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Rectángulo de 6 por 2: 6 + 2 + 6 + 2 = 16. Cuadrado de lado 5: 5 · 4 = 20.",
     "status": "published",
     "questions": [
       [
@@ -10097,20 +10157,24 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA05 OA 07 · La misma pizza, cortada distinto",
-    "concept": "Misma pizza, más cortes: 1/2 y 2/4 son la misma cantidad de pizza, solo cortada en trozos más chicos. Para encontrar una fracción equivalente, multiplica arriba y abajo por el mismo número (amplificar): 1/2 = 3/6. Para simplificar, divide arriba y abajo por el mismo número: 6/8 = 3/4.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/5-basico/ma05-oa-07\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "2/3 = 8/12 (por 4). 10/15 = 2/3 (dividido en 5).",
+    "concept": "1/2 y 2/4 son la misma cantidad de una barra de chocolate: solo cambian los cortes. Para encontrar una fracción equivalente, multiplica arriba y abajo por el mismo número (amplificar): 3/5 = 15/25. Para simplificar, junta los trozos: divide arriba y abajo por el mismo número: 15/25 = 3/5.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/5-basico/ma05-oa-07\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "2/5 = 6/15 (por 3). 12/18 = 2/3 (dividido en 6).",
     "status": "published",
     "questions": [
       [
-        "1/2 = ?/6",
-        3,
+        "1/2 = ?/10",
+        5,
         "¿Qué número va arriba?",
-        "🍕 Abajo, 2 se multiplicó por 3. Haz lo mismo arriba.",
-        "1 · 3 = 3: 1/2 = 3/6.",
+        "🍫 Abajo, el 2 se multiplicó por 5. Haz lo mismo arriba.",
+        "1 · 5 = 5: 1/2 = 5/10.",
         [
           [
-            5,
-            "No se suma: se multiplica. 2 · 3 = 6, así que 1 · 3 = 3."
+            9,
+            "Sumaste 8 abajo y arriba. Se multiplica: 1 · 5 = 5."
+          ],
+          [
+            2,
+            "Abajo se multiplicó por 5; arriba también: 5/10."
           ]
         ]
       ],
@@ -10175,8 +10239,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA05 OA 06 · En el almacén",
-    "concept": "Imagina el billete arriba y las compras abajo: el hueco que queda es el vuelto. Paso 1: anota qué compras y cuánto cuesta cada cosa. Paso 2: calcula el total. Paso 3: resta el total al billete. Paso 4: revisa si tiene sentido.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/5-basico/ma05-oa-06\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "3 panes de $300 y una leche de $1.100: 900 + 1.100 = $2.000. Pagas con $5.000: vuelto $3.000.",
+    "concept": "Para resolver un problema de compras: Paso 1, lee y anota qué compras y cuánto cuesta cada cosa. Paso 2, calcula el total (multiplica si hay varias iguales). Paso 3, si pagas con un billete, el vuelto es billete − total. Paso 4, revisa si la respuesta tiene sentido.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/5-basico/ma05-oa-06\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "2 empanadas de $500 y un jugo de $900: 1.000 + 900 = $1.900. Pagas con $5.000: vuelto $3.100, porque gasto + vuelto = billete.",
     "status": "published",
     "questions": [
       [
@@ -10253,8 +10317,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA06 OA 02 · ¿Cuánto me falta?",
-    "concept": "Imagina tu alcancía avanzando hacia una meta en barra: Paso 1, calcula cuánto falta (meta − lo que tienes). Paso 2, divide lo que falta por lo que ahorras cada semana. Paso 3, si no es exacto, necesitas una semana más.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Quieres unas zapatillas de $30.000, tienes $6.000 y ahorras $4.000 por semana: faltan 24.000; 24.000 ÷ 4.000 = 6 semanas.",
+    "concept": "Una meta de ahorro es una escalera: lo que falta es la altura por subir y cada semana es un escalón. Paso 1, calcula cuánto te falta: meta − lo que tienes. Paso 2, divide lo que falta por lo que ahorras cada semana. Paso 3, si la división no es exacta, queda un trocito de escalón: necesitas una semana más.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Quieres una bicicleta de $45.000, tienes $9.000 y ahorras $6.000 por semana: faltan 36.000; 36.000 ÷ 6.000 = 6 semanas.",
     "status": "published",
     "questions": [
       [
@@ -10332,19 +10396,23 @@ export const curriculumLessons = [
     "grade": "7b",
     "description": "MA07 OA 08 · Para más o menos personas",
     "concept": "Una receta es para cierta cantidad de personas. Para cocinar para más o menos: Paso 1, busca por cuánto se multiplica (o divide) la cantidad de personas. Paso 2, multiplica (o divide) cada ingrediente por ese mismo número. Si te cuesta, calcula primero para 1 persona.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-08\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Panqueques para 4 con 2 huevos. Para 8 personas (el doble): 4 huevos. Para 2 personas (la mitad): 1 huevo.",
+    "examples": "Queque para 4 con 3 huevos. Para 8 personas se copia la bandeja entera: 6 huevos. Para 6 personas, calcula primero para 1.",
     "status": "published",
     "questions": [
       [
-        "Receta para 4 con 2 huevos; para 8",
+        "Receta para 5 con 2 huevos; para 10",
         4,
-        "Una receta para 4 personas lleva 2 huevos. ¿Cuántos huevos necesitas para 8 personas?",
-        "🍳 8 personas es el doble de 4.",
-        "2 · 2 = 4 huevos.",
+        "Una receta para 5 personas lleva 2 huevos. ¿Cuántos huevos necesitas para 10 personas?",
+        "10 es el doble de 5: copia la bandeja entera.",
+        "Para el doble de personas, el doble de huevos: 2 · 2 = 4.",
         [
           [
-            6,
-            "No se suma: 8 es el doble de 4, así que los huevos también: 4."
+            7,
+            "Sumaste 5 huevos porque hay 5 personas más. Se copia la bandeja: 2 · 2 = 4."
+          ],
+          [
+            1,
+            "Para más personas se necesitan más huevos: el doble, 4."
           ]
         ]
       ],
@@ -10375,15 +10443,23 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Para 5 con 750 ml de leche; para 1",
-        150,
-        "Una receta para 5 personas usa 750 ml de leche. ¿Cuánta leche es por persona?",
-        "Divide por 5.",
-        "750 ÷ 5 = 150 ml.",
+        "Para 4 con 360 g de harina; para 6",
+        540,
+        "Una receta para 4 personas usa 360 g de harina. ¿Cuánta harina necesitas para 6 personas?",
+        "6 no es el doble de 4: calcula primero para 1 persona (360 ÷ 4) y después multiplica por 6.",
+        "360 ÷ 4 = 90 g por persona; 90 · 6 = 540 g.",
         [
           [
-            3750,
-            "Se divide: 750 ÷ 5 = 150."
+            362,
+            "Sumaste 2 gramos porque hay 2 personas más. Se multiplica: 90 g por persona, 90 · 6 = 540."
+          ],
+          [
+            720,
+            "Eso es para 8 personas (el doble). Para 6: 90 · 6 = 540."
+          ],
+          [
+            90,
+            "Eso es para 1 persona. Para 6: 90 · 6 = 540."
           ]
         ]
       ]
@@ -10409,8 +10485,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "7b",
     "description": "MA07 OA 04 · Boletas, propinas y repartir",
-    "concept": "Imagina la boleta en porciones: si hay propina del 10 % (divide por 10) o aumento de tarifa, súmalo primero y después divide parejo por la cantidad de personas. Anota los datos, calcula y revisa.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-04\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Cuenta de $24.000 con 10 % de propina: 2.400; total 26.400. Entre 4 personas: 6.600 cada una.",
+    "concept": "En las cuentas de la casa aparecen porcentajes y repartos. Propina del 10 %: divide por 10. Repartir una cuenta en partes iguales: divide por la cantidad de personas. Un aumento de tarifa: calcula el porcentaje y súmalo. Paso a paso: anota los datos, decide la operación, calcula y revisa.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-04\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Cuenta de $30.000 con 10 % de propina: un bloque más de 3.000; total 33.000. Entre 3 personas: 11.000 cada una.",
     "status": "published",
     "questions": [
       [
@@ -10453,15 +10529,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Agua: 12 m³ a $800",
-        9600,
-        "Una familia gastó 12 m³ de agua y cada m³ cuesta $800. ¿Cuánto paga?",
-        "12 · 800.",
-        "$9.600.",
+        "Agua: 12 m³ a $800 + cargo fijo $1.500",
+        11100,
+        "Una familia gastó 12 m³ de agua; cada m³ cuesta $800 y además se cobra un cargo fijo de $1.500. ¿Cuánto paga?",
+        "Primero el consumo: 12 · 800. Después suma el cargo fijo.",
+        "12 · 800 = 9.600; 9.600 + 1.500 = $11.100.",
         [
           [
-            812,
-            "Sumaste. Son 12 m³ a 800 cada uno: 9.600."
+            9600,
+            "Ese es solo el consumo. Falta sumar el cargo fijo: 9.600 + 1.500 = 11.100."
+          ],
+          [
+            2312,
+            "Sumaste los números. El consumo es 12 · 800 = 9.600, más 1.500."
           ]
         ]
       ]
@@ -10487,20 +10567,24 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "7b",
     "description": "MA07 OA 08 · Distancia, velocidad y tiempo",
-    "concept": "Piensa en un bus que avanza bloques iguales cada hora: distancia = velocidad · tiempo, y tiempo = distancia ÷ velocidad. Para horarios, suma horas y minutos aparte recordando que 60 minutos son 1 hora.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-08\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Un bus a 80 km/h por 3 horas recorre 240 km. Si sale a las 14:30 y el viaje dura 2 h 45 min, llega a las 17:15.",
+    "concept": "En un viaje se relacionan distancia, velocidad y tiempo. Distancia = velocidad · tiempo. Tiempo = distancia ÷ velocidad. Para horarios, suma la duración a la hora de salida, contando las horas y los minutos por separado (60 minutos son 1 hora).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-08\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Un auto a 70 km/h por 4 horas recorre 4 tramos de 70: 280 km. Si sale a las 13:40 y el viaje dura 1 h 35 min, llega a las 15:15.",
     "status": "published",
     "questions": [
       [
-        "80 km/h por 3 h",
-        240,
-        "Un bus va a 80 km/h durante 3 horas. ¿Cuántos km recorre?",
-        "🚌 Distancia = velocidad · tiempo.",
-        "80 · 3 = 240 km.",
+        "90 km/h por 3 h",
+        270,
+        "Un bus va a 90 km/h durante 3 horas. ¿Cuántos kilómetros recorre?",
+        "Son 3 tramos de 90 km: 90 · 3.",
+        "90 · 3 = 270 km.",
         [
           [
-            83,
-            "Sumaste. Es multiplicar: 240 km."
+            93,
+            "Sumaste. Son 3 tramos de 90: 90 · 3 = 270."
+          ],
+          [
+            30,
+            "Dividiste. La distancia es velocidad por tiempo: 270."
           ]
         ]
       ],
@@ -10531,15 +10615,23 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Bicicleta 15 km/h, 45 km",
-        3,
-        "En bicicleta vas a 15 km/h. ¿Cuántas horas tardas en recorrer 45 km?",
-        "45 ÷ 15.",
-        "3 horas.",
+        "150 km a 60 km/h: ¿minutos?",
+        150,
+        "Un bus recorre 150 km a 60 km/h. ¿Cuántos minutos dura el viaje?",
+        "Primero las horas: 150 ÷ 60 = 2,5. Después pasa a minutos: 2,5 · 60.",
+        "150 ÷ 60 = 2,5 horas = 2 h 30 min = 150 minutos.",
         [
           [
-            675,
-            "Se divide: 45 ÷ 15 = 3."
+            2.5,
+            "Eso es en horas. En minutos: 2,5 · 60 = 150."
+          ],
+          [
+            250,
+            "2,5 horas no son 250 minutos: una hora tiene 60 minutos. 2 · 60 + 30 = 150."
+          ],
+          [
+            9000,
+            "Multiplicaste. Para el tiempo se divide: 150 ÷ 60 = 2,5 h = 150 min."
           ]
         ]
       ]
@@ -10565,8 +10657,8 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA04 OA 23 · Área en la casa",
-    "concept": "Para calcular cuántas cerámicas o tarros de pintura necesita una pieza, halla el área (largo · ancho o largo · alto), divídela por lo que cubre cada caja o tarro y redondea hacia arriba si sobra: nunca se compra media caja.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/4-basico/ma04-oa-23\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
-    "examples": "Pared de 4 m por 3 m: 12 m². Un tarro pinta 5 m²: 12 ÷ 5 = 2,4, así que compras 3 tarros.",
+    "concept": "Para pintar una pared o poner baldosas necesitas el área. Paso 1: área = largo · alto (o largo · ancho). Paso 2: divide el área por lo que cubre cada tarro o cada caja. Paso 3: si no es exacto, compra uno más: no se puede comprar medio tarro.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/4-basico/ma04-oa-23\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Muro de 6 m por 3 m: 18 m². Un tarro pinta 4 m²: 18 ÷ 4 = 4,5, así que compras 5 tarros.",
     "status": "published",
     "questions": [
       [
@@ -10745,14 +10837,14 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "3° y 4° Básico · Caras, aristas y vértices",
-    "concept": "Pregúntate primero si rueda o no rueda: si tiene alguna cara curva rueda (cuerpo redondo); si todas sus caras son planas es un poliedro. Tiene caras (superficies), aristas (bordes) y vértices (esquinas): un prisma tiene dos bases iguales y una pirámide una base y una punta.\nReferencia curricular (MINEDUC): Bases Curriculares de Matemática, 3° y 4° Básico.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Un cuerpo geométrico tiene caras (las superficies planas), aristas (los bordes donde se juntan dos caras) y vértices (las esquinas). Un prisma tiene dos bases iguales; una pirámide tiene una base y una punta. En todo poliedro se cumple la fórmula de Euler: Caras + Vértices − 2 = Aristas.\nReferencia curricular (MINEDUC): Bases Curriculares de Matemática, 3° y 4° Básico.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "Un prisma de base triangular tiene 2 bases y 3 caras laterales: 5 caras. Sus aristas son 3 arriba, 3 abajo y 3 de pie: 9.",
     "status": "published",
     "questions": [
       [
         "Cubo: ¿vértices?",
         8,
-        "¿Cuántas vértices tiene un cubo?",
+        "¿Cuántos vértices tiene un cubo?",
         "🎲 Piensa en un dado y recórrelo de arriba hacia abajo.",
         "Un cubo tiene 4 esquinas arriba y 4 abajo: 8 vértices.",
         [
@@ -10769,7 +10861,7 @@ export const curriculumLessons = [
       [
         "Prisma de base octogonal: ¿vértices?",
         16,
-        "Un prisma tiene dos bases iguales y caras laterales con forma de rectángulo. ¿Cuántas vértices tiene un prisma de base octogonal (8 lados)?",
+        "Un prisma tiene dos bases iguales y caras laterales con forma de rectángulo. ¿Cuántos vértices tiene un prisma de base octogonal (8 lados)?",
         "📦 Cuenta las esquinas de la base de arriba y las de abajo.",
         "8 arriba + 8 abajo = 16 vértices.",
         [
@@ -10782,7 +10874,7 @@ export const curriculumLessons = [
       [
         "Pirámide de base octogonal: ¿vértices?",
         9,
-        "Una pirámide tiene una base y caras con forma de triángulo que se juntan en una punta. ¿Cuántas vértices tiene una pirámide de base octogonal (8 lados)?",
+        "Una pirámide tiene una base y caras con forma de triángulo que se juntan en una punta. ¿Cuántos vértices tiene una pirámide de base octogonal (8 lados)?",
         "🔺 Cuenta las esquinas de la base y la punta.",
         "8 esquinas + 1 punta = 9 vértices.",
         [
@@ -10793,36 +10885,36 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Poliedro con 5 caras y 6 vértices: ¿aristas?",
-        9,
+        "Poliedro con 7 caras y 10 vértices: ¿aristas?",
+        15,
         "En todo poliedro se cumple la fórmula de Euler: caras + vértices − aristas = 2. ¿Cuántas aristas tiene?",
         "Reemplaza en la fórmula y despeja las aristas.",
-        "5 + 6 − aristas = 2, así que aristas = 11 − 2 = 9.",
+        "7 + 10 − aristas = 2, así que aristas = 17 − 2 = 15.",
         [
           [
-            11,
+            17,
             "Falta restar 2."
           ],
           [
-            13,
+            19,
             "Se resta 2, no se suma."
           ]
         ]
       ]
     ],
     "review": [
-      "Poliedro con 6 caras y 6 vértices: ¿aristas?",
-      10,
+      "Poliedro con 8 caras y 12 vértices: ¿aristas?",
+      18,
       "En todo poliedro se cumple la fórmula de Euler: caras + vértices − aristas = 2. ¿Cuántas aristas tiene?",
       "Reemplaza en la fórmula y despeja las aristas.",
-      "6 + 6 − aristas = 2, así que aristas = 12 − 2 = 10.",
+      "8 + 12 − aristas = 2, así que aristas = 20 − 2 = 18.",
       [
         [
-          12,
+          20,
           "Falta restar 2."
         ],
         [
-          14,
+          22,
           "Se resta 2, no se suma."
         ]
       ]
@@ -10847,8 +10939,8 @@ export const curriculumLessons = [
         "Tiene 1: solo por la línea que baja desde el vértice entre los lados iguales.",
         [
           [
-            4,
-            "Revisa si las diagonales calzan al doblar."
+            3,
+            "Solo el triángulo equilátero tiene 3 ejes; el isósceles tiene 1 eje que baja entre sus dos lados iguales."
           ],
           [
             0,
@@ -10874,7 +10966,7 @@ export const curriculumLessons = [
         7,
         "En una recta numérica hay un espejo en el 6. ¿En qué número queda el reflejo del punto 5?",
         "¿A cuántos pasos del espejo está el 5? El reflejo queda a los mismos pasos, al otro lado.",
-        "5 está a 1 pasos del espejo: 6 + 1 = 7.",
+        "5 está a 1 paso del espejo: 6 + 1 = 7.",
         [
           [
             11,
@@ -10921,7 +11013,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "4° y 5° Básico · Agudo, recto, obtuso y llano",
-    "concept": "Como las manecillas del reloj, un ángulo mide cuánto gira un rayo (vuelta completa = 360°). La esquina del cuaderno es el ángulo recto (90°); menos de 90° es agudo; entre 90° y 180°, obtuso; y 180° es llano.\nReferencia curricular (MINEDUC): Bases Curriculares de Matemática, 4° y 5° Básico.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Un ángulo mide cuánto gira algo. Una vuelta completa son 360°. El recto mide 90° (la esquina de una hoja); el agudo, menos de 90°; el obtuso, entre 90° y 180°; el llano, 180° (una línea recta). En un reloj de 12 horas, cada espacio entre números consecutivos mide 360° ÷ 12 = 30°.\nReferencia curricular (MINEDUC): Bases Curriculares de Matemática, 4° y 5° Básico.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "Un ángulo de 35° es agudo y le faltan 90 − 35 = 55° para ser recto. Media vuelta son 180°.",
     "status": "published",
     "questions": [
@@ -10965,15 +11057,19 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Reloj a las 6:00: ángulo entre las manecillas",
-        180,
-        "A las 6:00, ¿cuántos grados mide el ángulo menor entre las manecillas del reloj?",
+        "Reloj a las 4:00: ángulo entre las manecillas",
+        120,
+        "A las 4:00, ¿cuántos grados mide el ángulo menor entre las manecillas del reloj?",
         "🕒 Entre dos números seguidos del reloj hay 360 ÷ 12 = 30°.",
-        "Hay 6 espacios de 30° entre las manecillas: 6 · 30 = 180°.",
+        "Hay 4 espacios de 30° entre las manecillas: 4 · 30 = 120°.",
         [
           [
-            6,
-            "Son 6 espacios de 30°, no 6 grados."
+            4,
+            "Son 4 espacios de 30°, no 4 grados."
+          ],
+          [
+            240,
+            "Ese es el ángulo mayor. Se pide el menor."
           ]
         ]
       ]
@@ -11613,15 +11709,11 @@ export const curriculumLessons = [
         [
           [
             5,
-            "5 es la coordenada y donde se cruzan (ambas cortan el eje y en 5), pero te piden x."
+            "Ese es el valor de y en el cruce. Se pide x: −3x + 5 = x + 5 da x = 0."
           ],
           [
-            2.5,
-            "Al pasar x al otro lado de −3x + 5 = x + 5 queda −4x = 0, no 4x = 10."
-          ],
-          [
-            1,
-            "Comprueba con x = 1: −3(1) + 5 = 2, mientras 1 + 5 = 6. No coinciden."
+            -4,
+            "−4x = 0 no da −4: 0 dividido por −4 es 0."
           ]
         ]
       ]
@@ -12455,7 +12547,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA05 OA 24 · ¿Qué tan posible es?",
-    "concept": "Imagina el termómetro de la certeza, desde imposible (0) hasta seguro (1): seguro pasa siempre, imposible nunca pasa y posible a veces pasa. Entre dos posibles, gana el que tiene más casos a favor del total.\nReferencia curricular (MINEDUC): Bases Curriculares de Matemática, 5° Básico, OA 24 y OA 25.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Imagina el termómetro de la certeza, que va desde imposible hasta seguro: seguro pasa siempre, imposible nunca pasa y posible a veces pasa. Entre dos posibles, gana el que tiene más casos a favor del total.\nReferencia curricular (MINEDUC): Bases Curriculares de Matemática, 5° Básico, OA 24 y OA 25.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "Con un dado, sacar 7 es imposible y sacar menos de 10 es seguro. En una bolsa con 9 verdes y 1 amarilla, sacar verde es más probable que sacar amarilla.",
     "status": "published",
     "questions": [
@@ -12468,11 +12560,11 @@ export const curriculumLessons = [
         [
           [
             2,
-            "Posible es cuando a veces pasa y a veces no. Con 0 azules, roja saldrá siempre."
+            "No hay ninguna de otro color: siempre saldrá roja, así que es seguro (1)."
           ],
           [
             3,
-            "Imposible es cuando no hay ninguna a favor. Aquí todas las bolitas son rojas."
+            "Todas las bolitas son rojas: ocurre siempre, es seguro (1)."
           ]
         ]
       ],
@@ -12485,11 +12577,11 @@ export const curriculumLessons = [
         [
           [
             1,
-            "Seguro pasa siempre, pero el dado solo tiene caras del 1 al 6."
+            "El dado solo tiene caras del 1 al 6: nunca sale menos que 1, es imposible (3)."
           ],
           [
             2,
-            "Revisa las caras del dado (1 a 6): ¿hay alguna menor que 1?"
+            "Revisa las caras del dado (1 a 6): ninguna es menor que 1, así que es imposible (3)."
           ]
         ]
       ],
@@ -12502,11 +12594,11 @@ export const curriculumLessons = [
         [
           [
             2,
-            "La bolsa B solo tiene 1 roja de 8, menos que la bolsa A (5 de 8)."
+            "Ambas tienen 8 bolitas, pero la bolsa A tiene 5 rojas y B solo 1: gana A (1)."
           ],
           [
             3,
-            "Tienen el mismo total (8), pero distinta cantidad de rojas: gana la que tiene más."
+            "No tienen la misma cantidad de rojas: 5 de 8 es más probable que 1 de 8 (1)."
           ]
         ]
       ],
@@ -12515,15 +12607,15 @@ export const curriculumLessons = [
         2,
         "Compara sin calcular.",
         "Compara cuántas partes son rojas y cuántas no.",
-        "1 parte rojas y 5 de otro color: es más probable que no salga rojo.",
+        "1 parte roja y 5 de otro color: es más probable que no salga rojo.",
         [
           [
             1,
-            "Solo 1 de las 6 partes es roja; hay 5 partes de otro color."
+            "Solo 1 de las 6 partes es roja y 5 no lo son: es más probable que no salga rojo (2)."
           ],
           [
             3,
-            "Sería igual solo si la mitad (3 de 6) fueran rojas."
+            "Sería igual si hubiera 3 rojas y 3 de otro color. Aquí hay 1 roja contra 5 (2)."
           ]
         ]
       ]
@@ -12537,11 +12629,11 @@ export const curriculumLessons = [
       [
         [
           2,
-          "Solo 2 partes no son rojas, frente a 4 partes rojas."
+          "Hay 4 partes rojas frente a solo 2 de otro color: es más probable que salga rojo (1)."
         ],
         [
           3,
-          "Sería igual solo si hubiera 3 rojas y 3 de otro color."
+          "4 rojas supera a 2 de otro color: es más probable que salga rojo (1)."
         ]
       ]
     ]
@@ -12972,14 +13064,14 @@ export const curriculumLessons = [
     "status": "published",
     "questions": [
       [
-        "Paralelas cortadas por una transversal: ángulo de 60°; su correspondiente",
-        60,
+        "Paralelas cortadas por una transversal: ángulo de 40°; su correspondiente",
+        40,
         "¿Cuánto mide su ángulo correspondiente?",
         "Los ángulos correspondientes están en la misma posición en cada paralela.",
-        "Entre paralelas, los ángulos correspondientes son iguales: 60°.",
+        "Entre paralelas, los ángulos correspondientes son iguales: 40°.",
         [
           [
-            120,
+            140,
             "Ese es su suplementario. Los correspondientes son iguales."
           ]
         ]
@@ -13652,11 +13744,11 @@ export const curriculumLessons = [
         [
           [
             1,
-            "El grupo A tiene pendiente 1 y el B tiene pendiente 3: en B crece tres veces más rápido."
+            "La pendiente de A es 1 y la de B es 3: en B, y crece más rápido."
           ],
           [
             3,
-            "Parten en el mismo punto (2), pero tienen distinta pendiente (1 vs 3)."
+            "Las dos parten en 2, pero B sube 3 por cada unidad de x y A solo 1."
           ]
         ]
       ],
@@ -13682,11 +13774,11 @@ export const curriculumLessons = [
         [
           [
             1,
-            "Mira la y al avanzar x de 1 a 5: pasa de 10 a 3, baja en vez de subir."
+            "y baja de 10 a 3 mientras x sube: la relación es negativa."
           ],
           [
             3,
-            "Sí hay tendencia clara: cada vez que x aumenta, y disminuye."
+            "Hay una tendencia clara: al avanzar x, y baja."
           ]
         ]
       ],
@@ -13764,11 +13856,11 @@ export const curriculumLessons = [
         [
           [
             1,
-            "Si multiplicas 2x + y = 8 por 3 obtienes exactamente 6x + 3y = 24: no se cortan en un solo punto, coinciden en todos."
+            "6x + 3y = 24 es la primera ecuación multiplicada por 3: es la misma recta, infinitas soluciones."
           ],
           [
             2,
-            "Serían paralelas si el lado derecho NO se hubiera multiplicado por 3 (ej. 6x + 3y = 10). Aquí es la misma recta."
+            "No son paralelas distintas: el lado derecho también se multiplicó por 3 (8 · 3 = 24)."
           ]
         ]
       ],
@@ -13850,15 +13942,11 @@ export const curriculumLessons = [
         [
           [
             -10,
-            "Al despejar −6 + y = −4, el −6 pasa sumando (+6), no restando."
+            "Revisa el signo: 2 · (−3) = −6, y −6 + y = −4 da y = 2."
           ],
           [
             -2,
-            "Calculaste −4 + 6 como −2 en vez de +2."
-          ],
-          [
-            10,
-            "Cuidado con el signo: 2 · (−3) = −6, y −4 + 6 = 2."
+            "−6 + y = −4: suma 6 a ambos lados, y = 2."
           ]
         ]
       ],
@@ -14155,12 +14243,12 @@ export const curriculumLessons = [
         "−15/3 al simplificar da un entero negativo.",
         [
           [
-            1,
-            "−15/3 = −5 es negativo; los naturales son solo positivos (1, 2, 3…)."
+            3,
+            "−15/3 se simplifica a −5: es un entero, así que el conjunto más pequeño es ℤ."
           ],
           [
-            3,
-            "Aunque está escrito como fracción, −15/3 se simplifica al entero −5: cabe en una muñeca más chica."
+            1,
+            "−5 es negativo: no es natural."
           ]
         ]
       ],
@@ -14191,29 +14279,37 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "La mitad de un número, aumentada en 3, es 8",
-        10,
-        "¿Cuál es el número?",
-        "Escríbelo como ecuación: x/2 + 3 = 8.",
-        "x/2 = 5 → x = 10.",
+        "3/5 · 17 + 3/5 · 8",
+        15,
+        "Calcula usando la propiedad distributiva.",
+        "Saca 3/5 como factor común: 3/5 · (17 + 8).",
+        "3/5 · 25 = 15.",
         [
           [
-            5,
-            "Ese es x/2. Falta multiplicar por 2."
+            7.5,
+            "Revisa: el factor común multiplica a la suma completa."
+          ],
+          [
+            25,
+            "Falta multiplicar 25 por 3/5."
           ]
         ]
       ]
     ],
     "review": [
-      "La cuarta parte de un número, aumentada en 4, es 13",
-      36,
-      "¿Cuál es el número?",
-      "Escríbelo como ecuación: x/4 + 4 = 13.",
-      "x/4 = 9 → x = 36.",
+      "¿El conjunto más pequeño al que pertenece 0?\n1. Naturales\n2. Enteros\n3. Racionales",
+      2,
+      "¿Cuál es el conjunto numérico más pequeño al que pertenece el número?",
+      "Los naturales sirven para contar (1, 2, 3…); los enteros agregan el 0 y los negativos.",
+      "0 es entero: los naturales para contar parten en 1.",
       [
         [
-          9,
-          "Ese es x/4. Falta multiplicar por 4."
+          1,
+          "Los naturales para contar parten en 1; el 0 se agrega en los enteros (2)."
+        ],
+        [
+          3,
+          "Aunque 0 también es racional, existe un conjunto más pequeño que lo contiene: los enteros (2)."
         ]
       ]
     ]
@@ -14269,7 +14365,7 @@ export const curriculumLessons = [
         ]
       ],
       [
-        "Segmento circular de 180°, radio 5 cm: área",
+        "Semicírculo menos triángulo inscrito, radio 5 cm: área",
         14.25,
         "Un semicírculo tiene inscrito el triángulo de base el diámetro y altura el radio. Calcula el área que queda entre los dos. Usa π = 3,14.",
         "Área del semicírculo menos área del triángulo (base 2r, altura r).",
@@ -14283,7 +14379,7 @@ export const curriculumLessons = [
       ]
     ],
     "review": [
-      "Segmento circular de 180°, radio 9 cm: área",
+      "Semicírculo menos triángulo inscrito, radio 9 cm: área",
       46.17,
       "Un semicírculo tiene inscrito el triángulo de base el diámetro y altura el radio. Calcula el área que queda entre los dos. Usa π = 3,14.",
       "Área del semicírculo menos área del triángulo (base 2r, altura r).",
@@ -15116,15 +15212,15 @@ export const curriculumLessons = [
     "status": "published",
     "questions": [
       [
-        "log₂ 2 + log₂ 4",
-        3,
+        "log₃ 3 + log₃ 27",
+        4,
         "Calcula usando las propiedades de los logaritmos.",
         "La suma de logaritmos de igual base es el logaritmo del producto.",
-        "log₂ (2 · 4) = log₂ 8 = 3.",
+        "log₃ (3 · 27) = log₃ 81 = 4.",
         [
           [
-            2,
-            "Se suman los exponentes, no se multiplican."
+            3,
+            "Se suman los exponentes (1 + 3 = 4), no se multiplican."
           ]
         ]
       ],

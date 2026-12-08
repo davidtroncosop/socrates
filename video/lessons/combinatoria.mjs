@@ -1,5 +1,6 @@
-// Metáfora: El Clóset de Tenidas — multiplica las opciones de cada elección: 3 poleras y 2 pantalones dan 6 tenidas.
-const outfit = (label) => ({ icon: "👖", count: 2, cols: 2, label });
+// Metáfora: el árbol de decisiones — cada polera se prueba con cada pantalón;
+// cada nueva elección multiplica las ramas.
+const outfit = (label) => ({ icon: "👖", count: 3, cols: 3, label });
 
 export default {
   id: "combinatoria",
@@ -7,37 +8,49 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "Abre tu clóset de tenidas: tienes tres poleras y dos pantalones. ¿Cuántas tenidas distintas puedes armar para salir?",
-      visual: { type: "cards", items: [{ icon: "👕", title: "El Clóset de Tenidas", text: "3 poleras y 2 pantalones: ¿cuántas tenidas?" }] },
+      say: "Tienes cuatro poleras y tres pantalones. ¿Cuántas tenidas distintas puedes armar?",
+      visual: { type: "cards", items: [{ icon: "👕", title: "4 poleras", text: "" }, { icon: "👖", title: "3 pantalones", text: "" }] },
     },
     {
-      say: "La polera roja combina con los dos pantalones. La azul, también. Y la verde, también.",
-      visual: { type: "tokens", size: 64, groups: [outfit("👕 roja"), outfit("👕 azul"), outfit("👕 verde")] },
-      eq: "2 + 2 + 2",
+      say: "Cada polera se prueba con los tres pantalones. La roja, con tres. La azul, con tres. La verde y la blanca, también.",
+      visual: { type: "tokens", size: 54, groups: [outfit("roja"), outfit("azul"), outfit("verde"), outfit("blanca")] },
+      eq: "3 + 3 + 3 + 3",
     },
     {
-      say: "Son tres grupos de dos tenidas: tres por dos, seis tenidas distintas.",
-      eq: "3 · 2 = 6",
+      say: "Son cuatro grupos de tres: cuatro por tres, doce tenidas. En un árbol, cada polera abre tres ramas.",
+      visual: {
+        type: "probspace",
+        kind: "tree",
+        root: "4 poleras",
+        branches: [
+          { p1: "3", label: "roja", highlight: true },
+          { p1: "3", label: "azul", highlight: true },
+          { p1: "3", label: "verde", highlight: true },
+          { p1: "3", label: "blanca", highlight: true },
+        ],
+        footer: "4 ramas · 3 pantalones cada una = 12",
+      },
+      eq: "4 · 3 = {{12}}",
     },
     {
-      say: "Ojo con la trampa más común: no sumes tres más dos igual cinco. Como cada polera se combina con cada pantalón, las opciones siempre se multiplican.",
-      visual: { type: "cards", items: [{ icon: "⚠️", title: "Se multiplica, no se suma", text: "Cada opción se combina con cada opción" }] },
-      eq: "",
+      say: "Un error común es sumar: cuatro más tres es siete. Pero cada polera se combina con cada pantalón, por eso se multiplica.",
+      visual: { type: "cards", items: [{ icon: "⚠️", title: "No se suma", text: "4 + 3 = 7 ✗   ·   4 · 3 = 12 ✓" }] },
     },
     {
-      say: "Si además agregas dos pares de zapatillas al clóset, cada una de las seis tenidas se duplica: tres por dos por dos, doce tenidas.",
-      visual: { type: "lines", lines: ["3 poleras · 2 pantalones · 2 zapatillas", "3 · 2 · 2 = {{12}}"] },
+      say: "Si además eliges entre cinco pares de zapatillas, cada una de las doce tenidas abre cinco ramas nuevas: doce por cinco, sesenta.",
+      visual: { type: "lines", lines: ["4 · 3 · 5", "= 12 · 5 = {{60}}"] },
     },
     {
-      say: "Con un candado de tres ruedas del cero al nueve funciona igual: diez opciones por rueda dan diez por diez por diez, mil claves posibles.",
-      visual: { type: "lines", lines: ["🔒 3 ruedas, 10 números cada una", "10 · 10 · 10 = {{1000}}"] },
+      say: "Un candado de cuatro ruedas, cada una del cero al nueve, tiene diez opciones por rueda: diez por diez por diez por diez, diez mil claves.",
+      visual: { type: "powerladder", base: "10", direction: "up", steps: [{ expr: "4 ruedas", val: "10.000" }, { expr: "2 ruedas", val: "100" }, { expr: "1 rueda", val: "10" }], arrows: ["× 100", "× 10"], focus: 0 },
+      eq: "10 · 10 · 10 · 10 = {{10.000}}",
     },
     {
-      say: "Recuerda el clóset de tenidas: para contar todas las combinaciones, multiplica las opciones de cada elección, nunca las sumes; tres poleras por dos pantalones dan seis tenidas.",
+      say: "Recuerda el árbol: para contar todas las combinaciones, multiplica las opciones de cada elección.",
       visual: {
         type: "list",
-        title: "El Clóset de Tenidas",
-        items: ["✖️ Multiplica las opciones de cada elección.", "👕 3 poleras · 2 pantalones = 6 tenidas.", "🚫 Nunca sumes las opciones."],
+        title: "El árbol de decisiones",
+        items: ["🌳 Cada elección abre ramas.", "✖️ Multiplica las opciones de cada elección.", "🚫 No se suman."],
       },
     },
   ],

@@ -25,7 +25,7 @@ export default {
       eq: "Agudo < 90°  ·  90° < Obtuso < 180°",
     },
     {
-      say: "Cuando las manecillas quedan completamente estiradas en línea recta, como a las seis en punto, dan media vuelta: ciento ochenta grados, llamado ángulo llano. Y una vuelta entera mide trescientos sesenta grados.",
+      say: "Cuando las manecillas quedan completamente estiradas en línea recta, como un libro abierto sobre la mesa, dan media vuelta: ciento ochenta grados, llamado ángulo llano. Y una vuelta entera mide trescientos sesenta grados.",
       visual: {
         type: "sector",
         angle: 180,

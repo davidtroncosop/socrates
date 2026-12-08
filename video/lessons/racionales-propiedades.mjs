@@ -24,10 +24,10 @@ export default {
         max: 5,
         arrows: [
           { from: 3, to: -4, label: "3 − 7 = −4 (ℤ)", color: "#dc2626", row: 0 },
-          { from: 0, to: 1, label: "3/4 = 0,75 (ℚ)", color: "#145ce6", row: 1 },
+          { from: 0, to: 0.75, label: "3/4 = 0,75 (ℚ)", color: "#145ce6", row: 1 },
         ],
       },
-      eq: "−12/4 = −3  →  es Entero (ℤ)",
+      eq: "3 − 7 = −4 (ℤ)  ·  3 ÷ 4 = 0,75 (ℚ)",
     },
     {
       say: "Ojo con los disfraces: menos doce cuartos parece fracción, pero al simplificar da menos tres, así que su conjunto más pequeño es el de los enteros.",
@@ -39,7 +39,7 @@ export default {
           "7 / 2 = 3,5  →  Racional (ℚ)",
         ],
       },
-      eq: "Simplifica primero",
+      eq: "−12/4 = −3  →  Entero (ℤ)",
     },
     {
       say: "Dentro de los racionales, las propiedades asociativa y distributiva ahorran cuentas: agrupa fracciones con igual denominador, o factoriza un factor común antes de sumar.",

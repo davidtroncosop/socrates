@@ -1,5 +1,6 @@
-// Metáfora: Las Sombras del Triángulo — si agrandas un triángulo rectángulo, sus razones no cambian: recuerda SOH-CAH-TOA.
-const tri = (labels) => ({ type: "triangle", a: 3, b: 4, c: 5, show: ["tri"], labels });
+// Metáfora: La sombra que no cambia con el zoom — triángulos con el mismo
+// ángulo son ampliaciones uno del otro, así que sus razones de lados son iguales.
+const tri = (a, b, c, labels) => ({ type: "triangle", a, b, c, show: ["tri"], labels });
 
 export default {
   id: "trigonometria",
@@ -7,41 +8,37 @@ export default {
   grade: "2° Medio",
   beats: [
     {
-      say: "Imagina una escalera apoyada en la pared y su sombra en el suelo: forman un triángulo rectángulo de lados tres, cuatro y cinco. Aunque agrandes el triángulo al doble, las proporciones entre sus lados jamás cambian.",
-      visual: tri({ a: "3", b: "4", c: "5" }),
+      say: "Un triángulo rectángulo de lados nueve, doce y quince. Ponte en el ángulo que está frente al lado nueve: desde ahí, el nueve es el cateto opuesto, el doce el adyacente y el quince, el más largo, la hipotenusa.",
+      visual: tri(9, 12, 15, { a: "opuesto 9", b: "adyacente 12", c: "hipotenusa 15" }),
     },
     {
-      say: "Párate en el ángulo frente al lado tres. Desde ahí, el tres queda enfrente: es el cateto opuesto. El cuatro es la sombra a tu lado: el adyacente. Y el cinco, el lado más largo, es la hipotenusa.",
-      visual: tri({ a: "opuesto 3", b: "adyacente 4", c: "hipotenusa 5" }),
+      say: "Ahora haz zoom: un triángulo con el mismo ángulo, pero más grande, de lados doce, dieciséis y veinte. Es una ampliación del primero, como una sombra que crece sin cambiar de forma.",
+      visual: tri(12, 16, 20, { a: "opuesto 12", b: "adyacente 16", c: "hipotenusa 20" }),
     },
     {
-      say: "El seno compara la altura opuesta con la hipotenusa: tres dividido en cinco, cero coma seis.",
-      eq: "sen = 3/5 = 0,6",
+      say: "Compara opuesto dividido en hipotenusa: nueve quinceavos es cero coma seis, y doce veinteavos también es cero coma seis. El tamaño cambió, la razón no. Esa razón depende solo del ángulo, y se llama seno.",
+      visual: { type: "table", headers: ["Triángulo", "opuesto ÷ hipotenusa"], rows: [["9 · 12 · 15", "9/15 = 0,6"], ["12 · 16 · 20", "12/20 = 0,6"]] },
+      eq: "sen α = opuesto ÷ hipotenusa = {{0,6}}",
     },
     {
-      say: "El coseno compara la sombra adyacente con la hipotenusa: cuatro quintos, cero coma ocho. Y la tangente compara opuesto con adyacente: tres cuartos.",
-      eq: "cos = 4/5   tan = 3/4",
+      say: "Lo mismo pasa con las otras razones. El coseno es adyacente dividido en hipotenusa: doce quinceavos, cero coma ocho. Y la tangente es opuesto dividido en adyacente: nueve doceavos, cero coma setenta y cinco.",
+      visual: { type: "table", headers: ["Razón", "Lados", "Valor"], rows: [["sen", "9/15", "0,6"], ["cos", "12/15", "0,8"], ["tan", "9/12", "0,75"]] },
     },
     {
-      say: "Para no enredarte nunca, guarda la palabra SOH CAH TOA: seno es opuesto sobre hipotenusa, coseno es adyacente sobre hipotenusa, y tangente es opuesto sobre adyacente.",
-      visual: { type: "lines", lines: ["SOH: sen = O / H", "CAH: cos = A / H", "TOA: tan = O / A"] },
-      eq: "",
+      say: "Se recuerda con SOH CAH TOA: seno, opuesto sobre hipotenusa; coseno, adyacente sobre hipotenusa; tangente, opuesto sobre adyacente.",
+      visual: { type: "steps", title: "SOH-CAH-TOA", steps: ["S = O / H", "C = A / H", "T = O / A"] },
     },
     {
-      say: "Así mides alturas sin trepar. Una escalera de diez metros forma treinta grados con el suelo. Como seno de treinta vale un medio, alcanza cinco metros de altura.",
-      visual: { type: "lines", lines: ["opuesto = hipotenusa · sen", "10 · 0,5 = {{5 m}}"] },
+      say: "Como la razón depende solo del ángulo, sirve para medir sin subir. Una escalera de ocho metros forma treinta grados con el suelo. Seno de treinta es cero coma cinco: la altura es ocho por cero coma cinco, cuatro metros.",
+      visual: tri(4, 7, 8, { a: "altura ?", b: "", c: "escalera 8 m" }),
+      eq: "8 · sen 30° = 8 · 0,5 = {{4 m}}",
     },
     {
-      say: "Paso a paso, siempre en orden: marca tu ángulo y nombra opuesto, adyacente e hipotenusa; elige la razón que une lo que sabes con lo que buscas; y despeja multiplicando o dividiendo.",
-      visual: { type: "lines", lines: ["Paso 1: hipotenusa 10, ángulo 30°", "Paso 2: sen = opuesto ÷ hipotenusa", "Paso 3: opuesto = 10 · 0,5 = {{5}}"] },
-      eq: "",
-    },
-    {
-      say: "Recuerda las sombras del triángulo: si agrandas un triángulo rectángulo, sus razones no cambian; párate en tu ángulo, nombra los lados y usa SOH CAH TOA.",
+      say: "Recuerda la sombra que no cambia con el zoom: con el mismo ángulo, las razones de los lados son las mismas. Identifica opuesto, adyacente e hipotenusa desde tu ángulo, y usa SOH CAH TOA.",
       visual: {
         type: "list",
-        title: "Las Sombras del Triángulo",
-        items: ["👀 Mira siempre desde el ángulo elegido.", "📐 SOH-CAH-TOA: las razones no cambian con el tamaño.", "🪜 Opuesto = hipotenusa · seno."],
+        title: "La sombra que no cambia con el zoom",
+        items: ["🔍 Mismo ángulo, misma razón, sin importar el tamaño.", "👀 Nombra los lados desde tu ángulo.", "📐 SOH-CAH-TOA.", "🪜 Lado = hipotenusa · seno."],
       },
     },
   ],

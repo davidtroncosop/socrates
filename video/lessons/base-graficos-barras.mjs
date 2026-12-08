@@ -26,16 +26,17 @@ export default {
       eq: "Íconos = total ÷ valor de cada ícono",
     },
     {
-      say: "En un gráfico de barras lees la altura en el eje vertical. Si el lunes marcó cincuenta y el martes marcó treinta, la diferencia es cincuenta menos treinta, veinte; y el total es cincuenta más treinta, ochenta.",
+      say: "En un gráfico de barras lees la altura en el eje vertical. Si el lunes marcó cincuenta, el martes treinta y el miércoles veinte, la diferencia entre lunes y martes es veinte; y el total de los tres días es cincuenta más treinta más veinte: cien.",
       visual: {
-        type: "bars",
+        type: "bars3d",
         ymax: 60,
-        ystep: 15,
         bars: [
-          { label: "Lunes", values: [50] },
-          { label: "Martes", values: [30] },
-          { label: "Miércoles", values: [20] },
+          { label: "Lunes", value: 50, color: "blue" },
+          { label: "Martes", value: 30, color: "amber" },
+          { label: "Miércoles", value: 20, color: "green" },
         ],
+        badgeTitle: "Total 3 días",
+        badge: "50 + 30 + 20 = 100",
       },
       eq: "Diferencia = 50 − 30 = {{20}}  ·  Total = {{100}}",
     },

@@ -1,41 +1,46 @@
-// Metáfora: La Caja de Cartón Desarmada — ábrela con tijera: el área total suma las 6 caras, no el volumen.
+// Metáfora: el papel para envolver un regalo; la caja se despliega en sus 6
+// caras, que vienen en pares iguales.
 export default {
   id: "area-superficie",
   title: "Área de la superficie de cajas",
   grade: "6° Básico",
   beats: [
     {
-      say: "Imagina tomar una caja de cartón y abrirla entera con una tijera hasta dejarla plana sobre la mesa. Todo ese cartón desplegado es el área de la superficie.",
-      visual: { type: "cards", items: [{ icon: "🎁", title: "La Caja de Cartón Desarmada", text: "Ábrela con tijera: suma las 6 caras" }] },
+      say: "¿Cuánto papel necesitas para envolver una caja de regalo? Despliégala: la caja se abre en seis caras planas. El área de la superficie es la suma de esas seis caras.",
+      visual: { type: "geoproof", kind: "net_views_3d", stage: "net" },
     },
     {
-      say: "Si desarmas un cubo, aparecen seis cuadrados idénticos. Con arista de tres centímetros, cada cara mide tres por tres: nueve centímetros cuadrados.",
-      visual: { type: "shape", kind: "rect", base: 3, height: 3, grid: true, labels: { base: "3 cm", height: "3 cm" } },
-      eq: "1 cara: 3 · 3 = 9 cm²",
+      say: "En un cubo las seis caras son iguales. Si la arista mide cuatro centímetros, cada cara es un cuadrado de cuatro por cuatro: dieciséis centímetros cuadrados.",
+      visual: { type: "shape", kind: "rect", base: 4, height: 4, grid: true, labels: { base: "4 cm", height: "4 cm" } },
+      eq: "1 cara: 4 · 4 = 16 cm²",
     },
     {
-      say: "Como el cubo desarmado tiene seis caras iguales, seis por nueve da cincuenta y cuatro centímetros cuadrados de cartón.",
-      eq: "6 · 9 = 54 cm²",
+      say: "Seis caras de dieciséis: noventa y seis centímetros cuadrados de papel.",
+      visual: { type: "bar", total: "6 caras del cubo", parts: 6, filled: 6, partLabel: "16 cm²", caption: "6 · 16 = 96 cm²" },
+      eq: "6 · 16 = {{96 cm²}}",
     },
     {
-      say: "Al abrir una caja rectangular aparecen tres pares de caras iguales: adelante y atrás, arriba y abajo, izquierda y derecha.",
-      visual: { type: "lines", lines: ["Caja de 4, 3 y 2 cm", "4 · 3 = 12  (×2)", "4 · 2 = 8  (×2)", "3 · 2 = 6  (×2)"] },
-      eq: "",
+      say: "Una caja que no es cubo tiene tres pares de caras iguales: adelante y atrás, arriba y abajo, izquierda y derecha. Para una caja de cinco, tres y dos centímetros:",
+      visual: {
+        type: "table",
+        headers: ["Par de caras", "Una cara", "El par"],
+        rows: [["adelante y atrás", "5 · 3 = 15", "30"], ["arriba y abajo", "5 · 2 = 10", "20"], ["izquierda y derecha", "3 · 2 = 6", "12"]],
+      },
     },
     {
-      say: "Suma una cara de cada par: doce más ocho más seis da veintiséis. Y como cada cara tiene su gemela enfrente, multiplica por dos: cincuenta y dos centímetros cuadrados.",
-      visual: { type: "lines", lines: ["12 + 8 + 6 = 26", "26 · [[2]] = {{52}} cm²"] },
+      say: "Suma una cara de cada par: quince más diez más seis, treinta y uno. Como cada cara tiene su pareja, multiplica por dos: sesenta y dos centímetros cuadrados.",
+      visual: { type: "lines", lines: ["15 + 10 + 6 = 31", "31 · 2 = {{62 cm²}}"] },
     },
     {
-      say: "Ojo con no confundirlo con el volumen: el volumen mide el espacio que cabe adentro, mientras el área de la superficie suma las seis caras de cartón por fuera.",
-      visual: { type: "cards", items: [{ icon: "⚠️", title: "No es el volumen", text: "Volumen: lo de adentro. Superficie: el cartón de afuera" }] },
+      say: "No lo confundas con el volumen. El volumen cuenta los cubitos de adentro. El área de la superficie cuenta el papel de afuera.",
+      visual: { type: "cards", items: [{ icon: "🎁", title: "Superficie: el papel de afuera", text: "en cm²" }, { icon: "🧊", title: "Volumen: los cubitos de adentro", text: "en cm³" }] },
     },
     {
-      say: "Recuerda la caja de cartón desarmada: ábrela con tijera y suma sus seis caras en tres pares iguales, nunca la confundas con el volumen de adentro.",
+      say: "Recuerda: despliega la caja en seis caras. En un cubo, una cara por seis. En una caja, suma una cara de cada par y multiplica por dos.",
       visual: {
         type: "list",
-        title: "La Caja de Cartón Desarmada",
-        items: ["✂️ Ábrela plana: suma las 6 caras, no el volumen.", "📦 Caja: suma 3 caras distintas y multiplica por 2.", "🧊 Cubo: una cara · 6."],
+        title: "Envolver una caja",
+        items: ["📦 Una caja tiene 6 caras.", "🧊 Cubo: una cara · 6.", "👯 Caja: (una de cada par) · 2.", "🎁 Es el papel de afuera, no el volumen."],
       },
     },
   ],

@@ -32,11 +32,11 @@ export default {
       eq: "Espejo en 4: reflejo de 2 es {{6}}",
     },
     {
-      say: "Una figura puede tener uno, varios o ningún eje de simetría. Un triángulo isósceles tiene un eje, un rectángulo tiene dos, un cuadrado tiene cuatro, y cualquier polígono regular de ene lados tiene exactamente ene ejes.",
+      say: "Una figura puede tener uno, varios o ningún eje de simetría. Una flecha tiene un eje, un rectángulo tiene dos, un cuadrado tiene cuatro, y cualquier polígono regular de ene lados tiene exactamente ene ejes.",
       visual: {
         type: "cards",
         items: [
-          { icon: "🪞", title: "Cantidad de ejes", text: "Isósceles: 1  ·  Rectángulo: 2  ·  Polígono regular de n lados: n" },
+          { icon: "🪞", title: "Cantidad de ejes", text: "Flecha: 1  ·  Rectángulo: 2  ·  Polígono regular de n lados: n" },
         ],
       },
       eq: "",

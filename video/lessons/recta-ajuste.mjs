@@ -21,9 +21,14 @@ export default {
       eq: "2 · 5 + 1 = 11",
     },
     {
-      say: "La pendiente dice cuánto sube por cada paso. Aquí, cada hora de estudio suma unos dos puntos.",
-      visual: { type: "lines", lines: ["pendiente = sube ÷ avanza", "de (1, 3) a (3, 7): 4 ÷ 2 = {{2}}"] },
-      eq: "",
+      say: "La pendiente dice cuánto sube por cada paso. Entre una hora y cuatro horas, la recta sube de tres a nueve: seis puntos en tres horas, dos puntos por hora.",
+      visual: { type: "plane", max: 13, points: [[1, 3, "(1, 3)"], [4, 9, "(4, 9)"]], line: [2, 1] },
+      eq: "(9 − 3) ÷ (4 − 1) = {{2}}",
+    },
+    {
+      say: "La recta también sirve al revés. Si alguien sacó nueve puntos, ¿cuántas horas sugiere el modelo? Dos equis más uno igual nueve: equis es cuatro horas.",
+      visual: { type: "plane", max: 13, points: [...pts.map(([x, y]) => [x, y, ""]), [4, 9, "(4, 9)"]], line: [2, 1] },
+      eq: "2x + 1 = 9 → x = {{4}}",
     },
     {
       say: "Ojo: es una estimación. Los puntos reales no caen justo en la recta, y estudiar más no garantiza la nota.",

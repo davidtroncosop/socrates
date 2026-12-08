@@ -1,44 +1,38 @@
-// Metáfora: La Barra Elástica del 100% — el precio inicial es 100%: subir 20% multiplica por 1,2; bajar 20%, por 0,8.
-const bar = (filled, caption) => ({ type: "bar", total: "$10.000", parts: 10, filled, partLabel: "10 %", caption });
-
+// Metáfora: el factor que encoge o estira — un descuento deja una parte del
+// 100 % (× 0,75); un aumento agrega un trozo (× 1,15).
 export default {
   id: "variacion-porcentual",
   title: "Aumentos y descuentos",
   grade: "8° Básico",
   beats: [
     {
-      say: "Imagina el precio original como una barra elástica del cien por ciento: un aumento la estira y un descuento la recorta. Esta polera de diez mil pesos tiene treinta por ciento de descuento: ¿cuánto pagas?",
-      visual: bar(10, "Precio: $10.000"),
+      say: "Una mochila cuesta doce mil pesos: eso es el cien por ciento. Tiene un descuento del veinticinco por ciento.",
+      visual: { type: "bar", total: "$12.000 = 100 %", parts: 4, filled: 4, partLabel: "25 %", caption: "El precio completo" },
     },
     {
-      say: "El treinta por ciento de diez mil es tres mil pesos: ese es el trozo que recortamos de la barra.",
-      visual: bar(7, "Descuento: 30 % = $3.000"),
-      eq: "10.000 · 0,3 = 3.000",
+      say: "El descuento borra uno de los cuatro trozos. Lo que pagas es lo que queda: el setenta y cinco por ciento. En vez de calcular el descuento y restarlo, multiplicas directo por cero coma setenta y cinco.",
+      visual: { type: "bar", total: "$12.000 = 100 %", parts: 4, filled: 3, partLabel: "25 %", caption: "Pagas el 75 %" },
+      eq: "12.000 · 0,75 = {{9.000}}",
     },
     {
-      say: "Pagas lo que quedó de la barra elástica: diez mil menos tres mil, siete mil pesos, que es el setenta por ciento —igual que multiplicar por cero coma siete.",
-      eq: "10.000 − 3.000 = 7.000",
+      say: "Un aumento estira la barra. Un pasaje de seis mil sube un quince por ciento: al cien por ciento se le pega un trozo de quince. Ahora vale el ciento quince por ciento: multiplicas por uno coma quince.",
+      visual: { type: "bars", ymax: 8000, ystep: 2000, bars: [{ label: "Antes (100 %)", values: [6000] }, { label: "Después (115 %)", values: [6000, 900] }], highlight: 1 },
+      eq: "6.000 · 1,15 = {{6.900}}",
     },
     {
-      say: "Un aumento estira la barra más allá del cien por ciento. Un pasaje de cinco mil que sube veinte por ciento pasa a ciento veinte por ciento —multiplicar por uno coma dos—: cinco mil más mil, seis mil pesos.",
-      visual: { type: "lines", lines: ["20 % de 5.000 = 1.000", "5.000 + 1.000 = {{6.000}}"] },
-      eq: "",
+      say: "El factor lo dice todo: si es menor que uno, el precio baja; si es mayor que uno, sube.",
+      visual: { type: "table", headers: ["Cambio", "Factor"], rows: [["−25 %", "0,75"], ["−10 %", "0,9"], ["+15 %", "1,15"], ["+50 %", "1,5"]] },
     },
     {
-      say: "¿Y cómo sabes en qué porcentaje cambió algo? Si un curso sube de cuarenta a cincuenta estudiantes, aumentó diez. Ojo: divide siempre por el valor inicial, nunca por el final: diez de cuarenta es veinticinco por ciento.",
-      visual: { type: "lines", lines: ["40 → 50: aumentó 10", "10 ÷ [[40]] = 0,25 = {{25 %}}"] },
+      say: "¿Y en qué porcentaje cambió algo? Un club pasó de sesenta a setenta y cinco socios. Aumentó quince, y quince de sesenta es un cuarto: veinticinco por ciento. Siempre se compara con el valor de antes.",
+      visual: { type: "lines", lines: ["75 − 60 = 15", "15 ÷ 60 = 0,25 = {{25 %}}"] },
     },
     {
-      say: "Paso a paso, para un descuento del treinta por ciento sobre diez mil. Paso uno: calcula el porcentaje. Paso dos: réstalo si es descuento, o súmalo si es aumento.",
-      visual: { type: "lines", lines: ["Paso 1: 30 % de 10.000 = 3.000", "Paso 2: 10.000 − 3.000 = {{7.000}}"] },
-      eq: "",
-    },
-    {
-      say: "Recuerda la barra elástica del cien por ciento: el precio inicial siempre es cien por ciento; subir veinte por ciento multiplica por uno coma dos, bajar veinte por ciento multiplica por cero coma ocho, y para el porcentaje de cambio divide siempre por lo que había antes.",
+      say: "Recuerda el factor: un descuento multiplica por menos de uno, un aumento por más de uno, y el porcentaje de cambio se calcula sobre el valor inicial.",
       visual: {
         type: "list",
-        title: "La Barra Elástica del 100%",
-        items: ["📏 Precio inicial = 100 %.", "📈 Subir 20 %: suma (× 1,2). 📉 Bajar 20 %: resta (× 0,8).", "🔍 % de cambio: divide siempre por el valor inicial."],
+        title: "El factor que encoge o estira",
+        items: ["⬇️ Descuento de p %: · (1 − p/100).", "⬆️ Aumento de p %: · (1 + p/100).", "📐 % de cambio = cambio ÷ valor inicial."],
       },
     },
   ],

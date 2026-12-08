@@ -1,5 +1,11 @@
-// Metáfora: La Alcancía hacia la Meta — resta lo que tienes a la meta y divide por tu ahorro semanal.
-const piggy = (weeks) => ({ type: "bars", ymax: 30, ystep: 6, bars: Array.from({ length: weeks + 1 }, (_, i) => ({ label: i ? `sem ${i}` : "hoy", values: [6 + 4 * i] })) });
+// Metáfora: La Escalera de la Alcancía — lo que falta es la altura por subir;
+// cada semana es un escalón. Si queda un trocito de escalón, hace falta un paso más.
+const steps = (values) => ({
+  type: "bars",
+  ymax: 45000,
+  ystep: 9000,
+  bars: values.map((v, i) => ({ label: i ? `Sem. ${i}` : "Hoy", values: [v] })),
+});
 
 export default {
   id: "problemas-ahorro",
@@ -7,33 +13,34 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Imagina tu alcancía hacia la meta: quieres comprarte unas zapatillas de treinta mil pesos, ya tienes seis mil ahorrados y puedes guardar cuatro mil cada semana. ¿Cuántas semanas faltan?",
-      visual: { type: "cards", items: [{ icon: "🐷", title: "La Alcancía hacia la Meta", text: "Meta $30.000 · Tienes $6.000 · Ahorras $4.000/sem" }] },
+      say: "Quieres una bicicleta de cuarenta y cinco mil pesos. Tienes nueve mil y puedes ahorrar seis mil cada semana. ¿Cuántas semanas necesitas?",
+      visual: { type: "cards", items: [{ icon: "🚲", title: "Meta: $45.000", text: "Tienes $9.000 · ahorras $6.000 por semana" }] },
     },
     {
-      say: "Primero resta lo que ya tienes a la meta para ver cuánto falta por llenar en la alcancía: treinta mil menos seis mil son veinticuatro mil pesos. Ojo: nunca dividas la meta entera olvidando lo que ya tenías.",
-      visual: { type: "lines", lines: ["Paso 1: 30.000 − 6.000 = {{24.000}}"] },
+      say: "Imagina tu alcancía como una escalera. Ya estás en el escalón de los nueve mil; la meta está arriba, en cuarenta y cinco mil. Lo que falta subir es cuarenta y cinco mil menos nueve mil: treinta y seis mil.",
+      visual: steps([9000]),
+      eq: "45.000 − 9.000 = {{36.000}}",
     },
     {
-      say: "Ahora divide lo que falta por tu ahorro semanal: veinticuatro mil dividido en cuatro mil da seis semanas exactas.",
-      visual: { type: "lines", lines: ["Paso 1: 30.000 − 6.000 = 24.000", "Paso 2: 24.000 ÷ 4.000 = {{6}} semanas"] },
+      say: "Cada semana subes un escalón de seis mil. ¿Cuántos escalones caben en treinta y seis mil? Treinta y seis mil dividido en seis mil: seis semanas.",
+      visual: steps([9000, 15000, 21000, 27000, 33000, 39000, 45000]),
+      eq: "36.000 ÷ 6.000 = {{6 semanas}}",
     },
     {
-      say: "Así se llena la alcancía semana a semana hasta llegar a los treinta mil pesos de la meta.",
-      visual: piggy(6),
-      eq: "miles de $",
+      say: "A veces el último escalón queda incompleto. Si te faltan catorce mil y ahorras cuatro mil por semana, catorce mil entre cuatro mil es tres coma cinco.",
+      visual: { type: "bar", total: "Faltan $14.000", parts: 4, filled: 3.5, partLabel: "4.000", caption: "3 escalones y medio" },
+      eq: "14.000 ÷ 4.000 = 3,5",
     },
     {
-      say: "Y atención si la división no da exacta: si faltan diez mil y ahorras tres mil por semana, en tres semanas juntas solo nueve mil y te falta. Siempre redondea hacia arriba: necesitas cuatro semanas.",
-      visual: { type: "lines", lines: ["10.000 ÷ 3.000 = 3,3…", "3 semanas: 9.000 ✗", "{{4}} semanas: 12.000 ✓"] },
-      eq: "",
+      say: "Con tres semanas juntas doce mil: no llegas. Para subir ese trocito de escalón necesitas una semana entera más: cuatro semanas.",
+      visual: { type: "lines", lines: ["3 semanas: 12.000 ✗", "{{4}} semanas: 16.000 ✓"] },
     },
     {
-      say: "Recuerda la alcancía hacia la meta: resta primero lo que ya tienes a la meta, divide lo que falta por tu ahorro semanal, y si no da exacto suma siempre una semana más.",
+      say: "Recuerda la escalera de la alcancía: primero calcula cuánto falta subir, después divide por el tamaño de cada escalón, y si queda un trocito, suma un paso más.",
       visual: {
         type: "list",
-        title: "La Alcancía hacia la Meta",
-        items: ["🐷 Resta lo que ya tienes a la meta para saber cuánto falta.", "➗ Divide lo que falta por tu ahorro semanal.", "⬆️ Si la división no es exacta, agrega una semana más."],
+        title: "La Escalera de la Alcancía",
+        items: ["1️⃣ Falta = meta − lo que tengo.", "2️⃣ Semanas = falta ÷ ahorro semanal.", "3️⃣ Si no es exacto, una semana más."],
       },
     },
   ],

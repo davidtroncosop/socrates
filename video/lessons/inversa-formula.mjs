@@ -29,8 +29,8 @@ export default {
         reverse: true,
         input: "5",
         ops: [
-          { tag: "2º ÷ 2", name: "÷ 2", out: "2" },
           { tag: "1º − 1", name: "− 1", out: "4" },
+          { tag: "2º ÷ 2", name: "÷ 2", out: "2" },
         ],
         label: "f(2) = 5  ⇒  f⁻¹(5) = 2",
       },

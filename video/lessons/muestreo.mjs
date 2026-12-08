@@ -6,32 +6,33 @@ export default {
   beats: [
     {
       say: "Para saber si la sopa está salada no te tomas toda la olla: pruebas una cucharada. Eso es una muestra.",
-      visual: { type: "cards", items: [{ icon: "🥄", title: "Una muestra", text: "Una parte que representa al grupo completo" }] },
+      visual: { type: "cards", items: [{ icon: "🥣", title: "Una cucharada", text: "una parte que representa al todo" }] },
     },
     {
-      say: "En un colegio de seiscientos estudiantes, preguntamos a cincuenta si usan lentes. Diez dicen que sí.",
-      visual: { type: "tokens", size: 40, groups: [{ icon: "👓", count: 10, cols: 10, label: "10 con lentes" }, { icon: "🙂", count: 40, cols: 10, label: "40 sin lentes" }] },
-      eq: "10 de 50",
+      say: "En un colegio de setecientos estudiantes, preguntamos a cuarenta si practican natación. Ocho dicen que sí.",
+      visual: { type: "tokens", size: 46, groups: [{ icon: "🏊", count: 8, cols: 4, label: "8 sí" }, { icon: "🧍", count: 32, cols: 8, label: "32 no" }] },
+      eq: "8 de 40",
     },
     {
-      say: "Diez de cincuenta es uno de cada cinco. O sea, el veinte por ciento.",
-      eq: "10 ÷ 50 = 1/5 = 20 %",
+      say: "Ocho de cuarenta es uno de cada cinco: si ordenas la muestra en grupos de cinco, en cada grupo hay un nadador. O sea, el veinte por ciento.",
+      visual: { type: "bar", total: "Muestra de 40", parts: 5, filled: 1, partLabel: "8", caption: "1 de cada 5 = 20 %" },
+      eq: "8 ÷ 40 = 1/5 = {{20 %}}",
     },
     {
-      say: "Si la muestra representa bien al colegio, uno de cada cinco de los seiscientos usa lentes: unos ciento veinte.",
-      visual: { type: "lines", lines: ["600 ÷ 5 = {{120}}", "aproximadamente"] },
-      eq: "",
+      say: "Si la cucharada representa bien la olla, uno de cada cinco de los setecientos practica natación: unos ciento cuarenta.",
+      visual: { type: "bar", total: "Colegio de 700", parts: 5, filled: 1, partLabel: "140", caption: "Se estiman 140 nadadores" },
+      eq: "700 · 0,2 = {{140}}",
     },
     {
-      say: "Una buena muestra se elige al azar, de distintos cursos. Si solo preguntas en un curso, puede salir muy distinto.",
-      visual: { type: "cards", items: [{ icon: "🎲", title: "Elige al azar", text: "Así la muestra se parece al grupo completo" }] },
+      say: "Una buena muestra se elige al azar, de distintos cursos. Si solo preguntas en el taller de natación, la cucharada sale de un solo rincón de la olla y el resultado engaña.",
+      visual: { type: "cards", items: [{ icon: "🎲", title: "Al azar", text: "de todos los cursos" }, { icon: "⚠️", title: "Muestra sesgada", text: "solo un grupo: engaña" }] },
     },
     {
       say: "Recuerda: la muestra es una cucharada del grupo. Calcula qué parte cumple en la muestra y úsala para estimar en el grupo completo.",
       visual: {
         type: "list",
         title: "Muestras",
-        items: ["🥄 La muestra es una parte del grupo.", "➗ Calcula la parte: 10 de 50 = 1/5.", "🔁 Úsala en el grupo: 600 ÷ 5.", "🎲 Elige al azar."],
+        items: ["🥣 La muestra es una cucharada del todo.", "➗ Parte en la muestra: casos ÷ tamaño.", "✖️ Estimación: esa parte · el grupo completo.", "🎲 Elige la muestra al azar."],
       },
     },
   ],

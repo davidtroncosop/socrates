@@ -1,35 +1,88 @@
-// Metáfora: La Escalera de Medidas — al bajar a unidades más chicas caben más (multiplicas); al subir, divides.
+// Metáfora: Más Chica, Caben Más — pasar a una unidad más chica multiplica
+// porque caben más pasos chicos; pasar a una unidad más grande divide.
 export default {
   id: "base-longitud",
   title: "Medidas de longitud",
-  grade: "Base",
+  grade: "6° Básico",
   beats: [
     {
-      say: "Imagina una escalera de medidas para medir largos: arriba están los kilómetros, más abajo los metros, luego centímetros y al final milímetros.",
-      visual: { type: "lines", lines: ["1 km = 1.000 m", "1 m = 100 cm", "1 cm = 10 mm"] },
+      say: "Imagina una huincha de un metro: dentro de esa sola zancada caben exactamente diez tiras de diez centímetros, o sea cien centímetros. Cuando pasas a una unidad más chica, caben muchos más.",
+      visual: {
+        type: "bar",
+        total: "1 metro = 100 cm",
+        parts: 10,
+        filled: 10,
+        partLabel: "10 cm",
+        caption: "Unidad más chica → caben más (× 100)",
+      },
+      eq: "1 m = {{100 cm}}",
     },
     {
-      say: "Cuando bajas la escalera hacia una unidad más chica, caben más pedacitos en el mismo largo, así que multiplicas. Cuando subes a una unidad más grande, caben menos y divides.",
-      visual: { type: "cards", items: [{ icon: "⬇️", title: "Bajar: unidad más chica", text: "Caben más → multiplica" }, { icon: "⬆️", title: "Subir: unidad más grande", text: "Caben menos → divide" }] },
+      say: "En kilómetros pasa igual: cada kilómetro contiene mil metros. Por eso, cinco kilómetros son cinco por mil, cinco mil metros sobre la recta.",
+      visual: {
+        type: "numberline",
+        min: 0,
+        max: 5,
+        arrows: [
+          { from: 0, to: 1, label: "1 km = 1.000 m", color: "#145ce6", row: 0 },
+          { from: 0, to: 5, label: "5 km = 5.000 m", color: "#047857", row: 1 },
+        ],
+      },
+      eq: "5 km = 5 · 1.000 = {{5.000 m}}",
     },
     {
-      say: "Pasemos tres kilómetros a metros: bajamos de una unidad grande a una chica, así que multiplicamos por mil. Tres mil metros.",
-      visual: { type: "lines", lines: ["3 km → m", "3 · 1.000 = {{3.000 m}}"] },
+      say: "Compara dos metros en barras: en metros el número es dos, pero si lo mides en centímetros caben doscientos; y siete centímetros en milímetros se multiplican por diez y son setenta milímetros.",
+      visual: {
+        type: "bars3d",
+        bars: [
+          { label: "2 m → cm", value: 200, display: "200 cm", color: "blue" },
+          { label: "7 cm → mm", value: 70, display: "70 mm", color: "amber" },
+          { label: "3,4 m → cm", value: 340, display: "340 cm", color: "green" },
+        ],
+        highlight: 0,
+        badgeTitle: "Más chica = ×",
+        badge: "m → cm (× 100) · cm → mm (× 10)",
+      },
+      eq: "2 m = {{200 cm}}  ·  7 cm = {{70 mm}}",
     },
     {
-      say: "Ahora doscientos cincuenta centímetros a metros: subimos a una unidad más grande, así que dividimos por cien. Dos coma cinco metros.",
-      visual: { type: "lines", lines: ["250 cm → m", "250 ÷ 100 = {{2,5 m}}"] },
+      say: "Al revés, si pasas de una unidad chica a una más grande, caben menos unidades, así que divides. Trescientos cuarenta centímetros dividido en cien da tres coma cuatro metros.",
+      visual: {
+        type: "bar",
+        total: "340 cm = 3,4 m",
+        parts: 4,
+        filled: 3.4,
+        partLabel: "100 cm",
+        caption: "Unidad más grande → caben menos (÷ 100)",
+      },
+      eq: "340 cm = 340 ÷ 100 = {{3,4 m}}",
     },
     {
-      say: "Ojo con el error más común: no todos los peldaños valen diez. De kilómetro a metro saltas mil, de metro a centímetro cien, y de centímetro a milímetro diez.",
-      visual: { type: "cards", items: [{ icon: "⚠️", title: "Revisa el tamaño del salto", text: "km → m: 1.000 · m → cm: 100 · cm → mm: 10" }] },
+      say: "Guarda las tres escalas clave en esta tabla: kilómetros a metros por mil, metros a centímetros por cien y centímetros a milímetros por diez; y en sentido contrario, divide.",
+      visual: {
+        type: "table",
+        headers: ["De", "A", "Operación"],
+        rows: [
+          ["km", "m", "· 1.000"],
+          ["m", "cm", "· 100"],
+          ["cm", "mm", "· 10"],
+          ["cm", "m", "÷ 100"],
+        ],
+        highlight: 1,
+      },
+      eq: "",
     },
     {
-      say: "Recuerda la escalera de medidas: al bajar a unidades más chicas caben más y multiplicas; al subir, divides. Y revisa siempre si el salto es por mil, cien o diez.",
+      say: "Recuerda la regla de oro de la longitud: a unidad más chica caben más y multiplicas; a unidad más grande caben menos y divides.",
       visual: {
         type: "list",
-        title: "La Escalera de Medidas",
-        items: ["⬇️ Bajas a unidad más chica: caben más, multiplicas.", "⬆️ Subes a unidad más grande: caben menos, divides.", "📏 Saltos: km–m es 1.000 · m–cm es 100 · cm–mm es 10."],
+        title: "Más Chica, Caben Más",
+        items: [
+          "📏 1 km = 1.000 m · 1 m = 100 cm · 1 cm = 10 mm.",
+          "✖️ De unidad grande a chica: multiplica (el número crece).",
+          "➗ De unidad chica a grande: divide (el número se achica).",
+          "💡 Pregúntate siempre si el resultado tiene sentido físico.",
+        ],
       },
     },
   ],

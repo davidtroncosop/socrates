@@ -7,14 +7,16 @@ export default {
     {
       say: "Imagina una gran canasta de supermercado con pan, luz, transporte y arriendos. El IPC mide qué porcentaje subió el precio total de esa misma canasta respecto al mes o año anterior.",
       visual: {
-        type: "bars",
+        type: "bars3d",
         ymax: 120,
-        ystep: 30,
         bars: [
-          { label: "Año 1", values: [100] },
-          { label: "Año 2 (+5%)", values: [105] },
-          { label: "Año 3 (+5%)", values: [110] },
+          { label: "Año 1", value: 100, color: "blue" },
+          { label: "Año 2 (+5%)", value: 105, color: "amber" },
+          { label: "Año 3 (+5%)", value: 110.25, color: "green" },
         ],
+        highlight: 2,
+        badgeTitle: "Sobre lo nuevo",
+        badge: "105 × 1,05 = 110,25",
       },
       eq: "IPC = variación % de la canasta",
     },

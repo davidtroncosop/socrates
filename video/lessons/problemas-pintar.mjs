@@ -1,40 +1,42 @@
-// Metáfora: Las Cerámicas de la Pieza — divide el área total por cada caja y redondea arriba: nunca falta material.
+// Metáfora: pintar la pieza por bloques; no se vende medio tarro.
 export default {
   id: "problemas-pintar",
   title: "Problemas: pintar y embaldosar",
   grade: "6° Básico",
   beats: [
     {
-      say: "Imagina remodelar tu pieza: quieres pintar una pared de cuatro metros de largo por tres de alto, y cada tarro de pintura cubre cinco metros cuadrados. ¿Cuántos tarros debes comprar?",
-      visual: { type: "shape", kind: "rect", base: 4, height: 3, grid: true, labels: { base: "4 m", height: "3 m" } },
+      say: "Quieres pintar un muro de seis metros de largo y tres de alto. Cada tarro de pintura alcanza para cuatro metros cuadrados. ¿Cuántos tarros compras?",
+      visual: { type: "shape", kind: "rect", base: 6, height: 3, grid: true, labels: { base: "6 m", height: "3 m" } },
     },
     {
-      say: "Primero calcula el área total que vas a cubrir: cuatro por tres son doce metros cuadrados.",
-      eq: "Paso 1: 4 · 3 = 12 m²",
+      say: "Paso uno: calcula el área. Cuenta los cuadraditos de un metro: seis por fila y tres filas, dieciocho metros cuadrados.",
+      visual: { type: "shape", kind: "rect", base: 6, height: 3, grid: true, labels: { base: "6 m", height: "3 m" } },
+      eq: "6 · 3 = {{18 m²}}",
     },
     {
-      say: "Ahora divide esa área total por lo que rinde cada tarro: doce dividido en cinco da dos coma cuatro tarros.",
-      visual: { type: "lines", lines: ["Paso 2: 12 ÷ 5 = 2,4"] },
-      eq: "",
+      say: "Paso dos: pinta por bloques. Cada tarro cubre un bloque de cuatro cuadraditos. Cuatro tarros pintan dieciséis: todavía faltan dos metros cuadrados.",
+      visual: { type: "bar", total: "Muro de 18 m²", parts: 5, filled: 4.5, partLabel: "4 m²", caption: "4 tarros = 16 m² · faltan 2 m²" },
+      eq: "18 ÷ 4 = 4,5",
     },
     {
-      say: "En la ferretería no venden cero coma cuatro tarros: si redondeas hacia abajo a dos tarros, cubres solo diez metros y te queda pared sin pintar. Siempre redondea hacia arriba: compras tres tarros.",
-      visual: { type: "lines", lines: ["2 tarros: 10 m² ✗", "{{3 tarros}}: 15 m² ✓"] },
+      say: "Paso tres: no se vende medio tarro. Para esos dos metros que faltan necesitas un tarro entero más: compras cinco.",
+      visual: { type: "lines", lines: ["4 tarros: 16 m² ✗", "{{5}} tarros: 20 m² ✓"] },
     },
     {
-      say: "Con las cerámicas de la pieza pasa igual: un piso de cinco por cuatro mide veinte metros cuadrados; si cada caja cubre dos metros cuadrados, divides veinte en dos y necesitas diez cajas.",
-      visual: { type: "lines", lines: ["5 · 4 = 20 m²", "20 ÷ 2 = {{10}} cajas"] },
+      say: "Con baldosas es igual. Un piso de seis por cuatro tiene veinticuatro metros cuadrados. Si cada caja cubre tres, necesitas veinticuatro dividido en tres: ocho cajas justas.",
+      visual: { type: "shape", kind: "rect", base: 6, height: 4, grid: true, labels: { base: "6 m", height: "4 m" } },
+      eq: "24 ÷ 3 = {{8 cajas}}",
     },
     {
-      say: "Ojo con el error más común: para pintar o poner cerámicas siempre se usa el área de adentro, nunca el perímetro. El perímetro sirve solo para el borde, como el guardapolvo.",
-      visual: { type: "cards", items: [{ icon: "⚠️", title: "Área, no perímetro", text: "Pintura y cerámicas cubren la superficie de adentro" }] },
+      say: "Ojo: para pintar o embaldosar se usa el área, no el perímetro. El perímetro sirve para el borde, como el guardapolvo.",
+      visual: { type: "cards", items: [{ icon: "🎨", title: "Pintar: área", text: "lo de adentro, en m²" }, { icon: "📏", title: "Guardapolvo: perímetro", text: "el borde, en m" }] },
     },
     {
       say: "Recuerda las cerámicas de la pieza: calcula primero el área total, divide por lo que cubre cada caja o tarro, y si no da exacto redondea siempre hacia arriba para que nunca falte material.",
       visual: {
         type: "list",
-        title: "Las Cerámicas de la Pieza",
-        items: ["🟦 Calcula primero el área total (largo · alto o ancho).", "➗ Divide el área por lo que cubre cada caja o tarro.", "⬆️ Si sobra decimal, redondea arriba: nunca falta material."],
+        title: "Pintar y embaldosar",
+        items: ["1️⃣ Área = largo · alto.", "2️⃣ Divide por lo que cubre cada tarro o caja.", "3️⃣ Si no es exacto, uno más."],
       },
     },
   ],

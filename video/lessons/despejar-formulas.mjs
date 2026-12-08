@@ -24,8 +24,8 @@ export default {
         reverse: true,
         input: "v",
         ops: [
-          { tag: "2º saca ×a", name: "÷ a", out: "t" },
           { tag: "1º saca +v₀", name: "− v₀", out: "v − v₀" },
+          { tag: "2º saca ×a", name: "÷ a", out: "t" },
         ],
         label: "Desvestir en orden inverso",
       },

@@ -9,11 +9,14 @@ const svgFill = { position: "absolute", inset: 0 };
 const during = (t, beat, share = 0.6) => ease(t, LEAD, LEAD + Math.max(20, beat.speak * share));
 
 // Recta numérica horizontal o vertical (el ascensor), con un marcador que se
-// mueve, saltos con su operación y flechas desde el cero.
+// mueve, saltos con su operación, flechas (incluso decimales) y marcas
+// fraccionarias (`denom`, `step`, `tickLabels`, `markerLabel`).
 export function NumberLine({ prev, cur, t, beat }) {
   const { min, max, vertical } = cur;
-  const every = cur.every ?? (max - min > 16 ? 2 : 1);
-  const span = max - min;
+  const span = max - min || 1;
+  const denom = !vertical && cur.denom ? Math.max(1, Math.round(cur.denom)) : null;
+  const step = !vertical ? (cur.step ?? (denom ? 1 / denom : 1)) : 1;
+  const every = cur.every ?? (!denom && !cur.step && span > 16 ? 2 : 1);
   const pos = vertical
     ? (v) => ({ x: 960, y: 880 - ((v - min) / span) * 600 })
     : (v) => ({ x: 260 + ((v - min) / span) * 1400, y: 640 });
@@ -22,8 +25,37 @@ export function NumberLine({ prev, cur, t, beat }) {
   const markerValue = moving ? lerp(prev.marker, cur.marker, m) : cur.marker;
   const jump = cur.from !== undefined && cur.marker !== undefined && cur.from !== cur.marker;
   const jumpIn = jump && !(prev && prev.from === cur.from && prev.marker === cur.marker) ? m : 1;
+
   const ticks = [];
-  for (let v = min; v <= max; v++) ticks.push(v);
+  if (Array.isArray(cur.ticks)) {
+    cur.ticks.forEach((v) => ticks.push(v));
+  } else {
+    const count = Math.round(span / step);
+    for (let i = 0; i <= count; i++) {
+      const v = Number((min + i * step).toFixed(6));
+      if (v <= max + 1e-6) ticks.push(v);
+    }
+  }
+
+  const labelForTick = (v, idx) => {
+    if (Array.isArray(cur.tickLabels)) return cur.tickLabels[idx] ?? null;
+    if (cur.tickLabels && typeof cur.tickLabels === "object") {
+      const exact = cur.tickLabels[String(v)] ?? cur.tickLabels[v];
+      if (exact !== undefined) return exact;
+    }
+    const isInt = Math.abs(v - Math.round(v)) < 1e-5;
+    if (denom) {
+      if (isInt) return num(Math.round(v));
+      const k = Math.round(v * denom);
+      return k < 0 ? `−${-k}/${denom}` : `${k}/${denom}`;
+    }
+    if (isInt) {
+      const iv = Math.round(v);
+      return iv % every === 0 || iv === 0 ? num(iv) : null;
+    }
+    return String(v).replace(".", ",").replace("-", "−");
+  };
+
   const arrows = cur.arrows ?? [];
   const known = (prev?.arrows ?? []).map((a) => JSON.stringify(a));
   const freshArrows = arrows.filter((a) => !known.includes(JSON.stringify(a)));
@@ -43,26 +75,29 @@ export function NumberLine({ prev, cur, t, beat }) {
       ) : (
         <line x1={230} y1={640} x2={1690} y2={640} stroke={C.beam} strokeWidth={8} strokeLinecap="round" />
       )}
-      {ticks.map((v) => {
+      {ticks.map((v, idx) => {
         const p = pos(v);
-        const labeled = v % every === 0 || v === 0;
+        const isInt = Math.abs(v - Math.round(v)) < 1e-5;
+        const isZero = Math.abs(v) < 1e-5;
+        const lbl = labelForTick(v, idx);
+        const tickHalf = !vertical && denom && isInt ? 16 : 10;
         return (
-          <g key={v}>
+          <g key={`${v}-${idx}`}>
             {vertical ? (
               <line x1={950} y1={p.y} x2={970} y2={p.y} stroke={C.beam} strokeWidth={4} />
             ) : (
-              <line x1={p.x} y1={630} x2={p.x} y2={650} stroke={C.beam} strokeWidth={4} />
+              <line x1={p.x} y1={640 - tickHalf} x2={p.x} y2={640 + tickHalf} stroke={C.beam} strokeWidth={denom && isInt ? 6 : 4} />
             )}
-            {labeled && (
+            {lbl !== null && lbl !== undefined && lbl !== "" && (
               <text
                 x={vertical ? 1000 : p.x}
-                y={vertical ? p.y + 11 : 700}
+                y={vertical ? p.y + 11 : 704}
                 textAnchor={vertical ? "start" : "middle"}
-                fontSize={v === 0 ? 34 : 30}
-                fontWeight={v === 0 ? 800 : 600}
-                fill={v === 0 ? C.ink : C.muted}
+                fontSize={isZero || (denom && isInt) ? 36 : 30}
+                fontWeight={isZero || (denom && isInt) ? 800 : 700}
+                fill={isZero || (denom && isInt) ? C.ink : C.muted}
               >
-                {num(v)}
+                {lbl}
               </text>
             )}
           </g>
@@ -75,7 +110,7 @@ export function NumberLine({ prev, cur, t, beat }) {
         const e = pos(lerp(a.from ?? 0, a.to, d));
         const y = 640 - 80 - (a.row ?? i) * 90;
         const color = a.color ?? C.blue;
-        const dir = Math.sign(a.to - (a.from ?? 0));
+        const dir = Math.sign(a.to - (a.from ?? 0)) || 1;
         return (
           <g key={i} opacity={Math.min(1, d * 3)}>
             <line x1={s.x} y1={y} x2={e.x} y2={y} stroke={color} strokeWidth={10} strokeLinecap="round" />
@@ -113,6 +148,14 @@ export function NumberLine({ prev, cur, t, beat }) {
         ) : (
           <g transform={`translate(${p.x} 640)`}>
             <circle r={22} fill={C.blue} stroke="#fff" strokeWidth={6} />
+            {cur.markerLabel && (
+              <g transform="translate(0, 108)">
+                <rect x={-Math.max(66, cur.markerLabel.length * 14 + 28)} y={-28} width={Math.max(132, cur.markerLabel.length * 28 + 56)} height={54} rx={14} fill={C.blueSoft} stroke={C.blue} strokeWidth={3} />
+                <text x={0} y={10} textAnchor="middle" fontSize={32} fontWeight={800} fill={C.blueDark}>
+                  {cur.markerLabel}
+                </text>
+              </g>
+            )}
           </g>
         );
       })()}
@@ -262,7 +305,9 @@ export function Area({ prev, cur, t, beat }) {
   const freshCount = cur.show - shownBefore;
   return (
     <svg width={1920} height={1080} style={svgFill}>
+      {/* Una pieza con texto null no se dibuja: así un rectángulo se parte solo en dos franjas. */}
       {pieces.slice(0, cur.show).map((p, i) => {
+        if (p.text === null) return null;
         const a = i < shownBefore ? 1 : stagger(t, i - shownBefore, freshCount, beat.speak);
         return (
           <g key={i} opacity={a}>
@@ -272,7 +317,8 @@ export function Area({ prev, cur, t, beat }) {
         );
       })}
       <text x={x0 + A / 2} y={y0 - 24} textAnchor="middle" fontSize={50} fontWeight={800} fill={C.blueDark}>{labels.a}</text>
-      <text x={x0 - 24} y={y0 + A / 2 + 18} textAnchor="end" fontSize={50} fontWeight={800} fill={C.blueDark}>{labels.a}</text>
+      {/* Con `d` el lado izquierdo es otro número: rectángulo (a + b)(d + c), p. ej. (20 + 6)(10 + 3). */}
+      <text x={x0 - 24} y={y0 + A / 2 + 18} textAnchor="end" fontSize={50} fontWeight={800} fill={C.blueDark}>{labels.d ?? labels.a}</text>
       <g opacity={cur.show > 1 ? 1 : 0}>
         <text x={x0 + A + B / 2} y={y0 - 24} textAnchor="middle" fontSize={50} fontWeight={800} fill={C.amberDark}>{labels.b}</text>
         <text x={x0 - 24} y={y0 + A + B / 2 + 18} textAnchor="end" fontSize={50} fontWeight={800} fill={C.amberDark}>{labels.c ?? labels.b}</text>

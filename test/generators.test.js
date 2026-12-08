@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { generators, generateQuestions, freshQuestions, polish, solvedIn } from "../public/generators.js";
+import { generators, generateQuestions, freshQuestions, lessonSources, polish, solvedIn } from "../public/generators.js";
 import { validateCatalog } from "../public/content.js";
 
 // Solo para pruebas: convierte la notación escolar a JavaScript y evalúa.
@@ -236,6 +236,7 @@ function lote4Answer(expr, id) {
     return ((k - 2) * 180) / k;
   }
   if (id === "area-trapecio" && (m = expr.match(/^Trapecio: bases (\d+) c?m y (\d+) c?m, altura (\d+) c?m$/))) return ((+m[1] + +m[2]) * m[3]) / 2;
+  if (id === "area-trapecio" && (m = expr.match(/^Trapecio: bases (\d+) c?m y (\d+) c?m, área (\d+) c?m²: altura$/))) return (2 * m[3]) / (+m[1] + +m[2]);
   if (id === "plano-cartesiano") {
     const val = (v) => Number(v.replace("−", "-"));
     if ((m = expr.match(/^Punto \((\d+), (\d+)\): ¿(x|y)\?$/))) return m[3] === "x" ? +m[1] : +m[2];
@@ -252,6 +253,8 @@ function lote4Answer(expr, id) {
     const events = { "un número par": (f) => f % 2 === 0, "un número impar": (f) => f % 2, "un número mayor que 4": (f) => f > 4,
       "un número menor que 3": (f) => f < 3, "un múltiplo de 3": (f) => f % 3 === 0 };
     if ((m = expr.match(/^Dado: sacar (\d)$/))) return 1 / 6;
+    if ((m = expr.match(/^Dado de (\d+) caras: sacar (\d+)$/))) return 1 / m[1];
+    if ((m = expr.match(/^Ruleta de (\d+) partes, (\d+) \w+: P\(no \w+\)$/))) return (m[1] - m[2]) / m[1];
     if ((m = expr.match(/^Dado: sacar par$/))) return 0.5;
     if ((m = expr.match(/^Dado: sacar (.+)$/))) return faces.filter(events[m[1]]).length / 6;
     if ((m = expr.match(/^Bolsa: (\d+) \D+ y (\d+) \D+$/))) return m[1] / (+m[1] + +m[2]);
@@ -302,6 +305,7 @@ function lote5Answer(expr, id, prompt) {
     if ((m = expr.match(/^\((−?\d+), (−?\d+)\) reflejado en el eje x: ¿y\?$/))) return -val(m[2]);
     if ((m = expr.match(/^\((−?\d+), (−?\d+)\) rotado 180°: ¿(x|y)\?$/))) return -val(m[3] === "x" ? m[1] : m[2]);
     if ((m = expr.match(/^\((−?\d+), (−?\d+)\) trasladado con \((−?\d+), (−?\d+)\): ¿y\?$/))) return val(m[2]) + val(m[4]);
+    if ((m = expr.match(/^\((−?\d+), (−?\d+)\) reflejado en eje y y trasladado con \((−?\d+), (−?\d+)\): ¿x\?$/))) return -val(m[1]) + val(m[3]);
   }
   if (id === "cuartiles") {
     if ((m = expr.match(/^Percentil (\d+) de (\d+)$/))) return (m[1] * m[2]) / 100;
@@ -345,6 +349,7 @@ function lote6Answer(expr, id) {
     if ((m = expr.match(/^(?:Segmento|Lado) de (\d+) cm, k = (.+)$/))) return m[1] * calc(m[2]);
     if ((m = expr.match(/^\((\d+), (\d+)\) con k = (\d+): ¿y\?$/))) return m[2] * m[3];
     if ((m = expr.match(/^De (\d+) cm a (\d+) cm: ¿k\?$/))) return m[2] / m[1];
+    if ((m = expr.match(/^Lado de (\d+) cm, imagen de (\d+) cm: k$/))) return m[2] / m[1];
     if ((m = expr.match(/^Triángulo de área (\d+) cm², k = (\d+): ¿nueva área\?$/))) return m[1] * m[2] ** 2;
   }
   if (id === "tales") {
@@ -354,6 +359,7 @@ function lote6Answer(expr, id) {
   }
   if (id === "semejanza") {
     if ((m = expr.match(/^Triángulos semejantes: (\d+) → (\d+), (\d+) → \?$/))) return (m[3] * m[2]) / m[1];
+    if ((m = expr.match(/^Triángulo de lados ([\d, y]+) con k = ([\d,]+): lado mayor$/))) return Math.max(...m[1].match(/\d+/g).map(Number)) * Number(m[2].replace(",", "."));
     if ((m = expr.match(/^(Plano|Maqueta|Mapa) 1 : (\d+), (\d+) cm$/))) return (m[3] * m[2]) / (m[1] === "Mapa" ? 100000 : 100);
   }
   if (id === "doble-entrada") {
@@ -366,6 +372,12 @@ function lote6Answer(expr, id) {
     const event = (name) => (name === "par" ? (f) => f % 2 === 0 : name === "impar" ? (f) => f % 2 === 1 : (f) => f === Number(name));
     if ((m = expr.match(/^Dado: (\w+) o (\d)$/))) return faces.filter((f) => event(m[1])(f) || event(m[2])(f)).length / 6;
     if ((m = expr.match(/^Moneda y dado: (cara|sello) y (\d)$/))) return 1 / 12;
+    if ((m = expr.match(/^Dado: (\d), (\d) o (\d)$/))) return new Set(m.slice(1)).size / 6;
+    if ((m = expr.match(/^Moneda y ruleta de (\d) colores: (cara|sello) y \w+$/))) return 1 / (2 * m[1]);
+    if ((m = expr.match(/^Dado de (\d) caras: par o (\d)$/))) {
+      const all = Array.from({ length: +m[1] }, (_, i) => i + 1);
+      return all.filter((f) => f % 2 === 0 || f === +m[2]).length / all.length;
+    }
     if ((m = expr.match(/^(\d) monedas: todas cara$/))) return 1 / 2 ** m[1];
     if (expr === "Dos monedas: dos caras") return 0.25;
     if (expr === "Dos dados: dos 6") return 1 / 36;
@@ -373,6 +385,8 @@ function lote6Answer(expr, id) {
   if (id === "galton") {
     if ((m = expr.match(/^Galton: (\d) filas, ¿caminos\?$/))) return 2 ** m[1];
     if ((m = expr.match(/^Galton: (\d) filas, extremo \w+$/))) return 1 / 2 ** m[1];
+    // Casillas con exactamente una vuelta a la derecha: n caminos de 2ⁿ.
+    if ((m = expr.match(/^Galton: (\d) filas, (casilla central izquierda|segunda casilla desde la izquierda)$/))) return m[1] / 2 ** m[1];
     // Centro: caminos con la mitad a cada lado, C(n, n/2), de 2ⁿ.
     if ((m = expr.match(/^Galton: (\d) filas, centro$/))) {
       const n = Number(m[1]), c = (k) => (k <= 1 ? 1 : k * c(k - 1));
@@ -465,7 +479,7 @@ function lote7Answer(expr, id) {
       for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (a + b === Number(m[1])) count++;
       return count / 36;
     }
-    if ((m = expr.match(/^Dado(?: de (\d) caras)?: valor esperado$/))) return (Number(m[1] ?? 6) + 1) / 2;
+    if ((m = expr.match(/^Dado(?: de (\d+) caras)?: valor esperado$/))) return (Number(m[1] ?? 6) + 1) / 2;
   }
   if (id === "permutaciones") {
     const f = (k) => (k <= 1 ? 1 : k * f(k - 1));
@@ -519,8 +533,12 @@ function lote8Answer(expr, id) {
     if ((m = expr.match(/^Curso A: desviación (\d+); curso B: desviación (\d+)$/))) return Math.min(m[1], m[2]);
   }
   if (id === "probabilidad-condicional") {
-    const conds = { par: (f) => f % 2 === 0, impar: (f) => f % 2 === 1, "mayor que 3": (f) => f > 3, "menor que 4": (f) => f < 4 };
+    const conds = { par: (f) => f % 2 === 0, impar: (f) => f % 2 === 1, "mayor que 2": (f) => f > 2, "mayor que 3": (f) => f > 3, "menor que 4": (f) => f < 4 };
     if ((m = expr.match(/^Fútbol: (\d+); de ellos mujeres: (\d+)$/))) return m[2] / m[1];
+    if ((m = expr.match(/^Dado: (par|impar) sabiendo que salió (.+)$/))) {
+      const cases = [1, 2, 3, 4, 5, 6].filter(conds[m[2]]);
+      return cases.filter(conds[m[1]]).length / cases.length;
+    }
     if ((m = expr.match(/^Dado: (\d) sabiendo que salió (.+)$/))) {
       const cases = [1, 2, 3, 4, 5, 6].filter(conds[m[2]]);
       assert.ok(cases.includes(Number(m[1])), expr);
@@ -587,6 +605,7 @@ function lote9Answer(expr, id) {
     const rad = (d) => (d * Math.PI) / 180;
     if ((m = expr.match(/^(sen|cos) (\d+)°$/))) return Math.round((m[1] === "sen" ? Math.sin : Math.cos)(rad(m[2])));
     if ((m = expr.match(/^Amplitud de (\d+) · sen\(x\)$/))) return +m[1];
+    if ((m = expr.match(/^Valor (máximo|mínimo) de (sen|cos)\(x\)$/))) return m[1] === "máximo" ? 1 : -1;
     if ((m = expr.match(/^(Máximo|Mínimo) de (\d+) · sen\(t\) \+ (\d+)$/))) return +m[3] + (m[1] === "Máximo" ? 1 : -1) * m[2];
     if ((m = expr.match(/^Período de sen\((\d+)x\)$/))) return 360 / m[1];
   }
@@ -609,6 +628,8 @@ function lote10Answer(expr, id, prompt) {
   }
   if (id === "teselados") {
     if ((m = expr.match(/^Ángulos de 90° y (\d) figuras$/))) return 90 * m[1];
+    if ((m = expr.match(/^(\d+) cuadrados \+ \? triángulos equiláteros$/))) return (360 - 90 * m[1]) / 60;
+    if ((m = expr.match(/^([\d° +]+)\+ \? = 360°$/))) return 360 - m[1].match(/\d+/g).reduce((s, x) => s + +x, 0);
     const ang = Number(prompt.match(/(\d+)°/)[1]);
     if (/en una esquina$/.test(expr) && !/4 baldosas/.test(prompt)) return 360 / ang;
     if ((m = prompt.match(/Si juntas (\d+)/))) return 360 - m[1] * ang;
@@ -630,6 +651,7 @@ function lote10Answer(expr, id, prompt) {
     if ((m = expr.match(/^Eje desde (\d+): altura de (?:A \()?(\d+)\)?$/))) return m[2] - m[1];
     if ((m = expr.match(/^Ventas (\d+) y (\d+): % de aumento$/))) return ((m[2] - m[1]) * 100) / m[1];
     if (expr.startsWith("Eje que parte en")) return 0;
+    if ((m = expr.match(/^Eje desde (\d+): barras de (\d+) y (\d+), ¿veces más alta\?$/))) return (m[3] - m[1]) / (m[2] - m[1]);
   }
   if (id === "euclides") {
     if ((m = expr.match(/^p = (\d+), q = (\d+): altura$/))) return Math.sqrt(m[1] * m[2]);
@@ -640,6 +662,7 @@ function lote10Answer(expr, id, prompt) {
   if (id === "recta-ajuste") {
     if ((m = expr.match(/^y = (.+) con x = (\d+)$/))) return evaluate(m[1].replace(/(\d),(\d)/g, "$1.$2"), Number(m[2]));
     if ((m = expr.match(/^Pendiente de \((\d+), (\d+)\) a \((\d+), (\d+)\)$/))) return (m[4] - m[2]) / (m[3] - m[1]);
+    if ((m = expr.match(/^y = (\d+)x \+ (\d+); y = (\d+): ¿x\?$/))) return (m[3] - m[2]) / m[1];
   }
   if (id === "probabilidad-sociedad") {
     if ((m = expr.match(/^1 de cada (\d+) en %$/))) return 100 / m[1];
@@ -796,10 +819,12 @@ function lote12Answer(expr, id, prompt) {
       if ((m = expr.match(/^([\d.]+) entre (\d+)$/))) return n(m[1]) / m[2];
       if ((m = expr.match(/^Luz: ([\d.]+) con (\d+) % de aumento$/))) return n(m[1]) * (1 + m[2] / 100);
       if ((m = expr.match(/^Agua: (\d+) m³ a \$(\d+)$/))) return m[1] * m[2];
+      if ((m = expr.match(/^Agua: (\d+) m³ a \$(\d+) \+ cargo fijo \$([\d.]+)$/))) return m[1] * m[2] + n(m[3]);
       break;
     case "problemas-viajes":
       if ((m = expr.match(/^(\d+) km\/h por (\d+) h$/))) return m[1] * m[2];
       if ((m = expr.match(/^(\d+) km a (\d+) km\/h$/))) return m[1] / m[2];
+      if ((m = expr.match(/^(\d+) km a (\d+) km\/h: ¿minutos\?$/))) return (m[1] / m[2]) * 60;
       if ((m = expr.match(/^Sale (\d+):(\d+), dura (\d+) h (\d+) min: ¿minutos de (?:llegada|la hora de llegada)\?$/))) return (Number(m[2]) + Number(m[4])) % 60;
       if ((m = expr.match(/^Bicicleta (\d+) km\/h, (\d+) km$/))) return m[2] / m[1];
       break;
@@ -1286,7 +1311,7 @@ function lote16Answer(expr, id) {
       if ((m = stem.match(/^Sector de (\d+)°, radio (\d+) cm: perímetro$/))) return r2((2 * 3.14 * m[2] * m[1]) / 360 + 2 * m[2]);
       if ((m = stem.match(/^Semicírculo de radio (\d+) cm: perímetro$/))) return r2(3.14 * m[1] + 2 * m[1]);
       if ((m = stem.match(/^Segmento circular de 90°, radio (\d+) cm: área$/))) return r2((3.14 * m[1] ** 2) / 4 - m[1] ** 2 / 2);
-      if ((m = stem.match(/^Segmento circular de 180°, radio (\d+) cm: área$/))) return r2((3.14 * m[1] ** 2) / 2 - m[1] ** 2);
+      if ((m = stem.match(/^Semicírculo menos triángulo inscrito, radio (\d+) cm: área$/))) return r2((3.14 * m[1] ** 2) / 2 - m[1] ** 2);
       break;
     }
     case "homotecia-propiedades":
@@ -1477,17 +1502,34 @@ test("curated curriculum questions match the generator checks", async () => {
 test("la sesión no repite el ejercicio que la idea clave o el ejemplo ya resolvieron", async () => {
   const { lessons } = await import("../public/learning.js");
   const { curriculumLessons } = await import("../public/curriculum.js");
-  const lesson = curriculumLessons.find((l) => l.id === "base-valor-posicional");
-  assert.ok(solvedIn(lesson.examples, lesson.questions[0]), "«En 482, el 4 vale 400» resuelve «¿Cuánto vale el 4 en 482?»");
-  assert.ok(!solvedIn(lesson.examples, lesson.questions[1]));
+  const { IDEA_EXTRAS } = await import("../public/lesson-notes.js");
+  const { videoCorpus } = await import("../public/video-corpus.js");
+  const q482 = ["¿Cuánto vale el 4 en 482?", 400];
+  assert.ok(solvedIn("En 482, el 4 está en el lugar de las centenas: vale 4 · 100 = 400.", q482), "«En 482, el 4 vale 400» resuelve «¿Cuánto vale el 4 en 482?»");
+  assert.ok(!solvedIn("En 375, el 3 está en el lugar de las centenas: vale 3 · 100 = 300.", q482));
+  assert.ok(solvedIn([482, 4, 100, 400], q482), "también acepta los números de un beat de video");
+  assert.ok(solvedIn("3 km = 3 · 1.000 = 3.000 m.", ["3 km = ? m", 3000]), "detecta dato único < 10 con respuesta distintiva");
+  assert.ok(solvedIn("Un círculo de radio 3 cm tiene área 28,26 cm².", ["Círculo de radio 3 cm: área", 28.26]));
+  assert.ok(solvedIn("4! = 4 · 3 · 2 · 1 = 24", ["4!", 24]));
+  assert.ok(!solvedIn("Bolsa con 5 bolitas, respuesta 1", ["Bolsa con 5 rojas\n1. Seguro\n2. Posible\n3. Imposible", 1]), "no da falso positivo en alternativa con 1 dato pequeño");
+  const extraFiltered = freshQuestions(
+    { id: "base-longitud", concept: "", examples: "" },
+    [["3 km = ? m", 3000, "", "", ""]],
+    [0],
+    () => 0.4,
+    ["3 km son 3.000 m."],
+  );
+  assert.notEqual(extraFiltered[0][0], "3 km = ? m", "freshQuestions también filtra textos extra (video/notas)");
   for (const l of [...lessons, ...curriculumLessons].filter((l) => generators[l.id])) {
     let s = 11;
     const rng = () => ((s = (s * 16807) % 2147483647) / 2147483647);
     for (let k = 0; k < 20; k++) {
       const base = k === 0 ? l.questions : generateQuestions(l.id, [0, 1, 2, 3], rng);
-      const qs = freshQuestions(l, base, [0, 1, 2, 3], rng);
+      const seen = [IDEA_EXTRAS[l.id], ...(videoCorpus[l.id] ?? [])];
+      const qs = freshQuestions(l, base, [0, 1, 2, 3], rng, seen);
+      const sources = lessonSources(l, IDEA_EXTRAS[l.id], videoCorpus[l.id]);
       for (const q of qs) {
-        assert.ok(!solvedIn(l.examples, q) && !solvedIn(l.concept, q), `${l.id}: «${q[0]}» ya está resuelto en la lección`);
+        assert.ok(!sources.some((t) => solvedIn(t, q)), `${l.id}: «${q[0]}» ya está resuelto en la lección o en su video`);
       }
       assert.equal(new Set(qs.map((q) => q[0])).size, qs.length, `${l.id}: ejercicios repetidos en la sesión`);
     }

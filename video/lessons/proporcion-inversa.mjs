@@ -1,39 +1,47 @@
-// Metáfora: Más Pintores, Menos Días — con igual trabajo, el doble de pintores tarda la mitad: el producto se mantiene.
-const painters = (n, days) => ({ type: "tokens", size: 64, groups: [{ icon: "🧑‍🎨", count: n, cols: n, label: `${n} pintores: ${days} días` }] });
-
+// Metáfora: la barra fija de trabajo — el trabajo total no cambia; si hay más
+// personas, la barra se parte en más bloques y cada bloque es más corto.
 export default {
   id: "proporcion-inversa",
   title: "Proporción inversa",
   grade: "7° Básico",
   beats: [
     {
-      say: "Imagina pintar una casa entera: dos pintores trabajando al mismo ritmo tardan seis días. ¿Qué pasa si llegan más pintores para hacer ese mismo trabajo?",
-      visual: painters(2, 6),
+      say: "Instalar el internet de un edificio son treinta horas de trabajo. Cinco técnicos se reparten esa barra en cinco bloques: seis horas cada uno.",
+      visual: { type: "bar", total: "Trabajo total: 30 horas", parts: 5, filled: 5, partLabel: "6 h", caption: "5 técnicos × 6 horas" },
+      eq: "5 · 6 = 30",
     },
     {
-      say: "Con el doble de pintores, cuatro en vez de dos, la casa se termina en la mitad del tiempo: tres días. Más pintores, menos días.",
-      visual: painters(4, 3),
-      eq: "2 · 6 = 4 · 3 = 12",
+      say: "Si llegan cinco técnicos más, son diez. La barra de trabajo es la misma, pero se parte en diez bloques: tres horas. El doble de técnicos, la mitad del tiempo.",
+      visual: { type: "bar", total: "Trabajo total: 30 horas", parts: 10, filled: 10, partLabel: "3 h", caption: "10 técnicos × 3 horas" },
+      eq: "10 · 3 = {{30}}",
     },
     {
-      say: "Esa es la proporción inversa: cuando una cantidad sube, la otra baja en la misma proporción, pero el producto total siempre se mantiene igual a doce días de trabajo.",
-      visual: { type: "lines", lines: ["2 pintores · 6 días = 12", "4 pintores · 3 días = 12", "6 pintores · {{2}} días = 12"] },
-      eq: "",
+      say: "Eso es una proporción inversa: cuando una cantidad sube, la otra baja. Lo que no cambia es el producto: el largo de la barra.",
+      visual: { type: "table", headers: ["Técnicos", "Horas", "Producto"], rows: [["5", "6", "30"], ["10", "3", "30"], ["6", "?", "30"]] },
     },
     {
-      say: "Ojo con la trampa clásica: nunca apliques regla de tres directa diciendo que más pintores tardan más días. Pregúntate siempre si tiene sentido: con más ayuda se termina antes.",
-      visual: { type: "cards", items: [{ icon: "⚠️", title: "Más pintores, menos días", text: "Si una sube y la otra baja, el producto es constante" }] },
+      say: "Un error común es pensar que con más técnicos se tarda más, o usar la regla de tres directa. Pregúntate: ¿tiene sentido? Con más ayuda se termina antes.",
+      visual: { type: "cards", items: [{ icon: "⚠️", title: "¿Tiene sentido?", text: "Más personas, menos tiempo" }] },
     },
     {
-      say: "Para resolver cualquier caso, multiplica primero para hallar el trabajo total y luego divide por la nueva cantidad: dos por seis es doce, y doce dividido en cuatro da tres días.",
-      visual: { type: "lines", lines: ["Total: 2 · 6 = [[12]]", "12 ÷ 4 = {{3}} días"] },
+      say: "Para resolver: multiplica para encontrar la barra completa y divide por la nueva cantidad. Con seis técnicos: treinta horas entre seis, cinco horas.",
+      visual: {
+        type: "machine",
+        input: "5 · 6",
+        ops: [
+          { tag: "barra", name: "= 30 h", out: "30" },
+          { tag: "6 técnicos", name: "÷ 6", out: "5 h" },
+        ],
+        label: "Total fijo ÷ nueva cantidad",
+      },
+      eq: "30 ÷ 6 = {{5 horas}}",
     },
     {
-      say: "Recuerda más pintores, menos días: con el mismo trabajo, el doble de pintores tarda la mitad; el producto se mantiene constante, así que multiplica para hallar el total y divide por la nueva cantidad.",
+      say: "Recuerda la barra fija: en la proporción inversa, si una cantidad sube la otra baja. Multiplica para el total y divide por la nueva cantidad.",
       visual: {
         type: "list",
-        title: "Más Pintores, Menos Días",
-        items: ["🧑‍🎨 Con el mismo trabajo, más pintores tardan menos días.", "✖️ El producto siempre se mantiene constante.", "➗ Multiplica para el total y divide por la nueva cantidad."],
+        title: "La barra fija de trabajo",
+        items: ["📏 El total (el producto) no cambia.", "🔁 Si una sube, la otra baja.", "✖️ Total = cantidad · tiempo.", "➗ Nuevo tiempo = total ÷ nueva cantidad."],
       },
     },
   ],

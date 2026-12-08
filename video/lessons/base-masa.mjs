@@ -1,37 +1,40 @@
-// Metáfora: La Balanza del Kilo — 1 kg son 1.000 g: de kilos a gramos multiplica por 1.000.
+// Metáfora: el paquete de azúcar pesa un kilo y un clip, un gramo; un kilo se
+// reparte en partes iguales de gramos.
 export default {
   id: "base-masa",
   title: "Medidas de masa",
   grade: "Base",
   beats: [
     {
-      say: "Imagina la balanza del kilo en el almacén: en un platillo pones un paquete de azúcar de un kilogramo, y para equilibrarlo necesitas mil clips de un gramo en el otro. Un kilo son mil gramos.",
-      visual: { type: "cards", items: [{ icon: "🧂", title: "1 kg", text: "Un paquete de azúcar" }, { icon: "📎", title: "1 g", text: "Un clip (1.000 equilibran 1 kg)" }] },
+      say: "Un paquete de azúcar pesa un kilogramo. Un clip pesa cerca de un gramo. Un kilo son mil gramos: mil clips en la balanza equilibran un paquete de azúcar.",
+      visual: { type: "cards", items: [{ icon: "🍚", title: "1 kg", text: "un paquete de azúcar" }, { icon: "📎", title: "1 g", text: "un clip" }] },
       eq: "1 kg = 1.000 g",
     },
     {
-      say: "Para pasar dos kilos a gramos, multiplica por mil: dos paquetes de azúcar equivalen a dos mil gramos.",
-      visual: { type: "lines", lines: ["2 kg → g", "2 · 1.000 = {{2.000 g}}"] },
+      say: "Cuatro kilos a gramos: de una unidad grande a una chica, multiplica por mil. Cuatro mil gramos.",
+      visual: { type: "bar", total: "4 kg", parts: 4, filled: 4, partLabel: "1.000 g", caption: "4 paquetes de 1.000 g" },
+      eq: "4 kg = 4 · 1.000 = {{4.000 g}}",
     },
     {
-      say: "En la balanza del kilo, medio kilo es la mitad de mil, quinientos gramos; y un cuarto de kilo son doscientos cincuenta gramos.",
-      visual: { type: "bar", total: "1 kg = 1.000 g", parts: 4, filled: 2, partLabel: "250 g", caption: "Medio kilo = 500 g" },
+      say: "Un cuarto de kilo es partir el kilo en cuatro partes iguales: mil entre cuatro, doscientos cincuenta gramos.",
+      visual: { type: "bar", total: "1 kg = 1.000 g", parts: 4, filled: 1, partLabel: "250 g", caption: "1/4 kg" },
+      eq: "1/4 kg = {{250 g}}",
     },
     {
-      say: "Para sumar o restar masas, pon todo en la misma unidad. Si tienes tres kilos de harina y usas cuatrocientos gramos, pasa tres kilos a tres mil gramos y resta: dos mil seiscientos gramos.",
-      visual: { type: "lines", lines: ["Paso 1: 3 kg = 3.000 g", "Paso 2: 3.000 − 400 = {{2.600 g}}"] },
-      eq: "",
+      say: "Para restar, pasa todo a la misma unidad. Tienes dos kilos de arroz y usas trescientos cincuenta gramos: dos mil menos trescientos cincuenta, quedan mil seiscientos cincuenta gramos.",
+      visual: { type: "bar", total: "2 kg = 2.000 g", parts: 20, filled: 16.5, partLabel: "100 g", caption: "Usas 350 g: quedan 1.650 g" },
+      eq: "2.000 − 350 = {{1.650 g}}",
     },
     {
-      say: "Ojo con el error típico: nunca restes tres menos cuatrocientos mezclando kilos con gramos. Pasa todo a gramos primero.",
-      visual: { type: "cards", items: [{ icon: "⚠️", title: "Misma unidad", text: "Nunca mezcles kg y g: pasa todo a gramos primero" }] },
+      say: "Ojo: no restes dos menos trescientos cincuenta. Primero pasa los kilos a gramos.",
+      visual: { type: "cards", items: [{ icon: "⚠️", title: "Misma unidad primero", text: "2 kg − 350 g = 2.000 g − 350 g" }] },
     },
     {
-      say: "Recuerda la balanza del kilo: un kilogramo son mil gramos; de kilos a gramos multiplica por mil, de gramos a kilos divide por mil, y calcula siempre en la misma unidad.",
+      say: "Recuerda: un kilo son mil gramos. De kilos a gramos, multiplica por mil; de gramos a kilos, divide. Y antes de sumar o restar, usa la misma unidad.",
       visual: {
         type: "list",
-        title: "La Balanza del Kilo",
-        items: ["⚖️ 1 kg = 1.000 g (1 paquete de azúcar = 1.000 clips).", "⬇️ De kilos a gramos: multiplica por 1.000.", "⬆️ De gramos a kilos: divide por 1.000.", "🔁 Calcula siempre en la misma unidad."],
+        title: "Medidas de masa",
+        items: ["🍚 1 kg = 1.000 g.", "✖️ kg → g: · 1.000.", "➗ g → kg: ÷ 1.000.", "⚖️ Suma y resta en la misma unidad."],
       },
     },
   ],

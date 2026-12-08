@@ -1,35 +1,87 @@
-// Metáfora: La Boleta en Porciones — suma primero el 10% de propina a la boleta y después divide parejo.
+// Metáfora: La Boleta en Porciones — la cuenta es una barra de 10 partes; la
+// propina del 10 % añade 1 bloque igual y el total se reparte en barras 3D.
 export default {
   id: "problemas-cuentas",
   title: "Problemas: cuentas de la casa",
   grade: "7° Básico",
   beats: [
     {
-      say: "Imagina que cuatro amigos terminan de comer en un restorán y llega la boleta por veinticuatro mil pesos, más diez por ciento de propina. Hay que partir la boleta en porciones iguales.",
-      visual: { type: "cards", items: [{ icon: "🧾", title: "La Boleta en Porciones", text: "Cuenta $24.000 · Propina 10 % · 4 personas" }] },
+      say: "Tres amigos cenan juntos y llega una cuenta de treinta mil pesos. Imagina la boleta como una barra partida en diez porciones iguales: cada diez por ciento vale tres mil pesos.",
+      visual: {
+        type: "bar",
+        total: "Cuenta $30.000 (100 %)",
+        parts: 10,
+        filled: 10,
+        partLabel: "$3.000",
+        caption: "Cada bloque de 10 % vale $3.000",
+      },
+      eq: "10 % de 30.000 = 30.000 ÷ 10 = {{$3.000}}",
     },
     {
-      say: "Primero calcula la propina del diez por ciento: dividir por diez quita un cero, así que la propina son dos mil cuatrocientos pesos.",
-      visual: { type: "lines", lines: ["Paso 1: 24.000 ÷ 10 = {{2.400}}"] },
+      say: "Agregar el diez por ciento de propina es pegar una porción más encima de la cuenta: treinta mil más tres mil suman treinta y tres mil pesos en total.",
+      visual: {
+        type: "bars3d",
+        stacked: true,
+        series: ["Cuenta ($30.000)", "Propina 10 % ($3.000)"],
+        bars: [
+          { label: "Solo cuenta", values: [30000], display: "$30.000" },
+          { label: "Con propina", values: [30000, 3000], display: "$33.000" },
+        ],
+        highlight: 1,
+        badgeTitle: "Total con propina",
+        badge: "30.000 + 3.000 = $33.000",
+      },
+      eq: "30.000 + 3.000 = {{$33.000}}",
     },
     {
-      say: "Suma esa propina a la boleta antes de repartir: veinticuatro mil más dos mil cuatrocientos da veintiséis mil cuatrocientos pesos. Ojo: si divides antes, te arriesgas a olvidar la propina.",
-      visual: { type: "lines", lines: ["Paso 1: propina 2.400", "Paso 2: 24.000 + 2.400 = {{26.400}}"] },
+      say: "Ahora repartimos los treinta y tres mil en partes iguales entre los tres amigos: treinta y tres mil dividido en tres entrega once mil pesos por persona.",
+      visual: {
+        type: "bars3d",
+        bars: [
+          { label: "Amigo 1", value: 11000, display: "$11.000", color: "blue" },
+          { label: "Amigo 2", value: 11000, display: "$11.000", color: "amber" },
+          { label: "Amigo 3", value: 11000, display: "$11.000", color: "green" },
+        ],
+        badgeTitle: "Reparto justo",
+        badge: "33.000 ÷ 3 = $11.000",
+      },
+      eq: "33.000 ÷ 3 = {{$11.000}}",
     },
     {
-      say: "Recién ahora corta la boleta completa en cuatro porciones parejas: veintiséis mil cuatrocientos dividido en cuatro da seis mil seiscientos pesos cada uno.",
-      visual: { type: "lines", lines: ["Paso 3: 26.400 ÷ 4 = {{6.600}}"] },
+      say: "En las boletas de la casa funciona igual cuando sube una tarifa. Si el gas costaba quince mil y sube diez por ciento, se suma un bloque de mil quinientos y la nueva cuenta queda en dieciséis mil quinientos.",
+      visual: {
+        type: "bars3d",
+        stacked: true,
+        series: ["Tarifa anterior", "Aumento (+10 %)"],
+        bars: [
+          { label: "Antes", values: [15000], display: "$15.000" },
+          { label: "Con alza", values: [15000, 1500], display: "$16.500" },
+        ],
+        highlight: 1,
+        badgeTitle: "Aumento 10 %",
+        badge: "15.000 + 1.500 = $16.500",
+      },
+      eq: "15.000 + 1.500 = {{$16.500}}",
     },
     {
-      say: "Con las cuentas de la casa pasa igual: si la luz cuesta veinte mil y sube un cinco por ciento, el aumento son mil pesos, y la nueva boleta es veintiún mil.",
-      visual: { type: "lines", lines: ["5 % de 20.000 = 1.000", "20.000 + 1.000 = {{21.000}}"] },
+      say: "Ojo con no quedarse a medias: si te preguntan el total a pagar con propina o con alza, no entregues solo el aumento; súmalo a la cuenta original antes de responder.",
+      visual: {
+        type: "cards",
+        items: [{ icon: "⚠️", title: "Aumento ≠ total final", text: "1.500 es el alza · 15.000 + 1.500 = 16.500 es la cuenta nueva" }],
+      },
+      eq: "",
     },
     {
-      say: "Recuerda la boleta en porciones: suma primero el diez por ciento de propina o el aumento a la boleta completa, y después divide parejo entre todas las personas.",
+      say: "Recuerda la boleta en porciones: el diez por ciento es dividir por diez, un aumento o propina se suma encima de la cuenta y repartir entre personas divide el total.",
       visual: {
         type: "list",
         title: "La Boleta en Porciones",
-        items: ["🧾 Propina del 10 %: divide por 10 y súmala a la boleta.", "👥 Después divide el total parejo por las personas.", "📈 En un aumento de cuenta, calcula el % y súmalo."],
+        items: [
+          "🛒 10 % = 1 bloque de 10 (divide por 10).",
+          "➕ Propina o alza: calcula el porcentaje y súmalo al total.",
+          "➗ Repartir en partes iguales: divide por la cantidad de personas.",
+          "📈 Revisa si te piden el recargo o el total final.",
+        ],
       },
     },
   ],

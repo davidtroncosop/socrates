@@ -1,5 +1,7 @@
-// Metáfora: El Podio vs. el Equipo — en el podio importa el orden (permutación); en el equipo, no (combinación).
-const people = (n) => ({ type: "tokens", size: 70, groups: [{ icon: "🧍", count: n, cols: n, label: `${n} personas` }] });
+// Metáfora: Asientos que se ocupan vs. fotos repetidas — cada persona que se
+// sienta bloquea una silla (n · (n − 1) · …); sin cargos, reordenar a los mismos
+// elegidos da la misma foto, así que se divide.
+const seats = (opts) => ({ type: "bars", ymax: 6, ystep: 1, bars: opts.map((v, i) => ({ label: `${i + 1}º asiento`, values: [v] })) });
 
 export default {
   id: "permutaciones",
@@ -7,32 +9,35 @@ export default {
   grade: "2° Medio",
   beats: [
     {
-      say: "Imagina cuatro personas armando una fila para una foto, donde sí importa quién va primero y quién va después. ¿De cuántas formas distintas pueden ordenarse?",
-      visual: people(4),
+      say: "¿De cuántas formas se pueden sentar cinco personas en una fila de cinco asientos?",
+      visual: { type: "tokens", size: 70, groups: [{ icon: "🧍", count: 5, cols: 5, label: "5 personas" }, { op: "→" }, { icon: "🪑", count: 5, cols: 5, label: "5 asientos" }] },
     },
     {
-      say: "El primer lugar tiene cuatro opciones. El segundo, tres, porque uno ya se ubicó. El tercero, dos. Y el último, una.",
-      visual: { type: "lines", lines: ["1° lugar: 4", "2° lugar: 3", "3° lugar: 2", "4° lugar: 1"] },
+      say: "El primer asiento tiene cinco opciones. Cuando alguien se sienta, ocupa una silla: el segundo asiento tiene cuatro opciones, el tercero tres, y así hasta el último, que tiene una sola.",
+      visual: seats([5, 4, 3, 2, 1]),
+      eq: "5 · 4 · 3 · 2 · 1",
     },
     {
-      say: "Se multiplican: cuatro por tres por dos por uno, veinticuatro. Se escribe cuatro factorial.",
-      eq: "4! = 4 · 3 · 2 · 1 = 24",
+      say: "Se multiplican: cinco por cuatro por tres por dos por uno, ciento veinte. Se escribe cinco factorial.",
+      visual: seats([5, 4, 3, 2, 1]),
+      eq: "5! = {{120}}",
     },
     {
-      say: "En un podio de tres medallas entre cinco corredores el orden importa, porque no es lo mismo oro que bronce. Es una permutación: cinco por cuatro por tres, sesenta podios.",
-      visual: { type: "lines", lines: ["🥇 5 · 🥈 4 · 🥉 3", "= {{60}}"] },
-      eq: "",
+      say: "En un podio de tres entre seis corredores importa el orden, pero solo hay tres lugares: seis por cinco por cuatro, ciento veinte.",
+      visual: { type: "bars", ymax: 6, ystep: 1, bars: [{ label: "1º", values: [6] }, { label: "2º", values: [5] }, { label: "3º", values: [4] }] },
+      eq: "6 · 5 · 4 = {{120}}",
     },
     {
-      say: "Pero en un equipo de dos amigos entre cinco el orden no importa: Ana con Beto es el mismo equipo que Beto con Ana. Es una combinación: cinco por cuatro es veinte, y divides por dos para no repetir parejas: diez equipos.",
-      visual: { type: "lines", lines: ["5 · 4 = 20 parejas con orden", "20 ÷ 2 = {{10}} sin orden"] },
+      say: "Pero si eliges dos amigos de seis para un equipo sin cargos, el orden no importa: Ana y Beto es la misma foto que Beto y Ana. Con orden serían seis por cinco, treinta; cada foto aparece dos veces, así que son quince.",
+      visual: { type: "tokens", size: 64, groups: [{ icon: "👧", count: 1, label: "Ana" }, { icon: "👦", count: 1, label: "Beto" }, { op: "=" }, { icon: "👦", count: 1, label: "Beto" }, { icon: "👧", count: 1, label: "Ana" }] },
+      eq: "6 · 5 ÷ 2 = {{15}}",
     },
     {
-      say: "Recuerda el podio versus el equipo: en el podio importa el orden y multiplicas bajando de a uno; en el equipo no importa el orden, así que divide por las formas de ordenar a los elegidos.",
+      say: "Recuerda: si importa el orden, cada persona ocupa un asiento y multiplicas bajando de a uno. Si no importa, divides por las formas de reordenar a los elegidos, porque son la misma foto.",
       visual: {
         type: "list",
-        title: "El Podio vs. el Equipo",
-        items: ["🥇 Podio (permutación): importa el orden, multiplica bajando.", "👥 Equipo (combinación): no importa el orden, divide repetidos.", "🔢 n! = n · (n − 1) · … · 1."],
+        title: "Asientos y fotos",
+        items: ["🪑 Importa el orden: n · (n − 1) · …", "❗ n! ordena a todos.", "📸 Sin orden: divide por las fotos repetidas."],
       },
     },
   ],

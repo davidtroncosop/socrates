@@ -992,7 +992,8 @@ function potenciasNegativas(rng, level) {
   }
   const [a, k] = level === 1 ? [int(rng, 2, 9), 1] : level === 2 ? [int(rng, 2, 5), 2] : [pick(rng, [2, 10]), int(rng, 2, 3)];
   const p = a ** k;
-  return [`${a}${sup(-k)}`, 1 / p, "Calcula la potencia. Puedes responder como fracción, por ejemplo 1/3.",
+  const sample = p === 3 ? "1/5" : "1/3";
+  return [`${a}${sup(-k)}`, 1 / p, `Calcula la potencia. Puedes responder como fracción, por ejemplo ${sample}.`,
     k === 1 ? `Sigue el patrón: ${a}¹ = ${a}, ${a}⁰ = 1, ${a}⁻¹ = 1 ÷ ${a}.` : `Da vuelta la potencia: ${a}${sup(-k)} = 1/${a}${sup(k)}.`,
     k === 1 ? `${a}⁻¹ = 1/${a}.` : `${a}${sup(k)} = ${p}, así que ${a}${sup(-k)} = 1/${p}.`,
     [[-p, "El exponente negativo no da un número negativo: da una fracción."], [-a * k, "No se multiplica la base por el exponente."]]];
@@ -1809,8 +1810,8 @@ function ecuacionCuadratica(rng, level) {
   }
   if (level === 2) {
     const [p, q] = shuffle(rng, [1, 2, 3, 4, 5, 6, 7]).slice(0, 2).sort((a, b) => a - b);
-    return [`x² − ${p + q}x + ${p * q} = 0, solución mayor`, q, "Resuelve. Escribe la solución mayor.", `Busca dos números que sumen ${p + q} y multipliquen ${p * q}.`,
-      `${p} y ${q}: (x − ${p})(x − ${q}) = 0. La mayor es ${q}.`, [[p, "Esa es la menor."], [p * q, `Ese es el número sin x (${p * q}). Las soluciones son ${p} y ${q}.`]]];
+    return [`x² − ${p + q}x + ${p * q} = 0, solución mayor`, q, "Resuelve. Escribe la solución mayor.", `Busca dos números que sumen −${p + q} y multipliquen ${p * q} (las soluciones suman ${p + q}).`,
+      `−${p} y −${q}: (x − ${p})(x − ${q}) = 0. Las soluciones son ${p} y ${q}; la mayor es ${q}.`, [[p, "Esa es la menor."], [p * q, `Ese es el número sin x (${p * q}). Las soluciones son ${p} y ${q}.`]]];
   }
   const b = int(rng, 2, 9);
   return [`x² + ${b}x = 0, solución distinta de 0`, -b, `Resuelve x² + ${b}x = 0. Una solución es 0; ¿cuál es la otra?`, `Saca x factor común: x(x + ${b}) = 0.`,
@@ -1920,9 +1921,10 @@ function vectores(rng, level) {
 
 function variableAleatoria(rng, level) {
   if (level === 0 || level === 3) {
-    const n = level === 0 ? 2 : 3;
+    // El video ya resuelve las 3 monedas completas: el desafío usa 4.
+    const n = level === 0 ? 2 : 4;
     const k = int(rng, 0, n);
-    const w = n === 2 ? [1, 2, 1][k] : [1, 3, 3, 1][k];
+    const w = n === 2 ? [1, 2, 1][k] : [1, 4, 6, 4, 1][k];
     return [`${n} monedas: P(X = ${k})`, w / 2 ** n, `Lanzas ${n} monedas y X es el número de caras. ¿Cuál es P(X = ${k})?`, `🪙 Hay ${2 ** n} casos. ¿En cuántos hay ${k} caras?`,
       `${w} de ${2 ** n} = ${w}/${2 ** n}.`, [[1 / 2 ** n, `Hay ${w} casos con ${k} caras.`], [1 / (n + 1), "Los valores de X no son igual de probables: cuenta los casos."]]];
   }
@@ -1932,7 +1934,7 @@ function variableAleatoria(rng, level) {
     return [`2 dados: P(suma = ${s})`, w / 36, `Lanzas 2 dados y X es la suma. ¿Cuál es P(X = ${s})? Responde como fracción.`, "Hay 36 casos. Cuenta los pares que suman.",
       `${w} de 36 = ${w}/36.`, [[1 / 11, "Las sumas no son igual de probables. Cuenta los 36 casos."]]];
   }
-  const faces = pick(rng, [4, 6, 8]);
+  const faces = pick(rng, [6, 8, 10]);
   return [`Dado de ${faces} caras: valor esperado`, (faces + 1) / 2, `¿Cuál es el valor esperado al lanzar un dado de ${faces} caras (del 1 al ${faces})?`, `Promedio de 1 a ${faces}.`,
     `${(faces * (faces + 1)) / 2} ÷ ${faces} = ${dec((faces + 1) / 2)}.`, [[(faces * (faces + 1)) / 2, `Esa es la suma. Divide por ${faces}.`], [faces / 2, "Promedia todas las caras."]]];
 }
@@ -2848,9 +2850,10 @@ function baseArea(rng, level) {
 const BASE_NAME = { 3: "triangular", 4: "cuadrada", 5: "pentagonal", 6: "hexagonal", 8: "octogonal" };
 function baseCuerpos(rng, level) {
   const what = pick(rng, ["caras", "aristas", "vértices"]);
+  const cuantas = what === "vértices" ? "¿Cuántos" : "¿Cuántas";
   if (level === 0) {
     const [v, why] = { caras: [6, "arriba, abajo y 4 a los lados: 6 caras."], aristas: [12, "4 arriba, 4 abajo y 4 de pie: 12 aristas."], vértices: [8, "4 esquinas arriba y 4 abajo: 8 vértices."] }[what];
-    return [`Cubo: ¿${what}?`, v, `¿Cuántas ${what} tiene un cubo?`, "🎲 Piensa en un dado y recórrelo de arriba hacia abajo.", `Un cubo tiene ${why}`,
+    return [`Cubo: ¿${what}?`, v, `${cuantas} ${what} tiene un cubo?`, "🎲 Piensa en un dado y recórrelo de arriba hacia abajo.", `Un cubo tiene ${why}`,
       [[6, "Esas son las caras."], [12, "Esas son las aristas (los bordes)."], [8, "Esos son los vértices (las esquinas)."]].filter(([n]) => n !== v)];
   }
   const n = pick(rng, [3, 4, 5, 6, 8]);
@@ -2860,7 +2863,7 @@ function baseCuerpos(rng, level) {
       aristas: [3 * n, "Cuenta los bordes de la base de arriba, los de abajo y los que van de pie.", `${n} arriba + ${n} abajo + ${n} de pie = ${3 * n} aristas.`],
       vértices: [2 * n, "Cuenta las esquinas de la base de arriba y las de abajo.", `${n} arriba + ${n} abajo = ${2 * n} vértices.`],
     }[what];
-    return [`Prisma de base ${BASE_NAME[n]}: ¿${what}?`, v, `Un prisma tiene dos bases iguales y caras laterales con forma de rectángulo. ¿Cuántas ${what} tiene un prisma de base ${BASE_NAME[n]} (${n} lados)?`,
+    return [`Prisma de base ${BASE_NAME[n]}: ¿${what}?`, v, `Un prisma tiene dos bases iguales y caras laterales con forma de rectángulo. ${cuantas} ${what} tiene un prisma de base ${BASE_NAME[n]} (${n} lados)?`,
       `📦 ${hint}`, why, [[n, `La base tiene ${n} lados, pero el prisma tiene más ${what}.`]]];
   }
   if (level === 2) {
@@ -2869,7 +2872,7 @@ function baseCuerpos(rng, level) {
       aristas: [2 * n, "Cuenta los bordes de la base y los que suben hasta la punta.", `${n} en la base + ${n} hasta la punta = ${2 * n} aristas.`],
       vértices: [n + 1, "Cuenta las esquinas de la base y la punta.", `${n} esquinas + 1 punta = ${n + 1} vértices.`],
     }[what];
-    return [`Pirámide de base ${BASE_NAME[n]}: ¿${what}?`, v, `Una pirámide tiene una base y caras con forma de triángulo que se juntan en una punta. ¿Cuántas ${what} tiene una pirámide de base ${BASE_NAME[n]} (${n} lados)?`,
+    return [`Pirámide de base ${BASE_NAME[n]}: ¿${what}?`, v, `Una pirámide tiene una base y caras con forma de triángulo que se juntan en una punta. ${cuantas} ${what} tiene una pirámide de base ${BASE_NAME[n]} (${n} lados)?`,
       `🔺 ${hint}`, why, [[n, `La base tiene ${n} lados, pero la pirámide tiene más ${what}.`]]];
   }
   const prism = rng() < 0.5;
@@ -2878,14 +2881,18 @@ function baseCuerpos(rng, level) {
     "Reemplaza en la fórmula y despeja las aristas.", `${c} + ${v} − aristas = 2, así que aristas = ${c + v} − 2 = ${a}.`, [[c + v, "Falta restar 2."], [c + v + 2, "Se resta 2, no se suma."]]];
 }
 
-const SYMMETRIC = [["un cuadrado", 4, "por la mitad de los lados (2) y por las diagonales (2)"], ["un rectángulo que no es cuadrado", 2, "solo por la mitad de los lados: las diagonales no calzan"],
-  ["un triángulo equilátero", 3, "desde cada vértice hasta la mitad del lado opuesto"], ["un rombo que no es cuadrado", 2, "solo por sus dos diagonales"],
-  ["un triángulo isósceles que no es equilátero", 1, "solo por la línea que baja desde el vértice entre los lados iguales"]];
+const SYMMETRIC = [
+  ["un cuadrado", 4, "por la mitad de los lados (2) y por las diagonales (2)", [2, "Además de las mitades de los lados, las dos diagonales también son ejes de simetría."]],
+  ["un rectángulo que no es cuadrado", 2, "solo por la mitad de los lados: las diagonales no calzan", [4, "En un rectángulo no cuadrado, las diagonales no calzan al doblar."]],
+  ["un triángulo equilátero", 3, "desde cada vértice hasta la mitad del lado opuesto", [1, "Los 3 lados son iguales: tiene 3 ejes, uno desde cada vértice."]],
+  ["un rombo que no es cuadrado", 2, "solo por sus dos diagonales", [4, "En un rombo no cuadrado, solo las dos diagonales calzan al doblar."]],
+  ["un triángulo isósceles que no es equilátero", 1, "solo por la línea que baja desde el vértice entre los lados iguales", [3, "Solo el triángulo equilátero tiene 3 ejes; el isósceles tiene 1 eje que baja entre sus dos lados iguales."]],
+];
 function baseSimetria(rng, level) {
   if (level === 0) {
-    const [name, v, why] = pick(rng, SYMMETRIC);
+    const [name, v, why, wrong] = pick(rng, SYMMETRIC);
     return [`Ejes de simetría de ${name}`, v, `¿Cuántos ejes de simetría tiene ${name}? Un eje de simetría divide la figura en dos mitades que calzan al doblarla.`,
-      "🪞 Imagina que doblas la figura: ¿por cuántas líneas distintas calzan las dos mitades?", `Tiene ${v}: ${why}.`, [[4, "Revisa si las diagonales calzan al doblar."], [0, "Sí tiene: prueba doblándola por la mitad."]]];
+      "🪞 Imagina que doblas la figura: ¿por cuántas líneas distintas calzan las dos mitades?", `Tiene ${v}: ${why}.`, [wrong, [0, "Sí tiene: prueba doblándola por la mitad."]]];
   }
   if (level === 1) {
     const n = int(rng, 5, 10);
@@ -3358,31 +3365,40 @@ function baseParalelas(rng, level) {
 function basePosibilidad(rng, level) {
   const label = (p) => (p === 1 ? 1 : p === 0 ? 3 : 2);
   const why = ["", "pasa siempre: es seguro", "puede pasar o no: es posible", "nunca puede pasar: es imposible"];
+  const chanceMistakes = (ans, detail) => [[1, `No pasa siempre: ${detail}`], [2, `No es algo que a veces pasa y a veces no: ${detail}`], [3, `Sí puede ocurrir: ${detail}`]].filter(([v]) => v !== ans);
   if (level === 0) {
     const [r, a] = pick(rng, [[int(rng, 1, 6), 0], [0, int(rng, 1, 6)], [int(rng, 1, 6), int(rng, 1, 6)]]);
     const ans = label(r / (r + a));
+    const detail = `con ${r} rojas y ${a} azules, ${why[ans]}.`;
     return [`Bolsa con ${r} rojas y ${a} azules: sacar una roja${CHANCE}`, ans, "Sacar una bolita roja sin mirar, ¿es seguro, posible o imposible?", "Seguro: pasa siempre. Imposible: nunca pasa. Posible: a veces sí y a veces no.",
-      `Con ${r} rojas y ${a} azules, sacar roja ${why[ans]}.`, []];
+      `Con ${r} rojas y ${a} azules, sacar roja ${why[ans]}.`, chanceMistakes(ans, detail)];
   }
   if (level === 1) {
     const k = int(rng, 1, 8);
     const ans = label((Math.min(k, 7) - 1) / 6);
+    const info = k === 1 ? "ninguna cara del dado (1 a 6) es menor que 1" : k >= 7 ? `todas las caras del dado (1 a 6) son menores que ${k}` : `las caras 1 a ${k - 1} sirven y las demás no`;
     return [`Dado: sacar un número menor que ${k}${CHANCE}`, ans, `Al lanzar un dado (1 a 6), sacar un número menor que ${k}, ¿es seguro, posible o imposible?`, `Piensa qué caras del dado son menores que ${k}.`,
-      `${k === 1 ? "Ninguna cara es menor que 1" : k >= 7 ? "Todas las caras son menores que " + k : `Las caras 1 a ${k - 1} sirven y las demás no`}: ${why[ans].split(": ")[1]}.`, []];
+      `${k === 1 ? "Ninguna cara es menor que 1" : k >= 7 ? "Todas las caras son menores que " + k : `Las caras 1 a ${k - 1} sirven y las demás no`}: ${why[ans].split(": ")[1]}.`,
+      chanceMistakes(ans, `${info} (${why[ans].split(": ")[1]}).`)];
   }
   if (level === 2) {
     const same = rng() < 0.5;
     const [a, n, b, m] = same ? (() => { const t = int(rng, 6, 12); const [x, y] = shuffle(rng, [1, 2, 3, 4, 5]).slice(0, 2); return [x, t, y, t]; })() : (() => { const r = int(rng, 2, 5); const [x, y] = shuffle(rng, [6, 8, 10, 12]).slice(0, 2); return [r, x, r, y]; })();
     const ans = a / n > b / m ? 1 : a / n < b / m ? 2 : 3;
+    const reason = same ? `con el mismo total, ${a > b ? "A" : "B"} tiene más rojas` : `con las mismas rojas, ${n < m ? "A" : "B"} tiene menos bolitas en total`;
     return [`Bolsa A: ${a} rojas de ${n}; bolsa B: ${b} rojas de ${m}. ¿Dónde es más probable sacar roja?\n1. Bolsa A\n2. Bolsa B\n3. Es igual de probable`, ans,
       "Compara sin calcular: ¿en qué bolsa es más probable sacar una roja?", same ? "Las bolsas tienen el mismo total: gana la que tiene más rojas." : "Las bolsas tienen las mismas rojas: gana la que tiene menos bolitas en total.",
-      `${same ? `Con el mismo total, ${a > b ? "A tiene más rojas" : "B tiene más rojas"}` : `Con las mismas rojas, ${n < m ? "A tiene menos bolitas" : "B tiene menos bolitas"}`}: es más probable en la bolsa ${ans === 1 ? "A" : "B"}.`, []];
+      `${same ? `Con el mismo total, ${a > b ? "A tiene más rojas" : "B tiene más rojas"}` : `Con las mismas rojas, ${n < m ? "A tiene menos bolitas" : "B tiene menos bolitas"}`}: es más probable en la bolsa ${ans === 1 ? "A" : "B"}.`,
+      [[1, `Revisa: ${reason}.`], [2, `Revisa: ${reason}.`], [3, `No son iguales: ${reason}.`]].filter(([v]) => v !== ans)];
   }
   const t = pick(rng, [4, 6, 8, 10]);
   const p = int(rng, 1, t - 1);
   const ans = p > t - p ? 1 : p < t - p ? 2 : 3;
+  const redTxt = p === 1 ? "1 parte roja" : `${p} partes rojas`;
+  const msg = `${redTxt} y ${t - p} de otro color: ${ans === 3 ? "es igual de probable" : ans === 1 ? "es más probable rojo" : "es más probable que no salga rojo"}.`;
   return [`Ruleta de ${t} partes iguales, ${p} rojas: ¿qué es más probable?\n1. Que salga rojo\n2. Que no salga rojo\n3. Es igual de probable`, ans,
-    "Compara sin calcular.", "Compara cuántas partes son rojas y cuántas no.", `${p} partes rojas y ${t - p} de otro color: ${ans === 3 ? "es igual de probable" : ans === 1 ? "es más probable rojo" : "es más probable que no salga rojo"}.`, []];
+    "Compara sin calcular.", "Compara cuántas partes son rojas y cuántas no.", msg,
+    [[1, `Compara las partes: ${msg}`], [2, `Compara las partes: ${msg}`], [3, `Compara las partes: ${msg}`]].filter(([v]) => v !== ans)];
 }
 
 function baseVolumenCubitos(rng, level) {
@@ -3864,11 +3880,12 @@ function racionalesPropiedades(rng, level) {
     return [`${x} + ${u}/${d} + ${y} + ${d - u}/${d}`, x + y + 1, "Calcula agrupando de forma conveniente (conmutativa y asociativa).", "Junta las fracciones que suman un entero.", `(${x} + ${y}) + (${u}/${d} + ${d - u}/${d}) = ${x + y} + 1 = ${x + y + 1}.`,
       [[x + y, `Las fracciones también suman: ${u}/${d} + ${d - u}/${d} = 1.`]]];
   }
-  const [name, k] = pick(rng, [["La mitad", 2], ["La tercera parte", 3], ["La cuarta parte", 4]]);
-  const nVal = k * int(rng, 2, 12);
-  const add = int(rng, 1, 9);
-  return [`${name} de un número, aumentada en ${add}, es ${nVal / k + add}`, nVal, "¿Cuál es el número?", `Escríbelo como ecuación: x/${k} + ${add} = ${nVal / k + add}.`, `x/${k} = ${nVal / k} → x = ${nVal}.`,
-    [[nVal / k, `Ese es x/${k}. Falta multiplicar por ${k}.`]]];
+  const b = pick(rng, [3, 4, 5]);
+  const a = pick(rng, [2, 3, 4].filter((v) => v < b && gcd(v, b) === 1));
+  const total = b * int(rng, 3, 7);
+  const p = int(rng, 2, total - 2);
+  return [`${a}/${b} · ${p} + ${a}/${b} · ${total - p}`, (a * total) / b, "Calcula usando la propiedad distributiva.", `Saca ${a}/${b} como factor común: ${a}/${b} · (${p} + ${total - p}).`,
+    `${a}/${b} · ${total} = ${(a * total) / b}.`, [[total, `Falta multiplicar ${total} por ${a}/${b}.`], [(a * total) / (b * 2), "Revisa: el factor común multiplica a la suma completa."]]];
 }
 
 const SECTOR_SIZE = { 60: 6, 90: 4, 120: 3, 180: 2 };
@@ -3891,7 +3908,7 @@ function segmentosCirculares(rng, level) {
       `Sector: 3,14 · ${r * r} ÷ 4 = ${dec(cents((PI * r * r) / 4))}; triángulo: ${r} · ${r} ÷ 2 = ${(r * r) / 2}; segmento: ${dec(cents((PI / 4 - 0.5) * r * r))} cm².`, [[cents((PI * r * r) / 4), "Falta restar el triángulo."]]];
   }
   const r = int(rng, 2, 10);
-  return [`Segmento circular de 180°, radio ${r} cm: área`, cents((PI / 2 - 1) * r * r), "Un semicírculo tiene inscrito el triángulo de base el diámetro y altura el radio. Calcula el área que queda entre los dos. Usa π = 3,14.", "Área del semicírculo menos área del triángulo (base 2r, altura r).",
+  return [`Semicírculo menos triángulo inscrito, radio ${r} cm: área`, cents((PI / 2 - 1) * r * r), "Un semicírculo tiene inscrito el triángulo de base el diámetro y altura el radio. Calcula el área que queda entre los dos. Usa π = 3,14.", "Área del semicírculo menos área del triángulo (base 2r, altura r).",
     `Semicírculo: 3,14 · ${r * r} ÷ 2 = ${dec(cents((PI * r * r) / 2))}; triángulo: ${2 * r} · ${r} ÷ 2 = ${r * r}; queda ${dec(cents((PI / 2 - 1) * r * r))} cm².`, [[cents((PI * r * r) / 2), "Falta restar el triángulo."]]];
 }
 
@@ -4344,6 +4361,7 @@ const SINGULAR = {
   caras: "cara", rojas: "roja", azules: "azul", verdes: "verde", blancas: "blanca", negras: "negra",
   amigos: "amigo", estudiantes: "estudiante", bolitas: "bolita", fichas: "ficha", huevos: "huevo",
   tazas: "taza", vasos: "vaso", cuadernos: "cuaderno", libros: "libro", pintores: "pintor", llaves: "llave",
+  pasos: "paso", casillas: "casilla",
 };
 const PLURAL_AFTER_ONE = new RegExp(`(^|[^\\d,./])1 (${Object.keys(SINGULAR).join("|")})(?![\\wáéíóúñ])`, "g");
 export const polish = (text) =>
@@ -4363,8 +4381,14 @@ export function generateQuestions(lessonId, levels, rng = Math.random) {
 
 // Números de un texto: miles con punto o espacio («17.000»), decimales con
 // coma y fracciones («3/4» también cuenta como 0,75).
-function numbersIn(text) {
-  let s = String(text ?? "").replace(/−/g, "-");
+const SUPER = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };
+export function numbersIn(text) {
+  // Los exponentes de un número también son datos: «3⁴» se lee como «3^4».
+  // Los de una letra («x²», «f⁻¹») son notación y se ignoran.
+  let s = String(text ?? "")
+    .replace(/−/g, "-")
+    .replace(/([\d)])([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)/g, (_, b, m) => `${b} ^${[...m].map((c) => SUPER[c]).join("")} `)
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, "");
   for (let i = 0; i < 3; i++) s = s.replace(/(\d)[ .](\d{3})(?!\d)/g, "$1$2");
   const out = [...s.matchAll(/-?\d+(?:,\d+)?/g)].map((m) => Number(m[0].replace(",", ".")));
   for (const m of s.matchAll(/(-?\d+)\s*\/\s*(\d+)/g)) out.push(Number(m[1]) / Number(m[2]));
@@ -4372,21 +4396,41 @@ function numbersIn(text) {
 }
 const among = (list, n) => list.some((x) => Math.abs(x - n) < 1e-9 || Math.abs(x + n) < 1e-9);
 
-// ¿El texto (idea clave o ejemplo) ya resuelve este ejercicio? Pasa cuando
-// trae todos sus datos y también la respuesta: «En 482, el 4 vale 400».
+// ¿El texto (idea clave, ejemplo o guion de video) ya resuelve este ejercicio?
+// Pasa cuando trae todos sus datos y también la respuesta: «En 482, el 4 vale 400».
+// Si hay un único dato pequeño (< 10), solo se descarta cuando la respuesta
+// también es un entero pequeño (< 10) o una opción de alternativa (1, 2, 3),
+// así detecta colisiones como «3 km = 3.000 m», «4! = 24» o «radio 3 → 28,26».
+// `text` también puede ser la lista de números ya extraída (un beat de video).
 export function solvedIn(text, q) {
-  if (!text || !Number.isFinite(q?.[1])) return false;
-  const given = [...new Set(numbersIn(String(q[0]).split("\n")[0]))];
-  if (!given.length || (given.length === 1 && Math.abs(given[0]) < 10)) return false;
-  const found = numbersIn(text);
+  if (!text?.length || !Number.isFinite(q?.[1])) return false;
+  const raw = String(q[0]);
+  const given = [...new Set(numbersIn(raw.split("\n")[0]))];
+  if (!given.length) return false;
+  const isChoice = /\n1\.\s/.test(raw);
+  if (given.length === 1 && Math.abs(given[0]) < 10) {
+    if (isChoice || Math.abs(given[0]) <= 1 || (Number.isInteger(q[1]) && Math.abs(q[1]) < 10)) return false;
+  }
+  const found = Array.isArray(text) ? text : numbersIn(text);
   return among(found, q[1]) && given.every((n) => among(found, n));
 }
 
+// Todo lo que el estudiante ya vio resuelto en la lección: idea clave, ejemplo,
+// la idea adicional y cada beat del video.
+export const lessonSources = (lesson, extra, beats) =>
+  [conceptText(lesson), lesson.examples, extra, ...(beats ?? [])].filter((t) => t?.length);
+
+// La idea clave sin la referencia curricular del final: los números de la URL
+// («ma08-oa-03») no son datos que el estudiante haya visto resueltos.
+export const conceptText = (lesson) => String(lesson.concept ?? "").split("\nReferencia curricular")[0];
+
 // Ejercicios de una sesión: cambia por una variante del mismo nivel los que
-// la lección ya resolvió en la idea clave o el ejemplo, y los repetidos.
-export function freshQuestions(lesson, questions, levels, rng = Math.random) {
+// la lección ya resolvió en la idea clave, el ejemplo o textos adicionales
+// (como guiones de video o notas), y los repetidos.
+export function freshQuestions(lesson, questions, levels, rng = Math.random, extraTexts = []) {
   const gen = generators[lesson.id];
-  const solved = (q) => solvedIn(lesson.concept, q) || solvedIn(lesson.examples, q);
+  const sources = [conceptText(lesson), lesson.examples, ...extraTexts].filter(Boolean);
+  const solved = (q) => sources.some((t) => solvedIn(t, q));
   const used = new Set();
   return questions.map((q, i) => {
     let out = q;

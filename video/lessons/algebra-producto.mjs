@@ -1,5 +1,5 @@
-// Metáfora: El Plano de la Casa — (a+b)(c+d) es una casa de 4 piezas: multiplica cada pieza y súmalas.
-const area = (show) => ({ type: "area", show, labels: { a: "x", b: "3", c: "2", a2: "x²", ab: "3x", ac: "2x", b2: "6" } });
+// Metáfora: multiplicar es calcular el área de un rectángulo por partes.
+const area = (show) => ({ type: "area", show, labels: { a: "x", b: "5", c: "2", a2: "x²", ab: "5x", ac: "2x", b2: "10" } });
 
 export default {
   id: "algebra-producto",
@@ -7,33 +7,35 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "Imagina el plano de una casa rectangular para calcular su área por piezas. Si un frente mide tres y el fondo tiene dos cuartos, equis y cinco, el tres multiplica a cada cuarto: tres equis más quince.",
-      visual: { type: "lines", lines: ["3(x + 5)", "= 3 · x + 3 · 5", "= 3x + {{15}}"] },
+      say: "Cuatro por, abre paréntesis, equis más tres. El cuatro multiplica a cada parte: cuatro equis más doce. Es un rectángulo de alto cuatro con dos pedazos.",
+      visual: { type: "area", show: 2, labels: { a: "x", b: "3", d: "4", a2: "4x", ab: "12" } },
+      eq: "4(x + 3) = 4x + {{12}}",
     },
     {
-      say: "¿Y si los dos lados tienen dos partes, como equis más tres por equis más dos? Dibuja el plano de la casa: un lado mide equis más tres y el otro, equis más dos.",
+      say: "¿Y equis más cinco por equis más dos? Piensa en un rectángulo: un lado mide equis más cinco, el otro equis más dos.",
       visual: area(1),
-      eq: "(x + 3)(x + 2)",
+      eq: "(x + 5)(x + 2)",
     },
     {
-      say: "El plano queda dividido en cuatro piezas: equis por equis, equis al cuadrado; equis por tres, tres equis; equis por dos, dos equis; y la esquina de tres por dos, seis. Nunca te saltes las piezas del medio.",
+      say: "El rectángulo se divide en cuatro partes. Equis por equis, equis al cuadrado. Equis por cinco, cinco equis. Equis por dos, dos equis. Y cinco por dos, diez.",
       visual: area(4),
     },
     {
-      say: "Junta las dos piezas semejantes del medio: tres equis más dos equis da cinco equis. El área total es equis al cuadrado más cinco equis más seis.",
-      eq: "x² + 5x + 6",
+      say: "Junta las partes del medio: cinco equis más dos equis, siete equis. El área completa es equis al cuadrado más siete equis más diez.",
+      visual: area(4),
+      eq: "x² + 7x + 10",
     },
     {
-      say: "Factorizar es leer el plano al revés. En seis equis más nueve, el tres es el lado común de las dos piezas: tres por, dos equis más tres.",
-      visual: { type: "lines", lines: ["6x + 9", "= 3 · 2x + 3 · 3", "= {{3(2x + 3)}}"] },
-      eq: "",
+      say: "Factorizar es el camino de vuelta: buscar los lados del rectángulo. En ocho equis más doce, el cuatro está en los dos: cuatro por, dos equis más tres.",
+      visual: { type: "area", show: 2, labels: { a: "2x", b: "3", d: "4", a2: "8x", ab: "12" } },
+      eq: "8x + 12 = 4(2x + {{3}})",
     },
     {
-      say: "Recuerda el plano de la casa: multiplicar dos paréntesis es armar una casa de cuatro piezas; multiplica cada pieza y súmalas sin olvidar los términos del medio, y factoriza sacando el lado que se repite.",
+      say: "Recuerda: el número de afuera multiplica a todo lo de adentro. Dos paréntesis forman un rectángulo de cuatro partes. Y factorizar es encontrar los lados.",
       visual: {
         type: "list",
-        title: "El Plano de la Casa",
-        items: ["🏠 Dos paréntesis = casa de 4 piezas.", "✖️ Multiplica cada pieza y súmalas.", "↩️ Factorizar: saca el lado que se repite."],
+        title: "El rectángulo por partes",
+        items: ["✖️ El de afuera multiplica a todo.", "🟦 (x + a)(x + b): cuatro partes.", "↩️ Factorizar: buscar los lados."],
       },
     },
   ],

@@ -1,5 +1,8 @@
-// Metáfora: El Rectángulo de los Atajos — usa atajos fáciles: por 9 es por 10 menos una vez el número.
+// Metáfora: La Parrilla que se Dobla y se Recorta — una multiplicación es una
+// parrilla de filas iguales; los atajos la doblan (×2, ×4), la parten (×5) o le
+// recortan una columna (×9).
 const group = { icon: "🍪", count: 3, label: "3", cols: 3 };
+const grid = (base, height, labels) => ({ type: "shape", kind: "rect", base, height, grid: true, labels });
 
 export default {
   id: "base-multiplicar",
@@ -12,37 +15,52 @@ export default {
       eq: "4 · 3 = 3 + 3 + 3 + 3 = 12",
     },
     {
-      say: "En vez de trabarte si olvidas una tabla, cambia el número difícil por uno fácil usando cuatro atajos sencillos.",
-      visual: { type: "cards", items: [{ icon: "🧠", title: "El Rectángulo de los Atajos", text: "Con 4 atajos fáciles llegas a cualquier tabla" }] },
-      eq: "",
+      say: "No necesitas memorizar todas las tablas: con una parrilla y unos pocos atajos llegas a cualquier resultado. Por cuatro es doblar la parrilla dos veces: siete por dos, catorce; y el doble de catorce, veintiocho.",
+      visual: {
+        type: "machine",
+        input: "7",
+        ops: [
+          { tag: "doble", name: "· 2", out: "14" },
+          { tag: "doble otra vez", name: "· 2", out: "28" },
+        ],
+        label: "Por 4 = el doble del doble",
+      },
+      eq: "7 · 4 = {{28}}",
     },
     {
-      say: "Por dos es el doble. Por cuatro es el doble del doble. Seis por dos es doce, y el doble de doce es veinticuatro.",
-      visual: { type: "lines", lines: ["6 · 2 = 12", "6 · 4 = doble de 12 = [[24]]"] },
+      say: "Por cinco es partir por la mitad la parrilla de por diez. Dieciséis por diez es ciento sesenta, y la mitad es ochenta.",
+      visual: { type: "bar", total: "16 · 10 = 160", parts: 2, filled: 1, partLabel: "80", caption: "16 · 5 es la mitad de 16 · 10" },
+      eq: "16 · 5 = 160 ÷ 2 = {{80}}",
     },
     {
-      say: "Por cinco es la mitad de por diez. Catorce por diez es ciento cuarenta, y la mitad es setenta.",
-      visual: { type: "lines", lines: ["14 · 10 = 140", "5 · 14 = mitad de 140 = [[70]]"] },
+      say: "Por nueve es una parrilla de diez columnas a la que le recortas una. Seis filas de diez cuadraditos son sesenta.",
+      visual: grid(10, 6, { base: "10", height: "6" }),
+      eq: "6 · 10 = 60",
     },
     {
-      say: "Por nueve es por diez menos una vez el número. Ocho por diez es ochenta, y le quitas un ocho: setenta y dos. Ojo: se quita el ocho, nunca uno.",
-      visual: { type: "lines", lines: ["10 · 8 = 80", "9 · 8 = 80 − 8 = [[72]]"] },
+      say: "Ahora recorta una columna: quitas una fila de seis. Quedan nueve columnas: sesenta menos seis, cincuenta y cuatro.",
+      visual: grid(9, 6, { base: "9", height: "6" }),
+      eq: "6 · 9 = 60 − 6 = {{54}}",
     },
     {
-      say: "Y si no recuerdas uno, combínalos. Siete por seis es siete por tres, veintiuno, y después el doble: cuarenta y dos.",
-      visual: { type: "lines", lines: ["7 · 3 = 21", "7 · 6 = doble de 21 = [[42]]"] },
+      say: "Y si no recuerdas uno, combina atajos. Ocho por seis es ocho por tres, veinticuatro, y después el doble: cuarenta y ocho.",
+      visual: {
+        type: "machine",
+        input: "8",
+        ops: [
+          { tag: "1º", name: "· 3", out: "24" },
+          { tag: "2º doble", name: "· 2", out: "48" },
+        ],
+        label: "· 6 = · 3 y después el doble",
+      },
+      eq: "8 · 6 = {{48}}",
     },
     {
-      say: "Para seis por catorce parte el rectángulo en dos: seis por diez da sesenta, seis por cuatro da veinticuatro, y al sumar queda ochenta y cuatro.",
-      visual: { type: "lines", lines: ["Paso 1: 14 = 10 + 4", "Paso 2: 6 · 10 = 60 y 6 · 4 = 24", "Paso 3: 60 + 24 = {{84}}"] },
-      eq: "",
-    },
-    {
-      say: "Recuerda el rectángulo de los atajos: usa atajos fáciles en vez de memorizar; por dos el doble, por cuatro el doble del doble, por cinco la mitad de por diez, y por nueve es por diez menos una vez el número.",
+      say: "Recuerda la parrilla: por dos y por cuatro, la doblas; por cinco, la partes por la mitad de por diez; por nueve, le recortas una columna a por diez.",
       visual: {
         type: "list",
-        title: "El Rectángulo de los Atajos",
-        items: ["✌️ Por 2: el doble · Por 4: doble del doble.", "✋ Por 5: la mitad de por 10.", "🔟 Por 9: por 10, menos una vez el número."],
+        title: "La Parrilla que se Dobla y se Recorta",
+        items: ["✌️ · 2: el doble. · 4: el doble del doble.", "✂️ · 5: la mitad de · 10.", "➖ · 9: · 10 menos una vez.", "🔗 Si no recuerdas uno, combina atajos."],
       },
     },
   ],

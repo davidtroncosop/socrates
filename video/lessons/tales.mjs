@@ -9,21 +9,23 @@ export default {
       visual: { type: "tales", k: 2, labels: ["", "", "", ""] },
     },
     {
-      say: "Mira los cortes: en la recta de arriba, los trozos miden dos y cuatro. En la de abajo, el primero mide tres y buscamos equis.",
-      visual: { type: "tales", k: 2, labels: ["2", "4", "3", "x"] },
+      say: "En la recta de arriba, los trozos miden tres y seis. En la de abajo, el primero mide cinco.",
+      visual: { type: "tales", k: 2, labels: ["3", "6", "5", "x"] },
     },
     {
-      say: "Como los rayos paralelos mantienen exacta la proporción, si cuatro es el doble de dos arriba, entonces equis también es el doble de tres abajo: seis.",
-      eq: "2/4 = 3/x → x = 6",
+      say: "Tales dice que las paralelas cortan en la misma proporción. Seis es el doble de tres, así que equis es el doble de cinco: diez.",
+      visual: { type: "tales", k: 2, labels: ["3", "6", "5", "10"] },
+      eq: "3/6 = 5/x → x = {{10}}",
     },
     {
-      say: "Ojo con el error típico: aquí nunca se suma. De dos a cuatro hay dos más, pero lo que manda es que se multiplicó por dos, así que tres por dos da seis, no cinco.",
-      visual: { type: "cards", items: [{ icon: "⚠️", title: "Se multiplica, no se suma", text: "4 es 2 · 2, así que x = 3 · 2 = 6 (no 5)" }] },
+      say: "Ojo: no se suma. De tres a seis hay tres más, pero lo que importa es que se multiplicó por dos.",
+      visual: { type: "cards", items: [{ icon: "⚠️", title: "Se multiplica, no se suma", text: "6 es 3 · 2, así que x = 5 · 2 = 10 (no 8)" }] },
       eq: "",
     },
     {
-      say: "Así medía Tales la altura de una pirámide usando la sombra del sol. Un poste de dos metros da tres metros de sombra. Si la sombra del edificio mide treinta, diez veces más, el edificio mide dos por diez: veinte metros.",
-      visual: { type: "lines", lines: ["poste 2 m → sombra 3 m", "edificio ? → sombra 30 m", "30 = 3 · 10 → 2 · 10 = {{20 m}}"] },
+      say: "Así se mide un edificio con su sombra: los rayos del sol son las rectas, y el poste y el edificio, las paralelas. Un poste de un metro y medio da dos metros de sombra. Si la sombra del edificio mide veinticuatro, es doce veces más: el edificio mide dieciocho metros.",
+      visual: { type: "table", headers: ["", "Altura", "Sombra"], rows: [["Poste", "1,5 m", "2 m"], ["Edificio", "{{18 m}}", "24 m"], ["Razón", "· 12", "· 12"]] },
+      eq: "24 ÷ 2 = 12 → 1,5 · 12 = {{18 m}}",
     },
     {
       say: "Recuerda la sombra del sol: con rayos o rectas paralelas, sombras y alturas guardan exactamente la misma proporción; busca por cuánto se multiplicó un lado y aplícalo al otro, nunca sumes.",

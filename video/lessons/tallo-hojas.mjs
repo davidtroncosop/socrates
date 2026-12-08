@@ -1,36 +1,92 @@
-// Metáfora: El Árbol de Decenas — el tronco muestra la decena y cada hoja la unidad: 2 | 3 es 23.
+// Metáfora: El Árbol de Decenas — el tallo es la decena (piso) y cada hoja es
+// la unidad (un dato); las filas de hojas forman barras 3D sin perder ningún dato.
 export default {
   id: "tallo-hojas",
   title: "Diagrama de tallo y hojas",
   grade: "6° Básico",
   beats: [
     {
-      say: "Imagina ordenar las edades de un grupo —veintitrés, veinticinco, veintiocho, treinta y uno y treinta y cuatro— como un árbol de decenas: el tronco guarda las decenas y de él brotan las hojas con las unidades.",
-      visual: { type: "table", headers: ["Tallo", "Hojas"], rows: [["2", "3  5  8"], ["3", "1  4"]] },
+      say: "Un diagrama de tallo y hojas es un árbol de decenas: el tallo de la izquierda es la decena y cada hoja de la derecha es la unidad. Así, tallo cinco con hoja cuatro representa el dato cincuenta y cuatro.",
+      visual: {
+        type: "tokens",
+        size: 62,
+        groups: [
+          { tile: "10", count: 5, label: "tallo 5 = 50", cols: 5 },
+          { op: "+" },
+          { tile: "1", count: 4, label: "hoja 4", cols: 4 },
+        ],
+      },
+      eq: "5 | 4  →  50 + 4 = {{54}}",
     },
     {
-      say: "A la izquierda va el tronco o tallo, que muestra la decena. A la derecha va cada hoja ordenada, que muestra una unidad.",
-      visual: { type: "table", headers: ["Tallo", "Hojas"], rows: [["[[2]]", "3  5  8"], ["3", "1  4"]] },
+      say: "Mira este diagrama completo: en el tallo cinco están las hojas dos, cuatro y ocho; en el tallo seis están las hojas uno y siete. Representan los datos cincuenta y dos, cincuenta y cuatro, cincuenta y ocho, sesenta y uno y sesenta y siete.",
+      visual: {
+        type: "table",
+        headers: ["Tallo (decena)", "Hojas (unidad)", "Datos reales"],
+        rows: [
+          ["5", "2  4  8", "52, 54, 58"],
+          ["6", "1  7", "61, 67"],
+        ],
+        highlight: 0,
+      },
+      eq: "5 | 2 4 8   ·   6 | 1 7",
     },
     {
-      say: "Para leer un dato, junta el tronco con su hoja: dos barra tres es veintitrés, dos barra cinco es veinticinco, dos barra ocho es veintiocho.",
-      visual: { type: "lines", lines: ["2 | 3 → {{23}}", "2 | 5 → 25", "2 | 8 → 28"] },
+      say: "Cada fila de hojas funciona como una barra: en el piso del cincuenta hay tres datos y en el del sesenta hay dos. Ves la forma de los datos como en un gráfico de barras, pero sin perder ni un solo número original.",
+      visual: {
+        type: "bars3d",
+        bars: [
+          { label: "Tallo 5 (50–59)", value: 3, display: "3 hojas", color: "blue" },
+          { label: "Tallo 6 (60–69)", value: 2, display: "2 hojas", color: "amber" },
+        ],
+        ymax: 4,
+        highlight: 0,
+        badgeTitle: "Total de datos",
+        badge: "3 + 2 = 5 hojas",
+      },
+      eq: "Más hojas = más datos en esa decena",
     },
     {
-      say: "Ojo con la trampa: la hoja sola nunca es el dato completo. El ocho que brota del tronco dos vale veintiocho, no ocho.",
-      visual: { type: "cards", items: [{ icon: "⚠️", title: "La hoja sola no es el dato", text: "2 | 8 es 28, no 8" }] },
+      say: "Ojo con el error típico: la hoja sola nunca es el dato. Un siete en la fila del seis es sesenta y siete, jamás siete.",
+      visual: {
+        type: "cards",
+        items: [{ icon: "⚠️", title: "Une tallo y hoja", text: "En la fila 6, la hoja 7 vale 67, nunca 7" }],
+      },
+      eq: "",
     },
     {
-      say: "Para saber cuántos datos hay, cuenta las hojas del árbol: tres más dos, cinco datos. Y como ya quedaron ordenados, la mediana es el del medio: veintiocho.",
-      visual: { type: "lines", lines: ["23, 25, [[28]], 31, 34", "5 datos · mediana = {{28}}"] },
+      say: "Como los datos quedan ordenados de menor a mayor, leer extremos es inmediato: el menor es la primera hoja del primer tallo, cincuenta y dos, y el mayor es la última hoja del último tallo, sesenta y siete.",
+      visual: {
+        type: "numberline",
+        min: 50,
+        max: 70,
+        every: 5,
+        arrows: [{ from: 52, to: 67, label: "del menor (52) al mayor (67)", color: "#145ce6", row: 0 }],
+        marker: 58,
+      },
+      eq: "Menor {{52}} · Mediana {{58}} · Mayor {{67}}",
     },
     {
-      say: "Recuerda el árbol de decenas: el tronco muestra la decena y cada hoja la unidad, así dos barra tres es veintitrés; cuenta las hojas para el total y úsalo ordenado para la mediana.",
+      say: "Y la mediana es la hoja del medio al contar los cinco datos ordenados: cincuenta y dos, cincuenta y cuatro, cincuenta y ocho. El tercer dato es cincuenta y ocho.",
+      visual: {
+        type: "lines",
+        lines: ["52 · 54 · [[58]] · 61 · 67", "3.º de 5 datos  →  Mediana = {{58}}"],
+      },
+      eq: "",
+    },
+    {
+      say: "Recuerda el árbol de decenas: el tallo marca las decenas, cada hoja es un dato real, contar todas las hojas te da el total y las filas ordenadas facilitan leer extremos y mediana.",
       visual: {
         type: "list",
         title: "El Árbol de Decenas",
-        items: ["🌳 Tronco (tallo): la decena.", "🍃 Hoja: la unidad (2 | 3 es 23).", "🔢 Cada hoja es un dato y quedan ordenados."],
+        items: [
+          "🪜 Tallo = decenas; hoja = unidad del dato.",
+          "🔢 Total de datos = cantidad total de hojas.",
+          "📈 Cada fila de hojas funciona como una barra.",
+          "🎯 Como ya está ordenado, ves rápido mínimo, máximo y mediana.",
+        ],
       },
+      eq: "",
     },
   ],
 };

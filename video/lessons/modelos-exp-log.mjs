@@ -1,35 +1,44 @@
-// Metáfora: El Ascensor Exprés — la exponencial multiplica a toda velocidad; el logaritmo cuenta cuántos pasos van.
+// Metáfora: El acordeón logarítmico — cuando algo crece multiplicando, una
+// regla normal se sale de la pantalla; la escala logarítmica pliega cada × 10
+// (o cada × 3) en un solo paso.
+const ACORDEON = { 0: "1", 1: "10", 2: "100", 3: "1.000", 4: "10.000", 5: "100.000" };
+
 export default {
   id: "modelos-exp-log",
   title: "Modelos exponenciales y logarítmicos",
   grade: "3° Medio",
   beats: [
     {
-      say: "Imagina subir en un ascensor exprés que multiplica a toda velocidad en cada hora. Una colonia de cien bacterias se duplica cada hora: cien, doscientos, cuatrocientos, ochocientos.",
-      visual: { type: "curve", f: { kind: "exp", a: 100, b: 2 }, window: [0, 4, 0, 900], points: [[0, 100, "100"], [1, 200, "200"], [2, 400, "400"], [3, 800, "800"]] },
+      say: "Una colonia de veinticinco bacterias se triplica cada hora: veinticinco, setenta y cinco, doscientos veinticinco, seiscientos setenta y cinco.",
+      visual: { type: "curve", f: { kind: "exp", a: 25, b: 3 }, window: [0, 4, 0, 750], points: [[0, 25, "25"], [1, 75, "75"], [2, 225, "225"], [3, 675, "675"]] },
     },
     {
-      say: "El modelo exponencial es f de t igual cien por dos elevado a t. El exponente t cuenta cuántos pasos ha dado el ascensor.",
-      visual: { type: "lines", lines: ["f(t) = 100 · 2ᵗ", "f(3) = 100 · 8 = {{800}}"] },
+      say: "El modelo es f de t igual veinticinco por tres elevado a t: cada hora, la misma multiplicación. El exponente cuenta las horas.",
+      visual: { type: "machine", input: "25", ops: [{ tag: "1 h", name: "· 3", out: "75" }, { tag: "2 h", name: "· 3", out: "225" }, { tag: "3 h", name: "· 3", out: "675" }], label: "f(t) = 25 · 3ᵗ" },
     },
     {
-      say: "¿Y si preguntas al revés, cuántas horas pasan para llegar a ochocientos? Divide por cien para aislar el factor, ocho, y usa el logaritmo para contar los pasos: logaritmo en base dos de ocho es tres horas.",
-      visual: { type: "lines", lines: ["800 ÷ 100 = 8", "2^? = 8", "log₂ 8 = {{3}} horas"] },
+      say: "¿Y al revés? ¿Cuántas horas para llegar a seiscientos setenta y cinco? Divide: seiscientos setenta y cinco entre veinticinco es veintisiete. ¿Cuántas veces multiplicas tres para llegar a veintisiete? Tres veces. Eso es un logaritmo: cuenta los pasos.",
+      visual: { type: "lines", lines: ["675 ÷ 25 = 27", "3ᵗ = 27 → t = log₃ 27 = {{3}}"] },
     },
     {
-      say: "Algunas escalas reales usan este ascensor exprés en base diez. En Richter, subir un punto no suma: multiplica la amplitud del sismo por diez. De cinco a siete son dos puntos: cien veces más.",
-      visual: { type: "lines", lines: ["5 → 6: · 10", "6 → 7: · 10", "5 → 7: · {{100}}"] },
+      say: "Cuando algo crece multiplicando, una regla normal se sale de la pantalla: diez, cien, mil, diez mil. Una escala logarítmica es un acordeón: pliega cada multiplicación por diez en un solo paso.",
+      visual: { type: "numberline", min: 0, max: 5, tickLabels: ACORDEON, arrows: [{ from: 1, to: 2, label: "× 10 = +1 paso", color: "#145ce6", row: 0 }, { from: 2, to: 3, label: "× 10", color: "#145ce6", row: 1 }] },
     },
     {
-      say: "El pH también cuenta pasos de diez: es menos el logaritmo de la concentración. Si es diez a la menos tres, el pH es tres.",
-      visual: { type: "lines", lines: ["[H⁺] = 10⁻³", "pH = −log(10⁻³) = {{3}}"] },
+      say: "La escala de Richter es un acordeón: subir un punto multiplica la amplitud del sismo por diez. Un sismo de magnitud ocho es diez por diez, cien veces mayor que uno de seis.",
+      visual: { type: "numberline", min: 0, max: 5, tickLabels: { 0: "6", 1: "7", 2: "8" }, arrows: [{ from: 0, to: 1, label: "× 10", color: "#dc2626", row: 0 }, { from: 1, to: 2, label: "× 10", color: "#dc2626", row: 1 }] },
+      eq: "8 − 6 = 2 pasos → 10 · 10 = {{100}} veces",
     },
     {
-      say: "Recuerda el ascensor exprés: la función exponencial multiplica a toda velocidad en cada paso, el logaritmo cuenta cuántos pasos van, y en escalas como Richter o pH cada punto multiplica por diez.",
+      say: "El pH también: es menos el logaritmo de la concentración. Si la concentración es diez a la menos cinco, el pH es cinco.",
+      visual: { type: "lines", lines: ["[H⁺] = 10⁻⁵", "pH = −log 10⁻⁵ = {{5}}"] },
+    },
+    {
+      say: "Recuerda el acordeón: el modelo exponencial multiplica por lo mismo en cada paso, el logaritmo cuenta cuántos pasos, y las escalas logarítmicas pliegan cada multiplicación en un paso.",
       visual: {
         type: "list",
-        title: "El Ascensor Exprés",
-        items: ["🛗 Exponencial f(t) = a · bᵗ: multiplica a toda velocidad.", "🔢 Logaritmo: cuenta cuántos pasos van.", "🌋 Richter y pH: cada punto multiplica por 10."],
+        title: "El acordeón logarítmico",
+        items: ["📈 Exponencial: · b en cada paso.", "🔢 Logaritmo: cuántos pasos.", "🪗 Escala log: cada × 10 es +1."],
       },
     },
   ],
