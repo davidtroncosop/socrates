@@ -9,9 +9,11 @@ const DAY = 86400000;
 export const WARN_DAYS = 5;
 
 // Los mismos planes y precios de la portada (public/index.html, #planes).
+// El precio fundador (primeras 50 familias del Plan Estudiante) se mantiene
+// mientras la suscripción siga activa. El año escolar es un pago único.
 export const PLANS = [
-  { id: "estudiante", name: "Plan Estudiante", month: "$9.990", year: "$99.900", detail: "Un estudiante, todo incluido." },
-  { id: "familia", name: "Plan Familia", month: "$18.990", year: "$149.900", detail: "Hasta 3 estudiantes de la misma familia." },
+  { id: "estudiante", name: "Plan Estudiante", month: "$14.990", founder: "$11.990", year: "$99.990", detail: "Un estudiante, todo incluido." },
+  { id: "familia", name: "Plan Familia", month: "$21.990", year: "$179.990", detail: "Hasta 3 estudiantes de la misma familia." },
 ];
 
 export const daysLeft = (access, now = Date.now()) =>
@@ -61,6 +63,9 @@ export function paywallView(account) {
 // Qué pasó al volver de Flow (?pago=…).
 const RESULTS = {
   ok: "¡Listo! Tu tarjeta quedó registrada y tu plan se activa en cuanto Flow confirme el primer cobro (suele tardar unos segundos).",
+  pagado: "¡Listo! Tu pago del año escolar quedó confirmado.",
+  pendiente: "Flow todavía no confirma tu pago. Apenas lo haga, tu plan se activa solo: vuelve a mirar en unos minutos.",
+  rechazado: "El pago no se completó y no se hizo ningún cobro. Puedes intentarlo de nuevo, también con otro medio de pago.",
   tarjeta: "Flow no pudo registrar tu tarjeta. Puedes intentarlo de nuevo, también con otra tarjeta.",
   error: "No pudimos terminar de activar tu plan. Inténtalo de nuevo; si ves un cobro en tu tarjeta, escríbenos y lo resolvemos.",
 };
@@ -73,7 +78,13 @@ export function plansView(account, billing = null, { now = Date.now(), result = 
   const a = account?.access;
   const active = billing?.active === true;
   const status = active
-    ? `${planName(billing.plan)} activo${billing.cancelAtPeriodEnd ? `: lo cancelaste y sigue vigente hasta el ${fmtDate(billing.paidUntil)}` : ` hasta el ${fmtDate(billing.paidUntil)}; se renueva solo`}.`
+    ? `${planName(billing.plan)} activo${
+        billing.cancelAtPeriodEnd
+          ? `: lo cancelaste y sigue vigente hasta el ${fmtDate(billing.paidUntil)}`
+          : billing.renews === false
+            ? ` hasta el ${fmtDate(billing.paidUntil)} (año escolar pagado; no se renueva solo)`
+            : ` hasta el ${fmtDate(billing.paidUntil)}; se renueva solo`
+      }${billing.planKey === "estudiante-fundador" ? " · con precio fundador" : ""}.`
     : a?.status === "paid"
       ? "Tienes acceso pagado."
       : a?.status === "trial"
@@ -82,17 +93,25 @@ export function plansView(account, billing = null, { now = Date.now(), result = 
           ? "Tu prueba gratis terminó. Tu avance sigue guardado."
           : "";
   const canBuy = billing?.available && billing?.canPay && !active;
-  const cards = PLANS.map(
-    (p) => `<article class="plan-card${active && billing.plan === p.id ? " plan-current" : ""}">
+  const founderLeft = billing?.founderLeft ?? 0;
+  const yearEnd = billing?.schoolYearEnd ? fmtDate(billing.schoolYearEnd) : "31 de diciembre";
+  const cards = PLANS.map((p) => {
+    const founder = p.founder && founderLeft > 0;
+    return `<article class="plan-card${active && billing.plan === p.id ? " plan-current" : ""}">
         <h2>${escape(p.name)}</h2>
-        <p class="plan-price"><strong>${p.month}</strong> / mes</p>
-        <p class="muted">o ${p.year} al año · IVA incluido</p>
+        ${
+          founder
+            ? `<p class="plan-price"><strong>${p.founder}</strong> / mes <s class="muted">${p.month}</s></p>
+        <p class="plan-founder">Precio fundador: quedan ${founderLeft} de 50 cupos y se mantiene mientras sigas suscrito.</p>`
+            : `<p class="plan-price"><strong>${p.month}</strong> / mes</p>`
+        }
+        <p class="muted">o ${p.year} el año escolar: un solo pago, acceso hasta el ${escape(yearEnd)} · IVA incluido</p>
         <p>${escape(p.detail)}</p>
-        ${canBuy ? `<div class="actions">${button("Pagar mensual", `subscribe:${p.id}-mes`, "primary")}${button("Pagar anual", `subscribe:${p.id}-anual`)}</div>` : ""}
-      </article>`,
-  ).join("");
+        ${canBuy ? `<div class="actions">${button("Pagar mensual", `subscribe:${p.id}-mes`, "primary")}${button(`Pagar año escolar (${p.year})`, `subscribe:${p.id}-escolar`)}</div>` : ""}
+      </article>`;
+  }).join("");
   const footer = active
-    ? billing.cancelAtPeriodEnd
+    ? billing.cancelAtPeriodEnd || billing.renews === false
       ? ""
       : confirmCancel
         ? `<div class="callout">¿Cancelar tu plan? No se hacen más cobros y sigues usando todo hasta el ${fmtDate(billing.paidUntil)}. Tu avance queda guardado. ${button("Sí, cancelar", "cancel-plan-yes", "secondary")} ${button("No, mantener", "go:planes")}</div>`
@@ -103,7 +122,7 @@ export function plansView(account, billing = null, { now = Date.now(), result = 
         ? `<p class="callout">💳 Muy pronto vas a poder activar tu plan aquí con tarjeta de crédito o débito. Te avisaremos apenas esté listo.</p>`
         : !billing.canPay
           ? `<p class="callout">${account?.role === "teacher" ? 'Para cursos y equipos PIE conversamos un piloto con el colegio: <a href="/#colegios">escríbenos</a>.' : "Tu apoderado es quien activa el plan desde su cuenta."}</p>`
-          : `<p class="muted">💳 Pagas con tarjeta de crédito o débito en la página segura de Flow: socatres nunca ve los datos de tu tarjeta. Puedes cancelar cuando quieras y sigues usando lo que ya pagaste.</p>`;
+          : `<p class="muted">💳 Pagas en la página segura de Flow: socatres nunca ve los datos de tu tarjeta. El plan mensual se cancela cuando quieras y sigues usando lo que ya pagaste; el año escolar es un solo pago y no se renueva solo.</p>`;
   return `<section class="card plans-page">
     <h1>Planes</h1>
     ${RESULTS[result] ? `<p class="callout" role="status">${escape(RESULTS[result])}</p>` : ""}

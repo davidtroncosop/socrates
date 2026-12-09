@@ -19,12 +19,38 @@ const DAY = 86400_000;
 export const GRACE_DAYS = 3;
 
 // Mismos precios que la portada y public/access.js (PLANS).
+// Suscripciones mensuales en Flow (cada clave es un plan socatres-<clave>).
 export const PLANS = {
-  "estudiante-mes": { plan: "estudiante", amount: 9990, interval: 3, name: "socatres · Plan Estudiante mensual" },
-  "estudiante-anual": { plan: "estudiante", amount: 99900, interval: 4, name: "socatres · Plan Estudiante anual" },
-  "familia-mes": { plan: "familia", amount: 18990, interval: 3, name: "socatres · Plan Familia mensual" },
-  "familia-anual": { plan: "familia", amount: 149900, interval: 4, name: "socatres · Plan Familia anual" },
+  "estudiante-mes": { plan: "estudiante", amount: 14990, interval: 3, name: "socatres · Plan Estudiante mensual" },
+  // Precio fundador: se asigna solo (no se elige) a las primeras
+  // FOUNDER_SEATS suscripciones del Plan Estudiante. Queda congelado mientras
+  // la suscripción siga activa, porque Flow cobra siempre el plan contratado.
+  "estudiante-fundador": { plan: "estudiante", amount: 11990, interval: 3, name: "socatres · Plan Estudiante · precio fundador" },
+  "familia-mes": { plan: "familia", amount: 21990, interval: 3, name: "socatres · Plan Familia mensual" },
 };
+export const FOUNDER_SEATS = 50;
+// Año escolar: un solo pago (sin renovación) que da acceso hasta el 31 de
+// diciembre. Se renueva solo si la familia vuelve a pagar.
+export const SCHOOL_YEAR = {
+  "estudiante-escolar": { plan: "estudiante", amount: 99990, name: "socatres · Plan Estudiante · año escolar" },
+  "familia-escolar": { plan: "familia", amount: 179990, name: "socatres · Plan Familia · año escolar" },
+};
+
+// Fin del año escolar que cubre un pago hecho en `now` (hora de Chile): de
+// enero a noviembre, el 31 de diciembre de ese año; en diciembre, el del año
+// siguiente (el año escolar que viene).
+export function schoolYearEnd(now = Date.now()) {
+  const [y, m] = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit" })
+    .format(now)
+    .split("-")
+    .map(Number);
+  return Date.parse(`${m === 12 ? y + 1 : y}-12-31T23:59:59-03:00`);
+}
+
+export async function founderLeft(env) {
+  const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE plan_key = 'estudiante-fundador'").first();
+  return Math.max(0, FOUNDER_SEATS - Number(row?.n ?? 0));
+}
 export const flowPlanId = (key) => `socatres-${key}`;
 // Cuántos estudiantes de un apoderado cubre cada plan (los más antiguos).
 export const SEATS = { estudiante: 1, familia: 3 };
@@ -43,11 +69,15 @@ function assertPayer(user) {
 export async function checkout(env, user, body, origin) {
   if (!flowConfigured(env)) fail(503, "El pago con tarjeta todavía no está disponible.");
   assertPayer(user);
-  const key = String(body?.plan ?? "");
-  if (!PLANS[key]) fail(400, "Elige un plan.");
+  let key = String(body?.plan ?? "");
+  // El precio fundador no se elige: lo recibe el Plan Estudiante mensual
+  // mientras queden cupos.
+  if (!PLANS[key] && !SCHOOL_YEAR[key] || key === "estudiante-fundador") fail(400, "Elige un plan.");
   if (!user.email) fail(400, "Para pagar necesitas una cuenta con correo.");
-  if (user.flow_subscription_id && Number(user.paid_until) > Date.now())
-    fail(409, "Ya tienes un plan activo. Para cambiarlo, cancela el actual al final del período.");
+  if (Number(user.paid_until) > Date.now())
+    fail(409, "Ya tienes un plan activo. Para cambiarlo, espera a que termine el período pagado.");
+  if (SCHOOL_YEAR[key]) return schoolYearCheckout(env, user, key, origin);
+  if (key === "estudiante-mes" && (await founderLeft(env)) > 0) key = "estudiante-fundador";
   let customerId = user.flow_customer_id;
   if (!customerId) {
     const created = await flow(env, "POST", "customer/create", { name: user.name, email: user.email, externalId: user.id });
@@ -106,8 +136,8 @@ export async function cardReturn(env, token) {
       .run();
     return back("error");
   }
-  await env.DB.prepare("UPDATE users SET flow_subscription_id = ?, plan = ?, plan_pending = NULL WHERE id = ?")
-    .bind(String(sub.subscriptionId), PLANS[key].plan, user.id)
+  await env.DB.prepare("UPDATE users SET flow_subscription_id = ?, plan = ?, plan_key = ?, plan_pending = NULL WHERE id = ?")
+    .bind(String(sub.subscriptionId), PLANS[key].plan, key, user.id)
     .run();
   user.flow_subscription_id = String(sub.subscriptionId);
   // El primer cobro puede tardar unos segundos: si aún no está, la página de
@@ -164,10 +194,67 @@ export async function billingStatus(env, user) {
     available: flowConfigured(env),
     canPay: user.role !== "teacher" && !user.consent_by,
     plan: user.plan ?? null,
+    planKey: user.plan_key ?? null,
     paidUntil: Number(user.paid_until) || null,
     active: Number(user.paid_until) > Date.now(),
+    // Solo las suscripciones se renuevan; el año escolar es un pago único.
+    renews: Boolean(user.flow_subscription_id) && !(sub && Number(sub.cancel_at_period_end) === 1),
     cancelAtPeriodEnd: sub ? Number(sub.cancel_at_period_end) === 1 : false,
+    founderLeft: await founderLeft(env),
+    schoolYearEnd: schoolYearEnd(),
   };
+}
+
+// Año escolar: orden de pago única en Flow. Lo que cubre (paid_until) queda
+// fijo en la orden; se activa solo cuando Flow confirma el pago.
+async function schoolYearCheckout(env, user, key, origin) {
+  const p = SCHOOL_YEAR[key];
+  const order = `esc-${crypto.randomUUID()}`;
+  await env.DB.prepare("INSERT INTO payments (commerce_order, user_id, plan_key, amount, paid_until, created_at) VALUES (?, ?, ?, ?, ?, ?)")
+    .bind(order, user.id, key, p.amount, schoolYearEnd(), Date.now())
+    .run();
+  const pay = await flow(env, "POST", "payment/create", {
+    commerceOrder: order,
+    subject: p.name,
+    currency: "CLP",
+    amount: p.amount,
+    email: user.email,
+    urlConfirmation: `${origin}/api/billing/payment-confirm`,
+    urlReturn: `${origin}/api/billing/payment-return`,
+  });
+  if (!pay.url || !pay.token) fail(502, "No pudimos hablar con Flow. Inténtalo de nuevo en un rato.");
+  return { redirect: `${pay.url}?token=${encodeURIComponent(pay.token)}` };
+}
+
+// Confirmación de un pago único (aviso de Flow o regreso del navegador): se
+// pregunta a Flow por el token y se activa una sola vez. Devuelve el
+// resultado para la página de planes: pagado, pendiente, rechazado o error.
+export async function confirmPayment(env, token) {
+  if (!flowConfigured(env) || !token || String(token).length > 200) return "error";
+  const st = await flow(env, "GET", "payment/getStatus", { token: String(token) });
+  const order = String(st.commerceOrder ?? "");
+  const pay = order ? await env.DB.prepare("SELECT * FROM payments WHERE commerce_order = ?").bind(order).first() : null;
+  if (!pay) return "error";
+  if (pay.status === "paid") return "pagado";
+  const status = Number(st.status);
+  if (status === 1) return "pendiente";
+  if (status !== 2) {
+    await env.DB.prepare("UPDATE payments SET status = 'rejected' WHERE commerce_order = ? AND status = 'pending'").bind(order).run();
+    return "rechazado";
+  }
+  // Pagado: el monto tiene que ser el de la orden.
+  if (Number(st.amount) !== Number(pay.amount)) {
+    console.error(JSON.stringify({ event: "flow_amount_mismatch", order }));
+    return "error";
+  }
+  const won = await env.DB.prepare("UPDATE payments SET status = 'paid', paid_at = ? WHERE commerce_order = ? AND status = 'pending' RETURNING commerce_order")
+    .bind(Date.now(), order)
+    .first();
+  if (won)
+    await env.DB.prepare("UPDATE users SET paid_until = MAX(COALESCE(paid_until, 0), ?), plan = ?, plan_key = ? WHERE id = ?")
+      .bind(pay.paid_until, SCHOOL_YEAR[pay.plan_key]?.plan ?? null, pay.plan_key, pay.user_id)
+      .run();
+  return "pagado";
 }
 
 export async function cancelSubscription(env, user) {

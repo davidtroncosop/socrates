@@ -27,6 +27,7 @@ import {
   checkout,
   cardReturn,
   billingStatus,
+  confirmPayment,
   cancelSubscription,
   cancelSubscriptionOnAccountDelete,
   paymentCallback,
@@ -1024,6 +1025,30 @@ const routes = {
     return routes["POST /api/billing/card-return"](ctx);
   },
 
+  // Año escolar (pago único): Flow avisa el pago (urlConfirmation) y devuelve
+  // el navegador (urlReturn), ambos sin cookie y solo con el token.
+  async "POST /api/billing/payment-confirm"({ request, env, waitUntil }) {
+    await limit(env, "billingReturn", clientIp(request), undefined, waitUntil);
+    try {
+      await confirmPayment(env, await flowToken(request));
+    } catch (err) {
+      if (!(err instanceof FlowError)) throw err;
+    }
+    return new Response("ok", { headers: { "content-type": "text/plain" } });
+  },
+  async "POST /api/billing/payment-return"({ request, env, waitUntil }) {
+    await limit(env, "billingReturn", clientIp(request), undefined, waitUntil);
+    try {
+      return redirect(`/aprender?pago=${await confirmPayment(env, await flowToken(request))}#planes`);
+    } catch (err) {
+      if (err instanceof FlowError) return redirect("/aprender?pago=error#planes");
+      throw err;
+    }
+  },
+  async "GET /api/billing/payment-return"(ctx) {
+    return routes["POST /api/billing/payment-return"](ctx);
+  },
+
   // Aviso de Flow tras cada cobro (urlCallback de los planes).
   async "POST /api/billing/flow-callback"({ request, env, waitUntil }) {
     await limit(env, "billingReturn", clientIp(request), undefined, waitUntil);
@@ -1131,6 +1156,9 @@ const PUBLIC = new Set([
   "POST /api/billing/card-return",
   "GET /api/billing/card-return",
   "POST /api/billing/flow-callback",
+  "POST /api/billing/payment-confirm",
+  "POST /api/billing/payment-return",
+  "GET /api/billing/payment-return",
 ]);
 
 const COMPILED_ROUTES = Object.keys(routes).map((key) => {
@@ -1159,7 +1187,14 @@ function match(method, pathname) {
 
 const MUTATING = new Set(["POST", "PUT", "DELETE", "PATCH"]);
 // Llegan desde otro sitio por diseño; cada una se verifica con su servicio.
-const ORIGIN_EXEMPT = new Set(["POST /api/telegram/webhook", "POST /api/billing/card-return", "POST /api/billing/flow-callback"]);
+// Llegan desde Flow (otro sitio) sin cookie: solo traen un token que se verifica con Flow.
+const ORIGIN_EXEMPT = new Set([
+  "POST /api/telegram/webhook",
+  "POST /api/billing/card-return",
+  "POST /api/billing/flow-callback",
+  "POST /api/billing/payment-confirm",
+  "POST /api/billing/payment-return",
+]);
 
 function assertSameOrigin(request, routeKey) {
   if (!MUTATING.has(request.method) || ORIGIN_EXEMPT.has(routeKey)) return;

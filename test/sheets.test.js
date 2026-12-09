@@ -220,8 +220,8 @@ test("landing page reflects progressive fluency + tutor value proposition, audie
   for (const id of ["login-dialog", "panel-login", "panel-register", "panel-demo", "panel-recover", "panel-code"])
     assert.match(html, new RegExp(`id="${id}"`), `keeps #${id}`);
   assert.match(html, /14 días gratis sin tarjeta/i);
-  assert.match(html, /\$9\.990/);
-  assert.match(html, /\$18\.990/);
+  assert.match(html, /\$11\.990[\s\S]*<s>\$14\.990\/mes<\/s>[\s\S]*\$99\.990 el año escolar/);
+  assert.match(html, /\$21\.990[\s\S]*\$179\.990 el año escolar/);
   assert.match(html, /Soy apoderado/);
   assert.match(html, /Soy estudiante/);
   assert.match(html, /Soy colegio o PIE/);

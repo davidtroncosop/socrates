@@ -927,7 +927,7 @@ test("students in a class ride on their teacher's paid pilot/license, never a fa
 
 // Pago con Flow (simulador) ----------------------------------------------------
 import { sign, signingString, flowDate } from "../functions/_lib/flow.js";
-import { paidUntilFrom, GRACE_DAYS } from "../functions/_lib/billing.js";
+import { paidUntilFrom, GRACE_DAYS, schoolYearEnd, FOUNDER_SEATS } from "../functions/_lib/billing.js";
 
 const FLOW_ENV = { BILLING_START: "2026-01-01", FLOW_API_URL: "https://sandbox.flow.cl/api", FLOW_API_KEY: "api-prueba", FLOW_SECRET_KEY: "secreto-prueba" };
 
@@ -939,7 +939,7 @@ const PERIOD_END = chile(Date.now() + 30 * 86400000);
 // Simula la API de Flow: verifica la firma de cada llamada y guarda el estado.
 function flowSim() {
   const calls = [];
-  const sim = { customers: {}, registrations: {}, subscriptions: {}, cardOk: true, invoicePaid: true, calls };
+  const sim = { customers: {}, registrations: {}, subscriptions: {}, payments: {}, payStatus: 2, cardOk: true, invoicePaid: true, calls };
   sim.fetch = async (url, init = {}) => {
     const u = new URL(url);
     const params = Object.fromEntries(init.method === "GET" || !init.body ? u.searchParams : new URLSearchParams(init.body));
@@ -976,7 +976,16 @@ function flowSim() {
       sim.subscriptions[rest.subscriptionId].cancel_at_period_end = Number(rest.at_period_end);
       return ok(sim.subscriptions[rest.subscriptionId]);
     }
-    if (service === "payment/getStatus") return ok({ status: 2, subscriptionId: "sus_1" });
+    if (service === "payment/create") {
+      const token = `pay_${calls.length}`;
+      sim.payments[token] = rest;
+      return ok({ url: "https://sandbox.flow.cl/app/web/pay.php", token, flowOrder: calls.length });
+    }
+    if (service === "payment/getStatus") {
+      const p = sim.payments[rest.token];
+      if (p) return ok({ commerceOrder: p.commerceOrder, amount: Number(sim.payAmount ?? p.amount), status: sim.payStatus, payer: p.email });
+      return ok({ status: 2, subscriptionId: "sus_1" });
+    }
     return new Response("{}", { status: 404 });
   };
   return sim;
@@ -1172,7 +1181,7 @@ test("security audit fixes: school lab NAT logins succeed while IP password spra
 
   // Cuerpos gigantes en rutas públicas de Flow se cortan por fragmentos con 413.
   const hugeForm = "token=" + "A".repeat(12_000);
-  for (const path of ["/api/billing/card-return", "/api/billing/flow-callback"]) {
+  for (const path of ["/api/billing/card-return", "/api/billing/flow-callback", "/api/billing/payment-confirm", "/api/billing/payment-return"]) {
     const res = await handle(
       new Request("https://socatres.test" + path, {
         method: "POST",
@@ -1282,4 +1291,98 @@ test("account deletion cancels active Flow subscriptions first, aborts if Flow f
     assert.equal((await mom.call("GET", "/api/me")).status, 401);
     assert.equal((await kid.call("GET", "/api/me")).status, 401);
   });
+});
+
+test("precio fundador: las primeras 50 suscripciones del Plan Estudiante quedan a $11.990; después, $14.990", async () => {
+  const e = env(FLOW_ENV);
+  const sim = flowSim();
+  await withFlow(sim, async () => {
+    const mom = client(e);
+    await parent(mom, "Carla", "carla@correo.cl");
+    assert.equal((await mom.call("GET", "/api/billing/status")).body.founderLeft, FOUNDER_SEATS);
+    assert.equal((await mom.call("POST", "/api/billing/checkout", { plan: "estudiante-fundador" })).status, 400, "el precio fundador no se elige a mano");
+    const out = await mom.call("POST", "/api/billing/checkout", { plan: "estudiante-mes" });
+    await fromFlow(e, "/api/billing/card-return", out.body.redirect.split("token=")[1]);
+    assert.equal(sim.subscriptions.sus_1.planId, "socatres-estudiante-fundador");
+    const st = (await mom.call("GET", "/api/billing/status")).body;
+    assert.equal(st.planKey, "estudiante-fundador");
+    assert.equal(st.founderLeft, FOUNDER_SEATS - 1);
+    // Sin cupos, el mismo botón contrata el precio normal.
+    await e.DB.prepare("UPDATE users SET plan_key = 'estudiante-fundador' WHERE email = 'carla@correo.cl'").run();
+    for (let i = 0; i < FOUNDER_SEATS; i++)
+      await e.DB.prepare("INSERT INTO users (id, email, name, role, password_hash, created_at, plan_key) VALUES (?, ?, 'x', 'teacher', 'x', 0, 'estudiante-fundador')").bind(`f${i}`, `f${i}@correo.cl`).run();
+    const dad = client(e);
+    await parent(dad, "Pedro", "pedro@correo.cl");
+    assert.equal((await dad.call("GET", "/api/billing/status")).body.founderLeft, 0);
+    const out2 = await dad.call("POST", "/api/billing/checkout", { plan: "estudiante-mes" });
+    await fromFlow(e, "/api/billing/card-return", out2.body.redirect.split("token=")[1]);
+    assert.equal(sim.subscriptions.sus_2.planId, "socatres-estudiante-mes");
+  });
+});
+
+test("año escolar: un solo pago en Flow da acceso hasta el 31 de diciembre, se activa una vez y no se renueva", async () => {
+  const e = env(FLOW_ENV);
+  const mom = client(e), kid = client(e);
+  await parent(mom, "Carla", "carla@correo.cl");
+  await mom.call("POST", "/api/family/children", { name: "Tomás", username: "tomas.r", password: "clave-tomas" });
+  await kid.call("POST", "/api/auth/login", { login: "tomas.r", password: "clave-tomas" });
+  await age(e, "carla@correo.cl", 20);
+  const sim = flowSim();
+  await withFlow(sim, async () => {
+    const out = await mom.call("POST", "/api/billing/checkout", { plan: "estudiante-escolar" });
+    assert.equal(out.status, 200);
+    assert.match(out.body.redirect, /^https:\/\/sandbox\.flow\.cl\/app\/web\/pay\.php\?token=pay_/);
+    const create = sim.calls.find((c) => c.service === "payment/create").params;
+    assert.equal(create.amount, "99990");
+    assert.equal(create.currency, "CLP");
+    assert.equal(create.urlConfirmation, "https://socatres.test/api/billing/payment-confirm");
+    assert.equal(create.urlReturn, "https://socatres.test/api/billing/payment-return");
+    const token = out.body.redirect.split("token=")[1];
+
+    // Pendiente: todavía no da acceso.
+    sim.payStatus = 1;
+    assert.equal((await fromFlow(e, "/api/billing/payment-return", token)).headers.get("location"), "/aprender?pago=pendiente#planes");
+    assert.equal((await kid.call("GET", "/api/me")).body.access.status, "expired");
+
+    // Flow confirma el pago (aviso servidor a servidor) y el navegador vuelve.
+    sim.payStatus = 2;
+    assert.equal((await fromFlow(e, "/api/billing/payment-confirm", token)).status, 200);
+    assert.equal((await fromFlow(e, "/api/billing/payment-return", token)).headers.get("location"), "/aprender?pago=pagado#planes");
+    const st = (await mom.call("GET", "/api/billing/status")).body;
+    assert.deepEqual([st.active, st.plan, st.planKey, st.renews, st.paidUntil], [true, "estudiante", "estudiante-escolar", false, schoolYearEnd()]);
+    assert.equal((await kid.call("GET", "/api/me")).body.access.status, "paid");
+    const paid = await e.DB.prepare("SELECT status FROM payments").all();
+    assert.deepEqual(paid.results.map((p) => p.status), ["paid"]);
+    assert.equal((await mom.call("POST", "/api/billing/checkout", { plan: "familia-escolar" })).status, 409, "no se paga dos veces");
+    assert.equal((await mom.call("POST", "/api/billing/cancel", {})).status, 404, "un pago único no tiene suscripción que cancelar");
+  });
+});
+
+test("año escolar: un pago rechazado o con otro monto no da acceso", async () => {
+  const e = env(FLOW_ENV);
+  const mom = client(e);
+  await parent(mom, "Carla", "carla@correo.cl");
+  await age(e, "carla@correo.cl", 20);
+  const sim = flowSim();
+  await withFlow(sim, async () => {
+    let out = await mom.call("POST", "/api/billing/checkout", { plan: "familia-escolar" });
+    assert.equal(sim.calls.find((c) => c.service === "payment/create").params.amount, "179990");
+    sim.payStatus = 3;
+    assert.equal((await fromFlow(e, "/api/billing/payment-return", out.body.redirect.split("token=")[1])).headers.get("location"), "/aprender?pago=rechazado#planes");
+    assert.equal((await mom.call("GET", "/api/billing/status")).body.active, false);
+    out = await mom.call("POST", "/api/billing/checkout", { plan: "familia-escolar" });
+    sim.payStatus = 2;
+    sim.payAmount = 1000;
+    assert.equal((await fromFlow(e, "/api/billing/payment-return", out.body.redirect.split("token=")[1])).headers.get("location"), "/aprender?pago=error#planes");
+    assert.equal((await mom.call("GET", "/api/billing/status")).body.active, false);
+    assert.equal((await fromFlow(e, "/api/billing/payment-return", "inventado")).headers.get("location"), "/aprender?pago=error#planes");
+  });
+});
+
+test("el año escolar cubre hasta el 31 de diciembre; si se paga en diciembre, el del año siguiente", () => {
+  const at = (iso) => new Date(schoolYearEnd(Date.parse(iso))).toISOString();
+  assert.equal(at("2027-03-10T12:00:00-03:00"), "2028-01-01T02:59:59.000Z");
+  assert.equal(at("2027-01-15T12:00:00-03:00"), "2028-01-01T02:59:59.000Z");
+  assert.equal(at("2026-12-06T12:00:00-03:00"), "2028-01-01T02:59:59.000Z");
+  assert.equal(at("2026-11-30T12:00:00-03:00"), "2027-01-01T02:59:59.000Z");
 });

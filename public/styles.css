@@ -8617,3 +8617,10 @@ div.level-progress-diag,
     font-size: 20px;
   }
 }
+.plan-founder {
+  font-size: 14px;
+  color: #92400e;
+  background: #fef3c7;
+  border-radius: 10px;
+  padding: 6px 10px;
+}
