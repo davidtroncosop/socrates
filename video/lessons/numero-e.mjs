@@ -1,4 +1,4 @@
-// Metáfora: El techo del interés infinito — un banco que paga cada vez más
+// Metáfora: El Techo del Interés Infinito — repartir el interés en más pagos crece cada vez menos: el techo es e.
 // seguido hace crecer la barra, pero nunca explota: choca contra un techo, e.
 const banco = (n) => ({
   type: "bars",
@@ -45,10 +45,10 @@ export default {
       visual: { type: "lines", lines: ["e⁰ = 1", "ln 1 = {{0}}"] },
     },
     {
-      say: "Recuerda: e es aproximadamente dos coma siete uno ocho, el número del crecimiento continuo. Ele ene es el logaritmo en base e: ele ene de e a la equis es equis.",
+      say: "Recuerda el techo del interés infinito: repartir el interés en más pagos hace crecer cada vez menos, y el techo es e, aproximadamente dos coma siete uno ocho. Ele ene es el logaritmo en base e: ele ene de e a la equis es equis.",
       visual: {
         type: "list",
-        title: "El número e",
+        title: "El Techo del Interés Infinito",
         items: ["🏦 e ≈ 2,718: interés pagado cada instante.", "🌱 Crecimiento continuo.", "🔁 ln: logaritmo en base e.", "ln(eˣ) = x · ln 1 = 0."],
       },
     },

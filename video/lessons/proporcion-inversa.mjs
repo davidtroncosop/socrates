@@ -1,4 +1,4 @@
-// Metáfora: la barra fija de trabajo — el trabajo total no cambia; si hay más
+// Metáfora: La Barra de Trabajo Fijo — el trabajo total es fijo: más técnicos, trozos más cortos para cada uno.
 // personas, la barra se parte en más bloques y cada bloque es más corto.
 export default {
   id: "proporcion-inversa",
@@ -37,10 +37,10 @@ export default {
       eq: "30 ÷ 6 = {{5 horas}}",
     },
     {
-      say: "Recuerda la barra fija: en la proporción inversa, si una cantidad sube la otra baja. Multiplica para el total y divide por la nueva cantidad.",
+      say: "Recuerda la barra de trabajo fijo: el trabajo total no cambia; con más personas, cada trozo es más corto. Multiplica para hallar la barra completa y divide por la nueva cantidad.",
       visual: {
         type: "list",
-        title: "La barra fija de trabajo",
+        title: "La Barra de Trabajo Fijo",
         items: ["📏 El total (el producto) no cambia.", "🔁 Si una sube, la otra baja.", "✖️ Total = cantidad · tiempo.", "➗ Nuevo tiempo = total ÷ nueva cantidad."],
       },
     },

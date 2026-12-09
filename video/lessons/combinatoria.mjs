@@ -1,4 +1,4 @@
-// Metáfora: el árbol de decisiones — cada polera se prueba con cada pantalón;
+// Metáfora: El Árbol del Clóset — cada elección abre ramas: multiplica las opciones de cada paso.
 // cada nueva elección multiplica las ramas.
 const outfit = (label) => ({ icon: "👖", count: 3, cols: 3, label });
 
@@ -8,7 +8,7 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "Tienes cuatro poleras y tres pantalones. ¿Cuántas tenidas distintas puedes armar?",
+      say: "Abres el clóset: tienes cuatro poleras y tres pantalones. ¿Cuántas tenidas distintas puedes armar?",
       visual: { type: "cards", items: [{ icon: "👕", title: "4 poleras", text: "" }, { icon: "👖", title: "3 pantalones", text: "" }] },
     },
     {
@@ -46,10 +46,10 @@ export default {
       eq: "10 · 10 · 10 · 10 = {{10.000}}",
     },
     {
-      say: "Recuerda el árbol: para contar todas las combinaciones, multiplica las opciones de cada elección.",
+      say: "Recuerda el árbol del clóset: cada elección abre ramas, una por cada opción; para contar todas las combinaciones, multiplica las opciones de cada paso, nunca las sumes.",
       visual: {
         type: "list",
-        title: "El árbol de decisiones",
+        title: "El Árbol del Clóset",
         items: ["🌳 Cada elección abre ramas.", "✖️ Multiplica las opciones de cada elección.", "🚫 No se suman."],
       },
     },

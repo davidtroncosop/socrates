@@ -1,11 +1,11 @@
-// Metáfora: El Trío 30°–45°–60° — memoriza los ángulos notables 30°, 45° y 60° sin calculadora: los dos ángulos agudos siempre suman 90°.
+// Metáfora: Medio Equilátero y Medio Cuadrado — 30° y 60° salen de medio triángulo equilátero; 45°, de medio cuadrado.
 export default {
   id: "angulos-razones",
   title: "Ángulos a partir de razones",
   grade: "2° Medio",
   beats: [
     {
-      say: "No necesitas calculadora para reconocer los ángulos más famosos de la trigonometría. Con el trío treinta, cuarenta y cinco y sesenta grados te sabes de memoria sus razones clave: seno de treinta y coseno de sesenta valen cero coma cinco, y tangente de cuarenta y cinco vale uno.",
+      say: "No necesitas memorizar los ángulos de treinta, cuarenta y cinco y sesenta grados: se deducen. Parte un triángulo equilátero por la mitad: salen treinta y sesenta grados, y el cateto chico es la mitad de la hipotenusa, por eso seno de treinta y coseno de sesenta valen cero coma cinco. Parte un cuadrado por la diagonal: salen cuarenta y cinco grados con dos catetos iguales, por eso tangente de cuarenta y cinco vale uno.",
       visual: {
         type: "table",
         width: 1120,
@@ -16,7 +16,7 @@ export default {
           ["60°", "√3 / 2", "{{0,5}}", "√3"],
         ],
       },
-      eq: "El Trío: 30° · 45° · 60°",
+      eq: "Medio equilátero: 30° · 60°  ·  Medio cuadrado: 45°",
     },
     {
       say: "Si en un triángulo rectángulo conoces el cateto opuesto nueve y la hipotenusa dieciocho, divides opuesto en hipotenusa: nueve dieciochoavos es cero coma cinco. Como seno de treinta grados es cero coma cinco, el ángulo alfa mide treinta grados al instante.",
@@ -31,7 +31,7 @@ export default {
       eq: "sen α = 9/18 = 0,5  ⇒  α = {{30°}}",
     },
     {
-      say: "Y si el dato es coseno de alfa igual a cero coma cinco, el trío te responde directo: alfa es sesenta grados. También sirve para hallar un lado: con un ángulo de sesenta grados y cateto adyacente dos, como adyacente partido en hipotenusa es cero coma cinco, la hipotenusa vale cuatro.",
+      say: "Y si el dato es coseno de alfa igual a cero coma cinco, el medio equilátero te responde directo: alfa es sesenta grados. También sirve para hallar un lado: con un ángulo de sesenta grados y cateto adyacente dos, como adyacente partido en hipotenusa es cero coma cinco, la hipotenusa vale cuatro.",
       visual: {
         type: "lines",
         lines: [
@@ -54,13 +54,13 @@ export default {
       eq: "α + β = {{90°}}",
     },
     {
-      say: "Recuerda el trío treinta, cuarenta y cinco y sesenta grados: memoriza sus razones clave para reconocer el ángulo sin calculadora, y nunca olvides que los dos ángulos agudos de un triángulo rectángulo siempre suman noventa grados.",
+      say: "Recuerda: medio equilátero y medio cuadrado. Treinta y sesenta grados salen de partir un equilátero, cuarenta y cinco grados de partir un cuadrado; así deduces sus razones sin calculadora, y los dos ángulos agudos siempre suman noventa grados.",
       visual: {
         type: "list",
-        title: "El Trío 30°–45°–60°",
+        title: "Medio Equilátero y Medio Cuadrado",
         items: [
           "📐 Sin calculadora: sen 30° = cos 60° = 0,5  ·  tan 45° = 1.",
-          "🔍 Divide dos lados con SOH-CAH-TOA para reconocer 30°, 45° o 60°.",
+          "🔺 Medio equilátero: 30° y 60° · ◪ Medio cuadrado: 45°.",
           "➕ Los dos ángulos agudos siempre suman 90° (complementarios).",
         ],
       },

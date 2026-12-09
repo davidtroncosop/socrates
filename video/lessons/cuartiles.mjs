@@ -39,7 +39,7 @@ export default {
       say: "Recuerda: ordena primero. La mediana es el cuartil dos. Q1 y Q3 son las medianas de cada mitad. Y el percentil dice qué porcentaje queda bajo ti.",
       visual: {
         type: "list",
-        title: "Cuartiles",
+        title: "La Fila en Cuatro Grupos",
         items: ["📏 Ordena de menor a mayor.", "✂️ Q2: la mediana.", "⬇️⬆️ Q1 y Q3: medianas de cada mitad.", "💯 Percentil: % que queda abajo."],
       },
     },

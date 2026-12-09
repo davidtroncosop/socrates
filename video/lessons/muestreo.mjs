@@ -31,7 +31,7 @@ export default {
       say: "Recuerda: la muestra es una cucharada del grupo. Calcula qué parte cumple en la muestra y úsala para estimar en el grupo completo.",
       visual: {
         type: "list",
-        title: "Muestras",
+        title: "La Cucharada de Sopa",
         items: ["🥣 La muestra es una cucharada del todo.", "➗ Parte en la muestra: casos ÷ tamaño.", "✖️ Estimación: esa parte · el grupo completo.", "🎲 Elige la muestra al azar."],
       },
     },

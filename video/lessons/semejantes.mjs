@@ -1,17 +1,16 @@
-// Metáforas: frutas (solo se juntan las de la misma fruta) y la letra como
-// apellido del término.
+// Metáfora: Piezas de la Misma Forma — solo se juntan piezas iguales: barras x con barras x.
 export default {
   id: "semejantes",
   title: "Reducción de términos semejantes",
   grade: "7° Básico",
   beats: [
     {
-      say: "Si tienes tres manzanas y te dan ocho manzanas más, ¿cuántas tienes? Once manzanas. Es fácil, porque son la misma fruta.",
-      visual: { type: "tokens", groups: [{ icon: "🍎", count: 3, label: "3 manzanas" }, { op: "+" }, { icon: "🍎", count: 8, label: "8 manzanas" }] },
+      say: "Imagina piezas de construcción: barras largas, que llamamos equis, y cuadrados chicos, que llamamos ye. La letra no es un objeto: cada pieza vale un número, y todas las barras equis valen lo mismo.",
+      visual: { type: "tokens", size: 60, groups: [{ tile: "x", count: 3, label: "3 barras x" }, { op: "+" }, { tile: "y", count: 2, label: "2 cuadrados y" }] },
     },
     {
-      say: "Juntamos las cantidades, y la fruta sigue siendo la misma.",
-      visual: { type: "tokens", groups: [{ icon: "🍎", count: 3, label: "3 manzanas" }, { op: "+" }, { icon: "🍎", count: 8, label: "8 manzanas" }, { op: "=" }, { icon: "🍎", count: 11, label: "11 manzanas" }] },
+      say: "Solo se juntan las piezas de la misma forma: barras con barras. Si tienes tres barras equis y te pasan ocho más, tienes once barras equis.",
+      visual: { type: "tokens", size: 60, groups: [{ tile: "x", count: 3, label: "3x" }, { op: "+" }, { tile: "x", count: 8, label: "8x" }] },
     },
     {
       say: "En álgebra pasa lo mismo. Tres equis más ocho equis son once equis. El número de adelante, el coeficiente, dice cuántas hay; la letra dice de qué tipo son.",
@@ -19,13 +18,13 @@ export default {
       eq: "3x + 8x = 11x",
     },
     {
-      say: "Pero tres manzanas y dos plátanos no son cinco manzanátanos. Son de distinto tipo, así que no se juntan. Tres equis más dos ye se queda así.",
-      visual: { type: "tokens", groups: [{ icon: "🍎", count: 3, label: "3 manzanas" }, { op: "+" }, { icon: "🍌", count: 2, label: "2 plátanos" }] },
+      say: "Pero tres barras y dos cuadrados no forman cinco piezas iguales: son de distinta forma, así que no se juntan. Tres equis más dos ye se queda así.",
+      visual: { type: "tokens", size: 60, groups: [{ tile: "x", count: 3, label: "3x" }, { op: "+" }, { tile: "y", count: 2, label: "2y" }] },
       eq: "3x + 2y",
     },
     {
-      say: "Piensa que la letra es el apellido del término. Solo se juntan los que tienen exactamente el mismo apellido: equis con equis, ye con ye, y equis al cuadrado con equis al cuadrado.",
-      visual: { type: "cards", items: [{ icon: "🏷️", title: "La letra es el apellido", text: "Solo se juntan los términos con el mismo apellido: x con x, y con y, x² con x²" }] },
+      say: "La letra dice la forma de la pieza. Solo se juntan las que tienen exactamente la misma forma: equis con equis, ye con ye, y equis al cuadrado con equis al cuadrado.",
+      visual: { type: "cards", items: [{ icon: "🧩", title: "La letra es la forma de la pieza", text: "Solo se juntan piezas de la misma forma: x con x, y con y, x² con x²" }] },
       eq: "",
     },
     {
@@ -39,7 +38,7 @@ export default {
       eq: "",
     },
     {
-      say: "Y si hay distintos apellidos, primero los agrupamos: las equis con las equis, y las ye con las ye. Queda seis equis más dos ye.",
+      say: "Y si hay piezas de distinta forma, primero las agrupamos: las equis con las equis, y las ye con las ye. Queda seis equis más dos ye.",
       visual: { type: "lines", lines: ["4x + 3y + 2x − y", "= (4x + 2x) + (3y − y)", "= 6x + 2y"] },
     },
     {
@@ -48,11 +47,11 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda: se juntan solo los términos con el mismo apellido; se suman o restan sus coeficientes, y la letra se mantiene igual.",
+      say: "Recuerda las piezas de la misma forma: solo se juntan barras equis con barras equis; se suman o restan los números de adelante, y la letra se mantiene igual.",
       visual: {
         type: "list",
-        title: "Términos semejantes",
-        items: ["🏷️ Solo se juntan los de igual parte literal (el apellido).", "🔢 Se suman o restan los coeficientes.", "🔒 La parte literal no cambia."],
+        title: "Piezas de la Misma Forma",
+        items: ["🧩 Solo se juntan piezas de la misma forma (la misma letra).", "🔢 Se suman o restan los coeficientes.", "🔒 La parte literal no cambia."],
       },
     },
   ],

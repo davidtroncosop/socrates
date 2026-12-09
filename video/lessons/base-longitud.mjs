@@ -76,7 +76,7 @@ export default {
       say: "Recuerda la regla de oro de la longitud: a unidad más chica caben más y multiplicas; a unidad más grande caben menos y divides.",
       visual: {
         type: "list",
-        title: "Más Chica, Caben Más",
+        title: "La Escalera de Medidas",
         items: [
           "📏 1 km = 1.000 m · 1 m = 100 cm · 1 cm = 10 mm.",
           "✖️ De unidad grande a chica: multiplica (el número crece).",

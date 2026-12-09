@@ -1,4 +1,4 @@
-// Metáfora: El Marcador del Azar — convierte cada resultado aleatorio en un número
+// Metáfora: Etiquetar el Azar y su Punto de Equilibrio — ponle un número a cada resultado; la esperanza es donde la balanza se equilibra.
 // y arma columnas 3D de probabilidad que siempre suman 1.
 export default {
   id: "variable-aleatoria",
@@ -6,14 +6,14 @@ export default {
   grade: "2° Medio",
   beats: [
     {
-      say: "Imagina un marcador electrónico conectado a un juego de azar: cada resultado se traduce en un número. Eso es una variable aleatoria.",
+      say: "Imagina que le pegas una etiqueta con un número a cada resultado de un juego de azar. Eso es una variable aleatoria: etiquetar el azar con números.",
       visual: {
         type: "cards",
-        items: [{ icon: "🎯", title: "El marcador del azar", text: "Convierte cada resultado aleatorio en un número X" }],
+        items: [{ icon: "🏷️", title: "Etiquetar el azar", text: "Cada resultado aleatorio lleva un número X" }],
       },
     },
     {
-      say: "Lanzamos tres monedas y el marcador X cuenta cuántas caras salen. Hay ocho resultados posibles: desde cero caras hasta tres caras.",
+      say: "Lanzamos tres monedas y la etiqueta X cuenta cuántas caras salen. Hay ocho resultados posibles: desde cero caras hasta tres caras.",
       visual: {
         type: "table",
         headers: ["X (caras)", "Resultados posibles", "Casos"],
@@ -44,7 +44,7 @@ export default {
       eq: "P(X = 1) = {{3/8}}",
     },
     {
-      say: "Ojo: los valores del marcador no son igual de probables. Sacar dos caras ocurre tres veces más que sacar tres caras, porque hay tres caminos distintos para lograrlo.",
+      say: "Ojo: los valores de la etiqueta no son igual de probables. Sacar dos caras ocurre tres veces más que sacar tres caras, porque hay tres caminos distintos para lograrlo.",
       visual: {
         type: "bars3d",
         bars: [
@@ -61,7 +61,7 @@ export default {
       eq: "",
     },
     {
-      say: "El valor esperado es el promedio que verías tras repetir el juego muchas veces. En una ruleta pareja con premios de uno, dos, tres y cuatro puntos, cada valor pesa un cuarto y el promedio es dos coma cinco.",
+      say: "El valor esperado es el punto de equilibrio: si pones cada valor en una balanza con el peso de su probabilidad, es donde la balanza queda pareja, el promedio a la larga. En una ruleta pareja con premios de uno, dos, tres y cuatro puntos, cada valor pesa un cuarto y el promedio es dos coma cinco.",
       visual: {
         type: "bars3d",
         bars: [
@@ -77,10 +77,10 @@ export default {
       eq: "E(X) = (1 + 2 + 3 + 4) ÷ 4 = {{2,5}}",
     },
     {
-      say: "Recuerda el marcador del azar: asigna un número a cada resultado, cuenta los caminos de cada valor para armar sus probabilidades que suman uno, y usa el valor esperado como promedio a la larga.",
+      say: "Recuerda: etiqueta el azar y busca su punto de equilibrio. Ponle un número a cada resultado, cuenta los caminos de cada valor para armar sus probabilidades que suman uno, y el valor esperado es donde la balanza se equilibra.",
       visual: {
         type: "list",
-        title: "El Marcador del Azar",
+        title: "Etiquetar el Azar y su Punto de Equilibrio",
         items: [
           "🎯 Asigna un número X a cada resultado del experimento.",
           "🔢 Cuenta cuántos caminos dan cada valor; las probabilidades suman 1.",

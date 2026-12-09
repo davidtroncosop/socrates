@@ -1,4 +1,4 @@
-// Metáfora: la misma barra de chocolate cortada en más o menos trozos.
+// Metáfora: Misma Barra, Más Cortes — cortar cada trozo en partes iguales multiplica arriba y abajo por igual.
 const bar = (parts, filled, partLabel, caption) => ({ type: "bar", total: "1 barra de chocolate", parts, filled, partLabel, caption });
 
 export default {
@@ -7,7 +7,7 @@ export default {
   grade: "Base",
   beats: [
     {
-      say: "Media barra de chocolate.",
+      say: "Toma una barra de chocolate cortada en dos partes iguales, y quédate con una: media barra.",
       visual: bar(2, 1, "1/2", "1/2"),
     },
     {
@@ -34,10 +34,10 @@ export default {
       visual: { type: "cards", items: [{ icon: "⚠️", title: "No se suma", text: "1/2 no es (1 + 2)/(2 + 2)" }] },
     },
     {
-      say: "Recuerda: fracciones equivalentes son la misma barra con otros cortes. Multiplica o divide arriba y abajo por el mismo número.",
+      say: "Recuerda: misma barra, más cortes. Cortar cada trozo en partes iguales multiplica arriba y abajo por el mismo número; juntar trozos los divide.",
       visual: {
         type: "list",
-        title: "Fracciones equivalentes",
+        title: "Misma Barra, Más Cortes",
         items: ["🍫 Misma barra, distintos cortes.", "✖️ Amplificar: · arriba y abajo.", "➗ Simplificar: ÷ arriba y abajo.", "🚫 Nunca sumes lo mismo."],
       },
     },

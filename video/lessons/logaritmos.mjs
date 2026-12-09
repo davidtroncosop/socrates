@@ -66,7 +66,7 @@ export default {
       say: "Recuerda el ascensor: el logaritmo es el exponente, cuenta cuántas veces multiplicaste la base para llegar al número.",
       visual: {
         type: "list",
-        title: "Logaritmos",
+        title: "El Contador de Pisos",
         items: ["🪜 log_b(N) = exponente al que elevas b para llegar a N.", "🔟 Sin base escrita significa base 10.", "0️⃣ log_b(1) = 0 siempre."],
       },
       eq: "",

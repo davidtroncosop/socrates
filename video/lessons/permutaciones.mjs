@@ -36,7 +36,7 @@ export default {
       say: "Recuerda: si importa el orden, cada persona ocupa un asiento y multiplicas bajando de a uno. Si no importa, divides por las formas de reordenar a los elegidos, porque son la misma foto.",
       visual: {
         type: "list",
-        title: "Asientos y fotos",
+        title: "El Podio vs. el Equipo",
         items: ["🪑 Importa el orden: n · (n − 1) · …", "❗ n! ordena a todos.", "📸 Sin orden: divide por las fotos repetidas."],
       },
     },

@@ -1,4 +1,4 @@
-// Metáfora: el detective de saltos — mira cuánto cambia en cada paso. Con
+// Metáfora: Triángulos de Fósforos — cada figura nueva agrega lo mismo: ese salto multiplica a n.
 // fósforos: cada triángulo nuevo necesita 2 fósforos más (regla 2n + 1).
 const sticks = (n) => ({ icon: "🥢", count: 2 * n + 1, cols: Math.min(2 * n + 1, 7), label: `${n} ${n === 1 ? "triángulo" : "triángulos"}: ${2 * n + 1} fósforos` });
 
@@ -61,10 +61,10 @@ export default {
       eq: "2 · 10 + 1 = {{21}}",
     },
     {
-      say: "Recuerda al detective de saltos: mira cuánto cambia de un paso al siguiente, escribe la regla y úsala para encontrar lo que falta.",
+      say: "Recuerda los triángulos de fósforos: cada figura nueva agrega lo mismo, y ese salto es el que multiplica al número de la figura. Escribe la regla y úsala para encontrar lo que falta.",
       visual: {
         type: "list",
-        title: "El detective de saltos",
+        title: "Triángulos de Fósforos",
         items: ["🔎 Mide el salto entre un paso y el siguiente.", "📋 Ordena los datos en una tabla.", "🧮 Escribe la regla y úsala sin dibujar todo."],
       },
     },

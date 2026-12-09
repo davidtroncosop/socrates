@@ -1,3 +1,4 @@
+// Metáfora: Paquetes Cerrados y Ascensor — abre los paquetes (× y ÷, de izquierda a derecha) y luego mueve el ascensor.
 // Metáforas: los paquetes de la multiplicación y el ascensor de los enteros
 // (sumar es subir, restar es bajar, restar un negativo es quitar una deuda).
 const lift = (marker, more = {}) => ({ type: "numberline", vertical: true, min: -14, max: 10, zero: "calle (piso 0)", marker, ...more });
@@ -8,7 +9,7 @@ export default {
   grade: "7° Básico",
   beats: [
     {
-      say: "Con números negativos la jerarquía no cambia: primero paréntesis, después multiplicaciones y divisiones, y al final sumas y restas. Para las sumas y restas usamos el ascensor.",
+      say: "Con números negativos el orden no cambia. Las multiplicaciones y divisiones son paquetes cerrados: primero los abres, de izquierda a derecha. Recién después mueves el ascensor: sumar es subir y restar es bajar.",
       visual: { type: "cards", items: [{ icon: "🛗", title: "La misma jerarquía, también bajo cero", text: "Primero los paquetes; después subes o bajas en el ascensor" }] },
     },
     {
@@ -51,10 +52,10 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda: la jerarquía es la misma con negativos. Primero los paquetes, y después el ascensor: sumar es subir, restar es bajar.",
+      say: "Recuerda los paquetes cerrados y el ascensor: primero abres los paquetes, por y dividido, de izquierda a derecha; después mueves el ascensor: sumar es subir, restar es bajar.",
       visual: {
         type: "list",
-        title: "Jerarquía con enteros",
+        title: "Paquetes Cerrados y Ascensor",
         items: ["🎁 Paréntesis primero.", "📦 Después multiplicaciones y divisiones.", "🛗 Al final sumas y restas: sube o baja en el ascensor."],
       },
     },

@@ -37,7 +37,7 @@ export default {
       say: "Recuerda el trasvase: calcula el cilindro entero, pi por radio al cuadrado por altura, y divide en tres.",
       visual: {
         type: "list",
-        title: "Volumen del cono",
+        title: "Tres Conos Llenan un Cilindro",
         items: ["🥫 Cilindro: π · r² · h.", "🍦 Cono: cilindro ÷ 3 (3 conos lo llenan).", "🚫 Nunca dividas por 2."],
       },
       eq: "",

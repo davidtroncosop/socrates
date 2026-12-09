@@ -1,4 +1,4 @@
-// Metáfora: Monedas de 10 centavos (décimas) y el Ascensor de la Coma — una
+// Metáfora: Décimas que se Vuelven Enteros — ×10 convierte cada décima en un entero: las cifras suben un lugar.
 // décima es una moneda de 0,1; diez monedas forman un entero. Por 10, cada
 // moneda sube un piso y la coma se corre.
 const coins = (count, label) => ({ icon: "🪙", count, cols: Math.min(count, 5), label });
@@ -23,7 +23,7 @@ export default {
       visual: { type: "lines", lines: ["3 · 5 = 15", "1 decimal → {{1,5}}"] },
     },
     {
-      say: "Por diez, cada moneda sube un piso en el ascensor de la coma: las décimas se vuelven unidades y las unidades, decenas. Tres coma siete por diez es treinta y siete: la coma se corrió un lugar a la derecha.",
+      say: "Por diez, cada décima se vuelve un entero: diez monedas de diez centavos forman un peso. Las cifras suben un lugar: las décimas pasan a unidades y las unidades, a decenas. Tres coma siete por diez es treinta y siete: la coma se corrió un lugar a la derecha.",
       visual: { type: "table", headers: ["", "D", "U", ",", "d"], rows: [["3,7", "", "3", ",", "7"], ["· 10", "3", "7", ",", ""]] },
       eq: "3,7 · 10 = {{37}}",
     },
@@ -41,11 +41,11 @@ export default {
       eq: "6,3 ÷ 3 = {{2,1}}",
     },
     {
-      say: "Recuerda las monedas y el ascensor: multiplica como si no hubiera coma y pon tantos decimales como tenías. Por diez, la coma sube un lugar a la derecha. Para dividir, reparte enteros y décimas.",
+      say: "Recuerda: décimas que se vuelven enteros. Multiplica como si no hubiera coma y pon tantos decimales como tenías. Por diez, cada décima se vuelve un entero y las cifras suben un lugar. Para dividir, reparte enteros y décimas.",
       visual: {
         type: "list",
-        title: "Monedas y el Ascensor de la Coma",
-        items: ["🪙 Una décima = una moneda de 0,1.", "🔟 10 décimas = 1 entero.", "🛗 · 10: la coma se corre un lugar a la derecha.", "➗ Para dividir, reparte enteros y décimas."],
+        title: "Décimas que se Vuelven Enteros",
+        items: ["🪙 Una décima = una moneda de 0,1.", "🔟 10 décimas = 1 entero.", "⬆️ · 10: cada décima se vuelve un entero; las cifras suben un lugar.", "➗ Para dividir, reparte enteros y décimas."],
       },
     },
   ],

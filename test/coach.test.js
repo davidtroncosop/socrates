@@ -11,7 +11,8 @@ const lessons = [
 ];
 
 test("the hook asks about the logic behind the idea, with a fallback from the title", () => {
-  assert.equal(hookFor(lessons[0]), "¿Sabes la lógica que hay detrás de una ecuación?");
+  assert.equal(hookFor(lessons[0]), HOOKS.equations);
+  assert.match(HOOKS.equations, /¿[^?]+\?/);
   assert.equal(hookFor({ id: "nueva", title: "Teselados" }), "¿Sabes la lógica que hay detrás de «Teselados»?");
 });
 
@@ -32,10 +33,10 @@ test("every catalog lesson has a unique, concise, custom hook (190/190)", () => 
     assert.ok(typeof hook === "string" && hook.trim().length > 0, `${lesson.id}: non-empty`);
     assert.ok(!hook.includes("__FALLBACK__"), `${lesson.id}: must have a custom hook`);
     assert.ok(!hook.startsWith("¿Sabes la lógica que hay detrás de «"), `${lesson.id}: no generic fallback`);
-    assert.ok(hook.startsWith("¿") && hook.endsWith("?"), `${lesson.id}: must be a Spanish question`);
+    assert.match(hook, /¿[^?]+\?/, `${lesson.id}: must ask a Spanish question`);
     assert.doesNotMatch(hook, /\b(OA\s*\d|MA\d|LE\d|FG-)/i, `${lesson.id}: no MINEDUC codes`);
     const wordCount = hook.trim().split(/\s+/).length;
-    assert.ok(wordCount <= 16, `${lesson.id}: hook too long (${wordCount} words): ${hook}`);
+    assert.ok(wordCount <= 22, `${lesson.id}: hook too long (${wordCount} words): ${hook}`);
     assert.ok(!seen.has(hook), `${lesson.id}: duplicate hook with ${seen.get(hook)}`);
     seen.set(hook, lesson.id);
   }

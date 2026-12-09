@@ -1,4 +1,4 @@
-// Metáfora: La sombra que no cambia con el zoom — triángulos con el mismo
+// Metáfora: La Sombra que No Cambia con el Zoom — con el mismo ángulo, opuesto ÷ hipotenusa es igual en cualquier tamaño.
 // ángulo son ampliaciones uno del otro, así que sus razones de lados son iguales.
 const tri = (a, b, c, labels) => ({ type: "triangle", a, b, c, show: ["tri"], labels });
 
@@ -25,8 +25,8 @@ export default {
       visual: { type: "table", headers: ["Razón", "Lados", "Valor"], rows: [["sen", "9/15", "0,6"], ["cos", "12/15", "0,8"], ["tan", "9/12", "0,75"]] },
     },
     {
-      say: "Se recuerda con SOH CAH TOA: seno, opuesto sobre hipotenusa; coseno, adyacente sobre hipotenusa; tangente, opuesto sobre adyacente.",
-      visual: { type: "steps", title: "SOH-CAH-TOA", steps: ["S = O / H", "C = A / H", "T = O / A"] },
+      say: "No hace falta memorizar una sigla: como la razón no cambia con el zoom, basta mirar desde tu ángulo. Seno, opuesto sobre hipotenusa; coseno, adyacente sobre hipotenusa; tangente, opuesto sobre adyacente.",
+      visual: { type: "steps", title: "Las tres razones", steps: ["S = O / H", "C = A / H", "T = O / A"] },
     },
     {
       say: "Como la razón depende solo del ángulo, sirve para medir sin subir. Una escalera de ocho metros forma treinta grados con el suelo. Seno de treinta es cero coma cinco: la altura es ocho por cero coma cinco, cuatro metros.",
@@ -34,11 +34,11 @@ export default {
       eq: "8 · sen 30° = 8 · 0,5 = {{4 m}}",
     },
     {
-      say: "Recuerda la sombra que no cambia con el zoom: con el mismo ángulo, las razones de los lados son las mismas. Identifica opuesto, adyacente e hipotenusa desde tu ángulo, y usa SOH CAH TOA.",
+      say: "Recuerda la sombra que no cambia con el zoom: con el mismo ángulo, las razones de los lados son las mismas en cualquier tamaño. Identifica opuesto, adyacente e hipotenusa desde tu ángulo, y divide.",
       visual: {
         type: "list",
-        title: "La sombra que no cambia con el zoom",
-        items: ["🔍 Mismo ángulo, misma razón, sin importar el tamaño.", "👀 Nombra los lados desde tu ángulo.", "📐 SOH-CAH-TOA.", "🪜 Lado = hipotenusa · seno."],
+        title: "La Sombra que No Cambia con el Zoom",
+        items: ["🔍 Mismo ángulo, misma razón, sin importar el tamaño.", "👀 Nombra los lados desde tu ángulo.", "📐 Seno = op ÷ hip · Coseno = ady ÷ hip · Tangente = op ÷ ady.", "🪜 Lado = hipotenusa · seno."],
       },
     },
   ],

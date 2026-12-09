@@ -1,4 +1,4 @@
-// Metáfora: El Zoom de los Ceros — cada potencia de 10 multiplica la escala
+// Metáfora: El Ascensor de los ×10 — cada piso multiplica por 10: el exponente es el piso.
 // por 10 (cubito → barra → placa) y agrega un cero en la escalera.
 export default {
   id: "potencias-10",
@@ -6,7 +6,7 @@ export default {
   grade: "7° Básico",
   beats: [
     {
-      say: "Una potencia de diez es un zoom multiplicativo: partimos con un cubito que vale uno, lo multiplicamos por diez para formar una barra de diez, y diez barras forman una placa de cien.",
+      say: "Imagina un ascensor donde cada piso multiplica por diez: en el piso cero hay un cubito que vale uno; en el piso uno, una barra de diez; en el piso dos, una placa de cien. El exponente es el piso.",
       visual: {
         type: "blocks3d",
         mode: "base10",
@@ -16,7 +16,7 @@ export default {
       eq: "10¹ = 10  ·  10² = {{100}}",
     },
     {
-      say: "Fíjate en la placa de cien: diez al cuadrado es diez por diez, cien, un uno con dos ceros. Cada vez que subes el exponente en uno, el zoom multiplica por diez y agrega un cero.",
+      say: "Fíjate en la placa de cien: diez al cuadrado es diez por diez, cien, un uno con dos ceros. Cada piso que subes multiplica por diez y agrega un cero.",
       visual: {
         type: "blocks3d",
         mode: "base10",
@@ -26,7 +26,7 @@ export default {
       eq: "10² = 10 · 10 = {{100}}",
     },
     {
-      say: "En la escalera del zoom no hace falta dibujar tantos bloques: diez elevado a cinco es un uno con cinco ceros, cien mil; y diez elevado a siete son diez millones.",
+      say: "En el ascensor de los por diez no hace falta dibujar tantos bloques: diez elevado a cinco es un uno con cinco ceros, cien mil; y diez elevado a siete son diez millones.",
       visual: {
         type: "powerladder",
         base: "10",
@@ -40,7 +40,7 @@ export default {
         ],
         arrows: ["× 100", "× 1.000", "× 10", "× 10"],
         focus: 1,
-        badgeTitle: "Zoom ×10",
+        badgeTitle: "Cada piso ×10",
         badge: "Exponente = ceros",
       },
       eq: "",
@@ -61,10 +61,10 @@ export default {
       eq: "Notación científica",
     },
     {
-      say: "Recuerda el zoom de los ceros: cada paso de la potencia de diez multiplica por diez y suma un cero, jamás multiplica por el exponente, y te permite abreviar números gigantes.",
+      say: "Recuerda el ascensor de los por diez: cada piso multiplica por diez y agrega un cero, el exponente es el piso, jamás se multiplica la base por el exponente, y así abrevias números gigantes.",
       visual: {
         type: "list",
-        title: "El Zoom de los Ceros",
+        title: "El Ascensor de los ×10",
         items: [
           "🔟 En 10ⁿ, el exponente n dice cuántos ceros van después del 1.",
           "🪜 Cada peldaño hacia arriba multiplica por 10.",

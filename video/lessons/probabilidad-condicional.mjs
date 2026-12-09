@@ -52,7 +52,7 @@ export default {
       say: "Recuerda la lupa: cada vez que leas «sabiendo que» o «dado que», apaga el resto del universo y usa solo la condición como nuevo denominador.",
       visual: {
         type: "list",
-        title: "Probabilidad condicional",
+        title: "La Lupa que Apaga lo Imposible",
         items: ["🔦 Apaga los casos que no cumplen la condición.", "➗ El nuevo denominador es solo el grupo conocido.", "📐 P(A | B) = P(A ∩ B) ÷ P(B)."],
       },
       eq: "",

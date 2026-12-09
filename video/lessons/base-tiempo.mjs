@@ -62,7 +62,7 @@ export default {
       say: "Recuerda el reloj de sesenta: cada hora tiene sesenta minutos, nunca cien; media hora son treinta minutos; y para calcular duraciones, apoya tu salto en la hora en punto.",
       visual: {
         type: "list",
-        title: "El Reloj de 60, Nunca de 100",
+        title: "El Reloj de 60, Nunca 100",
         items: [
           "🧭 1 hora = 60 minutos (0,5 h = 30 min; 0,25 h = 15 min).",
           "✖️ De horas a minutos: multiplica por 60.",

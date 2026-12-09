@@ -35,7 +35,7 @@ export default {
       say: "Recuerda: suma punta con cola, x con x e y con y. El módulo se calcula con Pitágoras. Y multiplicar por un número estira la flecha.",
       visual: {
         type: "list",
-        title: "Vectores",
+        title: "La Flecha del Viaje",
         items: ["➡️ Suma punta con cola: componente a componente.", "📏 Módulo: √(a² + b²).", "✖️ k · (a, b) = (ka, kb)."],
       },
     },

@@ -73,7 +73,7 @@ export default {
       say: "Recuerda la rampa de dos entradas: el primer número siempre reemplaza a equis, el segundo a y, y si conoces el total junto a una variable, despejas la otra como una ecuación normal.",
       visual: {
         type: "list",
-        title: "Funciones de Dos Variables",
+        title: "La Máquina de Dos Entradas",
         items: [
           "⚙️ Dos entradas (x, y) producen una sola salida z = f(x, y).",
           "🎯 El orden importa: primero x, después y.",

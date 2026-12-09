@@ -59,7 +59,7 @@ export default {
       say: "Recuerda: sumar es subir, restar es bajar, y restar un negativo es quitar una deuda: también es subir.",
       visual: {
         type: "list",
-        title: "En el ascensor",
+        title: "El Ascensor con Subterráneos",
         items: ["⬆️ Sumar un positivo: subir.", "⬇️ Restar un positivo: bajar.", "💳 Restar un negativo: quitar una deuda, es subir."],
       },
       eq: "",

@@ -39,7 +39,7 @@ export default {
       say: "Recuerda: si todos los casos tienen la misma oportunidad, la probabilidad es casos favorables dividido en casos posibles. Siempre es un número entre cero y uno.",
       visual: {
         type: "list",
-        title: "Probabilidad teórica",
+        title: "Las Puertas Ganadoras",
         items: ["🎡 Solo si los casos son igual de probables.", "✅ Favorables ÷ posibles.", "📦 Divide por el total, no por los otros.", "0️⃣–1️⃣ Siempre entre 0 y 1."],
       },
     },

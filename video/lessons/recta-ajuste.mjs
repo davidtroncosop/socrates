@@ -38,7 +38,7 @@ export default {
       say: "Recuerda: la recta de ajuste pasa por el medio de la nube. Para estimar, reemplaza x en la recta.",
       visual: {
         type: "list",
-        title: "Recta de ajuste",
+        title: "La Recta del Enjambre",
         items: ["☁️ Pasa por el medio de la nube.", "📈 Pendiente: cuánto sube por paso.", "🔮 Sirve para estimar."],
       },
     },

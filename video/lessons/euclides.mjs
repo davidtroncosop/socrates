@@ -32,7 +32,7 @@ export default {
       say: "Recuerda los dos triángulos semejantes: altura al cuadrado es p por q, y cada cateto al cuadrado es su sombra por la hipotenusa completa.",
       visual: {
         type: "list",
-        title: "Teorema de Euclides",
+        title: "Los Triángulos Gemelos",
         items: ["📐 Altura: h² = p · q.", "📏 Cateto: a² = p · c (su trozo × total).", "√ Saca raíz cuadrada al final."],
       },
       eq: "",

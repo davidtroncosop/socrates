@@ -37,7 +37,7 @@ export default {
       say: "Recuerda: en cada esquina, los ángulos deben sumar trescientos sesenta. Si quedan menos, hay un hueco; si suman más, se enciman.",
       visual: {
         type: "list",
-        title: "Teselados",
+        title: "El Rompecabezas de 360°",
         items: ["⭕ En cada esquina: 360°.", "🕳️ Menos de 360°: queda un hueco.", "📚 Más de 360°: se enciman.", "🧩 Se pueden mezclar figuras si suman 360°."],
       },
     },

@@ -1,4 +1,4 @@
-// Metáfora: La Lupa del ×10 — multiplica toda la ecuación por 10 o 100 y los decimales desaparecen.
+// Metáfora: Agrandar Ambos Platillos — multiplica ambos platillos por 10: la balanza sigue igual y se van las comas.
 const bal = (left, right, more = {}) => ({ type: "balance", x: 8, left, right, ...more });
 
 export default {
@@ -7,7 +7,7 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "¿Te complican los decimales en una ecuación? Primero míralo en la balanza: cero coma cinco equis es media bolsa, y pronto usarás la lupa del por diez para borrar cualquier coma. Aquí media bolsa y tres bolitas pesan siete bolitas.",
+      say: "¿Te complican los decimales en una ecuación? Primero míralo en la balanza: cero coma cinco equis es media bolsa, y pronto vas a agrandar ambos platillos por diez para borrar cualquier coma. Aquí media bolsa y tres bolitas pesan siete bolitas.",
       visual: bal({ halves: 1, balls: 3 }, { balls: 7 }),
       eq: "0,5x + 3 = 7",
     },
@@ -25,12 +25,12 @@ export default {
       eq: "0,5x [[· 2]] = 4 [[· 2]]  →  x = 8",
     },
     {
-      say: "Y aquí entra la lupa del por diez: igual que cero coma cinco metros son cincuenta centímetros, si multiplicas toda la ecuación por diez o por cien, los decimales desaparecen de golpe.",
-      visual: { type: "cards", items: [{ icon: "🔍", title: "La Lupa del ×10", text: "Multiplica toda la ecuación por 10 o 100 y desaparecen las comas" }] },
+      say: "Y aquí está el truco de agrandar ambos platillos: igual que cero coma cinco metros son cincuenta centímetros, si multiplicas los dos platillos por diez o por cien, la balanza sigue en equilibrio y los decimales desaparecen.",
+      visual: { type: "cards", items: [{ icon: "⚖️", title: "Agranda ambos platillos ×10", text: "Multiplica toda la ecuación por 10 o 100 y desaparecen las comas" }] },
       eq: "",
     },
     {
-      say: "Apliquemos la lupa del por diez a cero coma dos equis menos uno igual a tres: multiplicamos todos los términos por diez y queda dos equis menos diez igual a treinta.",
+      say: "Agrandemos ambos platillos por diez en cero coma dos equis menos uno igual a tres: multiplicamos todos los términos por diez y queda dos equis menos diez igual a treinta.",
       visual: { type: "lines", lines: ["0,2x − 1 = 3", "[[· 10]]   2x − 10 = 30"] },
     },
     {
@@ -42,7 +42,7 @@ export default {
       visual: { type: "lines", lines: ["0,2x − 1 = 3", "[[· 10]]   2x − 10 = 30", "2x = 40", "x = 20", "{{0,2 · 20 − 1 = 3 ✓}}"] },
     },
     {
-      say: "Ojo con el error más común: la lupa del por diez agranda todos los términos, también el entero que está solo. Si te olvidas del menos uno, la balanza se desequilibra.",
+      say: "Ojo con el error más común: agrandar por diez alcanza a todos los términos, también el entero que está solo. Si te olvidas del menos uno, la balanza se desequilibra.",
       visual: { type: "cards", items: [{ icon: "⚠️", title: "Todos los términos", text: "0,2x − 1 = 3 → 2x − 10 = 30, no 2x − 1 = 3" }] },
     },
     {
@@ -51,11 +51,11 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda la lupa del por diez: multiplica toda la ecuación por diez o por cien —incluidos los enteros sueltos— y los decimales desaparecen manteniendo la balanza en equilibrio.",
+      say: "Recuerda: agranda ambos platillos. Multiplica toda la ecuación por diez o por cien, incluidos los enteros sueltos: la balanza sigue en equilibrio y los decimales desaparecen.",
       visual: {
         type: "list",
-        title: "La Lupa del ×10",
-        items: ["🔍 Multiplica toda la ecuación por 10 o 100 y desaparecen los decimales.", "⚠️ Incluye también los enteros sueltos.", "⚖️ 0,5x es media bolsa: duplica ambos lados para despejar."],
+        title: "Agrandar Ambos Platillos",
+        items: ["⚖️ Agranda ambos platillos por 10 o 100 y desaparecen los decimales.", "⚠️ Incluye también los enteros sueltos.", "⚖️ 0,5x es media bolsa: duplica ambos lados para despejar."],
       },
     },
   ],

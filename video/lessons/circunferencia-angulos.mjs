@@ -34,7 +34,7 @@ export default {
       say: "Recuerda el estadio: desde el borde ves el mismo arco con la mitad del ángulo del centro. Sobre un diámetro, noventa grados. Y con dos cuerdas, los productos de sus trozos son iguales.",
       visual: {
         type: "list",
-        title: "El borde del estadio",
+        title: "El Faro y el Espectador",
         items: ["🏟️ Inscrito = mitad del ángulo del centro.", "📐 Sobre un diámetro: 90°.", "✖️ Cuerdas: a · b = c · d."],
       },
     },

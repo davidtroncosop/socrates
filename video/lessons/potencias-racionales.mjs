@@ -1,4 +1,4 @@
-// Metáfora: El Volteo del Menos — el exponente negativo voltea la fracción; nunca cambia el signo del número.
+// Metáfora: Bajo el Piso 0 se Da Vuelta — bajar pisos divide: (2/3)⁻¹ es 1 ÷ 2/3 = 3/2.
 export default {
   id: "potencias-racionales",
   title: "Potencias de base racional",
@@ -23,7 +23,7 @@ export default {
       eq: "(2/3)³ = 2³ / 3³ = {{8/27}}",
     },
     {
-      say: "¿Y qué pasa si el exponente es negativo? Actúa el volteo del menos: ese signo menos da vuelta la fracción, pasa a tres medios y deja el exponente positivo, sin volver negativo al número.",
+      say: "¿Y qué pasa si el exponente es negativo? Bajo el piso cero, bajar pisos divide: la fracción se da vuelta, pasa a tres medios, y el número nunca se vuelve negativo.",
       visual: {
         type: "powerladder",
         base: "2/3",
@@ -35,7 +35,7 @@ export default {
           { expr: "(2/3)⁻²", val: "(3/2)² = 9/4" },
         ],
         focus: 3,
-        badgeTitle: "El Volteo del Menos",
+        badgeTitle: "Bajo el piso 0 se da vuelta",
         badge: "(a/b)⁻ⁿ = (b/a)ⁿ",
       },
       eq: "(2/3)⁻² = (3/2)² = {{9/4}}",
@@ -62,10 +62,10 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda el volteo del menos: el exponente negativo voltea la fracción y nunca cambia el signo del número; luego eleva numerador y denominador con el exponente positivo.",
+      say: "Recuerda: bajo el piso cero se da vuelta. Un exponente negativo baja pisos, y bajar pisos divide: la fracción se da vuelta, pero el número nunca cambia de signo. Después elevas arriba y abajo con el exponente positivo.",
       visual: {
         type: "list",
-        title: "El Volteo del Menos",
+        title: "Bajo el Piso 0 se Da Vuelta",
         items: [
           "🔄 (a/b)⁻ⁿ = (b/a)ⁿ (voltea la fracción y nunca cambia el signo).",
           "🚀 (a/b)ⁿ = aⁿ / bⁿ (con paréntesis eleva arriba y abajo).",

@@ -78,7 +78,7 @@ export default {
       say: "Recuerda los pisos fraccionarios del ascensor: el exponente uno partido en ene es la raíz enésima, jamás divide por ene, y en a elevado a eme sobre ene primero sacas la raíz de abajo y luego elevas al de arriba.",
       visual: {
         type: "list",
-        title: "Raíces y Exponentes Racionales",
+        title: "Los Medios Pisos del Ascensor",
         items: [
           "🪜 a^(1/n) es un salto de 1/n de piso: equivale a ⁿ√a.",
           "🌱 La raíz n-ésima busca el factor que multiplicado n veces da a.",

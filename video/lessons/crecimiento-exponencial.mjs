@@ -1,4 +1,4 @@
-// Metáfora: Las Bacterias que se Duplican — no suman igual cada hora, se multiplican: por eso al final explotan.
+// Metáfora: Las Bacterias que Suben Pisos — cada hora sube un piso: se multiplica, no se suma.
 const bact = (n, label) => ({ icon: "🦠", count: n, cols: Math.min(n, 12), label });
 
 export default {
@@ -7,7 +7,7 @@ export default {
   grade: "1° Medio",
   beats: [
     {
-      say: "Imagina tres bacterias en un cultivo que se duplican cada hora. Al comienzo parecen pocas, pero no suman igual cada hora: se multiplican.",
+      say: "Imagina tres bacterias que suben un piso cada hora, y cada piso las duplica. Al comienzo parecen pocas, pero no suman igual cada hora: se multiplican.",
       visual: { type: "tokens", size: 44, groups: [bact(3, "hora 0: 3")] },
     },
     {
@@ -27,10 +27,10 @@ export default {
       visual: { type: "lines", lines: ["800 → 400 → 200 → 100", "800 · (1/2)³ = {{100}}"] },
     },
     {
-      say: "Recuerda las bacterias que se duplican: en el crecimiento exponencial no suman igual cada hora, se multiplican por el mismo factor —por eso al final explotan— y el exponente cuenta los pasos.",
+      say: "Recuerda las bacterias que suben pisos: cada hora es un piso, y cada piso multiplica por el mismo factor, no suma lo mismo; por eso al final explotan, y el exponente cuenta los pisos.",
       visual: {
         type: "list",
-        title: "Las Bacterias que se Duplican",
+        title: "Las Bacterias que Suben Pisos",
         items: ["🦠 Se multiplican cada paso, nunca suman igual.", "🔢 El exponente cuenta cuántos pasos pasaron.", "📉 Multiplicar por 1/2 hace decrecer."],
       },
     },

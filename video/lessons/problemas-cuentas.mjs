@@ -1,4 +1,4 @@
-// Metáfora: La Boleta en Porciones — la cuenta es una barra de 10 partes; la
+// Metáfora: La Boleta en Barras — la propina es un trozo más de la barra; después se parte parejo.
 // propina del 10 % añade 1 bloque igual y el total se reparte en barras 3D.
 export default {
   id: "problemas-cuentas",
@@ -72,10 +72,10 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda la boleta en porciones: el diez por ciento es dividir por diez, un aumento o propina se suma encima de la cuenta y repartir entre personas divide el total.",
+      say: "Recuerda la boleta en barras: el diez por ciento es un trozo de la barra, la propina o el alza se pega encima, y después la barra completa se parte parejo entre las personas.",
       visual: {
         type: "list",
-        title: "La Boleta en Porciones",
+        title: "La Boleta en Barras",
         items: [
           "🛒 10 % = 1 bloque de 10 (divide por 10).",
           "➕ Propina o alza: calcula el porcentaje y súmalo al total.",

@@ -1,4 +1,4 @@
-// Metáfora: Las Medias Vueltas del Menos — multiplicar es repetir saltos en la
+// Metáfora: Saltos con Media Vuelta — cada signo menos da media vuelta: dos medias vueltas te dejan mirando igual.
 // recta numérica, y cada signo menos da una media vuelta de 180°.
 export default {
   id: "enteros-mult",
@@ -73,10 +73,10 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda las medias vueltas del menos: multiplica o divide primero los números, y luego cuenta las medias vueltas: cantidad par da positivo y cantidad impar da negativo.",
+      say: "Recuerda los saltos con media vuelta: multiplicar es dar saltos iguales, y cada signo menos es una media vuelta. Una cantidad par de medias vueltas te deja mirando al frente, positivo; impar, negativo.",
       visual: {
         type: "list",
-        title: "Las Medias Vueltas del Menos",
+        title: "Saltos con Media Vuelta",
         items: [
           "✖️ Primero multiplica o divide los números sin signo.",
           "🧭 Cada signo menos da una media vuelta de 180°.",

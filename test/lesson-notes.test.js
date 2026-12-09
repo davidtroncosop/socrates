@@ -35,8 +35,8 @@ test("cada una de las 190 lecciones (matemática y lenguaje) tiene una regla pro
   assert.doesNotMatch(lessonRule("porcentajes"), /balanza/);
   assert.doesNotMatch(lessonRule("esfera"), /SOH/);
   assert.doesNotMatch(lessonRule("fracciones-mult"), /nunca se suma/);
-  assert.match(lessonRule("jerarquia-mult"), /Orden PAPOMUDAS/);
-  assert.doesNotMatch(lessonRule("racionales-propiedades"), /PAPOMUDAS/);
+  assert.match(lessonRule("jerarquia-mult"), /Abre primero las cajas/);
+  assert.doesNotMatch(lessonRule("racionales-propiedades"), /Abre primero las cajas/);
   assert.match(lessonRule("pitagoras"), /hipotenusa/i);
   assert.doesNotMatch(lessonRule("pitagoras"), /cubitos/);
   assert.doesNotMatch(lessonRule("geometria-analitica"), /cubitos|borde/);

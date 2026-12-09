@@ -1,4 +1,4 @@
-// Metáfora: La Parrilla que se Dobla y se Recorta — una multiplicación es una
+// Metáfora: La Parrilla que se Recorta — ×9 es ×10 menos una fila; ×5 es la mitad de ×10.
 // parrilla de filas iguales; los atajos la doblan (×2, ×4), la parten (×5) o le
 // recortan una columna (×9).
 const group = { icon: "🍪", count: 3, label: "3", cols: 3 };
@@ -10,7 +10,7 @@ export default {
   grade: "Base",
   beats: [
     {
-      say: "Imagina ordenar cuatro bandejas con tres galletas cada una formando un rectángulo de doce galletas. Multiplicar es contar ese rectángulo, y con el rectángulo de los atajos no necesitas memorizar todas las tablas.",
+      say: "Imagina ordenar cuatro bandejas con tres galletas cada una formando un rectángulo de doce galletas. Multiplicar es contar esa parrilla de filas iguales, y con unos atajos que se ven en la parrilla no necesitas memorizar todas las tablas.",
       visual: { type: "tokens", size: 64, groups: [group, { op: "+" }, group, { op: "+" }, group, { op: "+" }, group] },
       eq: "4 · 3 = 3 + 3 + 3 + 3 = 12",
     },
@@ -56,10 +56,10 @@ export default {
       eq: "8 · 6 = {{48}}",
     },
     {
-      say: "Recuerda la parrilla: por dos y por cuatro, la doblas; por cinco, la partes por la mitad de por diez; por nueve, le recortas una columna a por diez.",
+      say: "Recuerda la parrilla que se recorta: por nueve es la de por diez menos una fila; por cinco, la mitad de la de por diez; por dos y por cuatro, la doblas.",
       visual: {
         type: "list",
-        title: "La Parrilla que se Dobla y se Recorta",
+        title: "La Parrilla que se Recorta",
         items: ["✌️ · 2: el doble. · 4: el doble del doble.", "✂️ · 5: la mitad de · 10.", "➖ · 9: · 10 menos una vez.", "🔗 Si no recuerdas uno, combina atajos."],
       },
     },

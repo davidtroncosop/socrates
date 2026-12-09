@@ -1,4 +1,4 @@
-// Metáfora: distancia al promedio sin que se cancelen — si solo promedias las
+// Metáfora: Distancias que No se Cancelan — al cuadrado, las distancias al promedio no se anulan; la raíz devuelve la unidad.
 // diferencias, positivos y negativos se anulan; al cuadrado todas cuentan, y la
 // raíz devuelve la medida a su unidad.
 const DATA = [2, 6, 8, 12];
@@ -56,7 +56,7 @@ export default {
       say: "Recuerda: las distancias al promedio se cancelan si solo las sumas; al cuadrado cuentan todas, su promedio es la varianza y la raíz las devuelve a su unidad.",
       visual: {
         type: "list",
-        title: "Distancias que no se cancelan",
+        title: "Distancias que No se Cancelan",
         items: ["📏 Rango: mayor − menor.", "⚖️ Las distancias al promedio suman 0.", "🟥 Al cuadrado y promediadas: varianza.", "√ Desviación estándar: misma unidad que los datos."],
       },
     },

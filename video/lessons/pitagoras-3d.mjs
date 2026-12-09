@@ -32,7 +32,7 @@ export default {
       say: "Recuerda la caja transparente: Pitágoras primero en el piso y luego hacia el techo equivale a la raíz de la suma de los tres cuadrados.",
       visual: {
         type: "list",
-        title: "Pitágoras en 3D",
+        title: "La Caja con Dos Triángulos",
         items: ["🟦 Triángulo del piso: a² + b².", "🟥 Triángulo vertical: suma c².", "📦 Atajo: D = √(a² + b² + c²)."],
       },
       eq: "",

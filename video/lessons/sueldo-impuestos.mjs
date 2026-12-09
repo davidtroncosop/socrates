@@ -1,4 +1,4 @@
-// Metáfora: Del Bruto al Líquido — el sueldo pactado es una barra completa de
+// Metáfora: La Barra del Sueldo — del bruto se cortan trozos (AFP, salud, impuesto); lo que queda es el líquido.
 // la que se recortan los descuentos legales; en compras, el IVA agrega +19 %.
 export default {
   id: "sueldo-impuestos",
@@ -76,10 +76,10 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda del bruto al líquido: el sueldo líquido es lo que queda tras recortar salud y AFP, mientras que el IVA añade diecinueve por ciento sobre el precio neto.",
+      say: "Recuerda la barra del sueldo: el bruto es la barra completa, de ella se cortan los trozos de salud y AFP, y lo que queda es el líquido. El IVA va al revés: se agrega un trozo de diecinueve por ciento sobre el precio neto.",
       visual: {
         type: "list",
-        title: "Del Bruto al Líquido",
+        title: "La Barra del Sueldo",
         items: [
           "📉 Sueldo líquido = Bruto − descuentos (salud 7 % + AFP).",
           "✖️ Con 18 % de descuentos: Líquido = Bruto · 0,82.",

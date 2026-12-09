@@ -63,7 +63,7 @@ export default {
       say: "Recuerda: junta las bolsas en un lado y las bolitas en el otro, quitando siempre lo mismo de ambos platos. Y comprueba al final.",
       visual: {
         type: "list",
-        title: "Conecta las dos partes",
+        title: "Incógnitas en los Dos Platillos",
         items: ["🧺 Junta las x en un lado y los números en el otro.", "⚖️ Lo que quitas de un lado, quítalo también del otro.", "✅ Comprueba en la ecuación original."],
       },
     },

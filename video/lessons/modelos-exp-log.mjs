@@ -1,4 +1,4 @@
-// Metáfora: El acordeón logarítmico — cuando algo crece multiplicando, una
+// Metáfora: El Acordeón Logarítmico — la escala logarítmica pliega cada ×10 en un solo paso de +1.
 // regla normal se sale de la pantalla; la escala logarítmica pliega cada × 10
 // (o cada × 3) en un solo paso.
 const ACORDEON = { 0: "1", 1: "10", 2: "100", 3: "1.000", 4: "10.000", 5: "100.000" };
@@ -37,7 +37,7 @@ export default {
       say: "Recuerda el acordeón: el modelo exponencial multiplica por lo mismo en cada paso, el logaritmo cuenta cuántos pasos, y las escalas logarítmicas pliegan cada multiplicación en un paso.",
       visual: {
         type: "list",
-        title: "El acordeón logarítmico",
+        title: "El Acordeón Logarítmico",
         items: ["📈 Exponencial: · b en cada paso.", "🔢 Logaritmo: cuántos pasos.", "🪗 Escala log: cada × 10 es +1."],
       },
     },

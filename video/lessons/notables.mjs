@@ -45,7 +45,7 @@ export default {
       say: "Recuerda: en el cuadrado de un binomio no olvides las dos franjas, el doble producto. Y en la suma por su diferencia, los términos del medio se cancelan.",
       visual: {
         type: "list",
-        title: "Productos notables",
+        title: "El Cuadrado con Dos Franjas",
         items: ["🌱 (a + b)² = a² + 2ab + b²: no olvides las dos franjas.", "✂️ (a + b)(a − b) = a² − b²: los del medio se cancelan."],
       },
     },

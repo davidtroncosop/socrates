@@ -1,3 +1,4 @@
+// Metáfora: La Frontera Justa y el Doblez — simetral: frontera a igual distancia de dos puntos; bisectriz: doblez del ángulo.
 // Metáforas: la simetral es la frontera justa entre dos puntos; la bisectriz,
 // el doblez exacto de un abanico; la transversal de gravedad, la línea de
 // equilibrio hacia el punto donde el triángulo se sostiene en un dedo.
@@ -35,10 +36,10 @@ export default {
       eq: "2/3 de 12 = {{8 cm}}",
     },
     {
-      say: "Recuerda: la simetral es la frontera justa, la bisectriz es el doblez del abanico y la transversal de gravedad es la línea de equilibrio.",
+      say: "Recuerda la frontera justa y el doblez: la simetral es la frontera a igual distancia de dos puntos, la bisectriz es el doblez que parte el ángulo en dos, y la transversal de gravedad es la línea de equilibrio.",
       visual: {
         type: "list",
-        title: "Elementos del triángulo",
+        title: "La Frontera Justa y el Doblez",
         items: ["📏 Simetral: mitad del segmento, en 90°.", "🪭 Bisectriz: dobla el ángulo en dos iguales.", "⚖️ Transversales: se cruzan en el centro de gravedad, a 2/3 del vértice."],
       },
     },

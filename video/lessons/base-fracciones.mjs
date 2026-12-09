@@ -1,4 +1,4 @@
-// Metáfora: La Pizza en Partes Iguales — el de abajo dice en cuántos trozos cortas; el de arriba, cuántos comes.
+// Metáfora: La Barra de Chocolate en Partes Iguales — abajo: en cuántas partes iguales cortas; arriba: cuántas tomas.
 const bar = (total, parts, filled, partLabel, caption) => ({ type: "bar", total, parts, filled, partLabel, caption });
 
 export default {
@@ -7,12 +7,12 @@ export default {
   grade: "Base",
   beats: [
     {
-      say: "Imagina una pizza recién salida del horno cortada en cuatro trozos del mismo tamaño. Una fracción cuenta esos trozos iguales.",
-      visual: bar("1 pizza entera", 4, 0, "1/4", "Cortada en 4 trozos iguales"),
+      say: "Imagina una barra de chocolate cortada en cuatro trozos del mismo tamaño. Una fracción cuenta esos trozos iguales.",
+      visual: bar("1 barra entera", 4, 0, "1/4", "Cortada en 4 trozos iguales"),
     },
     {
-      say: "Si comes tres de esos cuatro trozos, tienes tres cuartos. El número de abajo dice en cuántos trozos cortas la pizza; el de arriba, cuántos comes.",
-      visual: bar("1 pizza entera", 4, 3, "1/4", "Comes 3 de 4 trozos"),
+      say: "Si tomas tres de esos cuatro trozos, tienes tres cuartos. El número de abajo dice en cuántas partes iguales cortas la barra; el de arriba, cuántas tomas.",
+      visual: bar("1 barra entera", 4, 3, "1/4", "Tomas 3 de 4 trozos"),
       eq: "3/4",
     },
     {
@@ -31,8 +31,8 @@ export default {
       eq: "3/4 de 20 = 3 · 5 = 15",
     },
     {
-      say: "Si cortas la misma pizza en ocho trozos, la mitad son cuatro trozos. Por eso un medio y cuatro octavos representan la misma cantidad.",
-      visual: bar("1 pizza entera", 8, 4, "1/8", "La mitad = 4 de 8 trozos"),
+      say: "Si cortas la misma barra en ocho trozos, la mitad son cuatro trozos. Por eso un medio y cuatro octavos representan la misma cantidad.",
+      visual: bar("1 barra entera", 8, 4, "1/8", "La mitad = 4 de 8 trozos"),
       eq: "1/2 = 4/8",
     },
     {
@@ -41,11 +41,11 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda la pizza en partes iguales: el número de abajo dice en cuántos trozos iguales cortas; el de arriba, cuántos comes. Y para una fracción de un total, divide por abajo y multiplica por arriba.",
+      say: "Recuerda la barra de chocolate en partes iguales: abajo, en cuántas partes iguales cortas; arriba, cuántas tomas. Y para una fracción de un total, divide por abajo y multiplica por arriba.",
       visual: {
         type: "list",
-        title: "La Pizza en Partes Iguales",
-        items: ["🍕 Abajo: en cuántos trozos iguales cortas.", "✋ Arriba: cuántos trozos comes o tomas.", "➗ Fracción de un total: divide por abajo y multiplica por arriba."],
+        title: "La Barra de Chocolate en Partes Iguales",
+        items: ["🍫 Abajo: en cuántas partes iguales cortas la barra.", "✋ Arriba: cuántas partes tomas.", "➗ Fracción de un total: divide por abajo y multiplica por arriba."],
       },
       eq: "",
     },

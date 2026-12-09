@@ -78,7 +78,7 @@ export default {
       say: "Recuerda la bola de nieve: cada porcentaje se aplica sobre el valor nuevo; subir multiplica por uno más el porcentaje, bajar multiplica por uno menos el porcentaje, y en n períodos elevas el factor a n.",
       visual: {
         type: "list",
-        title: "La Bola de Nieve",
+        title: "La Reacción en Cadena",
         items: [
           "🔁 Cada porcentaje se calcula sobre la cantidad nueva.",
           "📈 Subir p %: multiplica por (1 + p/100).",

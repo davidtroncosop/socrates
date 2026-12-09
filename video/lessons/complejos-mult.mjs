@@ -1,4 +1,4 @@
-// Metáfora: Girar y Estirar — multiplicar por i gira 90° (así i² = −1), y la
+// Metáfora: La Grilla 2×2 que Gira — multiplica en grilla de 4 piezas; la pieza i·i vale −1.
 // grilla 3D 2×2 organiza cada parte antes de voltear el signo de la esquina i².
 export default {
   id: "complejos-mult",
@@ -21,7 +21,7 @@ export default {
       eq: "i² = {{−1}}",
     },
     {
-      say: "Para multiplicar tres más dos i por cuatro más i, armamos un tablero de cuatro losas: multiplicamos cada parte de un paréntesis con cada parte del otro.",
+      say: "Para multiplicar tres más dos i por cuatro más i, armamos una grilla de dos por dos, de cuatro piezas: multiplicamos cada parte de un paréntesis con cada parte del otro.",
       visual: {
         type: "blocks3d",
         mode: "regions",
@@ -72,10 +72,10 @@ export default {
       eq: "(2 + 3i)(2 − 3i) = {{13}}",
     },
     {
-      say: "Recuerda girar y estirar: cada i al cuadrado vale menos uno, multiplica en grilla dos por dos y recuerda que un complejo por su conjugado siempre entrega un número real.",
+      say: "Recuerda la grilla de dos por dos que gira: multiplica en cuatro piezas, la pieza i por i es un giro de ciento ochenta grados y vale menos uno, y un complejo por su conjugado siempre entrega un número real.",
       visual: {
         type: "list",
-        title: "Girar y Estirar",
+        title: "La Grilla 2×2 que Gira",
         items: [
           "🧭 Multiplicar por i gira 90°, así que i² = −1.",
           "🔁 Multiplica cada parte con cada parte y reemplaza i² por −1.",

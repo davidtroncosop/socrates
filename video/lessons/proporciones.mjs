@@ -72,7 +72,7 @@ export default {
       say: "Recuerda el valor de uno: divide primero para encontrar cuánto vale una sola unidad, multiplica por lo que necesites y verifica que el cociente se mantenga constante.",
       visual: {
         type: "list",
-        title: "El Valor de Uno",
+        title: "El Precio de Uno",
         items: [
           "1️⃣ Primero busca el valor de 1 unidad (constante k).",
           "✖️ Multiplica k por la cantidad que te piden.",

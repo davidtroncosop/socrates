@@ -53,7 +53,7 @@ export default {
       say: "Recuerda: suma y resta cada lugar por separado. Si juntas diez o más, lleva uno. Si no alcanza, haz el canje. Y comprueba: la resta se revisa con una suma.",
       visual: {
         type: "list",
-        title: "Sumar y restar con canje",
+        title: "El Banco del Canje",
         items: ["➕ Cada lugar por separado: unidades con unidades.", "🔁 Si juntas 10 o más, lleva 1 al lugar siguiente.", "➖ Si no alcanza, cambia una decena por 10 unidades.", "✅ Comprueba: 25 + 27 = 52."],
       },
     },

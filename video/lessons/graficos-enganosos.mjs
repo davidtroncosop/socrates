@@ -33,7 +33,7 @@ export default {
       say: "Recuerda la lupa: un eje que no parte en cero exagera. Mira los números y calcula la diferencia real.",
       visual: {
         type: "list",
-        title: "Gráficos engañosos",
+        title: "El Eje Recortado",
         items: ["🔍 ¿El eje parte en 0?", "🔢 Compara con los números.", "📊 La altura puede engañar."],
       },
     },

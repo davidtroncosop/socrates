@@ -15,7 +15,7 @@ export default {
       eq: "3/4 + 1/6 = 9/12 + 2/12 = {{11/12}}",
     },
     {
-      say: "Cuando hay varias operaciones, se respeta el orden de siempre, PAPOMUDAS. En dos quintos más tres quintos por un tercio, primero la multiplicación: un tercio de tres quintos es un quinto. Después la suma: tres quintos.",
+      say: "Cuando hay varias operaciones, se respeta el orden de siempre: primero las cajas y las potencias, después multiplicar y dividir, y al final sumar y restar. En dos quintos más tres quintos por un tercio, primero la multiplicación: un tercio de tres quintos es un quinto. Después la suma: tres quintos.",
       visual: { type: "bar", total: "1 entero", parts: 5, filled: 3, partLabel: "1/5", caption: "2/5 + 1/5 = 3/5" },
       eq: "2/5 + 3/5 · 1/3 = 2/5 + 1/5 = {{3/5}}",
     },
@@ -32,8 +32,8 @@ export default {
       say: "Recuerda: pasa todo al mismo idioma, usa trozos del mismo tamaño, respeta el orden de las operaciones y trata la potencia como un paquete cerrado.",
       visual: {
         type: "list",
-        title: "Un solo idioma y paquetes cerrados",
-        items: ["🗣️ Decimales a fracción: 0,75 = 3/4.", "🧩 Trozos del mismo tamaño para sumar.", "📋 Orden: PAPOMUDAS.", "📦 La potencia primero: (1/3)² = 1/9."],
+        title: "El Idioma Común",
+        items: ["🗣️ Decimales a fracción: 0,75 = 3/4.", "🧩 Trozos del mismo tamaño para sumar.", "📋 Orden: cajas y potencias, × ÷, + −.", "📦 La potencia primero: (1/3)² = 1/9."],
       },
     },
   ],

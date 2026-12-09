@@ -6,7 +6,7 @@
 //   balance  botones: quitar lo mismo de cada lado de la balanza y repartir.
 //   elevator botones: subir y bajar pisos (números enteros).
 //   paint    tocar: pintar partes de una barra (fracciones, decimales, %).
-//   first    tocar: elegir qué operación va primero (PAPOMUDAS).
+//   first    tocar: elegir qué operación va primero (jerarquía).
 //   sort     arrastrar: ordenar tarjetas de menor a mayor.
 //   share    arrastrar o tocar: repartir en partes iguales.
 //   build    botones: armar una cantidad con saltos iguales o con piezas.

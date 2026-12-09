@@ -30,7 +30,7 @@ export default {
       say: "Recuerda la reja del patio: el perímetro es la reja que rodea el borde, así que suma todos los lados y nunca mires adentro.",
       visual: {
         type: "list",
-        title: "Perímetro",
+        title: "La Reja del Patio",
         items: ["🚶 Es la vuelta completa por el borde.", "▭ Rectángulo: (largo + ancho) · 2.", "◻️ Cuadrado: lado · 4.", "🚧 Sirve para cercas y bordes."],
       },
     },

@@ -39,7 +39,7 @@ export default {
       say: "Recuerda: despliega la caja en seis caras. En un cubo, una cara por seis. En una caja, suma una cara de cada par y multiplica por dos.",
       visual: {
         type: "list",
-        title: "Envolver una caja",
+        title: "La Caja de Cartón Desarmada",
         items: ["📦 Una caja tiene 6 caras.", "🧊 Cubo: una cara · 6.", "👯 Caja: (una de cada par) · 2.", "🎁 Es el papel de afuera, no el volumen."],
       },
     },

@@ -1,4 +1,4 @@
-// Metáfora: Cajas «Ábreme Primero» — lo que está entre paréntesis es una caja
+// Metáfora: Cajas Cerradas y Muñecas Rusas — abre primero la caja más chica de adentro; después las de afuera.
 // sellada que se abre primero; con corchetes se abre desde adentro hacia afuera.
 export default {
   id: "jerarquia-parentesis",
@@ -19,7 +19,7 @@ export default {
       eq: "2 + 5 · 3 = 2 + 15 = {{17}}",
     },
     {
-      say: "Un paréntesis es una caja sellada con etiqueta «ábreme primero». En dos más cinco, entre paréntesis, por tres, primero juntas el dos y el cinco en una fila de siete, y esa fila se repite tres veces: veintiuno.",
+      say: "Un paréntesis es una caja cerrada: lo que está adentro se resuelve antes que todo lo de afuera. En dos más cinco, entre paréntesis, por tres, primero juntas el dos y el cinco en una fila de siete, y esa fila se repite tres veces: veintiuno.",
       visual: {
         type: "blocks3d",
         mode: "grid",
@@ -59,7 +59,7 @@ export default {
       eq: "42 ÷ (4 + 3) = {{6}}",
     },
     {
-      say: "Con corchetes hay cajas dentro de cajas: siempre abres primero la caja más chica de adentro. En tres por, corchete, cuatro más, paréntesis, nueve menos cinco: primero cuatro, luego cuatro más cuatro es ocho, y al final tres por ocho, veinticuatro.",
+      say: "Con corchetes hay cajas dentro de cajas, como muñecas rusas: siempre abres primero la más chica de adentro. En tres por, corchete, cuatro más, paréntesis, nueve menos cinco: primero cuatro, luego cuatro más cuatro es ocho, y al final tres por ocho, veinticuatro.",
       visual: {
         type: "machine",
         input: "9 − 5",
@@ -73,24 +73,24 @@ export default {
       eq: "3 · [4 + (9 − 5)] = {{24}}",
     },
     {
-      say: "Todo el orden se recuerda con la fila PAPOMUDAS: paréntesis primero, luego potencias, después multiplicación y división, y al final adición y sustracción.",
+      say: "El orden completo: primero abres las cajas y las potencias; después multiplicas y divides, en el orden en que aparecen; y al final sumas y restas, también de izquierda a derecha.",
       visual: {
         type: "steps",
-        title: "PAPOMUDAS",
-        steps: ["Pa · ( )", "Po · x²", "MuDi · × ÷", "AS · + −"],
+        title: "El orden de las cajas",
+        steps: ["( ) cajas", "x² potencias", "× ÷ de izq. a der.", "+ − de izq. a der."],
       },
       eq: "",
     },
     {
-      say: "Recuerda las cajas «ábreme primero»: lo de adentro del paréntesis va primero, si hay cajas dentro de cajas abres desde el centro hacia afuera y luego sigues con multiplicación y suma.",
+      say: "Recuerda las cajas cerradas y las muñecas rusas: abre primero la caja más chica de adentro, después las de afuera, y luego sigue con multiplicar y dividir, y al final sumar y restar.",
       visual: {
         type: "list",
-        title: "Cajas «Ábreme Primero»",
+        title: "Cajas Cerradas y Muñecas Rusas",
         items: [
           "📦 Lo de adentro del paréntesis se resuelve primero.",
           "🎯 Cajas dentro de cajas: abre siempre de adentro hacia afuera.",
           "✖️ Después multiplica y divide antes de sumar y restar.",
-          "🪜 Sigue el orden PAPOMUDAS de izquierda a derecha.",
+          "🪆 Como muñecas rusas: de la más chica a la más grande.",
         ],
       },
       eq: "",

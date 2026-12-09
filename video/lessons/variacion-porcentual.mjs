@@ -31,7 +31,7 @@ export default {
       say: "Recuerda el factor: un descuento multiplica por menos de uno, un aumento por más de uno, y el porcentaje de cambio se calcula sobre el valor inicial.",
       visual: {
         type: "list",
-        title: "El factor que encoge o estira",
+        title: "La Barra Elástica del 100%",
         items: ["⬇️ Descuento de p %: · (1 − p/100).", "⬆️ Aumento de p %: · (1 + p/100).", "📐 % de cambio = cambio ÷ valor inicial."],
       },
     },

@@ -35,7 +35,7 @@ export default {
       say: "Recuerda las cerámicas de la pieza: calcula primero el área total, divide por lo que cubre cada caja o tarro, y si no da exacto redondea siempre hacia arriba para que nunca falte material.",
       visual: {
         type: "list",
-        title: "Pintar y embaldosar",
+        title: "Las Cerámicas de la Pieza",
         items: ["1️⃣ Área = largo · alto.", "2️⃣ Divide por lo que cubre cada tarro o caja.", "3️⃣ Si no es exacto, uno más."],
       },
     },

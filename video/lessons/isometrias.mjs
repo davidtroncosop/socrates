@@ -42,7 +42,7 @@ export default {
       say: "Recuerda: trasladar es sumar el vector. En el espejo del eje y cambia la x; en el del eje x, la y. Media vuelta cambia las dos. Y la figura nunca se deforma.",
       visual: {
         type: "list",
-        title: "Isometrías",
+        title: "El Molde que No se Deforma",
         items: ["➡️ Trasladar: suma el vector.", "🪞 Eje y: cambia el signo de x.", "🪞 Eje x: cambia el signo de y.", "🔄 Media vuelta: cambian las dos.", "🔗 Se pueden encadenar."],
       },
     },

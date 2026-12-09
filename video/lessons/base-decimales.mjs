@@ -33,7 +33,7 @@ export default {
       say: "Recuerda: un metro tiene cien centímetros. La coma va debajo de la coma para juntar cada lugar con su igual. Y si falta una cifra, agrega un cero.",
       visual: {
         type: "list",
-        title: "Decimales con medidas",
+        title: "La Huincha de Medir",
         items: ["📏 1 m = 100 cm: 0,4 m = 40 cm.", "🧱 Coma debajo de la coma: décimas con décimas.", "0️⃣ Si falta una cifra, agrega un cero: 4 = 4,0."],
       },
     },

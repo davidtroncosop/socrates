@@ -73,7 +73,7 @@ export default {
       say: "Recuerda los cuatro pasos del traductor: define qué es equis, arma las operaciones frase por frase, despeja en la balanza y comprueba que tu respuesta tenga sentido en la historia.",
       visual: {
         type: "list",
-        title: "El Traductor",
+        title: "De Palabras a Balanza",
         items: [
           "🎯 Define x: exactamente lo que te preguntan.",
           "⚙️ Traduce cada frase a operaciones y al signo =.",

@@ -1,4 +1,4 @@
-// Metáfora: Los Tres Cuadrados de Agua — solo en triángulos rectángulos: el agua de los dos chicos llena la hipotenusa (a² + b² = c²).
+// Metáfora: Los Tres Cuadrados de Baldosas — las baldosas de los catetos llenan el cuadrado de la hipotenusa.
 const tri = (show, more = {}) => ({ type: "triangle", a: 3, b: 4, c: 5, tiles: true, show, ...more });
 
 export default {
@@ -7,23 +7,23 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "Imagina un triángulo con una esquina recta perfecta, como la esquina de una hoja, rodeado por tres depósitos cuadrados de agua. Los dos lados de la esquina recta son los catetos, y el lado más largo, enfrente, es la hipotenusa.",
+      say: "Imagina un triángulo con una esquina recta perfecta, como la esquina de una hoja, con un cuadrado de baldosas pegado a cada lado. Los dos lados de la esquina recta son los catetos, y el lado más largo, enfrente, es la hipotenusa.",
       visual: tri(["tri"]),
     },
     {
-      say: "Llenamos el cuadrado sobre el cateto de tres: tres por tres, nueve cuadritos de agua.",
+      say: "Llenamos el cuadrado sobre el cateto de tres: tres por tres, nueve baldosas.",
       visual: tri(["sqA", "tri"]),
     },
     {
-      say: "Llenamos el cuadrado sobre el cateto de cuatro: cuatro por cuatro, dieciséis cuadritos de agua.",
+      say: "Llenamos el cuadrado sobre el cateto de cuatro: cuatro por cuatro, dieciséis baldosas.",
       visual: tri(["sqA", "sqB", "tri"]),
     },
     {
-      say: "Si vaciamos esos dos cuadrados chicos dentro del cuadrado de la hipotenusa, lo llenan hasta el borde exacto: nueve más dieciséis, veinticinco.",
+      say: "Si llevamos las baldosas de esos dos cuadrados chicos al cuadrado de la hipotenusa, lo cubren completo, sin que sobre ni falte ninguna: nueve más dieciséis, veinticinco.",
       visual: tri(["sqA", "sqB", "sqC", "tri"]),
     },
     {
-      say: "Ese es el secreto de los tres cuadrados de agua: solo en triángulos rectángulos, el agua de los dos catetos llena justo el cuadrado de la hipotenusa.",
+      say: "Ese es el secreto de los tres cuadrados de baldosas: solo en triángulos rectángulos, las baldosas de los dos catetos cubren justo el cuadrado de la hipotenusa.",
       eq: "3² + 4² = 5²  →  9 + 16 = 25",
     },
     {
@@ -55,10 +55,10 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda los tres cuadrados de agua: funciona solo en triángulos rectángulos; el agua de los dos catetos llena justo la hipotenusa, a al cuadrado más be al cuadrado igual ce al cuadrado, y al final nunca olvides sacar la raíz.",
+      say: "Recuerda los tres cuadrados de baldosas: funciona solo en triángulos rectángulos; las baldosas de los dos catetos cubren justo el cuadrado de la hipotenusa, a al cuadrado más be al cuadrado igual ce al cuadrado, y al final nunca olvides sacar la raíz.",
       visual: {
         type: "list",
-        title: "Los Tres Cuadrados de Agua",
+        title: "Los Tres Cuadrados de Baldosas",
         items: ["📐 Solo en triángulos rectángulos.", "💧 Cateto² + Cateto² = Hipotenusa² (a² + b² = c²).", "√ Al final saca siempre la raíz cuadrada."],
       },
     },

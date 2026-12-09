@@ -34,7 +34,7 @@ export default {
       say: "Recuerda: el número de afuera multiplica a todo lo de adentro. Dos paréntesis forman un rectángulo de cuatro partes. Y factorizar es encontrar los lados.",
       visual: {
         type: "list",
-        title: "El rectángulo por partes",
+        title: "El Plano de la Casa",
         items: ["✖️ El de afuera multiplica a todo.", "🟦 (x + a)(x + b): cuatro partes.", "↩️ Factorizar: buscar los lados."],
       },
     },

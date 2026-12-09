@@ -1,4 +1,4 @@
-// Metáfora: La sala de 100 personas — cualquier porcentaje de una noticia se
+// Metáfora: La Sala de 100 Personas — traduce el porcentaje a personas en una sala de 100.
 // traduce a cuántas personas de una sala de 100 se ven afectadas.
 const sala = (filled, label) => ({ type: "grid100", filled, label });
 
@@ -35,7 +35,7 @@ export default {
       say: "Recuerda la sala de cien personas: traduce cada porcentaje a personas concretas, compara los aumentos con cuidado y recuerda que lo que pasa y lo que no pasa suman cien.",
       visual: {
         type: "list",
-        title: "La sala de 100 personas",
+        title: "La Sala de 100 Personas",
         items: ["👥 Traduce el % a personas de una sala de 100.", "📰 «Se duplicó» puede ser de 2 a 4 personas.", "💯 Lo que pasa + lo que no pasa = 100 %."],
       },
     },

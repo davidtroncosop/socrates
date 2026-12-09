@@ -5,33 +5,30 @@
 import { escape, button } from "./ui.js";
 import { METAPHORS } from "./metaphors.js";
 
-// Ícono de cada familia visual («Imágenes de la casa», auditoría v2).
+// Ícono de cada familia visual (17 familias, docs/Catalogo metaforas propuestas.xlsx).
 export const FAMILY_ICON = {
   Monedas: "🪙",
-  Chocolate: "🍫",
+  Barra: "🍫",
   Pizza: "🍕",
-  "Agua y Moldes": "💧",
+  "Moldes 3D": "🧊",
   Ascensor: "🛗",
   Balanza: "⚖️",
   Cajas: "📦",
   Baldosas: "🟦",
   Máquina: "⚙️",
   Cinta: "📏",
-  Barra: "📊",
   Azar: "🎲",
-  Datos: "📈",
+  "Torres de Datos": "📊",
   Sombra: "🔦",
   Giros: "🕐",
-  Funciones: "📉",
-  Zoom: "🔍",
+  Trayectoria: "📈",
   Mapa: "🗺️",
   Lectura: "📖",
-  Otras: "✨",
 };
 export const metaphorOf = (id) => METAPHORS[id] ?? null;
 export const iconOf = (id) => FAMILY_ICON[metaphorOf(id)?.family] ?? "✨";
 // Tono de color de la ilustración según la familia (clases tone-*).
-const TONES = { Monedas: "gold", Chocolate: "brown", Pizza: "coral", "Agua y Moldes": "sky", Ascensor: "indigo", Balanza: "teal", Cajas: "amber", Baldosas: "blue", Máquina: "slate", Cinta: "green", Barra: "violet", Azar: "pink", Datos: "cyan", Sombra: "indigo", Giros: "coral", Funciones: "blue", Zoom: "violet", Mapa: "green", Lectura: "amber", Otras: "teal" };
+const TONES = { Monedas: "gold", Barra: "brown", Pizza: "coral", "Moldes 3D": "sky", Ascensor: "indigo", Balanza: "teal", Cajas: "amber", Baldosas: "blue", Máquina: "slate", Cinta: "green", Azar: "pink", "Torres de Datos": "cyan", Sombra: "indigo", Giros: "coral", Trayectoria: "violet", Mapa: "green", Lectura: "amber" };
 export const toneOf = (id) => TONES[metaphorOf(id)?.family] ?? "blue";
 
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;

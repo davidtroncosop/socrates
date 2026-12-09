@@ -37,7 +37,7 @@ export default {
       say: "Recuerda: una ecuación cuadrática puede tener dos soluciones. Las raíces suman menos be y multiplican ce; factoriza y haz cero cada factor.",
       visual: {
         type: "list",
-        title: "Ecuación cuadrática",
+        title: "Los Aterrizajes del Balón",
         items: ["🎯 Puede tener dos soluciones (cortes con el eje x).", "💡 En x² + bx + c = 0, las raíces suman −b y multiplican c.", "0️⃣ Cada factor igual a cero."],
       },
       eq: "",

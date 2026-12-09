@@ -1,4 +1,4 @@
-// Metáfora: El Filtro del Conjugado — multiplica arriba y abajo por el conjugado para limpiar la i del denominador.
+// Metáfora: Dividir por i es Girar al Revés — dividir por i gira −90°; el conjugado deja real el denominador.
 export default {
   id: "complejos-division",
   title: "Dividir números complejos",
@@ -16,7 +16,7 @@ export default {
       eq: "Objetivo: quitar la i del denominador",
     },
     {
-      say: "Aquí entra el filtro del conjugado: multiplicamos arriba y abajo por el mismo denominador pero con el signo imaginario cambiado. Abajo, suma por diferencia filtra los términos con i y deja un número real limpio.",
+      say: "Multiplicamos arriba y abajo por el conjugado: el mismo denominador con el signo imaginario cambiado. Abajo, suma por diferencia cancela los términos con i y deja un número real.",
       visual: {
         type: "area",
         show: 4,
@@ -37,7 +37,7 @@ export default {
       eq: "20 ÷ (3 + i) = {{6 − 2i}}",
     },
     {
-      say: "Y un atajo genial cuando el divisor es solo i: multiplica arriba y abajo por menos i. Como i por menos i vale uno, dividir por i es simplemente multiplicar por menos i.",
+      say: "Y cuando el divisor es solo i, piensa en giros: multiplicar por i gira noventa grados a la izquierda, así que dividir por i es girar al revés, noventa grados a la derecha. Eso es multiplicar por menos i.",
       visual: {
         type: "lines",
         lines: [
@@ -48,10 +48,10 @@ export default {
       eq: "÷ i   equivale a   {{× (−i)}}",
     },
     {
-      say: "Recuerda el filtro del conjugado: multiplica numerador y denominador por el conjugado del divisor para limpiar la i del denominador, usa ce al cuadrado más de al cuadrado abajo, y separa parte real e imaginaria.",
+      say: "Recuerda: dividir por i es girar al revés, noventa grados a la derecha, o sea multiplicar por menos i. Con un divisor complejo, multiplica arriba y abajo por su conjugado para dejar real el denominador, y separa parte real e imaginaria.",
       visual: {
         type: "list",
-        title: "El Filtro del Conjugado",
+        title: "Dividir por i es Girar al Revés",
         items: [
           "🔄 Conjugado de (c + di) es (c − di).",
           "➕ Abajo siempre queda un real limpio: (c + di)(c − di) = c² + d².",

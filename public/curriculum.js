@@ -1525,7 +1525,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "7b",
     "description": "MA07 OA 01 · El mismo orden, con negativos",
-    "concept": "Con números negativos, el orden es el mismo. Primero los paréntesis. Después multiplica y divide. Al final suma y resta. Para sumar y restar, usa el ascensor: sumar es subir y restar es bajar.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-01\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Con números negativos, el orden es el mismo. Primero los paréntesis. Después abre los paquetes cerrados: multiplica y divide de izquierda a derecha. Al final mueve el ascensor: sumar es subir y restar es bajar.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-01\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "−8 + 2 · 6 = −8 + 12 = 4.",
     "status": "published",
     "questions": [
@@ -1623,7 +1623,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "8b",
     "description": "MA08 OA 03 · Las potencias van segundas",
-    "concept": "Las potencias van justo después de los paréntesis. La potencia solo afecta a su número: en 2 + 3², solo el 3 se eleva. 3² = 3 · 3 = 9. Recuerda el orden PAPOMUDAS.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-03\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Las potencias van justo después de los paréntesis. La potencia solo afecta a su número: en 2 + 3², solo el 3 se eleva. 3² = 3 · 3 = 9. Recuerda el orden de las cajas: paréntesis y potencias, luego multiplicar y dividir, y al final sumar y restar.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-03\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "5 + 4² = 5 + 16 = 21: la potencia se pega solo al 4. En cambio, (5 + 4)² = 9² = 81.",
     "status": "published",
     "questions": [
@@ -1677,7 +1677,7 @@ export const curriculumLessons = [
       [
         "3 · 2² − (6 − 1)",
         7,
-        "Calcula paso a paso con PAPOMUDAS.",
+        "Calcula paso a paso: abre primero las cajas (paréntesis y potencias).",
         "Paréntesis (6 − 1), potencia (2²), multiplicación y al final la resta.",
         "6 − 1 = 5; 2² = 4; 3 · 4 = 12; 12 − 5 = 7.",
         [
@@ -1975,7 +1975,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA04 OA 06 · Repartir en partes iguales",
-    "concept": "Dividir es como repartir cartas parejo alrededor de la mesa: 12 ÷ 3 reparte 12 entre 3 y a cada uno le tocan 4. Piensa en la multiplicación: ¿qué número por 3 da 12? Si no alcanza para otra vuelta pareja, lo que sobra es el resto.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/4-basico/ma04-oa-06\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Dividir es como repartir monedas parejo entre amigos: 12 ÷ 3 reparte 12 entre 3 y a cada uno le tocan 4. Piensa en la multiplicación: ¿qué número por 3 da 12? Si no alcanza para otra vuelta pareja, lo que sobra es el resto.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/4-basico/ma04-oa-06\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "20 ÷ 4 = 5, porque 4 · 5 = 20. Y 23 entre 4 da 5 a cada uno y sobran 3.",
     "status": "published",
     "questions": [
@@ -2061,7 +2061,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA04 OA 08 · Partes de un entero",
-    "concept": "Imagina una pizza en partes iguales: el número de abajo (denominador) dice en cuántos trozos iguales se corta, y el de arriba (numerador), cuántos trozos tomas. Así, 3/4 de una pizza significa cortarla en 4 y tomar 3.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/4-basico/ma04-oa-08\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Imagina una barra de chocolate en partes iguales: el número de abajo (denominador) dice en cuántas partes iguales se corta, y el de arriba (numerador), cuántas tomas. Así, 3/4 de una barra significa cortarla en 4 y tomar 3.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/4-basico/ma04-oa-08\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "3/4 de 20: 20 ÷ 4 = 5 en cada parte, y 3 partes son 3 · 5 = 15.",
     "status": "published",
     "questions": [
@@ -2421,7 +2421,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "7b",
     "description": "MA07 OA 02 · Una parte de una parte",
-    "concept": "Multiplicar por una fracción es tomar una parte de algo: 1/2 · 1/4 es la mitad de un cuarto, 1/8. Para multiplicar, se multiplica arriba con arriba y abajo con abajo. Dividir por una fracción es contar cuántas veces cabe: 2 ÷ 1/4 es cuántos cuartos caben en 2 pizzas, 8. Por eso dividir es multiplicar por la fracción dada vuelta.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Multiplicar por una fracción es tomar una parte de algo: 1/2 · 1/4 es la mitad de un cuarto, 1/8. Para multiplicar, se multiplica arriba con arriba y abajo con abajo. Dividir por una fracción es contar cuántas veces cabe: 2 ÷ 1/4 es cuántos cuartos de barra caben en 2 barras, 8. Por eso dividir es multiplicar por la fracción dada vuelta.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "2/3 · 4/5 = 8/15. Y 2/5 ÷ 1/10 = 2/5 · 10 = 4: en dos quintos caben cuatro décimos.",
     "status": "published",
     "questions": [
@@ -3019,7 +3019,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "1m",
     "description": "MA1M OA 04 · Dos pistas a la vez",
-    "concept": "Piensa en dos bandejas del almuerzo con precios distintos: son dos pistas que se cumplen a la vez. Con x + y = 10 y x − y = 4, si sumas las dos ecuaciones la y desaparece: 2x = 14, así que x = 7; luego reemplazas y obtienes y = 3. Comprueba siempre en las dos.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-04\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Piensa en dos compras con precios distintos: al compararlas, lo que cambia revela un precio. Son dos pistas que se cumplen a la vez, y en el gráfico la respuesta es el cruce de las dos rectas. Con x + y = 10 y x − y = 4, si sumas las dos ecuaciones la y desaparece: 2x = 14, así que x = 7; luego reemplazas y obtienes y = 3. Comprueba siempre en las dos.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-04\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "1 cuaderno y 1 lápiz cuestan $1.800. 2 cuadernos y 1 lápiz cuestan $3.000. La diferencia es 1 cuaderno: $1.200.",
     "status": "published",
     "questions": [
@@ -3183,7 +3183,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA06 OA 05 · Enteros y pedacitos",
-    "concept": "Una fracción impropia son pizzas enteras y sobras: 7/4 es más que un entero. Arma pizzas completas con el denominador (4 cuartos forman 1 pizza) y anota aparte los trozos que sobran: 7/4 = 1 entero y 3/4.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-05\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Una fracción impropia son barras enteras y sobras: 7/4 es más que un entero. Arma barras completas con el denominador (4 cuartos forman 1 barra) y anota aparte los trozos que sobran: 7/4 = 1 entero y 3/4.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-05\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "7/4: con 4 cuartos armas 1 entero y sobran 3. 7/4 = 1 3/4. Al revés: 2 1/3 son 2 · 3 + 1 = 7 tercios.",
     "status": "published",
     "questions": [
@@ -3363,7 +3363,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA06 OA 09 · Descubre la regla",
-    "concept": "Un patrón sigue una regla. Sé un detective de saltos: mira cuánto cambia de un número al siguiente. En 4, 9, 14, 19 siempre se suma 5. En una tabla, busca qué le pasa a la entrada para llegar a la salida.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-09\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Un patrón sigue una regla. Piensa en triángulos de fósforos en fila: cada triángulo nuevo agrega lo mismo, y ese salto es el que multiplica a n. Mira cuánto cambia de un número al siguiente. En 4, 9, 14, 19 siempre se suma 5. En una tabla, busca qué le pasa a la entrada para llegar a la salida.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-09\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "1 triángulo usa 3 fósforos, 2 triángulos pegados usan 5 y 3 usan 7: cada triángulo nuevo suma 2 fósforos (regla 2n + 1).",
     "status": "published",
     "questions": [
@@ -3793,7 +3793,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "7b",
     "description": "MA07 OA 05 · Contar los ceros",
-    "concept": "Una potencia de 10 es un zoom ×10: cada vez que el exponente sube en 1, el número se multiplica por 10 y gana un cero. 10² = 100 (dos ceros) y 10⁵ = 100.000 (cinco ceros). Sirve para escribir números muy grandes en corto: 800.000 = 8 · 10⁵. Eso se llama notación científica.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-05\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Una potencia de 10 es un ascensor: cada piso multiplica por 10 y el exponente es el piso. Cada vez que subes un piso, el número gana un cero. 10² = 100 (dos ceros) y 10⁵ = 100.000 (cinco ceros). Sirve para escribir números muy grandes en corto: 800.000 = 8 · 10⁵. Eso se llama notación científica.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-05\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "10⁷ = 10.000.000 (siete ceros). 50.000.000 = 5 · 10⁷, porque 10.000.000 tiene siete ceros.",
     "status": "published",
     "questions": [
@@ -5177,7 +5177,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "1m",
     "description": "MA1M OA 02 · Se duplica cada vez",
-    "concept": "Algo crece exponencialmente cuando se multiplica por el mismo número en cada paso. Si 2 bacterias se triplican cada hora, después de 3 horas hay 2 · 3 · 3 · 3 = 2 · 3³ = 54. Si se divide en cada paso, decrece: la mitad, la mitad…\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Algo crece exponencialmente cuando cada paso sube un piso que multiplica por el mismo número: se multiplica, no se suma. Si 2 bacterias se triplican cada hora, después de 3 horas hay 2 · 3 · 3 · 3 = 2 · 3³ = 54. Si se divide en cada paso, decrece: la mitad, la mitad…\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "Un rumor: 1 persona se lo cuenta a 3, cada una a otras 3… En el paso 4 lo saben 3⁴ = 81 personas nuevas.",
     "status": "published",
     "questions": [
@@ -6979,7 +6979,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "2m",
     "description": "MA2M OA 10 · Ponerle números al azar",
-    "concept": "Una variable aleatoria es un marcador del azar que traduce cada resultado a un número. Por ejemplo, X = número de caras al lanzar 2 monedas vale 0, 1 o 2; X = 1 ocurre en CS y SC, 2 de 4 casos.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-10\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Una variable aleatoria etiqueta el azar: le pone un número a cada resultado. Su valor esperado es el punto de equilibrio, donde la balanza de los valores con sus probabilidades queda pareja. Por ejemplo, X = número de caras al lanzar 2 monedas vale 0, 1 o 2; X = 1 ocurre en CS y SC, 2 de 4 casos.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-10\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "Lanzar dos dados y X = la suma: X = 7 pasa de 6 maneras de 36, P(X = 7) = 6/36 = 1/6.",
     "status": "published",
     "questions": [
@@ -8019,7 +8019,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "4m",
     "description": "FG-4M OA 1 · Del bruto al líquido",
-    "concept": "El sueldo bruto es lo pactado. A él se le descuentan cotizaciones: AFP (cerca del 10 % más comisión) y salud (7 %). Lo que llega a tu cuenta es el sueldo líquido.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "El sueldo bruto es la barra completa, lo pactado. De ella se cortan trozos: AFP (cerca del 10 % más comisión) y salud (7 %). Lo que llega a tu cuenta es el sueldo líquido.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación General (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "Sueldo bruto $600.000: salud 7 % = 42.000. Un producto de neto $10.000 cuesta 10.000 · 1,19 = $11.900 con IVA.",
     "status": "published",
     "questions": [
@@ -9395,7 +9395,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "4m",
     "description": "Electivo · La pendiente en un punto",
-    "concept": "La derivada es el velocímetro de una curva: mide su pendiente y rapidez en un instante exacto. Reglas básicas: derivada de xⁿ es n · xⁿ⁻¹, de una constante es 0 y de a · x es a. Si la posición es x², la velocidad en el segundo 3 es 2 · 3 = 6.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación Diferenciada Humanista-Científica, electivo «Límites, derivadas e integrales» (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Haz zoom a una curva hasta que se enderece y parezca recta: la pendiente de esa recta es la derivada, la rapidez con que cambia en ese instante (como un velocímetro). Reglas básicas: derivada de xⁿ es n · xⁿ⁻¹, de una constante es 0 y de a · x es a. Si la posición es x², la velocidad en el segundo 3 es 2 · 3 = 6.\nReferencia curricular (MINEDUC): Bases Curriculares de 3° y 4° Medio, Formación Diferenciada Humanista-Científica, electivo «Límites, derivadas e integrales» (Decreto 193/2019).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "f(x) = 3x² → f'(x) = 6x, y f'(1) = 6. g(x) = 5x + 2 → g'(x) = 5.",
     "status": "published",
     "questions": [
@@ -10239,7 +10239,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA05 OA 06 · En el almacén",
-    "concept": "Para resolver un problema de compras: Paso 1, lee y anota qué compras y cuánto cuesta cada cosa. Paso 2, calcula el total (multiplica si hay varias iguales). Paso 3, si pagas con un billete, el vuelto es billete − total. Paso 4, revisa si la respuesta tiene sentido.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/5-basico/ma05-oa-06\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Piensa en el billete como una barra: el gasto y el vuelto la llenan completa. Para resolver un problema de compras: Paso 1, lee y anota qué compras y cuánto cuesta cada cosa. Paso 2, calcula el total (multiplica si hay varias iguales). Paso 3, si pagas con un billete, el vuelto es billete − total. Paso 4, revisa si la respuesta tiene sentido.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/5-basico/ma05-oa-06\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "2 empanadas de $500 y un jugo de $900: 1.000 + 900 = $1.900. Pagas con $5.000: vuelto $3.100, porque gasto + vuelto = billete.",
     "status": "published",
     "questions": [
@@ -10395,7 +10395,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "7b",
     "description": "MA07 OA 08 · Para más o menos personas",
-    "concept": "Una receta es para cierta cantidad de personas. Para cocinar para más o menos: Paso 1, busca por cuánto se multiplica (o divide) la cantidad de personas. Paso 2, multiplica (o divide) cada ingrediente por ese mismo número. Si te cuesta, calcula primero para 1 persona.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-08\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Una receta es una bandeja que se copia entera: no se copia un solo ingrediente, se copian todos. Para cocinar para más o menos: Paso 1, busca por cuánto se multiplica (o divide) la cantidad de personas. Paso 2, multiplica (o divide) cada ingrediente por ese mismo número. Si te cuesta, calcula primero para 1 persona.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-08\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "Queque para 4 con 3 huevos. Para 8 personas se copia la bandeja entera: 6 huevos. Para 6 personas, calcula primero para 1.",
     "status": "published",
     "questions": [
@@ -10485,7 +10485,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "7b",
     "description": "MA07 OA 04 · Boletas, propinas y repartir",
-    "concept": "En las cuentas de la casa aparecen porcentajes y repartos. Propina del 10 %: divide por 10. Repartir una cuenta en partes iguales: divide por la cantidad de personas. Un aumento de tarifa: calcula el porcentaje y súmalo. Paso a paso: anota los datos, decide la operación, calcula y revisa.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-04\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Piensa la boleta como una barra: la propina es un trozo más, y después la barra completa se parte parejo. En las cuentas de la casa aparecen porcentajes y repartos. Propina del 10 %: divide por 10. Repartir una cuenta en partes iguales: divide por la cantidad de personas. Un aumento de tarifa: calcula el porcentaje y súmalo. Paso a paso: anota los datos, decide la operación, calcula y revisa.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-04\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "Cuenta de $30.000 con 10 % de propina: un bloque más de 3.000; total 33.000. Entre 3 personas: 11.000 cada una.",
     "status": "published",
     "questions": [
@@ -11497,7 +11497,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "1m",
     "description": "8° Básico y 1° Medio · Números muy grandes y muy chicos",
-    "concept": "La notación científica es el zoom del universo, del virus a la galaxia: deja un dígito entre 1 y 9 adelante multiplicado por una potencia de 10. El exponente cuenta cuántos zooms moviste la coma: positivo para números grandes y negativo para menores que 1.\nReferencia curricular (MINEDUC): Bases Curriculares de Matemática, 8° Básico y 1° Medio.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "La notación científica es el ascensor del universo, del virus a la galaxia: deja un dígito entre 1 y 9 adelante multiplicado por una potencia de 10. El exponente es el piso, y cuenta cuántos lugares moviste la coma: positivo para números grandes y negativo para menores que 1.\nReferencia curricular (MINEDUC): Bases Curriculares de Matemática, 8° Básico y 1° Medio.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "La distancia a la Luna, unos 384.000 km, es 3,84 · 10⁵ km. Y 0,02 = 2 · 10⁻².",
     "status": "published",
     "questions": [
@@ -12313,7 +12313,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA05 OA 01 · Millones, miles y unidades",
-    "concept": "Usa los puntos de a tres desde la derecha para leer números grandes en grupos de tres cifras: unidades, miles y millones. Cada cifra vale según su lugar, igual que en los números chicos.\nReferencia curricular (MINEDUC): Bases Curriculares de Matemática, 5° Básico, OA 1.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Piensa en paquetes de mil: mil unidades forman un paquete de mil, y mil paquetes de mil forman un millón. Cada punto cierra un paquete, por eso va cada tres cifras desde la derecha: unidades, miles y millones. Cada cifra vale según su lugar, igual que en los números chicos.\nReferencia curricular (MINEDUC): Bases Curriculares de Matemática, 5° Básico, OA 1.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "En 7.050.300 hay 7 millones, 50 mil y 300: se lee «siete millones cincuenta mil trescientos». El 5 vale 50.000.",
     "status": "published",
     "questions": [
@@ -13215,7 +13215,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "3m",
     "description": "FG-3M OA 1 · El conjugado ordena la división",
-    "concept": "Usa el filtro del conjugado: para dividir por un complejo, multiplica arriba y abajo por su conjugado. La i desaparece del denominador dejando un número real (a² + b²) y divides parte por parte.\nReferencia curricular (MINEDUC): Bases Curriculares de Matemática, 3° Medio, OA 1.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Multiplicar por i gira 90°, así que dividir por i es girar al revés: −90°, igual que multiplicar por −i. Para dividir por un complejo, multiplica arriba y abajo por su conjugado. La i desaparece del denominador dejando un número real (a² + b²) y divides parte por parte.\nReferencia curricular (MINEDUC): Bases Curriculares de Matemática, 3° Medio, OA 1.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "15 ÷ (1 + 2i) = 15(1 − 2i) ÷ (1 + 4) = 3(1 − 2i) = 3 − 6i.",
     "status": "published",
     "questions": [
@@ -14153,7 +14153,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "1m",
     "description": "MA1M OA 02 · Las propiedades también valen con fracciones",
-    "concept": "Las propiedades de potencias valen igual con fracciones, y el exponente negativo es el volteo del menos: da vuelta la fracción sin volver negativo el número. Al multiplicar igual base suma exponentes; en potencia de potencia, multiplícalos.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 1° Medio, OA 2.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Las propiedades de potencias valen igual con fracciones, y bajo el piso 0 se da vuelta: un exponente negativo baja pisos, y bajar pisos divide, así que da vuelta la fracción sin volver negativo el número. Al multiplicar igual base suma exponentes; en potencia de potencia, multiplícalos.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 1° Medio, OA 2.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "(2/5)³ = 8/125. Y (5/4)⁻² = (4/5)² = 16/25.",
     "status": "published",
     "questions": [
@@ -15051,7 +15051,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "2m",
     "description": "MA2M OA 08 · De la razón al ángulo",
-    "concept": "Apóyate en el trío de ángulos notables 30°–45°–60° para pasar de la razón al ángulo sin calculadora: sen 30° = cos 60° = 0,5; tan 45° = 1; sen 60° = cos 30° = √3/2; sen 45° = cos 45° = √2/2. En todo triángulo rectángulo, los dos ángulos agudos siempre suman 90°.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 2° Medio, OA 8.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Los ángulos 30°–45°–60° se deducen sin memorizar: 30° y 60° salen de medio triángulo equilátero y 45°, de medio cuadrado. Así pasas de la razón al ángulo sin calculadora: sen 30° = cos 60° = 0,5; tan 45° = 1; sen 60° = cos 30° = √3/2; sen 45° = cos 45° = √2/2. En todo triángulo rectángulo, los dos ángulos agudos siempre suman 90°.\nReferencia curricular (MINEDUC): Programa de Estudio de Matemática, 2° Medio, OA 8.\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "Si el cateto opuesto mide 7 y la hipotenusa 14, sen α = 0,5, así que α = 30° y el otro ángulo agudo mide 60°.",
     "status": "published",
     "questions": [

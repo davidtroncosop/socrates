@@ -52,7 +52,7 @@ export default {
       say: "Recuerda el árbol: «o» entre casos que no ocurren juntos suma ramas; «y» entre eventos independientes multiplica a lo largo de la rama.",
       visual: {
         type: "list",
-        title: "Reglas de probabilidad",
+        title: "El Árbol «Y» y «O»",
         items: ["➕ «O» (excluyentes): suma probabilidades.", "✖️ «Y» (independientes): multiplica probabilidades.", "🌳 Si dudas, dibuja el árbol de caminos."],
       },
       eq: "",

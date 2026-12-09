@@ -1,4 +1,4 @@
-// Metáfora: La Escalera de la Alcancía — lo que falta es la altura por subir;
+// Metáfora: La Escalera de la Alcancía — divide lo que falta por el escalón semanal; un trocito final exige otro escalón.
 // cada semana es un escalón. Si queda un trocito de escalón, hace falta un paso más.
 const steps = (values) => ({
   type: "bars",

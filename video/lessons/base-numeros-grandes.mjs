@@ -1,11 +1,11 @@
-// Metáfora: Los Puntos de a Tres — separa de a tres desde la derecha: primer punto miles, segundo millones.
+// Metáfora: Los Paquetes de Mil — cada punto cierra un paquete de mil; mil miles forman un millón.
 export default {
   id: "base-numeros-grandes",
   title: "Números grandes",
   grade: "6° Básico",
   beats: [
     {
-      say: "Leer un número gigante es facilísimo con la regla de los puntos de a tres: agrupa siempre de tres en tres cifras desde la derecha. El primer punto se lee mil, y el segundo punto se lee millones.",
+      say: "Imagina paquetes de billetes: mil pesos forman un paquete de mil, y mil de esos paquetes forman un millón. Cada punto del número cierra un paquete: por eso va cada tres cifras desde la derecha. El primer punto se lee mil, y el segundo, millones.",
       visual: {
         type: "tokens",
         groups: [
@@ -42,10 +42,10 @@ export default {
       eq: "Miles completos = quita las últimas 3 cifras",
     },
     {
-      say: "Recuerda los puntos de a tres: agrupa desde la derecha en unidades, miles y millones; lee el nombre en cada punto, y tapa tres cifras si te preguntan cuántos miles completos hay.",
+      say: "Recuerda los paquetes de mil: cada punto cierra un paquete, y mil miles forman un millón. Lee el nombre en cada punto, y tapa tres cifras si te preguntan cuántos miles completos hay.",
       visual: {
         type: "list",
-        title: "Los Puntos de a Tres",
+        title: "Los Paquetes de Mil",
         items: [
           "🧱 Separa de a 3 cifras desde la derecha: millones · miles · unidades.",
           "🎯 Al redondear al millón, mira la centena de mil (≥ 5 sube, < 5 baja).",

@@ -89,7 +89,7 @@ export default {
       say: "Recuerda las dos reglas de la balanza: lo que haces en un lado, lo haces en el otro. Y deshaz las operaciones en orden inverso, como los zapatos y los calcetines.",
       visual: {
         type: "list",
-        title: "Las reglas de la balanza",
+        title: "La Balanza de Dos Platillos",
         items: ["⚖️ Lo que haces en un lado, lo haces en el otro.", "↩️ Deshaz las operaciones al revés: primero lo último que se hizo."],
       },
     },

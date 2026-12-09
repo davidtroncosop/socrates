@@ -1,4 +1,4 @@
-// Metáfora: El Billete y el Vuelto — el billete completo es una barra apilada
+// Metáfora: La Barra del Billete — gasto más vuelto llenan el billete completo.
 // que se divide en Gasto + Vuelto; las ofertas se comparan con barras 3D.
 export default {
   id: "problemas-compras",
@@ -33,7 +33,7 @@ export default {
       eq: "Vuelto = 10.000 − 3.000 = {{$7.000}}",
     },
     {
-      say: "Gasto más vuelto siempre vuelve a armar el billete completo como en una balanza: tres mil de compra más siete mil de vuelto suman exactamente diez mil pesos.",
+      say: "Gasto más vuelto siempre llenan la barra del billete completa: tres mil de compra más siete mil de vuelto suman exactamente diez mil pesos.",
       visual: {
         type: "bars3d",
         stacked: true,
@@ -72,10 +72,10 @@ export default {
       eq: "2.400 − 2.000 = {{$400}} de ahorro",
     },
     {
-      say: "Recuerda el billete y el vuelto: calcula primero el gasto total, resta al billete para hallar el vuelto, comprueba que gasto más vuelto reconstruya el billete y compara ofertas por el total.",
+      say: "Recuerda la barra del billete: el gasto y el vuelto llenan el billete completo. Calcula primero el gasto total, lo que queda libre es el vuelto, y compara las ofertas por el total.",
       visual: {
         type: "list",
-        title: "El Billete y el Vuelto",
+        title: "La Barra del Billete",
         items: [
           "🛒 Primero calcula el gasto: cantidad · precio y suma todo.",
           "📉 Vuelto = billete − gasto.",

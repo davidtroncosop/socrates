@@ -803,17 +803,17 @@ test("only equation lessons talk about the balance; others show their unit's rul
   h.click("lesson:jerarquia-mult");
   let html = h.node("#app").innerHTML;
   assert.match(html, /La idea clave/);
-  assert.doesNotMatch(html, /Orden PAPOMUDAS/, "la regla de la unidad espera al paso de practicar");
+  assert.doesNotMatch(html, /Abre primero las cajas/, "la regla de la unidad espera al paso de practicar");
   assert.doesNotMatch(html, /4 fases de práctica/, "las fases aparecen recién al practicar");
   while (h.node("#app").innerHTML.includes('data-action="intro-next"')) h.click("intro-next");
   html = h.node("#app").innerHTML;
-  assert.match(html, /Orden PAPOMUDAS/);
+  assert.match(html, /Abre primero las cajas/);
   assert.match(html, /4 fases de práctica/);
   assert.match(html, /✓ La idea/);
   assert.doesNotMatch(html, /Balanza|balanza|equilibrio/);
   h.click("begin-exercises");
   h.click("hint");
-  assert.match(h.node("#hints").innerHTML, /PAPOMUDAS/);
+  assert.match(h.node("#hints").innerHTML, /Abre primero las cajas/);
   assert.doesNotMatch(h.node("#hints").innerHTML, /balanza/);
   const eq = await harness();
   eq.click("lesson:equations");
@@ -1077,7 +1077,9 @@ test("before the video the owl asks about the logic behind the idea", async () =
   const h = await harness(null, { catalog });
   h.click("lesson:equations");
   const html = stepTo(h, /lesson-hook/);
-  assert.match(html, /¿Sabes la lógica que hay detrás de una ecuación\?<\/strong> ¡Enseguida te voy a mostrar!/);
+  // El búho pide una predicción (catálogo de metáforas) antes de mostrar.
+  const { HOOKS } = await import("../public/coach.js");
+  assert.ok(html.includes(`${escape(HOOKS.equations)}</strong> ¡Enseguida te voy a mostrar!`));
   assert.ok(html.indexOf("lesson-hook") < html.indexOf("video-facade"), "the question comes before the animation");
 });
 

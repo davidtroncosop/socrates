@@ -32,7 +32,7 @@ export default {
       say: "Recuerda: primero la x, lo que caminas; después la y, lo que subes. Para mover con un vector, suma cada número a su coordenada.",
       visual: {
         type: "list",
-        title: "Plano cartesiano",
+        title: "Primero Caminas, Luego Subes",
         items: ["🚶 Primero x: lo que caminas.", "🏢 Después y: lo que subes.", "➡️ Vector: suma a cada coordenada."],
       },
       eq: "",

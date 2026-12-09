@@ -145,7 +145,7 @@ export const lessons = [
     grade: "8b",
     description: "MA08 OA 08 · Ecuaciones con números con coma",
     concept:
-      "Cuando hay decimales en la balanza, usa la lupa del ×10 (o ×100 si hay dos decimales): multiplica toda la ecuación por 10 y los decimales desaparecen. Así 0,5x + 3 = 7 pasa a 5x + 30 = 70. Multiplica todos los términos, incluso los enteros sueltos.",
+      "Cuando hay decimales en la balanza, agranda ambos platillos ×10 (o ×100 si hay dos decimales): multiplica toda la ecuación por 10, la balanza sigue en equilibrio y los decimales desaparecen. Así 0,5x + 3 = 7 pasa a 5x + 30 = 70. Multiplica todos los términos, incluso los enteros sueltos.",
     examples: "0,5x + 3 = 7 → 0,5x = 4 → x = 4 ÷ 0,5 = 8.",
     questions: [
       [
@@ -321,7 +321,7 @@ export const lessons = [
     grade: "7b",
     description: "MA07 OA 07 · Juntar términos con la misma letra",
     concept:
-      "Solo se juntan los términos con la misma letra, como manzanas con manzanas. 3x + 8x = 11x, igual que 3 manzanas + 8 manzanas. 3x + 2y no se juntan porque son frutas distintas. Se operan los números y la letra queda igual.",
+      "Solo se juntan piezas de la misma forma: barras x con barras x. 3x + 8x = 11x, igual que 3 barras + 8 barras. 3x + 2y no se juntan porque son piezas de distinta forma. La letra no es un objeto: cada pieza vale un número. Se operan los números y la letra queda igual.",
     examples: "4x + 7x = 11x; y 9x − 12x = −3x.",
     questions: [
       [
@@ -409,7 +409,7 @@ export const lessons = [
     grade: "8b",
     description: "MA08 OA 03 · Multiplicaciones repetidas",
     concept:
-      "Una potencia es una multiplicación repetida. 2³ = 2 · 2 · 2 = 8. El número pequeño de arriba dice cuántas veces se multiplica. Con la misma base: al multiplicar, se suman los de arriba; al dividir, se restan.",
+      "Una potencia es un ascensor donde cada piso multiplica por la base: 2³ = 2 · 2 · 2 = 8 es subir 3 pisos. El número pequeño de arriba es el piso. Con la misma base, multiplicar es subir pisos (se suman los de arriba) y dividir es bajarlos (se restan).",
     examples: "2^3 · 2^4 = 2^(3+4) = 2^7 = 128. Y 6^3 ÷ 6^1 = 6^2 = 36.",
     questions: [
       [

@@ -47,7 +47,7 @@ export default {
       say: "Recuerda la receta que mantiene el sabor: una razón dice cuánto de cada cosa hay en una tanda. Para más o menos, repite o divide la tanda completa. Nunca sumes lo mismo a cada lado.",
       visual: {
         type: "list",
-        title: "La Receta que Mantiene el Sabor",
+        title: "La Mezcla de Pintura",
         items: ["🍋 Una razón es una tanda: 2 : 5.", "🔁 Multiplica la tanda completa.", "🚫 Sumar lo mismo cambia el sabor.", "✂️ Para simplificar, divide los dos por lo mismo."],
       },
     },

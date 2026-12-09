@@ -1,4 +1,4 @@
-// Metáfora: El Árbol de Decenas — el tallo es la decena (piso) y cada hoja es
+// Metáfora: El Edificio de Decenas — el tallo es el piso (decena); cada hoja, un departamento (unidad).
 // la unidad (un dato); las filas de hojas forman barras 3D sin perder ningún dato.
 export default {
   id: "tallo-hojas",
@@ -6,7 +6,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Un diagrama de tallo y hojas es un árbol de decenas: el tallo de la izquierda es la decena y cada hoja de la derecha es la unidad. Así, tallo cinco con hoja cuatro representa el dato cincuenta y cuatro.",
+      say: "Un diagrama de tallo y hojas es un edificio de decenas: el tallo de la izquierda es el piso, la decena, y cada hoja de la derecha es un departamento, la unidad. Así, tallo cinco con hoja cuatro representa el dato cincuenta y cuatro.",
       visual: {
         type: "tokens",
         size: 62,
@@ -75,10 +75,10 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda el árbol de decenas: el tallo marca las decenas, cada hoja es un dato real, contar todas las hojas te da el total y las filas ordenadas facilitan leer extremos y mediana.",
+      say: "Recuerda el edificio de decenas: el tallo es el piso, cada hoja es un departamento con un dato real; contar todas las hojas te da el total, y los pisos ordenados facilitan leer extremos y mediana.",
       visual: {
         type: "list",
-        title: "El Árbol de Decenas",
+        title: "El Edificio de Decenas",
         items: [
           "🪜 Tallo = decenas; hoja = unidad del dato.",
           "🔢 Total de datos = cantidad total de hojas.",

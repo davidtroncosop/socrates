@@ -1,3 +1,4 @@
+// Metáfora: Parte de una Parte, con Media Vuelta — decide el signo con medias vueltas y multiplica como parte de una parte.
 // Metáforas: una parte de una parte (la barra) y la media vuelta del signo
 // menos (la recta numérica).
 export default {
@@ -46,10 +47,10 @@ export default {
       eq: "−2/3 ÷ 1/3 = {{−2}}",
     },
     {
-      say: "Recuerda: el número sale de tomar una parte de una parte, o de contar cuántas veces cabe; el signo sale de las medias vueltas: iguales da positivo, distintos da negativo.",
+      say: "Recuerda: parte de una parte, con media vuelta. El tamaño sale de tomar una parte de una parte, o de contar cuántas veces cabe; el signo sale de las medias vueltas: iguales da positivo, distintos da negativo.",
       visual: {
         type: "list",
-        title: "Multiplicar y dividir racionales",
+        title: "Parte de una Parte, con Media Vuelta",
         items: ["🍫 · es una parte de una parte.", "🔍 ÷ es cuántas veces cabe.", "🔄 Signos iguales: +. Distintos: −."],
       },
     },

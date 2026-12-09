@@ -1,11 +1,11 @@
-// Metáfora: El Zoom del Universo — el número va adelante (entre 1 y 10) y el exponente dice cuántos zooms.
+// Metáfora: El Ascensor del Universo — un dígito entre 1 y 9 adelante; el exponente es el piso del ascensor.
 export default {
   id: "notacion-cientifica",
   title: "Notación científica",
   grade: "1° Medio",
   beats: [
     {
-      say: "Para escribir distancias de galaxias o tamaños de virus sin llenar la hoja de ceros, usamos el zoom del universo: la notación científica.",
+      say: "Para escribir distancias de galaxias o tamaños de virus sin llenar la hoja de ceros, usamos el ascensor del universo, la notación científica: el exponente de diez es el piso, hacia arriba para lo gigante y bajo cero para lo diminuto.",
       visual: {
         type: "powerladder",
         base: "10",
@@ -17,7 +17,7 @@ export default {
         ],
         arrows: ["× 10⁷", "× 10⁷"],
         focus: 1,
-        badgeTitle: "Zoom × 10ⁿ",
+        badgeTitle: "Piso 10ⁿ",
         badge: "a · 10ⁿ",
       },
       eq: "a · 10ⁿ   (con 1 ≤ a < 10)",
@@ -70,10 +70,10 @@ export default {
       eq: "(3 · 10⁴) · (2 · 10⁵) = {{6 · 10⁹}}",
     },
     {
-      say: "Recuerda el zoom del universo: deja siempre un número entre uno y diez adelante, y usa el exponente de diez para contar cuántos saltos dio la coma.",
+      say: "Recuerda el ascensor del universo: deja siempre un número entre uno y diez adelante, y el exponente de diez es el piso: cuenta cuántos lugares saltó la coma.",
       visual: {
         type: "list",
-        title: "El Zoom del Universo",
+        title: "El Ascensor del Universo",
         items: [
           "🔟 Forma obligatoria: a · 10ⁿ con 1 ≤ a < 10.",
           "🚀 Número grande → exponente positivo; número chico (0,00…) → negativo.",

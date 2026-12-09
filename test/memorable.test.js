@@ -54,7 +54,7 @@ test("catálogo base y currículo (190/190): validación limpia, 178 pies MINEDU
   }
 });
 
-test("METAPHORS (190/190): cobertura exacta, nombres únicos de 2–6 palabras, hooks ≤15 palabras, sin códigos MINEDUC y familias válidas", () => {
+test("METAPHORS (190/190): cobertura exacta, nombres únicos de 2–8 palabras, hooks ≤15 palabras, sin códigos MINEDUC y familias válidas", () => {
   const mIds = Object.keys(METAPHORS);
   assert.deepEqual(
     lessonIds.filter((id) => !(id in METAPHORS)),
@@ -72,7 +72,7 @@ test("METAPHORS (190/190): cobertura exacta, nombres únicos de 2–6 palabras, 
     const m = METAPHORS[id];
     assert.equal(typeof m.name, "string", `${id}: name debe ser string`);
     const nw = wordCount(m.name);
-    assert.ok(nw >= 2 && nw <= 6, `${id}: name debe tener 2–6 palabras (tiene ${nw}): «${m.name}»`);
+    assert.ok(nw >= 2 && nw <= 8, `${id}: name debe tener 2–8 palabras (tiene ${nw}): «${m.name}»`);
     assert.ok(!seenNames.has(m.name), `${id}: name duplicado con ${seenNames.get(m.name)}: «${m.name}»`);
     seenNames.set(m.name, id);
     assert.doesNotMatch(m.name, MINEDUC_CODE, `${id}: código MINEDUC en name`);
@@ -90,7 +90,7 @@ test("METAPHORS (190/190): cobertura exacta, nombres únicos de 2–6 palabras, 
   assert.equal(seenNames.size, 190);
 });
 
-test("HOOKS en coach.js (190/190): ganchos propios únicos, ≤16 palabras, preguntas en español y sin códigos MINEDUC", () => {
+test("HOOKS en coach.js (190/190): ganchos de predicción únicos, ≤22 palabras, con una pregunta en español y sin códigos MINEDUC", () => {
   const hIds = Object.keys(HOOKS);
   assert.deepEqual(
     lessonIds.filter((id) => !(id in HOOKS)),
@@ -108,9 +108,10 @@ test("HOOKS en coach.js (190/190): ganchos propios únicos, ≤16 palabras, preg
     const h = hookFor(l, "__FALLBACK__");
     assert.ok(!h.includes("__FALLBACK__"), `${l.id}: usa fallback`);
     assert.ok(!h.startsWith("¿Sabes la lógica que hay detrás de «"), `${l.id}: fallback genérico`);
-    assert.ok(h.startsWith("¿") && h.endsWith("?"), `${l.id}: debe ser pregunta en español`);
+    // Gancho de predicción: puede partir con un dato, pero siempre pregunta.
+    assert.match(h, /¿[^?]+\?/, `${l.id}: debe traer una pregunta en español`);
     const wc = wordCount(h);
-    assert.ok(wc <= 16, `${l.id}: hook supera 16 palabras (${wc}): «${h}»`);
+    assert.ok(wc <= 22, `${l.id}: hook supera 22 palabras (${wc}): «${h}»`);
     assert.doesNotMatch(h, MINEDUC_CODE, `${l.id}: código MINEDUC en HOOKS`);
     assert.ok(!seen.has(h), `${l.id}: hook duplicado con ${seen.get(h)}`);
     seen.set(h, l.id);
@@ -247,11 +248,13 @@ test("cero contradicciones P0, P1 y P2 entre catálogo, metáforas, ganchos, reg
   assert.match(racConcept, /×10|decimal/i);
   assert.match(racVideo, /por diez|×10|decimal/i);
 
-  // P0.2: angulos-razones = El Trío 30°–45°–60° (sin Trigonometría al Revés)
+  // P0.2: angulos-razones = Medio Equilátero y Medio Cuadrado: 30°–45°–60° deducidos (sin Trigonometría al Revés)
   const angConcept = forStudent(byId.get("angulos-razones").concept);
   const angVideo = videoById.get("angulos-razones");
   const angVideoText = videoSpokenAndVisible(angVideo);
-  assert.equal(METAPHORS["angulos-razones"].name, "El Trío 30°–45°–60°");
+  assert.equal(METAPHORS["angulos-razones"].name, "Medio Equilátero y Medio Cuadrado");
+  assert.match(angVideoText, /equil[aá]tero/i);
+  assert.match(angVideoText, /cuadrado/i);
   assert.match(angConcept, /30°.*45°.*60°|30°–45°–60°/s);
   assert.equal(angVideo.beats.at(-1).visual?.title, METAPHORS["angulos-razones"].name);
   assert.match(angVideoText, /30°/);
@@ -292,7 +295,7 @@ test("cero contradicciones P0, P1 y P2 entre catálogo, metáforas, ganchos, reg
   // P1: los 8 guiones realineados conservan título exacto de cierre y metáfora canónica
   const p1Aligned = [
     ["ecuacion-completar", /ra[ií]z.*doble signo|doble signo/i, /cerrar la esquina/i],
-    ["complejos-division", /filtro del conjugado/i, /conjugado limpiador/i],
+    ["complejos-division", /girar al rev[eé]s/i, /filtro del conjugado|conjugado limpiador/i],
     ["logaritmos-propiedades", /pisos que se suman/i, /multiplicar es sumar pisos/i],
     ["funcion-inversa", /zapatos.*calcetines/i, /cinta en reversa/i],
     ["expresiones", /sobre/i, /como una caja que guarda/i],

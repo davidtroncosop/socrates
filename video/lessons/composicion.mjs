@@ -52,7 +52,7 @@ export default {
       say: "Recuerda la cinta de dos máquinas: evalúa siempre primero la función de adentro y ten presente que cambiar el orden suele cambiar el resultado.",
       visual: {
         type: "list",
-        title: "Composición de funciones",
+        title: "Dos Máquinas en Serie",
         items: ["⚙️ Conecta dos máquinas en serie.", "🎯 Empieza por la de adentro: g en f(g(x)).", "🚫 En general, f(g(x)) ≠ g(f(x))."],
       },
       eq: "",

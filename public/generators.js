@@ -377,7 +377,7 @@ function pitagoras(rng, level) {
   ];
 }
 
-// Jerarquía de operaciones (PAPOMUDAS). El error típico es operar de
+// Jerarquía de operaciones (cajas: paréntesis, potencias, × ÷, + −). El error típico es operar de
 // izquierda a derecha sin respetar la prioridad: se anticipa en cada nivel.
 const SUP = { 2: "²", 3: "³" };
 const order = "Calcula respetando la jerarquía de operaciones.";
@@ -559,7 +559,7 @@ function jerarquiaPotencias(rng, level) {
   const c = d + int(rng, 1, 5);
   return [
     `${a} · ${b}² − (${c} − ${d})`, a * b * b - (c - d),
-    "Calcula paso a paso con PAPOMUDAS.",
+    "Calcula paso a paso: abre primero las cajas (paréntesis y potencias).",
     `Paréntesis (${c} − ${d}), potencia (${b}²), multiplicación y al final la resta.`,
     `${c} − ${d} = ${c - d}; ${b}² = ${b * b}; ${a} · ${b * b} = ${a * b * b}; ${a * b * b} − ${c - d} = ${num(a * b * b - (c - d))}.`,
     [[(a * b) ** 2 - (c - d), `Multiplicaste antes de elevar. Primero ${b}² = ${b * b}.`]],

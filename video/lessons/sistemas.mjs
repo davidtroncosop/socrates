@@ -1,4 +1,4 @@
-// Metáfora: Las Dos Bandejas y el Cruce de Caminos — comparar dos pistas tacha
+// Metáfora: Dos Compras y el Cruce — compara dos compras: lo que cambia revela un precio; en el gráfico, el cruce.
 // lo repetido; en 3D, las dos ecuaciones son rectas que se cruzan en la solución.
 export default {
   id: "sistemas",
@@ -6,14 +6,14 @@ export default {
   grade: "1° Medio",
   beats: [
     {
-      say: "Un sistema son dos pistas a la vez. Si un completo más un jugo cuestan tres mil pesos, y dos completos más un jugo cuestan cinco mil, compara las dos bandejas: la diferencia es un completo de dos mil pesos, y el jugo vale mil.",
+      say: "Un sistema son dos pistas a la vez. Si un completo más un jugo cuestan tres mil pesos, y dos completos más un jugo cuestan cinco mil, compara las dos compras: lo único que cambia es un completo, y eso subió dos mil pesos. Un completo vale dos mil, y el jugo, mil.",
       visual: {
         type: "bars3d",
         stacked: true,
         series: ["Jugo", "Completo(s)"],
         bars: [
-          { label: "Bandeja 1", values: [1000, 2000], display: "$3.000" },
-          { label: "Bandeja 2", values: [1000, 4000], display: "$5.000" },
+          { label: "Compra 1", values: [1000, 2000], display: "$3.000" },
+          { label: "Compra 2", values: [1000, 4000], display: "$5.000" },
         ],
         highlight: 1,
         badgeTitle: "Diferencia",
@@ -70,10 +70,10 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda las dos bandejas y el cruce de caminos: suma o resta las ecuaciones para eliminar una letra, reemplaza para hallar la otra y comprueba que el punto cumpla ambas pistas.",
+      say: "Recuerda las dos compras y el cruce: al comparar las dos compras, lo que cambia revela un precio; en el gráfico, la respuesta es el punto donde las dos rectas se cruzan. Suma o resta para eliminar una letra, reemplaza y comprueba en ambas.",
       visual: {
         type: "list",
-        title: "Sistemas de Ecuaciones",
+        title: "Dos Compras y el Cruce",
         items: [
           "⚖️ Dos ecuaciones son dos pistas que se cumplen a la vez.",
           "➕ Suma o resta las ecuaciones para que una letra desaparezca.",

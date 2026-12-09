@@ -56,7 +56,7 @@ export default {
       say: "Recuerda: primero se abren los paquetes, las multiplicaciones y divisiones. Después las sumas y restas. Y en el mismo nivel, de izquierda a derecha.",
       visual: {
         type: "list",
-        title: "Primero los paquetes",
+        title: "Paquetes Cerrados Antes de Sumar",
         items: ["📦 Multiplicaciones y divisiones primero.", "➕ Sumas y restas después.", "➡️ En el mismo nivel, de izquierda a derecha."],
       },
     },

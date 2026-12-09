@@ -46,7 +46,7 @@ export default {
       say: "Recuerda la escena del cilindro: la etiqueta desenrollada te da cuatro círculos para el área, y los dos tercios de agua azul te dan cuatro tercios de pi erre al cubo para el volumen.",
       visual: {
         type: "list",
-        title: "Esfera (Arquímedes)",
+        title: "Arquímedes y el Agua",
         items: [
           "🔵 Volumen: 2/3 del cilindro (2πr³) = 4/3 · π · r³.",
           "🟡 Los 2 conos completan el 1/3 restante.",

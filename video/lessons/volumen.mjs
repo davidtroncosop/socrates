@@ -37,7 +37,7 @@ export default {
       say: "Recuerda: cuenta el piso, que es el área de la base, y multiplícalo por la altura, que son las capas. Las medidas en centímetros dan centímetros cúbicos.",
       visual: {
         type: "list",
-        title: "Capas de cubitos",
+        title: "El Edificio por Pisos",
         items: ["🟦 Piso: área de la base.", "📚 Capas: la altura.", "✖️ V = base · altura.", "🥫 Cilindro: base = π · r²."],
       },
     },

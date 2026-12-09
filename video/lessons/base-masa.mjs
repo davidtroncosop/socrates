@@ -33,7 +33,7 @@ export default {
       say: "Recuerda: un kilo son mil gramos. De kilos a gramos, multiplica por mil; de gramos a kilos, divide. Y antes de sumar o restar, usa la misma unidad.",
       visual: {
         type: "list",
-        title: "Medidas de masa",
+        title: "La Balanza del Kilo",
         items: ["🍚 1 kg = 1.000 g.", "✖️ kg → g: · 1.000.", "➗ g → kg: ÷ 1.000.", "⚖️ Suma y resta en la misma unidad."],
       },
     },

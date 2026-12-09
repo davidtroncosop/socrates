@@ -1,4 +1,4 @@
-// Metáfora: La Receta Sincronizada — al cambiar los invitados, todas las barras
+// Metáfora: La Bandeja que se Copia Entera — halla por cuánto se multiplican los invitados y multiplica cada ingrediente.
 // de ingredientes crecen o se achican por el mismo factor (o pasan por 1 porción).
 export default {
   id: "problemas-recetas",
@@ -21,7 +21,7 @@ export default {
       eq: "4 → 8 personas (× 2)  →  {{400 g}}",
     },
     {
-      say: "Fíjate en la tabla sincronizada: todos los ingredientes obedecen al mismo factor. Para dos personas divides todo por dos; para ocho personas duplicas huevos y harina juntos para conservar el sabor.",
+      say: "Piensa en una bandeja que se copia entera: no copias solo un ingrediente, copias la bandeja completa. Todos los ingredientes obedecen al mismo factor. Para dos personas divides todo por dos; para ocho personas duplicas huevos y harina juntos para conservar el sabor.",
       visual: {
         type: "table",
         headers: ["Personas", "Factor", "Huevos", "Harina"],
@@ -71,10 +71,10 @@ export default {
       eq: "",
     },
     {
-      say: "Recuerda la receta sincronizada: busca por cuánto cambian las personas y aplica ese factor a cada ingrediente; si el factor no es entero, calcula primero cuánto corresponde a una sola persona.",
+      say: "Recuerda la bandeja que se copia entera: busca por cuánto se multiplican los invitados y multiplica cada ingrediente por ese mismo número; si no es exacto, calcula primero para una persona.",
       visual: {
         type: "list",
-        title: "La Receta Sincronizada",
+        title: "La Bandeja que se Copia Entera",
         items: [
           "✖️ Más personas: multiplica cada ingrediente por el mismo factor.",
           "➗ Menos personas: divide cada ingrediente por el mismo factor.",
