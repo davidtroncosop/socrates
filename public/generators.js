@@ -2,6 +2,7 @@
 // Cada generador recibe rng (0 ≤ n < 1) y un nivel 0–3 (las cuatro fases de la
 // lección) y devuelve [expresión, respuesta, instrucción, pista, explicación].
 // Las respuestas son siempre exactas; los datos se eligen para que lo sean.
+import { METHODS } from "./methods.js";
 
 const int = (rng, min, max) => min + Math.floor(rng() * (max - min + 1));
 const pick = (rng, list) => list[Math.floor(rng() * list.length)];
@@ -4427,9 +4428,16 @@ export const conceptText = (lesson) => String(lesson.concept ?? "").split("\nRef
 // Ejercicios de una sesión: cambia por una variante del mismo nivel los que
 // la lección ya resolvió en la idea clave, el ejemplo o textos adicionales
 // (como guiones de video o notas), y los repetidos.
+// Texto del método de una lección: pasos, ejemplo resuelto y comprobación.
+export const methodText = (id) => {
+  const m = METHODS[id];
+  return m ? [...m.steps, m.example.problem, ...m.example.lines, m.example.check ?? ""].join(" ") : "";
+};
+
 export function freshQuestions(lesson, questions, levels, rng = Math.random, extraTexts = []) {
   const gen = generators[lesson.id];
-  const sources = [conceptText(lesson), lesson.examples, ...extraTexts].filter(Boolean);
+  // Tampoco lo que ya resolvió el método de la lección (pasos y ejemplo).
+  const sources = [conceptText(lesson), lesson.examples, methodText(lesson.id), ...extraTexts].filter(Boolean);
   const solved = (q) => sources.some((t) => solvedIn(t, q));
   const used = new Set();
   return questions.map((q, i) => {

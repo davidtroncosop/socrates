@@ -344,3 +344,20 @@ test("UI memorable (public/app.js y public/styles.css): todas las clases del flu
     assert.ok(cssSrc.includes(`.${cls}`), `public/styles.css debe definir .${cls}`);
   }
 });
+
+test("métodos (instrucción explícita): 3–5 pasos, un ejemplo resuelto alineado y sin regalar ningún ejercicio", async () => {
+  const { METHODS } = await import("../public/methods.js");
+  const { solvedIn, methodText } = await import("../public/generators.js");
+  for (const [id, m] of Object.entries(METHODS)) {
+    const l = byId.get(id);
+    assert.ok(l && l.subject === "matematica", `${id}: lección de matemática`);
+    assert.ok(m.steps.length >= 3 && m.steps.length <= 5, `${id}: 3 a 5 pasos`);
+    assert.equal(m.example.lines.length, m.steps.length, `${id}: una línea del ejemplo por paso`);
+    for (const t of [...m.steps, ...m.example.lines]) {
+      assert.ok(t.trim().length > 3 && t.length <= 220, `${id}: texto de paso inválido: «${t}»`);
+      assert.doesNotMatch(t, MINEDUC_CODE, `${id}: código MINEDUC`);
+    }
+    const text = methodText(id);
+    for (const q of [...l.questions, l.review]) assert.equal(solvedIn(text, q), false, `${id}: el método resuelve «${q[0]}»`);
+  }
+});

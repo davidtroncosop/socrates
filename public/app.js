@@ -65,6 +65,7 @@ import { IDEA_VISUALS } from "./idea-visuals.js";
 export { IDEA_VISUALS } from "./idea-visuals.js";
 import { practiceBlocked, trialBanner, paywallView, plansView, showsPlans } from "./access.js";
 import { homeView, metaphorOf, iconOf, toneOf } from "./home.js";
+import { methodOf } from "./methods.js";
 import { getUnitsForLessons, routeOrder, PREREQUISITES, UNIT_DEFINITIONS, ALL_GRADES_LESSONS, isOptional } from "./units.js";
 import { getStreakInfo, getXpAndFichas, getBeltInfo, FICHAS_RULE } from "./stats.js";
 import { showUnitGuide, showParentReport, showRewardsModal } from "./dialogs.js";
@@ -1499,7 +1500,22 @@ function exampleSteps(text) {
     })
     .join("");
 }
-const STEP_NAMES = { idea: "La idea", video: "El video", game: "Juega", example: "Un ejemplo", practice: "A practicar" };
+const STEP_NAMES = { idea: "La idea", video: "El video", game: "Juega", example: "Un ejemplo", method: "Cómo se resuelve", practice: "A practicar" };
+// El método de la lección: pasos numerados y un ejemplo resuelto paso a paso.
+function methodCard(m) {
+  return `<section class="method-card" aria-label="Cómo se resuelve">
+    <h3>🧭 Cómo se resuelve</h3>
+    <ol class="method-steps">${m.steps.map((st) => `<li>${escape(st)}</li>`).join("")}</ol>
+    <div class="method-worked">
+      <p class="method-worked-title">Ejemplo resuelto: <strong>${escape(m.example.problem)}</strong></p>
+      <ol class="method-worked-lines">${m.example.lines.map((ln, i) => `<li><span class="method-step-n">Paso ${i + 1}</span> ${escape(ln)}</li>`).join("")}</ol>
+      ${m.example.check && !m.example.lines.at(-1).includes(m.example.check.replace(/ ✓$/, "")) ? `<p class="method-check">✅ <strong>Comprueba:</strong> ${escape(m.example.check)}</p>` : ""}
+    </div>
+  </section>`;
+}
+// En cada ejercicio: los pasos a mano, sin tapar el enunciado.
+const methodMini = (m) =>
+  m ? `<details class="method-mini"><summary>🧭 Ver los pasos</summary><ol>${m.steps.map((st) => `<li>${escape(st)}</li>`).join("")}</ol></details>` : "";
 // El minijuego de la lección: se toca, se arrastra o se aprieta un botón.
 function playGame(action) {
   const s = session,
@@ -1520,16 +1536,17 @@ function renderIntroLesson(fromExercise = false) {
   // Una idea por pantalla: la idea, el video, el ejemplo y a practicar. Al
   // volver desde un ejercicio para repasar, se muestra todo junto.
   const playable = hasGame(l.id);
-  const steps = ["idea", ...(l.video ? ["video"] : []), ...(playable ? ["game"] : []), "example", "practice"];
+  const method = isMath ? methodOf(l.id) : null;
+  const steps = ["idea", ...(l.video ? ["video"] : []), ...(playable ? ["game"] : []), method ? "method" : "example", "practice"];
   if (playable && !s.game) s.game = createGame(l.id);
   const stepped = !fromExercise;
   const step = stepped ? Math.min(s.introStep ?? 0, steps.length - 1) : 0;
   const show = (name) => !stepped || steps[step] === name;
-  const stepTargets = { idea: "concept", video: "hook", game: "game", example: "example", practice: "practice" };
+  const stepTargets = { idea: "concept", video: "hook", game: "game", example: "example", method: "example", practice: "practice" };
   s.introSpeakTarget = stepped ? stepTargets[steps[step]] : "concept";
   // Las fases de la práctica se muestran recién al llegar a practicar.
   const asidePractice = stepped && steps[step] === "practice";
-  const readNow = stepped && autoRead() ? { idea: "concept", video: "hook", example: "example", practice: "practice" }[steps[step]] : null;
+  const readNow = stepped && autoRead() ? { idea: "concept", video: "hook", example: "example", method: "example", practice: "practice" }[steps[step]] : null;
 
   app.innerHTML = `
     ${button(
@@ -1602,10 +1619,11 @@ function renderIntroLesson(fromExercise = false) {
         ${stepped && playable && show("game") ? `<section class="minigame" id="minigame" aria-label="Juego de la lección">${gameView(s.game)}</section>${speakButton("game", "Escuchar qué hay que hacer")}
 
         ` : ""}
-        ${show("example") ? `
+        ${method && show("method") ? methodCard(method) : ""}
+        ${show(method ? "method" : "example") ? `
         <div class="intro-example-card">
           <div class="intro-example-header">
-            <span class="example-pill">Un ejemplo</span>
+            <span class="example-pill">${method ? "Otro ejemplo" : "Un ejemplo"}</span>
             <h3>${/ → (?![^(]*\))/.test(l.examples) ? "Paso a paso" : "Míralo con un caso concreto"}</h3>
           </div>
           <div class="intro-example-content">
@@ -1792,7 +1810,10 @@ function renderExercise() {
       .join("")
   }</div><div class="statement-row"><p class="exercise-statement">${escape(q[2])}</p>${speakButton("question")}${autoReadButton()}</div><div class="equation ${
     q[0].includes("\n") ? "reading-passage" : ""
-  }">${escape(q[0])}</div><form id="answer-form">${
+  }">${escape(q[0])}</div>${
+    // Los pasos a mano mientras practica; en diagnóstico y pruebas no se ayuda.
+    ["lesson", "review", "daily", "boost"].includes(s.mode) ? methodMini(methodOf(l.id)) : ""
+  }<form id="answer-form">${
     needsPhoto
       ? `<div class="work-photo-required"><p class="work-photo-step"><span class="step-num">1</span> Resuélvelo en una servilleta o en tu cuaderno y sácale una foto.</p><div id="work-photo-container" class="work-photo-container">${photoBox(s)}</div><p class="work-photo-step"><span class="step-num">2</span> Escribe tu respuesta.</p></div>`
       : ""
@@ -1857,7 +1878,7 @@ function typeKey(key) {
 // Qué se lee en voz alta con cada botón 🔊.
 const SPEAK_TARGETS = {
   concept: [".pedagogical-banner-text", ".memorable-rule-box span"],
-  example: [".intro-example-text"],
+  example: [".method-card", ".intro-example-text"],
   practice: [".handwritten-reminder-box"],
   question: [".exercise-statement", ".equation"],
   hint: ["#hints > .hint:last-child"],
