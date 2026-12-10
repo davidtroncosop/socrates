@@ -30,6 +30,22 @@
 
 - La narración de los 180 tramos, con Fish Audio. El audio vive en `video/public/audio/` (2,2 GB) y está en `.gitignore`.
 
+## Para seguir en otro computador: narraciones por Google Drive
+
+El archivo `narraciones-videos.zip` (2,2 GB, en la raíz del proyecto del Mac de la casa) trae `video/public/audio/` y `video/src/generated/`. Está en `.gitignore`.
+
+1. Súbelo a Google Drive desde el Mac de la casa y descárgalo en el otro computador.
+2. Prepara el proyecto:
+   ```sh
+   git pull
+   cd video && npm install
+   unzip ~/Downloads/narraciones-videos.zip      # dentro de video/: crea public/audio y src/generated
+   ```
+3. Comprueba que no falta nada. `npm run narrate` no debería grabar ninguna frase: solo mostrar «Listo» por lección. Necesita `.env` con las claves de Fish Audio, pero no gasta si todo calza.
+4. Sigue con el paso 1 de abajo, el render.
+
+Para subir a R2 (paso 2) hace falta la sesión de wrangler en ese computador: `npx wrangler login`.
+
 ## Lo que falta
 
 1. **Renderizar los 180 videos de matemática.** Conviene hacerlo en el Mac de la casa, donde ya están las narraciones.
