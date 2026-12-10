@@ -1,4 +1,5 @@
 // Todas las lecciones con video, en el orden de la app.
+import { withMethod } from "../method.mjs";
 import equations from "./equations.mjs";
 import signs from "./signs.mjs";
 import both from "./both.mjs";
@@ -190,7 +191,7 @@ import baseSimetria from "./base-simetria.mjs";
 import baseVolCubitos from "./base-volumen-cubitos.mjs";
 import triClasificar from "./triangulos-clasificar.mjs";
 
-export const lessons = [
+const ALL = [
   arbolesProb, completarCuadrado, conoArea, despejarFormulas, ecuacionesFracciones,
   factorizacion, homoteciaProp, notacionCientifica, nubesComparar, potenciasRacionales,
   racionalesProp, rectaPendiente, rectasAxBy, segmentosCirculares, sistemasMetodos,
@@ -220,3 +221,5 @@ export const lessons = [
   probabilidad, narraciones, interpretacion, argumentos, medios, resumen, fuentes,
   figuras, conflictos, simbolos, critica,
 ];
+// Cada video de matemática incluye «Cómo se resuelve» antes del cierre.
+export const lessons = ALL.map(withMethod);

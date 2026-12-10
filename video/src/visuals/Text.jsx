@@ -282,3 +282,26 @@ export function Passage({ prev, cur, t, beat, area }) {
     </div>
   );
 }
+
+// «Cómo se resuelve»: los pasos del método, numerados, entran uno a uno
+// mientras se narran. Letra algo menor que la lista para que quepan 5 frases.
+export function Method({ prev, cur, t, beat, area }) {
+  const n = cur.steps.length;
+  const size = n >= 5 ? 34 : 38;
+  return (
+    <div style={{ ...center, top: area.top, bottom: area.bottom, justifyContent: "center" }}>
+      <div style={{ background: "#ffffff", border: `3px solid #c7d7fe`, borderRadius: 36, boxShadow: "0 24px 60px rgba(15, 23, 42, 0.10)", padding: "40px 64px", width: 1560 }}>
+        <div style={{ fontSize: 52, fontWeight: 800, marginBottom: 22 }}>{cur.title}</div>
+        {cur.steps.map((step, k) => {
+          const a = stagger(t, k, n, beat.speak);
+          return (
+            <div key={step} style={{ display: "flex", alignItems: "flex-start", gap: 22, fontSize: size, fontWeight: 600, lineHeight: 1.3, margin: "16px 0", opacity: a, transform: `translateX(${-24 * (1 - a)}px)` }}>
+              <div style={{ flex: "0 0 auto", width: size * 1.45, height: size * 1.45, borderRadius: "50%", background: "#1d4ed8", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: size * 0.8 }}>{k + 1}</div>
+              <div style={{ paddingTop: size * 0.12 }}><Marked text={step} /></div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

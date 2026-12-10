@@ -4,7 +4,7 @@ import { LEAD } from "./timeline.js";
 import { C, clamp01 } from "./anim.js";
 import { Balance } from "./visuals/Balance.jsx";
 import { Screen } from "./visuals/Screen.jsx";
-import { Cards, List, Lines, Marked, Passage, Steps, Table } from "./visuals/Text.jsx";
+import { Cards, List, Lines, Marked, Method, Passage, Steps, Table } from "./visuals/Text.jsx";
 import { Angles, Bars, Bell, Curve, Galton, Inscribed, Parabola, Pie, Plane, Poly, Sector, Tales, Trapezoid } from "./visuals/Geo.jsx";
 import { Area, Bar, Chart, Circle, Freq, Grid100, NumberLine, Shape, Tokens, Triangle } from "./visuals/Math.jsx";
 import { Bars3D, Blocks3D, GeometryProof, Planes3D, Pouring3D, ProbUrn3D } from "./visuals/Proofs.jsx";
@@ -17,6 +17,7 @@ export const VISUALS = {
   cards: Cards,
   steps: Steps,
   list: List,
+  method: Method,
   lines: Lines,
   table: Table,
   passage: Passage,
