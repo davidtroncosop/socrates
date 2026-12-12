@@ -8755,3 +8755,65 @@ div.level-progress-diag,
   font-weight: 800;
   text-align: center;
 }
+
+/* Palabras clave de una sección */
+.words-view h1 {
+  margin: 4px 0 6px;
+}
+.word-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.word-card {
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--blue);
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: #ffffff;
+}
+.word-card h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+.word-def {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.word-example {
+  margin: 0 0 8px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.words-mini {
+  margin: 14px 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: #ffffff;
+}
+.words-mini summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.words-mini dl {
+  margin: 10px 0 0;
+}
+.words-mini dt {
+  font-weight: 800;
+  margin-top: 8px;
+}
+.words-mini dd {
+  margin: 2px 0 0;
+  line-height: 1.45;
+}
+.words-mini dd em {
+  display: block;
+  color: var(--muted);
+  font-style: normal;
+}
+.route-cell-words .route-cell-mark {
+  font-size: 18px;
+}

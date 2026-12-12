@@ -27,13 +27,13 @@ import { renderTeacherPage } from "./teacher-view.js";
 import { hydrateReminderCard } from "./notify.js";
 import { readCatalog, seedCatalog, writeCatalog, withNewCurriculum } from "./content.js";
 import { createAdmin } from "./admin.js";
-import { freshQuestions, generateQuestions, hasGenerator } from "./generators.js";
+import { conceptText, freshQuestions, generateQuestions, hasGenerator } from "./generators.js";
 import { SKILL_GRAPH, prerequisitesOf, remedyFor } from "./skills.js";
 import { MASTERY_LEVELS, PROFICIENT_AFTER, masteryOf, masteryCounts, setProficient, masteryDots, levelScore } from "./mastery.js";
 import { videoFacade, videoPlayer, withLessonVideos } from "./video.js";
 import { ACTIVE_SUBJECTS } from "./subjects.js";
 import { WORK_PHOTO } from "./work-photo.js";
-import { autoRead, autoReadButton, setAutoRead, speak, speakButton, stopSpeaking } from "./speak.js";
+import { autoRead, autoReadButton, canSpeak, setAutoRead, speak, speakButton, stopSpeaking } from "./speak.js";
 import { track } from "./metrics.js";
 import { hasGame, createGame, gameAction, gameView, enableDrag } from "./minigames.js";
 import { diagnoseMistake } from "./mistakes.js";
@@ -66,6 +66,7 @@ export { IDEA_VISUALS } from "./idea-visuals.js";
 import { practiceBlocked, trialBanner, paywallView, plansView, showsPlans } from "./access.js";
 import { homeView, metaphorOf, iconOf, toneOf } from "./home.js";
 import { methodOf } from "./methods.js";
+import { sectionTerms, lessonTerms, termOf, termsText, WORDS } from "./glossary.js";
 import { getUnitsForLessons, routeOrder, PREREQUISITES, UNIT_DEFINITIONS, ALL_GRADES_LESSONS, isOptional } from "./units.js";
 import { getStreakInfo, getXpAndFichas, getBeltInfo, FICHAS_RULE } from "./stats.js";
 import { showUnitGuide, showParentReport, showRewardsModal } from "./dialogs.js";
@@ -405,7 +406,7 @@ function demoRegisterTeacher() {
 }
 const PRACTICE_PAGES = new Set(["hoja", "repaso", "tarea"]);
 // Lo que empieza práctica nueva; con la prueba vencida muestra la pausa.
-const PRACTICE_ACTIONS = new Set(["lesson", "sheet", "daily", "diagnostic", "diagnostic-grade", "review", "warmup", "remedy", "unit-test"]);
+const PRACTICE_ACTIONS = new Set(["lesson", "lesson-go", "sheet", "daily", "diagnostic", "diagnostic-grade", "review", "warmup", "remedy", "unit-test"]);
 function navigate() {
   stopSpeaking();
   session = null;
@@ -651,7 +652,7 @@ function routeList(units, next) {
               : ""
           }
         </div>
-        <ul class="route-cells">${cells}</ul>
+        <ul class="route-cells">${wordsCell(unit)}${cells}</ul>
       </details>`;
     })
     .join("")}${
@@ -659,6 +660,17 @@ function routeList(units, next) {
       ? `<button class="secondary route-list-more" data-action="more-units">Ver ${rest.length === 1 ? "el nivel siguiente" : `los ${rest.length} niveles siguientes`} (${restCodes[0]}${rest.length > 1 ? ` – ${restCodes.at(-1)}` : ""})</button>`
       : ""
   }</div>`;
+}
+// Primera parada de cada sección en la ruta: sus palabras clave.
+function wordsCell(unit) {
+  const n = sectionTerms(unit.id).length;
+  if (!n) return "";
+  const seen = (state.words ?? []).includes(unit.id);
+  return `<li class="route-cell route-cell-words route-cell-${seen ? "done" : "open"}">
+    <span class="route-cell-mark" aria-hidden="true">${seen ? "✓" : "📖"}</span>
+    <div class="route-cell-text"><strong>Palabras clave</strong><small>${n} palabras para entender esta sección, con ejemplos.</small></div>
+    <button class="route-cell-link" data-action="words:${unit.id}">${seen ? "Repasar" : "Leer"}</button>
+  </li>`;
 }
 // Parte de arriba del inicio (homeView): nivel, continuar, «Tu práctica» y
 // «Seleccionado para ti». La ruta completa sigue más abajo («Ver todo»).
@@ -932,7 +944,8 @@ function route() {
                   <span class="duo-banner-badge">${unitCompleted} / ${unitTotal} lecciones</span>
                   <div class="bar mini-bar"><span style="width: ${unitPercent}%"></span></div>
                 </div>
-                <button class="duo-guide-btn" data-action="unit-guide:${unit.id}">📖 Guía de unidad</button>
+                <button class="duo-guide-btn" data-action="unit-guide:${unit.id}">🧭 Guía de unidad</button>
+                ${sectionTerms(unit.id).length ? `<button class="duo-guide-btn" data-action="words:${unit.id}">📖 Palabras clave</button>` : ""}
               </div>
             </header>
             <div class="duo-winding-path">
@@ -1436,7 +1449,52 @@ function startDaily() {
 }
 // Lo que la lección ya mostró resuelto fuera de la idea clave y el ejemplo:
 // la idea adicional y los números de cada beat de su video.
-const seenIn = (l) => [IDEA_EXTRAS[l.id], ...(videoCorpus[l.id] ?? [])];
+// Sección (de units.js) a la que pertenece una lección, y sus palabras clave.
+const unitIdOf = (lessonId) => UNIT_DEFINITIONS.find((u) => u.lessonIds.includes(lessonId))?.id;
+const wordsOfLesson = (l) => lessonTerms(unitIdOf(l.id), [l.title, conceptText(l), methodOf(l.id) ? [...methodOf(l.id).steps].join(" ") : ""].join(" "));
+const seenIn = (l) => [IDEA_EXTRAS[l.id], ...(videoCorpus[l.id] ?? []), termsText(wordsOfLesson(l))];
+// Palabras clave antes de una sección: una pantalla con cada palabra, su
+// definición y un ejemplo. Se muestra sola la primera vez que se entra a una
+// lección de la sección; después queda en la ruta para volver a leerla.
+const wordsPending = (l) => {
+  const unitId = unitIdOf(l.id);
+  return WORDS.beforeSection && unitId && sectionTerms(unitId).length && !(state.words ?? []).includes(unitId) && !state.completed.includes(l.id) ? unitId : null;
+};
+function wordsView(unitId, nextLesson = null) {
+  const unit = UNIT_DEFINITIONS.find((u) => u.id === unitId);
+  const terms = sectionTerms(unitId);
+  if (!unit || !terms.length) return;
+  session = null;
+  if (!(state.words ?? []).includes(unitId)) {
+    state.words = [...(state.words ?? []), unitId];
+    save();
+  }
+  const go = nextLesson ? button("Entendido, a la lección →", `lesson-go:${nextLesson}`, "primary") : button("Volver a mi ruta", "exit", "primary");
+  app.innerHTML = `${button("← Volver a mi ruta", "exit", "back")}
+    <section class="card words-view">
+      <div class="eyebrow">SECCIÓN ${unit.unitNumber} · ANTES DE EMPEZAR</div>
+      <h1>📖 Palabras clave</h1>
+      <p class="intro">Estas son las palabras que vas a usar en «${escape(unit.title)}». Léelas con calma: si una se te olvida, la encuentras también dentro de cada lección.</p>
+      <div class="word-cards">${terms
+        .map(
+          (t) => `<article class="word-card" id="word-${t.key}">
+            <h3>${escape(t.word)}</h3>
+            <p class="word-def">${escape(t.def)}</p>
+            <p class="word-example"><strong>Ejemplo:</strong> ${escape(t.example)}</p>
+            ${canSpeak() ? `<button type="button" class="speak-btn" data-action="speak-word:${t.key}" aria-label="Escuchar «${escape(t.word)}» en voz alta">🔊 Escuchar</button>` : ""}
+          </article>`,
+        )
+        .join("")}</div>
+      <div class="actions">${go}</div>
+    </section>`;
+  window.scrollTo?.(0, 0);
+}
+const wordsMini = (terms) =>
+  terms.length
+    ? `<details class="words-mini"><summary>📖 Palabras de esta lección: ${terms.map((t) => escape(t.word.replace(/ \(.*\)$/, ""))).join(" · ")}</summary><dl>${terms
+        .map((t) => `<dt>${escape(t.word)}</dt><dd>${escape(t.def)} <em>Ejemplo: ${escape(t.example)}</em></dd>`)
+        .join("")}</dl></details>`
+    : "";
 function start(id, mode = "lesson") {
   if (!lessons.length) return;
   const l = lessons.find((l) => l.id === id) || lessons[0];
@@ -1595,6 +1653,7 @@ function renderIntroLesson(fromExercise = false) {
                   </div>`
                 : ""
             }
+            ${isMath ? wordsMini(wordsOfLesson(l)) : ""}
             <div class="intro-listen">${speakButton("concept", "Escuchar la explicación")} ${autoReadButton()}</div>
             ${
               BALANCE_LESSONS.has(l.id)
@@ -3159,10 +3218,18 @@ app.addEventListener("click", (e) => {
   if (action === "subscribe") return subscribe(id, b);
   if (action === "cancel-plan") return plansPage({ confirmCancel: true });
   if (action === "cancel-plan-yes") return cancelPlan();
-  if (action === "lesson") {
+  if (action === "lesson" || action === "lesson-go") {
     const lesson = lessons.find((l) => l.id === id);
     if (!lesson || isLocked(lesson)) return;
+    // La primera vez en una sección, antes van sus palabras clave.
+    const words = action === "lesson" ? wordsPending(lesson) : null;
+    if (words) return wordsView(words, id);
     start(id);
+  } else if (action === "words") {
+    wordsView(id);
+  } else if (action === "speak-word") {
+    const t = termOf(id);
+    if (t) speak(`${t.word}. ${t.def} Por ejemplo: ${t.example}`);
   } else if (action === "sheet") {
     const lesson = lessons.find((l) => l.id === id);
     if (!lesson || isLocked(lesson)) return;

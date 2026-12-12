@@ -709,6 +709,8 @@ export function loadState(
       watched: Array.isArray(s.watched)
         ? [...new Set(s.watched.filter((id) => ids.has(id)))]
         : [],
+      // Secciones cuyas palabras clave ya se leyeron (ids de units.js).
+      words: Array.isArray(s.words) ? [...new Set(s.words.filter((id) => typeof id === "string" && /^unit-[a-z0-9-]{1,60}$/.test(id)))] : [],
       // Lecciones demostradas como competentes (ver mastery.js).
       proficient: Array.isArray(s.proficient)
         ? [...new Set(s.proficient.filter((id) => ids.has(id)))]
@@ -921,6 +923,7 @@ export function mergeStates(local, remote) {
       ...older.reviews.filter((r) => !reviewed.has(r.lesson)),
     ],
     watched: unique([...(local.watched ?? []), ...(remote.watched ?? [])], (id) => id),
+    words: unique([...(local.words ?? []), ...(remote.words ?? [])], (id) => id),
     // Puede bajar al fallar un repaso: manda el dispositivo más reciente.
     proficient: [...(newer.proficient ?? [])],
     // El diagnóstico más reciente, venga del dispositivo que venga.

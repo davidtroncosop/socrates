@@ -5,6 +5,7 @@ import { seedCatalog } from "../public/content.js";
 import { escape } from "../public/ui.js";
 import { ACTIVE_SUBJECTS } from "../public/subjects.js";
 import { WORK_PHOTO } from "../public/work-photo.js";
+import { WORDS } from "../public/glossary.js";
 const catalogLessons = seedCatalog().lessons;
 // Lo que se publica hoy; las pruebas activan ambas materias salvo que pidan otra cosa.
 const PUBLISHED_SUBJECTS = [...ACTIVE_SUBJECTS];
@@ -15,10 +16,12 @@ const lessonById = (id) => catalogLessons.find((l) => l.id === id);
 // Lightweight DOM adapter for exercising real app handlers; visual QA remains separate.
 // Las pruebas de la ruta revisan la vista de camino; la lista tiene las suyas
 // (routeView: "list").
-async function harness(saved, { session, key = "socatres.v1", fetch, catalog, subjects = ["matematica", "lenguaje"], photoRequired = false, routeView = "path" } = {}) {
+async function harness(saved, { session, key = "socatres.v1", fetch, catalog, subjects = ["matematica", "lenguaje"], photoRequired = false, routeView = "path", words = false } = {}) {
   ACTIVE_SUBJECTS.splice(0, ACTIVE_SUBJECTS.length, ...subjects);
   // La foto obligatoria tiene sus propias pruebas; el resto responde sin ella.
   WORK_PHOTO.required = photoRequired;
+  // Las palabras clave antes de cada sección tienen su propia prueba.
+  WORDS.beforeSection = words;
   const nodes = new Map();
   const node = (key) => {
     if (!nodes.has(key))
@@ -1658,4 +1661,24 @@ test("la reflexión al búho incluye la metáfora y la regla memorable como cont
   assert.equal(sent.length, 1);
   assert.ok(sent[0].idea.includes(mEq.name), "envía el nombre de la metáfora en idea");
   assert.ok(sent[0].idea.includes(mEq.hook), "envía el hook memorable en idea");
+});
+
+test("antes de la primera lección de una sección se muestran sus palabras clave, una sola vez", async () => {
+  const h = await harness(undefined, { words: true, routeView: "list" });
+  assert.match(h.node("#app").innerHTML, /data-action="words:unit-math-base"/, "la ruta ofrece las palabras de cada sección");
+  h.click("lesson:equations");
+  const html = h.node("#app").innerHTML;
+  assert.match(html, /📖 Palabras clave/);
+  assert.match(html, /Ecuación/);
+  assert.match(html, /balanza/);
+  assert.match(html, /data-action="lesson-go:equations"/, "se sigue a la lección pedida");
+  h.click("lesson-go:equations");
+  assert.match(h.node("#app").innerHTML, /intro-lesson-main/);
+  assert.match(h.node("#app").innerHTML, /words-mini/, "la lección trae sus palabras a mano");
+  h.click("exit");
+  h.click("lesson:expresiones");
+  assert.match(h.node("#app").innerHTML, /intro-lesson-main/, "la misma sección no las repite");
+  h.click("exit");
+  h.click("words:unit-math-1");
+  assert.match(h.node("#app").innerHTML, /📖 Palabras clave/, "se pueden repasar desde la ruta");
 });
