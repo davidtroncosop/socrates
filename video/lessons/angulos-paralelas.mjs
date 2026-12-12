@@ -1,11 +1,11 @@
-// Metáfora: Las Vías de Dos Colores — una transversal sobre paralelas pinta solo 2 colores que suman 180°.
+// Metáfora: Las Vías de Dos Colores y las Letras F-Z-C — una transversal sobre paralelas pinta solo 2 colores que suman 180°.
 export default {
   id: "angulos-paralelas",
   title: "Ángulos entre paralelas",
   grade: "6° Básico",
   beats: [
     {
-      say: "Cuando una recta transversal cruza dos vías paralelas, se forman ocho ángulos, pero hay un secreto increíble: en realidad solo existen dos tamaños, como dos colores, azul y ámbar.",
+      say: "Dos rectas paralelas son como rieles de tren que nunca se cruzan. Cuando otra recta, llamada transversal, las atraviesa, nacen ocho ángulos, pero hay un secreto increíble: en realidad solo existen dos medidas, como dos colores, azul y ámbar, que juntos suman ciento ochenta grados.",
       visual: {
         type: "angles",
         kind: "parallel",
@@ -15,24 +15,24 @@ export default {
       eq: "50° + 130° = {{180°}}",
     },
     {
-      say: "Todos los ángulos del mismo color miden exactamente igual: los correspondientes en la misma esquina, los alternos internos que forman una zeta, y los opuestos por el vértice.",
+      say: "Para reconocerlos en un segundo usa las tres letras mágicas: F, Z y C. La letra F marca los ángulos correspondientes, que calzan en la misma esquina y son iguales; y la letra Z marca los alternos internos, que también miden exactamente igual.",
       visual: {
         type: "angles",
         kind: "parallel",
         a: 50,
         highlight: "Z",
-        badge: "Mismo color (F y Z) = iguales",
+        badge: "Letras F y Z = mismo color (iguales)",
       },
-      eq: "Azul + Ámbar = {{180°}}",
+      eq: "F (correspondientes) y Z (alternos) = {{iguales}}",
     },
     {
-      say: "Por ejemplo, si conoces un solo ángulo de setenta grados, su correspondiente en la otra paralela también mide setenta grados, su alterno interno mide setenta, y su colateral interno mide ciento ochenta menos setenta: ciento diez grados.",
+      say: "La letra C encierra los ángulos colaterales internos, que tienen distinto color y suman ciento ochenta grados. Por ejemplo, si uno mide setenta grados, su pareja en la C mide ciento ochenta menos setenta: ciento diez grados. Ojo: no supongas que dos ángulos son iguales solo porque se parecen; revisa si forman F, Z o C.",
       visual: {
         type: "angles",
         kind: "parallel",
         a: 70,
         highlight: "C",
-        badge: "Colaterales (C): 70° + 110° = 180°",
+        badge: "Letra C (colaterales): 70° + 110° = 180°",
       },
       eq: "180° − 70° = {{110°}}",
     },
@@ -48,14 +48,15 @@ export default {
       eq: "180° − (50° + 60°) = {{70°}}",
     },
     {
-      say: "Recuerda las vías de dos colores: una transversal sobre paralelas pinta solo dos medidas; los del mismo color son iguales y dos de distinto color suman ciento ochenta grados.",
+      say: "Recuerda las vías de dos colores y las letras F, Z y C: una transversal sobre paralelas pinta solo dos medidas; F y Z son iguales, C suma ciento ochenta grados, y los tres ángulos de todo triángulo también suman ciento ochenta.",
       visual: {
         type: "list",
         title: "Las Vías de Dos Colores",
         items: [
-          "🔵 Correspondientes y alternos internos tienen igual medida.",
-          "🟡 Colaterales internos suman 180°.",
+          "🔵 Letra F (correspondientes) y Letra Z (alternos internos) = iguales.",
+          "🟡 Letra C (colaterales internos) = suman 180°.",
           "📐 En cualquier triángulo los 3 ángulos siempre suman 180°.",
+          "⚠️ Solo vale si las rectas son realmente paralelas.",
         ],
       },
       eq: "",

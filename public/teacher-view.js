@@ -8,8 +8,12 @@
 // - Seguimiento nominal por estudiante respetando privacidad (sin notas ni fotos).
 import { api } from "./api.js";
 import { escape } from "./ui.js";
-import { displayTitle, getSubject } from "./learning.js";
+import { displayTitle, getSubject, forStudent } from "./learning.js";
 import { lessonLevel } from "./sheets.js";
+import { metaphorOf, iconOf } from "./home.js";
+import { hookFor } from "./coach.js";
+import { lessonRule } from "./lesson-notes.js";
+import { SKILL_GRAPH } from "./skills.js";
 import {
   COURSE_GRADES,
   extractObjective,
@@ -27,11 +31,62 @@ const ICONS = {
   download: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
   sheet: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>`,
   play: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>`,
+  book: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
   target: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`,
   settings: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
   shield: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
   check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
 };
+
+// Construye la mini-ficha docente de una lección desde el catálogo real:
+// OA MINEDUC, metáfora + pregunta gancho para abrir en pizarra, regla de
+// cuaderno, errores frecuentes extraídos de mistakes y habilidades previas.
+export function buildTeacherBrief(lesson, allLessons = []) {
+  if (!lesson) return null;
+  const byId = new Map(allLessons.map((l) => [l.id, l]));
+  const obj = extractObjective(lesson);
+  const lvl = lessonLevel(lesson.id);
+  const metaphor = metaphorOf(lesson.id);
+  const icon = iconOf(lesson.id);
+  const rule = lessonRule(lesson.id) || "";
+  const hook = hookFor(lesson, displayTitle(lesson));
+  const concept = forStudent(lesson.concept || "").split("\n")[0].trim();
+
+  const seenMsg = new Set();
+  const mistakes = [];
+  for (const q of [...(lesson.questions ?? []), ...(lesson.review ? [lesson.review] : [])]) {
+    const stem = String(q?.[0] ?? "").split("\n")[0].trim();
+    for (const entry of q?.[5] ?? []) {
+      const msg = String(entry?.[1] ?? "").trim();
+      if (!msg || seenMsg.has(msg)) continue;
+      seenMsg.add(msg);
+      mistakes.push({ stem, wrong: entry?.[0], message: msg });
+      if (mistakes.length >= 4) break;
+    }
+    if (mistakes.length >= 4) break;
+  }
+
+  const prereqs = (SKILL_GRAPH[lesson.id] ?? [])
+    .map((id) => byId.get(id))
+    .filter(Boolean)
+    .map((p) => ({ id: p.id, title: displayTitle(p), level: lessonLevel(p.id).label }));
+
+  return {
+    id: lesson.id,
+    title: displayTitle(lesson),
+    gradeLabel: COURSE_GRADES[lesson.grade] || "",
+    oa: obj.code,
+    level: lvl.label,
+    icon,
+    metaphorName: metaphor?.name || "",
+    metaphorHook: metaphor?.hook || "",
+    hook,
+    rule,
+    concept,
+    mistakes,
+    prereqs,
+  };
+}
 
 const shortDate = (ms) =>
   ms
@@ -259,6 +314,7 @@ export function renderTeacherPage({
     selectedId: null,
     detail: null,
     openPanel: null, // "new-class" | "roster" | "focus" | "settings" | null
+    briefLessonId: null,
     studentFilter: "all", // "all" | "support" | "inactive" | "focus" | "level:<CODE>"
     search: "",
     credentialsByClass: new Map(),
@@ -557,9 +613,84 @@ export function renderTeacherPage({
         </div>
       </div>
       <div class="inline-row">
+        <button type="button" data-teacher-brief="${escape(focus.id)}" title="Ver objetivo MINEDUC, metáfora y errores frecuentes para la clase">${ICONS.book}<span>Ficha docente</span></button>
         <button type="button" data-open-lesson="${escape(focus.id)}" title="Abrir video y minijuego para proyectar en sala">${ICONS.play}<span>Proyectar</span></button>
         <button type="button" data-open-sheet="${escape(focus.id)}" title="Abrir hoja de 8 ejercicios lista para imprimir">${ICONS.sheet}<span>Hoja imprimible</span></button>
         <button type="button" data-toggle-panel="focus">Cambiar</button>
+      </div>
+    </section>`;
+  }
+
+  function teacherBriefDrawerHtml(course) {
+    if (!ui.briefLessonId) return "";
+    const lesson = mathLessons.find((l) => l.id === ui.briefLessonId) ?? mathLessons[0];
+    const brief = buildTeacherBrief(lesson, mathLessons);
+    if (!brief) return "";
+    const isFocus = course?.focusLesson === brief.id;
+    const options = mathLessons
+      .map((l) => {
+        const lvl = lessonLevel(l.id);
+        return `<option value="${escape(l.id)}"${l.id === brief.id ? " selected" : ""}>${escape(lvl.label)} · ${escape(displayTitle(l))}</option>`;
+      })
+      .join("");
+    return `<section class="card teacher-drawer teacher-brief-card no-print" aria-labelledby="teacher-brief-heading">
+      <div class="teacher-drawer-head">
+        <div>
+          <p class="teacher-brief-kicker">Mini-ficha docente · 5 min para abrir la clase</p>
+          <h2 id="teacher-brief-heading">${escape(brief.icon)} ${escape(brief.title)}</h2>
+        </div>
+        <button type="button" class="link-button" data-teacher-action="close-brief">Cerrar</button>
+      </div>
+      <div class="teacher-brief-top">
+        <div class="teacher-brief-badges">
+          <span class="oa-pill">${escape(brief.oa)}</span>
+          <span class="level-pill">${escape(brief.level)}</span>
+          ${brief.gradeLabel ? `<span class="muted">${escape(brief.gradeLabel)}</span>` : ""}
+        </div>
+        <label class="teacher-brief-picker">
+          <span class="muted">Cambiar lección</span>
+          <select id="teacher-brief-select">${options}</select>
+        </label>
+      </div>
+      <div class="teacher-brief-grid">
+        <div class="teacher-brief-block is-metaphor">
+          <h3>Metáfora y pregunta de apertura</h3>
+          ${brief.metaphorName ? `<p class="teacher-brief-metaphor"><strong>${escape(brief.icon)} ${escape(brief.metaphorName)}:</strong> ${escape(brief.metaphorHook)}</p>` : ""}
+          <p class="teacher-brief-hook"><em>Pregunta para activar al curso:</em> «${escape(brief.hook)}»</p>
+          ${brief.rule ? `<p class="teacher-brief-rule"><strong>Para la pizarra:</strong> ${escape(brief.rule)}</p>` : ""}
+        </div>
+        <div class="teacher-brief-block">
+          <h3>Errores frecuentes para anticipar</h3>
+          ${
+            brief.mistakes.length
+              ? `<ul class="teacher-brief-mistakes">${brief.mistakes
+                  .map((m) => `<li>${escape(m.message)}</li>`)
+                  .join("")}</ul>`
+              : `<p class="muted">Usa el ejemplo guiado y pide al curso explicar en voz alta su procedimiento antes de calcular.</p>`
+          }
+          ${
+            brief.prereqs.length
+              ? `<div class="teacher-brief-prereqs">
+                  <span class="muted">Si alguien se traba (apoyo PIE), repasa antes:</span>
+                  <div class="inline-row">${brief.prereqs
+                    .map(
+                      (p) =>
+                        `<button type="button" class="filter-chip" data-teacher-brief="${escape(p.id)}">${escape(p.level)} · ${escape(p.title)}</button>`,
+                    )
+                    .join("")}</div>
+                </div>`
+              : ""
+          }
+        </div>
+      </div>
+      <div class="inline-row teacher-brief-actions">
+        <button type="button" class="primary" data-open-lesson="${escape(brief.id)}">${ICONS.play}<span>Proyectar video y minijuego</span></button>
+        <button type="button" data-open-sheet="${escape(brief.id)}">${ICONS.sheet}<span>Hoja imprimible</span></button>
+        ${
+          course
+            ? `<button type="button" class="${isFocus ? "active-focus-btn" : ""}" data-quick-focus="${escape(brief.id)}" ${isFocus ? "disabled" : ""}>${isFocus ? "Foco actual del curso" : "Fijar como foco"}</button>`
+            : ""
+        }
       </div>
     </section>`;
   }
@@ -648,6 +779,7 @@ export function renderTeacherPage({
                 <button type="button" class="${isFocus ? "active-focus-btn" : ""}" data-quick-focus="${escape(g.lessonId)}" ${isFocus ? "disabled" : ""}>
                   ${isFocus ? "Foco actual" : "Fijar foco"}
                 </button>
+                <button type="button" data-teacher-brief="${escape(g.lessonId)}" title="Ver ficha docente con metáfora y errores frecuentes">${ICONS.book}<span>Ficha</span></button>
                 <button type="button" data-open-sheet="${escape(g.lessonId)}">Hoja imprimible</button>
               </div>
             </article>`;
@@ -706,6 +838,7 @@ export function renderTeacherPage({
                 <button type="button" class="${isFocus ? "active-focus-btn" : ""}" data-quick-focus="${escape(s.lessonId)}" ${isFocus ? "disabled" : ""}>
                   ${isFocus ? "Foco actual" : "Fijar foco"}
                 </button>
+                <button type="button" data-teacher-brief="${escape(s.lessonId)}" title="Ver ficha docente con metáfora y errores frecuentes">${ICONS.book}<span>Ficha</span></button>
                 <button type="button" data-open-lesson="${escape(s.lessonId)}" title="Proyectar video y minijuego">${ICONS.play}<span>Lección</span></button>
                 <button type="button" data-open-sheet="${escape(s.lessonId)}" title="Abrir hoja progresiva imprimible">${ICONS.sheet}<span>Hoja</span></button>
               </div>
@@ -963,6 +1096,7 @@ export function renderTeacherPage({
             <button type="button" class="icon-btn" data-teacher-action="copy-code" aria-label="Copiar código ${escape(course.code)}">${ICONS.copy}</button>
           </div>
           <button type="button" class="primary" data-toggle-panel="roster">${ICONS.users}<span>Agregar estudiantes</span></button>
+          <button type="button" data-teacher-brief="${escape(course.focusLesson || mathLessons[0]?.id || "")}" title="Abrir mini-ficha docente de cualquier lección">${ICONS.book}<span>Ficha docente</span></button>
           ${hasSavedCreds ? `<button type="button" data-teacher-action="print-cards">${ICONS.print}<span>Imprimir tarjetas</span></button>` : ""}
           <button type="button" data-toggle-panel="settings" aria-label="Ajustes del curso">${ICONS.settings}<span>Ajustes</span></button>
         </div>
@@ -997,6 +1131,7 @@ export function renderTeacherPage({
       </section>
 
       ${focusBarHtml(course, pulse)}
+      ${teacherBriefDrawerHtml(course)}
 
       ${
         students.length > 0
@@ -1175,6 +1310,9 @@ export function renderTeacherPage({
         } else if (act === "download-csv" && course) {
           const creds = ui.credentialsByClass.get(course.id) ?? [];
           if (creds.length) downloadCredentialsCsv(course.name, creds);
+        } else if (act === "close-brief") {
+          ui.briefLessonId = null;
+          paint();
         } else if (act === "dismiss-cards" && course) {
           ui.credentialsByClass.delete(course.id);
           paint();
@@ -1221,6 +1359,22 @@ export function renderTeacherPage({
             b.disabled = false;
           }
         }
+      };
+    }
+
+    for (const b of app.querySelectorAll("[data-teacher-brief]")) {
+      b.onclick = () => {
+        const lid = b.dataset.teacherBrief || course?.focusLesson || mathLessons[0]?.id || null;
+        ui.briefLessonId = ui.briefLessonId === lid ? null : lid;
+        paint();
+      };
+    }
+
+    const briefSelect = app.querySelector("#teacher-brief-select");
+    if (briefSelect) {
+      briefSelect.onchange = () => {
+        ui.briefLessonId = briefSelect.value || null;
+        paint();
       };
     }
 

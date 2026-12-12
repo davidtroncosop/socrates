@@ -1338,7 +1338,7 @@ function lote16Answer(expr, id) {
 }
 
 // Lote 15: objetivos que estaban cubiertos a medias.
-const LOTE15 = ["base-numeros-mil", "base-rectangulos-disenar", "inecuaciones-racionales", "nubes-comparar"];
+const LOTE15 = ["base-numeros-mil", "base-rectangulos-disenar", "inecuaciones-racionales", "sistemas-inecuaciones", "nubes-comparar"];
 function lote15Answer(expr, id) {
   let m;
   const n = (v) => Number(String(v).replace(/−/g, "-").replace(/\.(?=\d{3})/g, "").replace(",", "."));
@@ -1374,6 +1374,25 @@ function lote15Answer(expr, id) {
       if ((m = stem.match(/^\(x ([+−]) (\d+)\)\/(\d) ≥ (\d+): menor entero$/))) {
         const b = (m[1] === "+" ? 1 : -1) * m[2];
         return integers.find(holds((x) => (x + b) / m[3], "≥", Number(m[4])));
+      }
+      break;
+    }
+    case "sistemas-inecuaciones": {
+      if ((m = stem.match(/^x > (\d+) y x < (\d+): ¿cuántos enteros sirven\?$/))) {
+        return integers.filter((x) => x > Number(m[1]) && x < Number(m[2])).length;
+      }
+      if ((m = stem.match(/^x − (\d+) > (\d+) y (\d+)x ≤ (\d+): ¿cuántos enteros sirven\?$/))) {
+        return integers.filter((x) => x - Number(m[1]) > Number(m[2]) && Number(m[3]) * x <= Number(m[4])).length;
+      }
+      if ((m = stem.match(/^x \+ (\d+) ≥ (\d+) y (\d+)x ≤ (\d+): menor entero$/))) {
+        return integers.find((x) => x + Number(m[1]) >= Number(m[2]) && Number(m[3]) * x <= Number(m[4]));
+      }
+      if ((m = stem.match(/^(\d+)x − (\d+) > ([−-]?\d+) y −x ≥ −(\d+): mayor entero$/))) {
+        return integers.findLast((x) => Number(m[1]) * x - Number(m[2]) > n(m[3]) && -x >= -Number(m[4]));
+      }
+      if ((m = stem.match(/^Mínimo (\d+) cuadernos \(x ≥ \d+\) y presupuesto \$([\d.]+) a \$([\d.]+) c\/u \([\d.]+x ≤ [\d.]+\): mayor entero$/))) {
+        const [minQ, budget, price] = [Number(m[1]), n(m[2]), n(m[3])];
+        return integers.findLast((x) => x >= minQ && price * x <= budget);
       }
       break;
     }

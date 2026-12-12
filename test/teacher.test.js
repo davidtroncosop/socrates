@@ -392,3 +392,21 @@ test("el panel docente muestra los niveles de dominio por estudiante y por unida
   assert.equal(unitB.solidPerStudent, 1, "2 lecciones sólidas entre 2 estudiantes");
   assert.ok(!cohort.masteryByUnit.some((u) => u.unitId === "unit-math-4m"), "solo unidades que el grupo empezó");
 });
+
+test("buildTeacherBrief entrega OA, metáfora, gancho, regla, errores frecuentes y habilidades previas", async () => {
+  const { buildTeacherBrief } = await import("../public/teacher-view.js");
+  const lessons = seedCatalog().lessons;
+  const sist = lessons.find((l) => l.id === "sistemas-inecuaciones");
+  assert.ok(sist, "existe la nueva lección sistemas-inecuaciones");
+  const brief = buildTeacherBrief(sist, lessons);
+  assert.equal(brief.id, "sistemas-inecuaciones");
+  assert.equal(brief.oa, "MA4M AE 02");
+  assert.equal(brief.metaphorName, "La Zona donde Cumplen las Dos");
+  assert.match(brief.hook, /¿.+\?/);
+  assert.ok(brief.rule.includes("intersección"));
+  assert.ok(brief.mistakes.length >= 3, "incluye errores frecuentes de la lección");
+  assert.deepEqual(
+    brief.prereqs.map((p) => p.id),
+    ["inecuaciones-racionales", "sistemas"],
+  );
+});

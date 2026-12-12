@@ -8756,6 +8756,92 @@ div.level-progress-diag,
   text-align: center;
 }
 
+/* Mini-ficha docente en #sala */
+.teacher-brief-card {
+  border-left: 4px solid var(--blue);
+}
+.teacher-brief-kicker {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.teacher-brief-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 14px;
+}
+.teacher-brief-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.teacher-brief-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.teacher-brief-picker select {
+  max-width: 280px;
+}
+.teacher-brief-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.teacher-brief-block {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface-tint);
+}
+.teacher-brief-block.is-metaphor {
+  background: #edf3ff;
+  border-color: #c7d8f8;
+}
+.teacher-brief-block h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.teacher-brief-metaphor,
+.teacher-brief-hook,
+.teacher-brief-rule {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.teacher-brief-rule {
+  margin-bottom: 0;
+}
+.teacher-brief-mistakes {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.teacher-brief-prereqs {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+.teacher-brief-actions {
+  margin-top: 4px;
+}
+
 /* Palabras clave de una sección */
 .words-view h1 {
   margin: 4px 0 6px;

@@ -1,6 +1,4 @@
-// Metáfora: Parte de una Parte y Cuántos Caben — multiplicar toma una parte de una parte; dividir cuenta cuántas veces cabe.
-// Metáforas: multiplicar es tomar una parte de una parte; dividir es contar
-// cuántas veces cabe un trozo.
+// Metáfora: Tren Recto y «Mantén, Cambia, Da Vuelta» — multiplicar toma parte de una parte; dividir cuenta cuántos caben.
 const barra = (parts, filled, partLabel, caption, total = "1 barra") => ({ type: "bar", total, parts, filled, partLabel, caption });
 
 export default {
@@ -9,42 +7,54 @@ export default {
   grade: "7° Básico",
   beats: [
     {
-      say: "Multiplicar por una fracción es tomar una parte de algo. Un medio por un cuarto es la mitad de un cuarto.",
-      visual: { type: "cards", items: [{ icon: "🍕", title: "Una parte de una parte", text: "1/2 · 1/4 = la mitad de un cuarto" }] },
+      say: "Multiplicar fracciones significa tomar una parte de otra parte. Por ejemplo, un medio por un cuarto es calcular la mitad de un cuarto.",
+      visual: { type: "cards", items: [{ icon: "🍫", title: "Una parte de una parte", text: "1/2 · 1/4 = la mitad de un cuarto" }] },
     },
     {
-      say: "Primero, un cuarto de la barra.",
+      say: "Primero marcamos un cuarto de la barra.",
       visual: barra(4, 1, "1/4", "1/4"),
       eq: "1/4",
     },
     {
-      say: "Si cortamos cada cuarto por la mitad, la barra queda en ocho trozos. La mitad de un cuarto es un octavo.",
+      say: "Si cortamos cada cuarto por la mitad, la barra queda en ocho trozos iguales. La mitad de un cuarto es un octavo.",
       visual: barra(8, 1, "1/8", "la mitad de 1/4"),
       eq: "1/2 · 1/4 = {{1/8}}",
     },
     {
-      say: "Por eso la regla es arriba por arriba y abajo por abajo: abajo se multiplican los cortes, arriba los trozos que tomas. Dos tercios por cuatro quintos: ocho quinceavos.",
-      visual: { type: "lines", lines: ["2/3 · 4/5", "= (2 · 4)/(3 · 5)", "= {{8/15}}"] },
+      say: "Por eso multiplicar fracciones sigue el truco del tren recto: numerador por numerador en línea recta arriba, y denominador por denominador abajo. Dos tercios por cuatro quintos da ocho quinceavos. Ojo: al multiplicar nunca multipliques cruzado.",
+      visual: { type: "lines", lines: ["🚂 Tren recto: arriba × arriba, abajo × abajo", "2/3 · 4/5 = (2 · 4) / (3 · 5)", "= {{8/15}}   (⚠️ no cruzado)"] },
     },
     {
-      say: "Dividir por una fracción es preguntar cuántas veces cabe. Dos dividido en un cuarto: ¿cuántos cuartos caben en dos barras?",
+      say: "Dividir por una fracción es preguntar cuántas veces cabe un trozo dentro de otro. Dos dividido en un cuarto pregunta: ¿cuántos cuartos caben en dos barras enteras?",
       visual: { type: "cards", items: [{ icon: "🔍", title: "¿Cuántas veces cabe?", text: "2 ÷ 1/4 = ¿cuántos cuartos hay en 2 barras?" }] },
     },
     {
-      say: "Cada barra tiene cuatro cuartos: en dos barras hay ocho. Dos dividido en un cuarto es ocho.",
+      say: "Cada barra tiene cuatro cuartos, así que en dos barras caben ocho. Dos dividido en un cuarto es ocho.",
       visual: barra(8, 8, "1/4", "8 cuartos en 2 barras", "2 barras"),
       eq: "2 ÷ 1/4 = {{8}}",
     },
     {
-      say: "¿Por qué se da vuelta la segunda fracción? En cada entero caben diez décimos; en dos quintos de entero caben dos quintos por diez, cuatro décimos. Dividir por un décimo es lo mismo que multiplicar por diez.",
-      visual: { type: "lines", lines: ["2/5 ÷ 1/10", "= 2/5 · 10/1", "= 20/5 = {{4}}"] },
+      say: "Para dividir rápido sin equivocarte usa el truco Mantén, Cambia, Da vuelta: mantienes la primera fracción intacta, cambias el dividir por multiplicar y das vuelta solo la segunda fracción. En dos quintos dividido en un décimo queda dos quintos por diez partidos en uno: veinte quintos, igual cuatro. Cuidado: nunca des vuelta la primera fracción.",
+      visual: {
+        type: "lines",
+        lines: [
+          "🔄 Mantén · Cambia · Da vuelta (solo la 2.ª)",
+          "2/5 ÷ 1/10  =  2/5 · [[10/1]]",
+          "= 20/5 = {{4}}",
+        ],
+      },
+      eq: "2/5 ÷ 1/10 = {{4}}",
     },
     {
-      say: "Recuerda: parte de una parte y cuántos caben. Multiplicar es tomar una parte de una parte: arriba por arriba y abajo por abajo. Dividir es contar cuántas veces cabe: por eso se da vuelta la segunda y se multiplica.",
+      say: "Recuerda el tren recto y Mantén, Cambia, Da vuelta: para multiplicar vas recto arriba por arriba y abajo por abajo; para dividir mantienes la primera, cambias a multiplicación y das vuelta solo la segunda.",
       visual: {
         type: "list",
         title: "Parte de una Parte y Cuántos Caben",
-        items: ["🍕 · es tomar una parte de una parte.", "✖️ Arriba por arriba, abajo por abajo.", "🔍 ÷ es contar cuántas veces cabe.", "🔄 Da vuelta la segunda y multiplica."],
+        items: [
+          "🚂 Multiplicar = tren recto (arriba × arriba, abajo × abajo).",
+          "🔄 Dividir = Mantén la 1.ª, Cambia ÷ por ·, Da vuelta la 2.ª.",
+          "⚠️ Nunca multipliques cruzado al multiplicar ni voltees la primera al dividir.",
+        ],
       },
     },
   ],

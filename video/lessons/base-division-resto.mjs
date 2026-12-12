@@ -5,7 +5,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Imagina repartir veintitrés láminas en cuatro sobres iguales. Ponemos cinco láminas en cada sobre, usando veinte en total, y quedan tres láminas sueltas sobre la mesa: ese es el resto.",
+      say: "El resto de una división es lo que sobra cuando repartes en partes iguales y ya no alcanza para otra vuelta completa. Imagina repartir veintitrés láminas en cuatro sobres: van cinco en cada sobre, usando veinte, y sobran tres láminas sueltas sobre la mesa.",
       visual: {
         type: "tokens",
         groups: [
@@ -17,29 +17,29 @@ export default {
       eq: "23 ÷ 4 = 5   y sobran {{3}}",
     },
     {
-      say: "Fíjate en una regla clave: el resto siempre tiene que ser más chico que el divisor. Si sobraran cuatro o más láminas, alcanzaría para dar otra vuelta completa.",
+      say: "Ojo con esta regla de oro para detectar errores al instante: el resto siempre tiene que ser menor que el divisor. Si al dividir por cuatro te sobran cuatro o más, te faltó dar otra vuelta.",
       visual: {
         type: "cards",
         items: [
-          { icon: "💡", title: "Resto < Divisor", text: "Si sobra lo mismo o más que el divisor, cabe al menos una vuelta más" },
+          { icon: "⚠️", title: "Resto < Divisor (siempre)", text: "Si sobra igual o más que el divisor, cabe al menos 1 vuelta más" },
         ],
       },
       eq: "Dividendo = cociente × divisor + {{resto}}",
     },
     {
-      say: "Y atención con problemas de transporte o cajas: si veinte personas viajan en furgones de seis asientos, tres furgones llevan dieciocho y sobran dos personas. Para llevarlas a todas necesitas cuatro furgones, no tres.",
+      say: "Y cuidado con la trampa de los viajes o cajas: si veinte personas viajan en furgones de seis asientos, tres furgones llevan dieciocho y quedan dos personas esperando. Nadie se queda abajo, así que necesitas cuatro furgones, no tres.",
       visual: {
-        type: "lines",
-        lines: [
-          "20 personas en furgones de 6:",
-          "3 furgones = 18 personas  →  sobran [[2]]",
-          "Furgones necesarios = 3 + 1 = {{4}}",
+        type: "tokens",
+        groups: [
+          { tile: "6", count: 3, label: "3 furgones = 18" },
+          { op: "+" },
+          { tile: "2", count: 1, debt: true, label: "sobran 2 → +1 furgón" },
         ],
       },
-      eq: "Si sobra gente → suma {{1}} vehículo extra",
+      eq: "20 ÷ 6 = 3 y sobran 2  ⇒  {{4 furgones}}",
     },
     {
-      say: "También puedes reconstruir el número original: si el cociente es siete, el divisor es cinco y el resto es dos, multiplicas siete por cinco, treinta y cinco, y sumas el resto dos: treinta y siete.",
+      say: "También puedes comprobar o reconstruir el dividendo al revés: si el cociente es siete, el divisor es cinco y el resto es dos, multiplicas siete por cinco, treinta y cinco, y sumas el resto dos: treinta y siete.",
       visual: {
         type: "lines",
         lines: [
@@ -50,14 +50,15 @@ export default {
       eq: "7 · 5 + 2 = {{37}}",
     },
     {
-      say: "Recuerda las láminas que sobran: el resto es siempre menor que el divisor, para reconstruir el total multiplicas cociente por divisor y sumas el resto, y en viajes el sobrante pide un vehículo extra.",
+      say: "Recuerda las láminas que sobran: el resto siempre es menor que el divisor, para reconstruir el total multiplicas cociente por divisor más resto, y en problemas de transporte cualquier sobrante exige un vehículo extra.",
       visual: {
         type: "list",
         title: "Las Láminas que Sobran",
         items: [
-          "➗ Reparte en partes iguales; lo que no alcanza otra vuelta es el resto.",
+          "➗ El resto es lo que no alcanza para otra vuelta completa.",
+          "⚠️ Regla de control: el resto siempre es menor que el divisor.",
           "⚙️ Comprobación: Dividendo = cociente × divisor + resto.",
-          "⚠️ En autos o cajas, si hay resto mayor que 0, agrega 1 más.",
+          "🚐 En autos o cajas, si hay resto > 0, suma 1 más.",
         ],
       },
       eq: "",

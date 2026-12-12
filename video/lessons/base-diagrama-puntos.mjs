@@ -5,7 +5,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Imagina una lluvia de puntos donde cada resultado de un dado cae y se apila justo encima de su número. Sin hacer tablas largas, la columna más alta te grita cuál salió más veces.",
+      say: "Un diagrama de puntos es un gráfico donde cada resultado aparece como un punto apilado sobre su número, igual que una lluvia de gotas. Sin hacer tablas largas, la columna más alta te grita al instante la moda, el dato que salió más veces.",
       visual: {
         type: "bars",
         ymax: 5,
@@ -19,39 +19,45 @@ export default {
         ],
         highlight: 2,
       },
-      eq: "Columna más alta = el que más salió (moda)",
+      eq: "Columna más alta = moda (el que más salió)",
     },
     {
-      say: "En este lanzamiento de diez veces: el tres tiene cuatro puntos, así que es el que más salió. El uno y el cuatro tienen solo un punto cada uno.",
+      say: "En estos diez lanzamientos de dado: el tres tiene cuatro puntos, así que es la moda. El total de lanzamientos se obtiene sumando todos los puntos de todas las columnas: uno más dos más cuatro más uno más dos, diez.",
       visual: {
         type: "lines",
         lines: [
-          "Total de lanzamientos = 1 + 2 + 4 + 1 + 2 = [[10]]",
-          "Más frecuente: el {{3}} (4 puntos)",
-          "Mayores que 3 (son el 4 y el 5):  1 + 2 = {{3}} resultados",
+          "Total de datos = 1 + 2 + 4 + 1 + 2 = [[10]]",
+          "Moda (más frecuente): el {{3}} (4 puntos)",
         ],
       },
-      eq: "Mayores que 3: 1 + 2 = {{3}}",
+      eq: "Total = suma de todos los puntos = {{10}}",
     },
     {
-      say: "Fíjate bien cuando te pregunten por resultados mayores que un número: si dice mayores que tres, no cuentes los puntos del tres, suma solo las columnas a su derecha.",
+      say: "Cuidado con la trampa al leer la pregunta: si te piden resultados mayores que tres, el tres queda afuera; solo sumas las columnas a su derecha, o sea el cuatro y el cinco: uno más dos da tres resultados.",
       visual: {
-        type: "cards",
-        items: [
-          { icon: "🔦", title: "Lee cada pregunta con lupa", text: "«Mayores que 3» suma solo las columnas 4, 5 y 6 (sin incluir el 3)" },
+        type: "bars",
+        ymax: 5,
+        ystep: 1,
+        bars: [
+          { label: "1", values: [1] },
+          { label: "2", values: [2] },
+          { label: "3 (no)", values: [4] },
+          { label: "4 ✓", values: [1] },
+          { label: "5 ✓", values: [2] },
         ],
+        highlight: 4,
       },
-      eq: "",
+      eq: "⚠️ Mayores que 3 = columnas 4 y 5 → 1 + 2 = {{3}}",
     },
     {
-      say: "Recuerda la lluvia de puntos: cada punto representa un dato real; la pila más alta es lo más frecuente, y para contar grupos solo suma los puntos de las columnas que piden.",
+      say: "Recuerda la lluvia de puntos: cada punto representa un dato real, la pila más alta es la moda, y cuando te pidan mayores que un número nunca cuentes esa columna sino solo las de su derecha.",
       visual: {
         type: "list",
         title: "La Lluvia de Puntos",
         items: [
           "🎯 Cada punto sobre un número vale 1 aparición de ese dato.",
-          "📈 Columna más alta = dato más frecuente; más baja = menos frecuente.",
-          "➕ Para «mayores que k», suma solo las columnas a la derecha de k.",
+          "📈 Columna más alta = moda (más frecuente).",
+          "⚠️ «Mayores que 3» suma solo las columnas a la derecha (sin incluir el 3).",
         ],
       },
       eq: "",

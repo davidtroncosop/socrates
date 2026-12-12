@@ -5,7 +5,7 @@ export default {
   grade: "1° Medio",
   beats: [
     {
-      say: "Un sistema de dos ecuaciones son dos rectas en el plano, y solo tienen tres destinos posibles. Primero: distintas pendientes, se cruzan en un único punto, una solución.",
+      say: "Un sistema de dos ecuaciones lineales consiste en buscar el punto equis coma ye que cumple las dos rectas al mismo tiempo. En el plano, dos rectas solo tienen tres destinos posibles: primero, si tienen distinta pendiente, se cruzan en un único punto y hay una sola solución.",
       visual: {
         type: "plane",
         min: 0,
@@ -16,10 +16,10 @@ export default {
         ],
         points: [[2, 3, "Cruce (2, 3)", "#047857"]],
       },
-      eq: "1 solución: rectas que se cruzan",
+      eq: "1 solución: rectas que se cruzan en (x, y)",
     },
     {
-      say: "Segundo destino: misma pendiente y distinto corte, corren paralelas para siempre sin tocarse jamás, ninguna solución. Tercer destino: son la misma recta repetida, infinitas soluciones.",
+      say: "Segundo destino: misma pendiente pero distinto corte, como dos calles paralelas que nunca se tocan, cero soluciones. Tercer destino: una ecuación es múltiplo exacto de la otra, son la misma recta encimada y tienen infinitas soluciones.",
       visual: {
         type: "plane",
         min: 0,
@@ -32,38 +32,38 @@ export default {
       eq: "Paralelas = {{0 soluciones}}  ·  Misma recta = {{∞}}",
     },
     {
-      say: "¿Cómo elegir el método más rápido? Si una letra ya viene despejada, usa sustitución: reemplázala directo en la otra ecuación.",
+      say: "¿Cómo elegir en dos segundos el método más rápido? Usa esta regla: si una letra ya viene despejada sola, usa sustitución y enchúfala directo en la otra ecuación. Aquí ye vale dos equis más uno: al sustituir queda tres equis igual nueve, equis igual tres y ye igual siete.",
       visual: {
         type: "lines",
         lines: [
-          "y = 2x + 1   y   x + y = 10",
-          "Sustituye y:  x + (2x + 1) = 10",
-          "3x = 9  →  x = {{3}},  y = {{7}}",
+          "¿Letra sola? → Sustitución:  y = 2x + 1   y   x + y = 10",
+          "Enchufa y:  x + (2x + 1) = 10  →  3x = 9",
+          "x = {{3}},   y = 2(3) + 1 = {{7}}",
         ],
       },
       eq: "Sustitución: x = {{3}}, y = {{7}}",
     },
     {
-      say: "Si las dos ecuaciones vienen ordenadas como columnas, usa reducción: suma o resta las ecuaciones para eliminar una letra de golpe.",
+      say: "En cambio, si las dos ecuaciones vienen alineadas en columnas de equis y ye, usa reducción: suma o resta las ecuaciones para eliminar una letra de golpe. Ojo con la trampa más frecuente: cuando encuentres equis, el ejercicio todavía no termina; siempre vuelve a reemplazar para hallar ye.",
       visual: {
         type: "lines",
         lines: [
-          "  x + y = 9",
-          "+ x − y = 3",
-          "  2x = 12  →  x = {{6}},  y = {{3}}",
+          "¿En columnas? → Reducción:",
+          "  x + y = 9   y   + (x − y = 3)",
+          "  2x = 12  →  x = {{6}}   ⚠️ falta y: y = {{3}}",
         ],
       },
-      eq: "Reducción: elimina una letra al sumar",
+      eq: "⚠️ Siempre entrega el par completo (x, y)",
     },
     {
-      say: "Recuerda los tres destinos de dos rectas: se cruzan en un punto, corren paralelas sin solución, o son la misma recta con infinitas soluciones.",
+      say: "Recuerda los tres destinos de dos rectas y el selector de método: cruce da una solución, paralelas cero y misma recta infinitas; con letra sola usa sustitución, en columnas usa reducción, y nunca olvides hallar la segunda incógnita.",
       visual: {
         type: "list",
         title: "Los Tres Destinos de Dos Rectas",
         items: [
-          "🎯 1 solución: pendientes distintas (se cruzan en un punto).",
-          "🚫 0 soluciones: paralelas (mismo lado en x,y pero distinto número libre).",
-          "🔁 Infinitas soluciones: una ecuación es múltiplo exacto de la otra.",
+          "🎯 1 solución: se cruzan · 🚫 0: paralelas · 🔁 ∞: misma recta.",
+          "🔌 Letra despejada → Sustitución · 📊 En columnas → Reducción.",
+          "⚠️ Al hallar x, vuelve a reemplazar para encontrar y.",
         ],
       },
       eq: "",

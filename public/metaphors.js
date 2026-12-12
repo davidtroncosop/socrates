@@ -178,6 +178,7 @@ export const METAPHORS = {
   "semejanza": {"name": "La Fotocopia Ampliada", "hook": "Ampliar multiplica cada longitud por la misma escala; los ángulos no cambian.", "family": "Sombra"},
   "signs": {"name": "Las Medias Vueltas", "hook": "El menos fuera del paréntesis da media vuelta a cada término de adentro.", "family": "Giros"},
   "sistemas": {"name": "Dos Compras y el Cruce", "hook": "Compara dos compras: lo que cambia revela un precio; en el gráfico, el cruce.", "family": "Balanza"},
+  "sistemas-inecuaciones": {"name": "La Zona donde Cumplen las Dos", "hook": "Resuelve cada inecuación y quédate solo con la zona donde se cruzan.", "family": "Balanza"},
   "sistemas-metodos": {"name": "Los Tres Destinos de Dos Rectas", "hook": "Dos rectas se cruzan (1 solución), son paralelas (0) o se tapan (infinitas).", "family": "Trayectoria"},
   "sueldo-impuestos": {"name": "La Barra del Sueldo", "hook": "Del bruto se cortan trozos (AFP, salud, impuesto); lo que queda es el líquido.", "family": "Barra"},
   "tales": {"name": "La Sombra del Sol", "hook": "Con el mismo sol, altura ÷ sombra es igual para todos.", "family": "Sombra"},

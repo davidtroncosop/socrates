@@ -51,6 +51,22 @@ export async function founderLeft(env) {
   const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM users WHERE plan_key = 'estudiante-fundador'").first();
   return Math.max(0, FOUNDER_SEATS - Number(row?.n ?? 0));
 }
+
+// Estado público de precios y cupos fundador para la portada (sin datos personales).
+export async function publicPricing(env) {
+  const left = await founderLeft(env);
+  const founderActive = left > 0;
+  return {
+    founderCap: FOUNDER_SEATS,
+    founderLeft: left,
+    founderActive,
+    studentPrice: founderActive ? PLANS["estudiante-fundador"].amount : PLANS["estudiante-mes"].amount,
+    studentRegularPrice: PLANS["estudiante-mes"].amount,
+    studentYearPrice: SCHOOL_YEAR["estudiante-escolar"].amount,
+    familyPrice: PLANS["familia-mes"].amount,
+    familyYearPrice: SCHOOL_YEAR["familia-escolar"].amount,
+  };
+}
 export const flowPlanId = (key) => `socatres-${key}`;
 // Cuántos estudiantes de un apoderado cubre cada plan (los más antiguos).
 export const SEATS = { estudiante: 1, familia: 3 };

@@ -666,6 +666,23 @@ export function Parabola({ prev, cur, t, beat }) {
       <line x1={x0} y1={Y(0)} x2={x0 + W} y2={Y(0)} stroke={C.beam} strokeWidth={4} />
       <line x1={X(0)} y1={y0} x2={X(0)} y2={y0 + H} stroke={C.beam} strokeWidth={4} />
       <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke={C.blue} strokeWidth={7} />
+      {o > 0.95 && cur.mood && (() => {
+        const vx = X(h);
+        const vy = Y(k);
+        const happy = a > 0;
+        const eyeY = happy ? Math.max(y0 + 70, vy - 135) : Math.min(y0 + H - 70, vy + 135);
+        const pillFill = happy ? C.greenSoft : "#fee2e2";
+        const pillStroke = happy ? C.green : C.red;
+        const label = happy ? "a > 0  ·  carita feliz (mínimo)" : "a < 0  ·  carita triste (máximo)";
+        return (
+          <g>
+            <circle cx={vx - 54} cy={eyeY} r={14} fill={pillStroke} />
+            <circle cx={vx + 54} cy={eyeY} r={14} fill={pillStroke} />
+            <rect x={x0 + W - 510} y={y0 + 22} width={488} height={64} rx={32} fill={pillFill} stroke={pillStroke} strokeWidth={3} />
+            <text x={x0 + W - 266} y={y0 + 64} textAnchor="middle" fontSize={30} fontWeight={800} fill={pillStroke}>{label}</text>
+          </g>
+        );
+      })()}
       {o > 0.95 && cur.vertex && (
         <g>
           <circle cx={X(h)} cy={Y(k)} r={14} fill={C.red} />

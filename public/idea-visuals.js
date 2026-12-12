@@ -374,6 +374,320 @@ export const IDEA_VISUALS = {
         <text x="190" y="18" class="sv-note">2/9</text><text x="190" y="66" class="sv-note">7/9</text>`),
       "Dos verdes es multiplicar por la rama: 3/10 · 2/9 = 6/90 = 1/15.",
     ),
+  "potencias-10": () =>
+    figure(
+      "Ascensor de potencias de 10: 10⁰ = 1, 10¹ = 10, 10² = 100, 10³ = 1.000",
+      svg(
+        "0 0 290 155",
+        `${[
+          [0, "10⁰", "1", 122],
+          [1, "10¹", "10", 88],
+          [2, "10²", "100", 54],
+          [3, "10³", "1.000", 20],
+        ]
+          .map(
+            ([p, exp, val, y]) =>
+              `<rect x="26" y="${y}" width="180" height="26" rx="6" class="${p === 3 ? "sv-fill" : "sv-soft"}" />
+               <text x="62" y="${y + 18}" class="sv-label">${exp}</text>
+               <text x="112" y="${y + 18}" class="sv-note">=</text>
+               <text x="160" y="${y + 18}" class="sv-label${p === 3 ? " accent" : ""}">${val}</text>`,
+          )
+          .join("")}
+        <line x1="226" y1="132" x2="226" y2="26" class="sv-arrow" marker-end="url(#sv-ah-p10)" />
+        <text x="236" y="84" class="sv-label start accent">× 10</text>
+        <text x="236" y="100" class="sv-note" text-anchor="start">por piso</text>
+        ${arrowHead("sv-ah-p10")}`,
+      ),
+      "Cada piso que sube el exponente multiplica por 10 y agrega un cero al lugar posicional.",
+    ),
+  "raices-enesimas": () =>
+    figure(
+      "Triángulo de potencia, raíz y logaritmo: 2³ = 8, raíz cúbica de 8 = 2 y log base 2 de 8 = 3",
+      svg(
+        "0 0 300 175",
+        `<polygon points="150,24 46,144 254,144" class="sv-soft" />
+        <circle cx="150" cy="24" r="18" class="sv-sq b" /><text x="150" y="30" class="sv-label">2</text>
+        <circle cx="46" cy="144" r="18" class="sv-sq c" /><text x="46" y="150" class="sv-label">3</text>
+        <circle cx="254" cy="144" r="18" class="sv-sq a" /><text x="254" y="150" class="sv-label accent">8</text>
+        <text x="150" y="64" class="sv-note">base</text>
+        <text x="46" y="172" class="sv-note">exponente</text>
+        <text x="254" y="172" class="sv-note">resultado</text>
+        <text x="72" y="78" class="sv-label end">2³ = 8</text>
+        <text x="228" y="78" class="sv-label start">∛8 = 2</text>
+        <text x="150" y="132" class="sv-label accent">log₂ 8 = 3</text>`,
+      ),
+      "Potencia, raíz enésima y logaritmo son tres formas de mirar la misma relación: 8^(1/3) = ∛8 = 2.",
+    ),
+  "crecimiento-exponencial": () =>
+    figure(
+      "Comparación entre suma pareja (+2) y crecimiento exponencial (×2): 1, 2, 4, 8, 16",
+      plot(
+        [0, 4],
+        [0, 16],
+        (X, Y) => `<polyline points="${[0, 1, 2, 3, 4].map((t) => `${X(t)},${Y(1 + 2 * t)}`).join(" ")}" class="sv-dash" fill="none" />
+          <polyline points="${Array.from({ length: 41 }, (_, i) => i / 10).map((t) => `${X(t)},${Y(2 ** t)}`).join(" ")}" class="sv-edge thin" fill="none" />
+          ${[0, 1, 2, 3, 4].map((t) => dot(X, Y, t, 2 ** t, t === 4 ? "accent" : "")).join("")}
+          <text x="${X(3.9)}" y="${Y(10)}" class="sv-note" text-anchor="end">lineal (+2)</text>
+          <text x="${X(2.9)}" y="${Y(14)}" class="sv-label accent">× 2 cada paso</text>`,
+        { ux: 48, uy: 8.5, ey: 4 },
+      ),
+      "Sumar 2 avanza parejo; multiplicar por 2 despega rápido: 1 → 2 → 4 → 8 → 16.",
+    ),
+  "modelos-exp-log": () =>
+    figure(
+      "El acordeón logarítmico pliega cada salto de ×10 en un paso de +1",
+      svg(
+        "0 0 300 135",
+        `<text x="150" y="16" class="sv-note">Escala real (multiplica × 10)</text>
+        <line x1="28" y1="36" x2="272" y2="36" class="sv-axis" />
+        ${[
+          [28, "1"],
+          [109, "10"],
+          [190, "100"],
+          [272, "1.000"],
+        ]
+          .map(([x, lbl], i) => `<circle cx="${x}" cy="36" r="5" class="sv-dot" /><text x="${x}" y="55" class="sv-label">${lbl}</text>${i < 3 ? `<text x="${x + 40}" y="30" class="sv-note">×10</text>` : ""}`)
+          .join("")}
+        <text x="150" y="76" class="sv-label accent">⇩ log₁₀ pliega cada ×10 en +1</text>
+        <line x1="28" y1="98" x2="272" y2="98" class="sv-edge thin" />
+        ${[
+          [28, "0"],
+          [109, "1"],
+          [190, "2"],
+          [272, "3"],
+        ]
+          .map(([x, lbl], i) => `<circle cx="${x}" cy="98" r="5" class="sv-dot accent" /><text x="${x}" y="118" class="sv-label accent">${lbl}</text>${i < 3 ? `<text x="${x + 40}" y="92" class="sv-note">+1</text>` : ""}`)
+          .join("")}`,
+      ),
+      "Cada paso +1 en Richter o pH es un salto de × 10 en el tamaño real.",
+    ),
+  irracionales: () =>
+    figure(
+      "Cuadrado de lado 1 con diagonal √2 girada con arco hasta la recta numérica en 1,414",
+      svg(
+        "0 0 280 145",
+        `<line x1="26" y1="110" x2="262" y2="110" class="sv-axis" />
+        <rect x="40" y="30" width="80" height="80" class="sv-sq b" />
+        <line x1="40" y1="110" x2="120" y2="30" class="sv-edge thin" />
+        <path d="M120,30 A113.1,113.1 0 0,1 153.1,110" class="sv-dash" fill="none" />
+        <circle cx="40" cy="110" r="4" class="sv-dot" /><text x="40" y="130" class="sv-label">0</text>
+        <circle cx="120" cy="110" r="4" class="sv-dot" /><text x="120" y="130" class="sv-label">1</text>
+        <circle cx="153.1" cy="110" r="5.5" class="sv-dot accent" /><text x="160" y="130" class="sv-label accent">√2</text>
+        <circle cx="200" cy="110" r="4" class="sv-dot" /><text x="200" y="130" class="sv-label">2</text>
+        <text x="72" y="64" class="sv-label accent">√2</text>
+        <text x="30" y="74" class="sv-note">1</text>
+        <text x="80" y="104" class="sv-note">1</text>`,
+      ),
+      "La diagonal del cuadrado 1 × 1 cae en √2 ≈ 1,414…: tiene lugar exacto en la recta, pero no es fracción.",
+    ),
+  "probabilidad-condicional": () =>
+    figure(
+      "De 100 personas, la lupa apaga las 60 que no cumplen B y mira solo las 40 de B: 12 cumplen A y B",
+      svg(
+        "0 0 300 130",
+        `<rect x="18" y="24" width="160" height="72" rx="6" class="sv-under" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4" />
+        <text x="98" y="56" class="sv-note">Descartados (no B)</text>
+        <text x="98" y="74" class="sv-note">60 personas · se apagan</text>
+        <rect x="184" y="24" width="98" height="72" rx="6" class="sv-sq b" />
+        <rect x="184" y="24" width="98" height="28" rx="6" class="sv-fill" />
+        <text x="233" y="43" class="sv-label accent">A y B: 12</text>
+        <text x="233" y="74" class="sv-label">Solo B: 28</text>
+        <text x="233" y="114" class="sv-label accent">Nuevo total B = 40</text>`,
+      ),
+      "Sabiendo que pasó B, se apaga el resto: P(A | B) = 12 ÷ 40 = 3/10 (30 %).",
+    ),
+  "funciones-trigonometricas": () =>
+    figure(
+      "La rueda de la fortuna de radio 1 dibuja la altura del seno al girar de 0° a 360°",
+      svg(
+        "0 0 310 140",
+        `<circle cx="62" cy="70" r="42" class="sv-soft" />
+        <line x1="12" y1="70" x2="112" y2="70" class="sv-grid" /><line x1="62" y1="20" x2="62" y2="120" class="sv-grid" />
+        <circle cx="62" cy="28" r="5" class="sv-dot accent" />
+        <line x1="62" y1="28" x2="165" y2="28" class="sv-dash" />
+        <text x="62" y="18" class="sv-note">90° (1)</text><text x="62" y="132" class="sv-note">270° (−1)</text>
+        <line x1="128" y1="70" x2="298" y2="70" class="sv-axis" /><line x1="128" y1="20" x2="128" y2="120" class="sv-axis" />
+        <polyline points="${Array.from({ length: 37 }, (_, i) => `${(128 + i * 4.5).toFixed(1)},${(70 - 42 * Math.sin((i * 10 * Math.PI) / 180)).toFixed(1)}`).join(" ")}" class="sv-edge thin" fill="none" />
+        <circle cx="168.5" cy="28" r="5" class="sv-dot accent" />
+        <text x="168.5" y="18" class="sv-note">90°</text><text x="209" y="86" class="sv-note">180°</text><text x="290" y="86" class="sv-note">360°</text>`,
+      ),
+      "Al girar la rueda, la altura sube a 1 en 90°, vuelve a 0 en 180° y baja a −1 en 270°.",
+    ),
+  "recta-pendiente": () =>
+    figure(
+      "Escalera de la pendiente en y = 2x + 1: corta en 1 y sube 2 por cada paso a la derecha",
+      plot(
+        [0, 3],
+        [0, 7],
+        (X, Y) => `<line x1="${X(0)}" y1="${Y(1)}" x2="${X(3)}" y2="${Y(7)}" class="sv-edge thin" />
+          <polyline points="${X(1)},${Y(3)} ${X(2)},${Y(3)} ${X(2)},${Y(5)}" class="sv-dash" fill="none" />
+          <text x="${X(1.5)}" y="${Y(2.2)}" class="sv-note">Δx = 1</text>
+          <text x="${X(2.15)}" y="${Y(4)}" class="sv-label start accent">Δy = +2</text>
+          ${dot(X, Y, 0, 1, "accent", "n = 1", "start")}${dot(X, Y, 1, 3)}${dot(X, Y, 2, 5)}`,
+        { ux: 54, uy: 18, ey: 2 },
+      ),
+      "n = 1 es el corte en el eje y; la pendiente m = Δy ÷ Δx = 2 ÷ 1 = 2.",
+    ),
+  "sistemas-metodos": () =>
+    figure(
+      "Los tres destinos de dos rectas: se cruzan (1 solución), paralelas (0) o coincidentes (infinitas)",
+      svg(
+        "0 0 306 112",
+        `<g transform="translate(8,8)">
+          <rect x="0" y="0" width="88" height="74" rx="6" class="sv-under" stroke="#cbd5e1" />
+          <line x1="12" y1="62" x2="76" y2="14" class="sv-axis" /><line x1="12" y1="20" x2="76" y2="58" class="sv-edge thin" />
+          <circle cx="44" cy="39" r="4.5" class="sv-dot accent" />
+          <text x="44" y="92" class="sv-label">1 solución</text>
+        </g>
+        <g transform="translate(109,8)">
+          <rect x="0" y="0" width="88" height="74" rx="6" class="sv-under" stroke="#cbd5e1" />
+          <line x1="12" y1="54" x2="76" y2="16" class="sv-axis" /><line x1="12" y1="68" x2="76" y2="30" class="sv-edge thin" />
+          <text x="44" y="92" class="sv-label">0 (paralelas)</text>
+        </g>
+        <g transform="translate(210,8)">
+          <rect x="0" y="0" width="88" height="74" rx="6" class="sv-under" stroke="#cbd5e1" />
+          <line x1="12" y1="60" x2="76" y2="16" class="sv-edge" /><line x1="12" y1="60" x2="76" y2="16" class="sv-axis" stroke-dasharray="6 4" />
+          <text x="44" y="92" class="sv-label accent">∞ (la misma)</text>
+        </g>`,
+      ),
+      "Distinta pendiente → se cruzan (1). Igual pendiente y distinto corte → paralelas (0). Misma recta → infinitas.",
+    ),
+  inecuaciones: () =>
+    figure(
+      "Recta numérica con el rayo x > 4: círculo abierto en 4 porque el borde queda fuera",
+      svg(
+        "0 0 280 86",
+        `<line x1="20" y1="48" x2="260" y2="48" class="sv-axis" />
+        ${[0, 2, 4, 6, 8, 10].map((v) => `<line x1="${28 + v * 22}" y1="43" x2="${28 + v * 22}" y2="53" class="sv-axis" /><text x="${28 + v * 22}" y="70" class="sv-note">${v}</text>`).join("")}
+        <line x1="122" y1="48" x2="254" y2="48" class="sv-arrow" marker-end="url(#sv-ah-inec)" />
+        <circle cx="116" cy="48" r="6" fill="#ffffff" stroke="#e45735" stroke-width="3" />
+        <text x="184" y="26" class="sv-label accent">x > 4 (el 4 no entra)</text>
+        ${arrowHead("sv-ah-inec")}`,
+      ),
+      "Una desigualdad marca un rayo infinito: círculo abierto para > o <; relleno para ≥ o ≤.",
+    ),
+  "sistemas-inecuaciones": () =>
+    figure(
+      "Intersección de x > 2 y x ≤ 7 en la recta numérica: tramo sombreado entre 2 abierto y 7 cerrado",
+      svg(
+        "0 0 290 128",
+        `<rect x="74" y="20" width="110" height="72" class="sv-sq a" opacity="0.55" />
+        <line x1="22" y1="92" x2="268" y2="92" class="sv-axis" />
+        ${[0, 2, 4, 6, 7, 8, 10].map((v) => `<line x1="${30 + v * 22}" y1="87" x2="${30 + v * 22}" y2="97" class="sv-axis" /><text x="${30 + v * 22}" y="114" class="sv-note">${v}</text>`).join("")}
+        <line x1="80" y1="36" x2="260" y2="36" class="sv-arrow" marker-end="url(#sv-ah-si1)" />
+        <circle cx="74" cy="36" r="5" fill="#ffffff" stroke="#e45735" stroke-width="2.5" />
+        <text x="234" y="28" class="sv-note">x > 2</text>
+        <line x1="184" y1="62" x2="28" y2="62" class="sv-axis" />
+        <circle cx="184" cy="62" r="5" class="sv-dot" />
+        <text x="48" y="54" class="sv-note">x ≤ 7</text>
+        <line x1="80" y1="92" x2="184" y2="92" class="sv-edge" />
+        <circle cx="74" cy="92" r="5" fill="#ffffff" stroke="#e45735" stroke-width="2.5" />
+        <circle cx="184" cy="92" r="5" class="sv-dot accent" />
+        <text x="129" y="84" class="sv-label accent">2 < x ≤ 7</text>
+        ${arrowHead("sv-ah-si1")}`,
+      ),
+      "Solo sirve la zona donde se cruzan las dos flechas: enteros 3, 4, 5, 6 y 7.",
+    ),
+  credito: () =>
+    figure(
+      "Comparación entre $100.000 recibidos y $120.000 pagados en cuotas: $20.000 de costo real",
+      svg(
+        "0 0 280 140",
+        `<rect x="46" y="42" width="66" height="76" rx="4" class="sv-sq b" />
+        <text x="79" y="84" class="sv-label">$100.000</text>
+        <text x="79" y="133" class="sv-note">Recibes</text>
+        <rect x="164" y="42" width="66" height="76" rx="4" class="sv-sq b" />
+        <rect x="164" y="16" width="66" height="26" rx="4" class="sv-fill" />
+        <text x="197" y="34" class="sv-label accent">+$20.000</text>
+        <text x="197" y="84" class="sv-label">$100.000</text>
+        <text x="197" y="133" class="sv-note">Pagas ($120.000)</text>`,
+      ),
+      "Costo del crédito = total de cuotas − monto recibido. Compara siempre la CAE.",
+    ),
+  "interes-simple": () =>
+    figure(
+      "Interés simple de 10 % sobre $100: siempre suma los mismos $10 cada año (100, 110, 120, 130)",
+      svg(
+        "0 0 280 140",
+        `<line x1="26" y1="114" x2="262" y2="114" class="sv-axis" />
+        ${[
+          [0, 100, 44],
+          [1, 110, 102],
+          [2, 120, 160],
+          [3, 130, 218],
+        ]
+          .map(([yr, v, x]) => {
+            const hBase = 64;
+            const hExtra = yr * 11;
+            return `<rect x="${x}" y="${114 - hBase}" width="38" height="${hBase}" class="sv-sq b" />
+              ${yr ? `<rect x="${x}" y="${114 - hBase - hExtra}" width="38" height="${hExtra}" class="sv-sq c" />` : ""}
+              <text x="${x + 19}" y="${108 - hBase - hExtra}" class="sv-note">${v}</text>
+              <text x="${x + 19}" y="130" class="sv-note">Año ${yr}</text>`;
+          })
+          .join("")}`,
+      ),
+      "El interés simple suma siempre el mismo bloque (+$10) porque se calcula solo sobre el capital inicial.",
+    ),
+  "interes-compuesto": () =>
+    figure(
+      "Interés compuesto de 10 % sobre $100: el interés genera nuevo interés (100, 110, 121, 133,1)",
+      svg(
+        "0 0 280 145",
+        `<line x1="26" y1="116" x2="262" y2="116" class="sv-axis" />
+        ${[
+          [0, "100", 60, 42],
+          [1, "110", 69, 100],
+          [2, "121", 80, 158],
+          [3, "133,1", 93, 216],
+        ]
+          .map(
+            ([yr, lbl, h, x]) =>
+              `<rect x="${x}" y="${116 - h}" width="38" height="${h}" rx="3" class="${yr === 3 ? "sv-fill" : "sv-sq b"}" />
+               <text x="${x + 19}" y="${110 - h}" class="sv-note">${lbl}</text>
+               <text x="${x + 19}" y="132" class="sv-note">Año ${yr}</text>`,
+          )
+          .join("")}
+        <text x="150" y="16" class="sv-label accent">× 1,10 cada año sobre lo nuevo</text>`,
+      ),
+      "Cada período multiplicas por (1 + tasa) sobre el monto acumulado: 100 → 110 → 121 → 133,1.",
+    ),
+  "ipc-uf": () =>
+    figure(
+      "Canasta del IPC subiendo 5 % por año sobre el valor nuevo: 100 → 105 → 110,25",
+      svg(
+        "0 0 280 140",
+        `<line x1="26" y1="114" x2="256" y2="114" class="sv-axis" />
+        ${[
+          ["Año 1", "100", 68, 48, "sv-sq b"],
+          ["Año 2 (+5%)", "105", 76, 122, "sv-sq c"],
+          ["Año 3 (+5%)", "110,25", 86, 196, "sv-fill"],
+        ]
+          .map(
+            ([yr, lbl, h, x, cls]) =>
+              `<rect x="${x}" y="${114 - h}" width="44" height="${h}" rx="4" class="${cls}" />
+               <text x="${x + 22}" y="${108 - h}" class="sv-label">${lbl}</text>
+               <text x="${x + 22}" y="130" class="sv-note">${yr}</text>`,
+          )
+          .join("")}`,
+      ),
+      "El IPC sube sobre la canasta nueva (105 × 1,05 = 110,25) y la UF se reajusta con esa variación.",
+    ),
+  "sueldo-impuestos": () =>
+    figure(
+      "Barra del sueldo bruto dividida en descuentos legales (AFP, salud, impuesto) y sueldo líquido",
+      svg(
+        "0 0 300 105",
+        `<text x="150" y="18" class="sv-label">Sueldo bruto (100 %)</text>
+        <rect x="20" y="28" width="206" height="36" rx="4" class="sv-sq b" />
+        <rect x="226" y="28" width="34" height="36" class="sv-sq c" />
+        <rect x="260" y="28" width="20" height="36" rx="4" class="sv-fill" />
+        <text x="123" y="51" class="sv-label">Líquido (~80 %)</text>
+        <text x="243" y="51" class="sv-note">AFP</text>
+        <text x="270" y="51" class="sv-note">Sal.</text>
+        <text x="150" y="88" class="sv-note">Líquido = Bruto − descuentos   ·   Precio con IVA = Neto × 1,19</text>`,
+      ),
+      "Los descuentos se restan del bruto para obtener el líquido; el IVA (19 %) se suma sobre el neto.",
+    ),
 };
 // Marco común de los dibujos de la idea clave.
 const figure = (label, body, caption) =>

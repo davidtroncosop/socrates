@@ -5,11 +5,11 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Antes de creerle a un texto, pídele su carnet: ¿quién lo dice?, ¿con qué pruebas?, y ¿qué gana con que le creas?",
-      visual: { type: "cards", items: [{ icon: "🪪", title: "El carnet de la fuente", text: "¿Quién lo dice? ¿Con qué pruebas? ¿Qué gana?" }] },
+      say: "Evaluar una fuente significa comprobar si un texto no literario merece tu confianza. Antes de creer lo que lees, usa el truco del carnet de la fuente y haz tres preguntas: ¿quién firma?, ¿con qué pruebas?, y ¿qué gana con que le creas?",
+      visual: { type: "cards", items: [{ icon: "🪪", title: "El Carnet de la Fuente", text: "1. ¿Quién firma? · 2. ¿Qué pruebas trae? · 3. ¿Qué busca?" }] },
     },
     {
-      say: "Este informe sobre higiene bucal está firmado por la Sociedad de Odontología, y cita tres investigaciones universitarias. Sabemos quién habla y muestra sus pruebas: es una fuente confiable.",
+      say: "Este informe sobre higiene bucal está firmado por la Sociedad de Odontología y cita tres investigaciones universitarias. Muestra su carnet y sus pruebas: es una fuente confiable.",
       visual: {
         type: "passage",
         text: "Un informe sobre higiene bucal está [[firmado por la Sociedad de Odontología]] y [[cita tres investigaciones universitarias]] con datos de pacientes.",
@@ -20,30 +20,29 @@ export default {
       },
     },
     {
-      say: "En cambio, este sitio es anónimo, no cita a nadie, y promete curar cualquier infección. No tiene carnet, y su promesa es exagerada: no es confiable.",
+      say: "En cambio, este sitio es anónimo, no cita estudios y promete curar cualquier infección con manzanas. Ojo con la trampa de las curas milagrosas: sin autor identificable ni pruebas verificables, la fuente no es confiable.",
       visual: {
         type: "passage",
         text: "Un sitio web [[anónimo]] asegura: «Comer tres manzanas ácidas cada mañana {{cura cualquier infección}}», [[sin citar médicos ni estudios]].",
         notes: [
           { label: "¿Quién?", text: "Nadie se identifica" },
-          { label: "¿Pruebas?", text: "Ninguna" },
-          { label: "Alerta", text: "Promesa exagerada: «cualquier infección»" },
+          { label: "Alerta", text: "Promesa exagerada sin pruebas" },
         ],
       },
     },
     {
-      say: "Pregunta también por el propósito: ¿el texto quiere informar, convencer o vender? Un anuncio comercial puede tener datos, pero su meta es que compres.",
+      say: "Revisa siempre el propósito del texto: ¿quiere informar datos, convencerte de una postura o venderte un producto? Cuidado con la trampa de la publicidad disfrazada: un aviso comercial puede parecer noticia, pero su meta es que compres.",
       visual: {
         type: "cards",
         items: [
-          { icon: "📢", title: "Informar", text: "Dar a conocer datos" },
-          { icon: "🗳️", title: "Convencer", text: "Que pienses de cierta forma" },
-          { icon: "🛒", title: "Vender", text: "Que compres algo" },
+          { icon: "📢", title: "Informar", text: "Entregar datos verificables" },
+          { icon: "🗳️", title: "Convencer", text: "Defender una opinión" },
+          { icon: "🛒", title: "Vender", text: "Lograr que compres algo" },
         ],
       },
     },
     {
-      say: "Este afiche lo emite la municipalidad, y su propósito es invitar a la comunidad a plantar árboles nativos. No vende nada: convoca.",
+      say: "Este afiche lo firma la municipalidad y su propósito es invitar a plantar árboles nativos. No vende nada ni esconde al emisor: convoca a la comunidad.",
       visual: {
         type: "passage",
         label: "Afiche comunal",
@@ -55,11 +54,16 @@ export default {
       },
     },
     {
-      say: "Recuerda el carnet de la fuente: antes de creerle a un texto, pide carnet y revisa quién escribe y si se identifica, qué busca lograr y con qué pruebas lo respalda.",
+      say: "Recuerda el carnet de la fuente: antes de creer o compartir un texto, revisa quién lo firma, qué pruebas reales entrega y qué propósito busca, sin caer en promesas milagrosas ni publicidad disfrazada.",
       visual: {
         type: "list",
         title: "El Carnet de la Fuente",
-        items: ["🪪 ¿Quién escribe y si se identifica?", "🎯 ¿Qué busca: informar, convencer o vender?", "🔬 ¿Con qué pruebas o fuentes lo respalda?"],
+        items: [
+          "🪪 ¿Quién escribe y se hace responsable?",
+          "🔬 ¿Con qué pruebas o estudios lo respalda?",
+          "🎯 ¿Busca informar, convencer o vender?",
+          "⚠️ Desconfía de sitios anónimos y promesas milagrosas.",
+        ],
       },
     },
   ],

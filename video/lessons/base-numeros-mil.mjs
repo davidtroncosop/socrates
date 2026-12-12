@@ -5,7 +5,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Imagina un cuentakilómetros de cuatro ruedas: unidades, decenas, centenas y unidades de mil. Cuando una rueda llega a nueve y suma uno, vuelve a cero y empuja un clic a la rueda de la izquierda.",
+      say: "En los números de cuatro cifras, cada posición vale diez veces la de su derecha: unidades, decenas, centenas y unidades de mil. Funciona igual que un cuentakilómetros de cuatro ruedas: cuando una rueda llega a nueve y suma uno, vuelve a cero y empuja un clic a la rueda de la izquierda.",
       visual: {
         type: "tokens",
         groups: [
@@ -18,18 +18,20 @@ export default {
       eq: "999 + 1 = {{1.000}}",
     },
     {
-      say: "Lo mismo ocurre al contar de cien en cien: desde tres mil ochocientos sigue tres mil novecientos, y al sumar cien más la rueda de centenas llega a diez y empuja al cuatro mil.",
+      say: "Lo mismo pasa al contar de cien en cien: de tres mil ochocientos sigue tres mil novecientos, y al sumar cien más las centenas llegan a diez y empujan al cuatro mil. Cuidado con la trampa del cero guardasillas: cinco mil veinticuatro se escribe cinco, cero, dos, cuatro, jamás quinientos veinticuatro; si una rueda queda vacía, el cero cuida ese asiento.",
       visual: {
-        type: "lines",
-        lines: [
-          "De 100 en 100:  3.800 → 3.900 → {{4.000}}",
-          "«Cinco mil veinticuatro» = {{5.024}} (el 0 guarda las centenas)",
+        type: "tokens",
+        groups: [
+          { tile: "5", count: 1, label: "UM" },
+          { tile: "0", count: 1, label: "⚠️ C vacía" },
+          { tile: "2", count: 1, label: "D" },
+          { tile: "4", count: 1, label: "U" },
         ],
       },
-      eq: "3.900 + 100 = {{4.000}}",
+      eq: "3.900 + 100 = 4.000  ·  «cinco mil veinticuatro» = {{5.024}}",
     },
     {
-      say: "Para comparar dos números de cuatro cifras, revisa de izquierda a derecha hasta el primer dígito distinto. Y para saber cuántas centenas completas tiene un número, tapa sus últimas dos cifras: en tres mil quinientos doce hay treinta y cinco centenas completas.",
+      say: "Para comparar dos números de cuatro cifras, mira de izquierda a derecha hasta el primer dígito distinto: seis mil cuatrocientos ochenta y uno le gana a seis mil cuatrocientos treinta y nueve porque ocho supera a tres. Y para contar centenas completas, usa el truco de tapar las últimas dos cifras: en tres mil quinientos doce hay treinta y cinco centenas completas.",
       visual: {
         type: "lines",
         lines: [
@@ -40,14 +42,14 @@ export default {
       eq: "Centenas completas en 3.512 = {{35}}",
     },
     {
-      say: "Recuerda el cuentakilómetros: pasar de nueve empuja la cifra de la izquierda, pon cero cuando falte una posición, y tapa dos cifras para contar las centenas completas.",
+      say: "Recuerda el cuentakilómetros: pasar de nueve empuja un clic a la rueda de la izquierda, pon siempre cero cuando una posición esté vacía para no achicar el número, y tapa dos cifras para contar las centenas completas.",
       visual: {
         type: "list",
         title: "El Cuentakilómetros",
         items: [
-          "🪜 Cada 10 en una rueda empuja 1 a la rueda de la izquierda.",
-          "0️⃣ Si una posición está vacía (como 5.024), escríbela con 0.",
-          "➗ Centenas completas = quita las últimas 2 cifras.",
+          "🪜 Cada 10 en una rueda empuja 1 clic a la izquierda.",
+          "⚠️ Nunca borres el cero guardasillas: 5.024 ≠ 524.",
+          "✋ Tapa las últimas 2 cifras para contar las centenas completas.",
         ],
       },
       eq: "",

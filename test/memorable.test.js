@@ -30,11 +30,11 @@ const videoSpokenAndVisible = (v) =>
     .map((b) => [b.say, b.caption ?? "", b.eq ?? "", b.visual?.title ?? "", JSON.stringify(b.visual?.items ?? ""), JSON.stringify(b.visual?.lines ?? "")].join(" "))
     .join("\n");
 
-test("catálogo base y currículo (190/190): validación limpia, 178 pies MINEDUC intactos y cero fugas en forStudent()", () => {
-  assert.equal(lessons.length, 190);
-  assert.equal(lessons.filter((l) => l.subject === "matematica").length, 180);
+test("catálogo base y currículo (191/191): validación limpia, 179 pies MINEDUC intactos y cero fugas en forStudent()", () => {
+  assert.equal(lessons.length, 191);
+  assert.equal(lessons.filter((l) => l.subject === "matematica").length, 181);
   assert.equal(lessons.filter((l) => l.subject === "lenguaje").length, 10);
-  assert.equal(curriculumLessons.length, 178);
+  assert.equal(curriculumLessons.length, 179);
 
   for (const l of curriculumLessons) {
     assert.ok(l.concept.includes(MINEDUC_FOOTER), `${l.id}: falta pie legal MINEDUC`);
@@ -87,10 +87,10 @@ test("METAPHORS (190/190): cobertura exacta, nombres únicos de 2–8 palabras, 
     assert.ok(iconOf(id).length > 0, `${id}: iconOf vacío`);
     assert.ok(toneOf(id).length > 0, `${id}: toneOf vacío`);
   }
-  assert.equal(seenNames.size, 190);
+  assert.equal(seenNames.size, 191);
 });
 
-test("HOOKS en coach.js (190/190): ganchos de predicción únicos, ≤22 palabras, con una pregunta en español y sin códigos MINEDUC", () => {
+test("HOOKS en coach.js (191/191): ganchos de predicción únicos, ≤22 palabras, con una pregunta en español y sin códigos MINEDUC", () => {
   const hIds = Object.keys(HOOKS);
   assert.deepEqual(
     lessonIds.filter((id) => !(id in HOOKS)),
@@ -116,16 +116,16 @@ test("HOOKS en coach.js (190/190): ganchos de predicción únicos, ≤22 palabra
     assert.ok(!seen.has(h), `${l.id}: hook duplicado con ${seen.get(h)}`);
     seen.set(h, l.id);
   }
-  assert.equal(seen.size, 190);
+  assert.equal(seen.size, 191);
 });
 
-test("lesson-notes.js (190/190): regla memorable no vacía por lección, sin códigos MINEDUC y ningún bucket > 5", () => {
+test("lesson-notes.js (191/191): regla memorable no vacía por lección, sin códigos MINEDUC y ningún bucket > 5", () => {
   const ruled = ruledLessonIds();
   assert.equal(new Set(ruled).size, ruled.length, "sin IDs duplicados en RULE_OF");
   assert.deepEqual(
     lessonIds.filter((id) => !lessonRule(id)),
     [],
-    "todas las 190 lecciones tienen regla",
+    "todas las 191 lecciones tienen regla",
   );
   assert.deepEqual(
     ruled.filter((id) => !lessonIdSet.has(id)),
@@ -194,13 +194,13 @@ test("guiones de video (190/190): importación limpia, estructura, visual.type v
     .readdirSync(path.join(ROOT, "video/lessons"))
     .filter((f) => f.endsWith(".mjs") && f !== "index.mjs")
     .sort();
-  assert.equal(files.length, 190, "existen exactamente 190 archivos en video/lessons/*.mjs");
-  assert.equal(videoLessons.length, 190, "video/lessons/index.mjs exporta 190 lecciones");
-  assert.equal(videoById.size, 190, "sin IDs duplicados en video/lessons/index.mjs");
+  assert.equal(files.length, 191, "existen exactamente 191 archivos en video/lessons/*.mjs");
+  assert.equal(videoLessons.length, 191, "video/lessons/index.mjs exporta 191 lecciones");
+  assert.equal(videoById.size, 191, "sin IDs duplicados en video/lessons/index.mjs");
   assert.deepEqual(
     lessonIds.filter((id) => !videoById.has(id)),
     [],
-    "todas las 190 lecciones del catálogo tienen video",
+    "todas las 191 lecciones del catálogo tienen video",
   );
   assert.deepEqual(
     videoLessons.map((v) => v.id).filter((id) => !lessonIdSet.has(id)),
@@ -360,4 +360,27 @@ test("métodos (instrucción explícita): 3–5 pasos, un ejemplo resuelto aline
     const text = methodText(id);
     for (const q of [...l.questions, l.review]) assert.equal(solvedIn(text, q), false, `${id}: el método resuelve «${q[0]}»`);
   }
+});
+
+test("IDEA_VISUALS cubre los temas clave de Media y Finanzas, y fracciones-suma está unificada a barra de chocolate", async () => {
+  const { IDEA_VISUALS } = await import("../public/idea-visuals.js");
+  const expected = [
+    "potencias-10", "raices-enesimas", "crecimiento-exponencial", "modelos-exp-log",
+    "irracionales", "probabilidad-condicional", "funciones-trigonometricas",
+    "recta-pendiente", "sistemas-metodos", "inecuaciones", "sistemas-inecuaciones",
+    "credito", "interes-simple", "interes-compuesto", "ipc-uf", "sueldo-impuestos",
+  ];
+  for (const id of expected) {
+    assert.equal(typeof IDEA_VISUALS[id], "function", `${id}: debe existir en IDEA_VISUALS`);
+    const html = IDEA_VISUALS[id]();
+    assert.match(html, /<figure class="idea-visual"/, `${id}: figura válida`);
+    assert.match(html, /<svg class="idea-svg"/, `${id}: SVG válido`);
+    assert.doesNotMatch(html, /undefined|NaN/, `${id}: sin valores rotos`);
+  }
+  const fracConcept = forStudent(byId.get("fracciones-suma").concept);
+  const fracVideo = videoSpokenAndVisible(videoById.get("fracciones-suma"));
+  assert.doesNotMatch(fracConcept, /pizza/i, "fracciones-suma concept unificado a barra de chocolate");
+  assert.doesNotMatch(fracVideo, /pizza/i, "fracciones-suma video unificado a barra de chocolate");
+  assert.match(fracConcept, /barra/i);
+  assert.match(fracVideo, /barra/i);
 });

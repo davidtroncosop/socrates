@@ -1,12 +1,11 @@
-// Metáfora: El Rectángulo en Cuatro Piezas — parte ambos factores en decenas y
-// unidades sobre losas 3D para entender el porqué del algoritmo tradicional.
+// Metáfora: El Rectángulo en Cuatro Piezas — parte ambos factores en decenas y unidades para entender el cero del algoritmo.
 export default {
   id: "base-mult-dos-cifras",
   title: "Multiplicar por dos cifras",
   grade: "6° Básico",
   beats: [
     {
-      say: "Multiplicar veintiséis por trece es medir el área de un rectángulo de veintiséis por trece. Para hacerlo fácil, partimos ambos lados en decenas y unidades: veinte más seis por diez más tres, formando cuatro piezas.",
+      say: "Multiplicar por dos cifras significa calcular el área de un rectángulo grande partiéndolo en cuatro piezas fáciles. Para veintiséis por trece, separa ambos números en decenas y unidades: veinte más seis por diez más tres.",
       visual: {
         type: "blocks3d",
         mode: "regions",
@@ -19,7 +18,7 @@ export default {
       eq: "26 · 13 = (20 + 6)(10 + 3)",
     },
     {
-      say: "Mira la fila de arriba, donde multiplicas por diez: veinte por diez es doscientos y seis por diez es sesenta. Esa franja completa vale doscientos sesenta, que es veintiséis por diez.",
+      say: "Mira la franja de arriba, donde multiplicas por la decena diez: veinte por diez es doscientos y seis por diez es sesenta. Esa franja completa vale doscientos sesenta, que es veintiséis por diez.",
       visual: {
         type: "blocks3d",
         mode: "regions",
@@ -34,7 +33,7 @@ export default {
       eq: "26 · 10 = {{260}}",
     },
     {
-      say: "Ahora mira la fila de abajo, donde multiplicas por tres: veinte por tres es sesenta y seis por tres es dieciocho. Esa franja vale setenta y ocho. Al sumar las cuatro piezas obtienes trescientos treinta y ocho.",
+      say: "Ahora mira la franja de abajo, donde multiplicas por las unidades, tres: veinte por tres es sesenta y seis por tres es dieciocho, en total setenta y ocho. Al sumar las dos franjas obtienes trescientos treinta y ocho.",
       visual: {
         type: "blocks3d",
         mode: "regions",
@@ -63,23 +62,22 @@ export default {
       eq: "14 · 16 = {{224}}",
     },
     {
-      say: "El algoritmo vertical del cuaderno hace exactamente las mismas dos franjas: primero escribes veintiséis por tres, setenta y ocho; debajo escribes veintiséis por diez, doscientos sesenta con su cero al final, y sumas.",
+      say: "El algoritmo vertical del cuaderno suma exactamente las mismas dos franjas: primero veintiséis por tres, setenta y ocho; debajo veintiséis por diez, doscientos sesenta. Ojo con la trampa más frecuente: jamás olvides el cero guardalugar de la segunda fila, porque estás multiplicando por diez, no por uno.",
       visual: {
         type: "lines",
-        lines: ["   26 × 13", "    78   ← 26 · 3", "+ 260   ← 26 · 10 (lleva 0)", "  {{338}}"],
+        lines: ["   26 × 13", "    78   ← 26 · 3", "+ 26[[0]]   ← 26 · 10 (⚠️ cero obligatorio)", "  {{338}}"],
       },
-      eq: "",
+      eq: "⚠️ 2.ª fila siempre lleva 0 al final",
     },
     {
-      say: "Recuerda el rectángulo en cuatro piezas: separa decenas y unidades, calcula cada pieza fácil, jamás olvides el cero de la franja de decenas y suma todo al final.",
+      say: "Recuerda el rectángulo en cuatro piezas: separa decenas y unidades, multiplica cada pieza fácil, pon siempre el cero guardalugar en la fila de las decenas y suma todo al final.",
       visual: {
         type: "list",
         title: "El Rectángulo en Cuatro Piezas",
         items: [
-          "🧱 Parte los números en decenas y unidades: 26 = 20 + 6.",
-          "✖️ Multiplica cada pieza por separado.",
-          "0️⃣ La fila de las decenas lleva un cero al final (× 10).",
-          "➕ Suma todas las piezas para obtener el total.",
+          "🧱 Parte cada número en decenas y unidades: 26 = 20 + 6.",
+          "✖️ Calcula las 4 piezas y súmalas.",
+          "⚠️ En el algoritmo vertical, la 2.ª fila siempre lleva 0 (es × 10).",
         ],
       },
     },

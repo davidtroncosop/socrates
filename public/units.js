@@ -177,11 +177,11 @@ const BASE_UNITS = [
     theme: "theme-amber",
     subtitle: "Unidad 13 · 4° Medio",
     title: "Finanzas, azar y funciones",
-    description: "Interés, costo de un crédito, sueldo e impuestos, IPC y UF, distribución binomial y normal, funciones potencia, seno y coseno, y rectas y circunferencias en el plano.",
+    description: "Interés, costo de un crédito, sueldo e impuestos, IPC y UF, distribución binomial y normal, funciones potencia, seno y coseno, rectas y circunferencias en el plano y sistemas de inecuaciones.",
     concepts: "Las decisiones de dinero se apoyan en porcentajes: interés, CAE, IVA y descuentos del sueldo. En el azar, la binomial cuenta éxitos y la normal describe la campana.",
     rule: "💰 Compara siempre lo que pagas en total con lo que recibes: la diferencia es el costo real.",
     notebookTip: "Anota cada porcentaje como número (19 % = 0,19) antes de multiplicar.",
-    lessonIds: ["interes-simple", "interes-compuesto", "credito", "sueldo-impuestos", "ipc-uf", "binomial", "normal", "funcion-potencia", "funciones-trigonometricas", "geometria-analitica"],
+    lessonIds: ["interes-simple", "interes-compuesto", "credito", "sueldo-impuestos", "ipc-uf", "binomial", "normal", "funcion-potencia", "funciones-trigonometricas", "geometria-analitica", "sistemas-inecuaciones"],
   },
   {
     id: "unit-math-electivo",

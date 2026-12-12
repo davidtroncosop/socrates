@@ -5,60 +5,62 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "Imagina una caja de teatro con un disfraz y un megáfono. El lenguaje figurado hace algo parecido: no dice las cosas al pie de la letra, sino que las disfraza, les da vida o las agranda para que las sintamos más.",
-      visual: { type: "cards", items: [{ icon: "🎭", title: "El Disfraz y el Megáfono", text: "Decir algo de otra manera para que se sienta más" }] },
+      say: "Las figuras literarias son recursos del lenguaje figurado que no se leen al pie de la letra, sino que buscan crear imágenes y emociones. Imagina una caja de teatro con un disfraz, vida mágica y un megáfono.",
+      visual: { type: "cards", items: [{ icon: "🎭", title: "El Disfraz y el Megáfono", text: "Lenguaje figurado: decir algo de otra forma para sentirlo más" }] },
     },
     {
-      say: "La metáfora es como un disfraz: una cosa aparece vestida de otra, porque tienen algo en común.",
-      visual: { type: "cards", items: [{ icon: "🥸", title: "Metáfora: un disfraz", text: "Una cosa se presenta como otra porque se parecen" }] },
+      say: "La metáfora es un disfraz: presenta una cosa directamente como si fuera otra porque comparten un parecido. Ojo con la trampa clásica: si aparece la palabra «como», es una comparación; la metáfora disfraza directo, sin usar «como».",
+      visual: {
+        type: "cards",
+        items: [
+          { icon: "🥸", title: "Metáfora = disfraz directo", text: "«Sus palabras fueron dagas» (SIN la palabra «como»)" },
+          { icon: "⚠️", title: "Comparación ≠ Metáfora", text: "«Sus palabras fueron COMO dagas» lleva nexo comparativo" },
+        ],
+      },
     },
     {
-      say: "Sus palabras fueron dagas heladas. Nadie sacó un cuchillo: las palabras se disfrazan de dagas porque hirieron, y dejaron a todos helados, sin poder seguir discutiendo.",
+      say: "En «Sus palabras fueron dagas heladas», nadie sacó un cuchillo: las palabras se disfrazan de dagas porque hirieron, y dejaron a todos fríos sin poder responder.",
       visual: {
         type: "passage",
         text: "«Sus palabras fueron {{dagas heladas}} que paralizaron la discusión».",
         notes: [
           { label: "Disfraz", text: "Las palabras se visten de dagas" },
-          { label: "Parecido", text: "Hirieron y dejaron a todos fríos, sin moverse" },
+          { label: "Efecto", text: "Hirieron y paralizaron a todos" },
         ],
       },
     },
     {
-      say: "En la personificación, cosas o fenómenos cobran vida y actúan como personas.",
-      visual: { type: "cards", items: [{ icon: "🌙", title: "Personificación", text: "Las cosas actúan como personas" }] },
-    },
-    {
-      say: "La noche arropó al pueblo. Arropar es algo que hace una persona, como una madre que tapa a su hijo. La noche se vuelve alguien que cuida.",
+      say: "La personificación da vida y acciones humanas a objetos, animales o fenómenos de la naturaleza. En «La noche arropó al pueblo», arropar es lo que hace una persona que cuida a alguien, así que la noche parece una madre protectora.",
       visual: {
         type: "passage",
         text: "«La noche {{arropó}} al pueblo con su oscuro abrigo de niebla y silencio».",
         notes: [
-          { label: "Acción humana", text: "Arropar: tapar a alguien para que duerma" },
-          { label: "Efecto", text: "La noche parece alguien que cuida" },
+          { label: "Acción humana", text: "Arropar: tapar a alguien para cuidarlo" },
+          { label: "Personificación", text: "La noche actúa como persona" },
         ],
       },
     },
     {
-      say: "La hipérbole es un megáfono: exagera a propósito, para que se note la emoción.",
-      visual: { type: "cards", items: [{ icon: "📣", title: "Hipérbole: un megáfono", text: "Exagera para que se note la emoción" }] },
-    },
-    {
-      say: "Te he advertido un millón de veces. Nadie lo contó: la exageración muestra cuánto cansancio e insistencia hay.",
+      say: "La hipérbole es un megáfono gigante: exagera a propósito hasta lo imposible para que se note la emoción. En «Te he advertido un millón de veces», nadie llevó la cuenta: la exageración grita cansancio e insistencia.",
       visual: {
         type: "passage",
         text: "«Te he advertido {{un millón de veces}} que guardes los libros antes de salir».",
         notes: [
-          { label: "Exageración", text: "Nadie lo dijo un millón de veces" },
+          { label: "Megáfono (hipérbole)", text: "Exageración imposible: un millón de veces" },
           { label: "Emoción", text: "Cansancio e insistencia" },
         ],
       },
     },
     {
-      say: "Recuerda el disfraz y el megáfono: la metáfora disfraza una cosa de otra por un parecido, la personificación da vida humana a lo que no la tiene, y la hipérbole usa el megáfono para exagerar y emocionar.",
+      say: "Recuerda el disfraz y el megáfono: la metáfora disfraza directo sin usar «como», la personificación da acciones humanas a lo que no es persona, y la hipérbole usa el megáfono para exagerar una emoción.",
       visual: {
         type: "list",
         title: "El Disfraz y el Megáfono",
-        items: ["🥸 Metáfora: disfraza una cosa de otra por un parecido.", "🌙 Personificación: da vida humana a lo no humano.", "📣 Hipérbole: usa el megáfono para exagerar y emocionar."],
+        items: [
+          "🥸 Metáfora: disfraza directo por parecido (⚠️ sin la palabra «como»).",
+          "🌙 Personificación: da acciones humanas a lo no humano.",
+          "📣 Hipérbole: megáfono que exagera para emocionar.",
+        ],
       },
     },
   ],

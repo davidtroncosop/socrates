@@ -27,6 +27,7 @@ import {
   checkout,
   cardReturn,
   billingStatus,
+  publicPricing,
   confirmPayment,
   cancelSubscription,
   cancelSubscriptionOnAccountDelete,
@@ -1004,6 +1005,10 @@ const routes = {
   },
 
   // Planes y pago con Flow -------------------------------------------------------
+  async "GET /api/billing/pricing"({ env }) {
+    return json(await publicPricing(env), 200, { "cache-control": "public, max-age=60" });
+  },
+
   async "GET /api/billing/status"({ env, user }) {
     return json(await billingStatus(env, user));
   },
@@ -1108,14 +1113,19 @@ const routes = {
     const name = cleanName(body.name, "tu nombre y cargo", 80);
     const organization = cleanName(body.organization, "el establecimiento o comuna", 120);
     const email = cleanEmail(body.email);
+    const rawStudents = String(body.students || "").trim().replace(/\s+/g, " ");
+    if (rawStudents.length > 40) fail(400, "Indica la cantidad estimada de alumnos en menos de 40 caracteres.");
     const rawMessage = String(body.message || "").trim().replace(/\s+/g, " ");
     if (rawMessage.length > 800) fail(400, "El mensaje es muy largo (máximo 800 caracteres).");
+    const combinedMessage = rawStudents
+      ? (rawMessage ? `[Alumnos estimados: ${rawStudents}] ${rawMessage}` : `[Alumnos estimados: ${rawStudents}]`).slice(0, 800)
+      : rawMessage;
     const inquiry = {
       id: crypto.randomUUID(),
       name,
       organization,
       email,
-      message: rawMessage,
+      message: combinedMessage,
       createdAt: Date.now(),
     };
     await env.DB.prepare(
@@ -1160,6 +1170,7 @@ const PUBLIC = new Set([
   "POST /api/auth/recover",
   "POST /api/auth/logout",
   "GET /api/catalog",
+  "GET /api/billing/pricing",
   "GET /api/push/key",
   "POST /api/telegram/webhook",
   "POST /api/billing/card-return",

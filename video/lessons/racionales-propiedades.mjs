@@ -1,11 +1,11 @@
-// Metáfora: Las Muñecas Rusas de los Números — ℕ ⊂ ℤ ⊂ ℚ.
+// Metáfora: Las Muñecas Rusas de los Números — ℕ ⊂ ℤ ⊂ ℚ; simplifica siempre antes de clasificar.
 export default {
   id: "racionales-propiedades",
   title: "Tipos de número y propiedades",
   grade: "1° Medio",
   beats: [
     {
-      say: "Los conjuntos numéricos funcionan como muñecas rusas una dentro de otra: los naturales viven dentro de los enteros, y los enteros viven dentro de los racionales.",
+      say: "Los conjuntos numéricos son cajas que encajan como muñecas rusas una dentro de otra: los naturales sirven para contar desde el uno; los enteros agregan el cero y los negativos; y los racionales son todos los que se pueden escribir como fracción de enteros, incluyendo decimales finitos y periódicos.",
       visual: {
         type: "cards",
         items: [
@@ -17,7 +17,7 @@ export default {
       eq: "ℕ ⊂ ℤ ⊂ ℚ",
     },
     {
-      say: "Cada operación nos empuja a una caja más grande. Si restas tres menos siete, sales de los naturales y entras a los enteros. Si divides tres en cuatro, entras a los racionales.",
+      say: "Cada operación nos empuja a una muñeca más grande. Si restas tres menos siete, sales de los naturales y entras a los enteros con menos cuatro. Si divides tres en cuatro, entras a los racionales con cero coma setenta y cinco.",
       visual: {
         type: "numberline",
         min: -5,
@@ -30,19 +30,19 @@ export default {
       eq: "3 − 7 = −4 (ℤ)  ·  3 ÷ 4 = 0,75 (ℚ)",
     },
     {
-      say: "Ojo con los disfraces: menos doce cuartos parece fracción, pero al simplificar da menos tres, así que su conjunto más pequeño es el de los enteros.",
+      say: "Ojo con la trampa de los disfraces: menos doce cuartos viene disfrazado de fracción, pero al dividir da menos tres exacto, así que su caja más pequeña es la de los enteros. Nunca clasifiques un número antes de simplificarlo.",
       visual: {
-        type: "lines",
-        lines: [
-          "Simplifica antes de clasificar:",
-          "−12 / 4 = {{−3}}  →  Entero (ℤ)",
-          "7 / 2 = 3,5  →  Racional (ℚ)",
+        type: "tokens",
+        groups: [
+          { tile: "−12/4", count: 1, label: "Disfraz" },
+          { op: "=" },
+          { tile: "−3", count: 1, label: "Entero (ℤ)" },
         ],
       },
-      eq: "−12/4 = −3  →  Entero (ℤ)",
+      eq: "⚠️ Simplifica antes de clasificar: −12/4 = {{−3}} (ℤ)",
     },
     {
-      say: "Dentro de los racionales, las propiedades asociativa y distributiva ahorran cuentas: agrupa fracciones con igual denominador, o factoriza un factor común antes de sumar.",
+      say: "Dentro de los racionales, las propiedades asociativa y distributiva ahorran trabajo: puedes factorizar un tercio repetido en un tercio por ocho más un tercio por siete, sumar ocho más siete igual quince, y un tercio de quince da cinco al instante.",
       visual: {
         type: "lines",
         lines: [
@@ -53,14 +53,14 @@ export default {
       eq: "a·b + a·c = a·(b + c)",
     },
     {
-      say: "Recuerda las muñecas rusas de los números: naturales dentro de enteros, enteros dentro de racionales, y simplifica siempre antes de decidir en qué caja vive un número.",
+      say: "Recuerda las muñecas rusas de los números: naturales dentro de enteros, enteros dentro de racionales; quítale siempre el disfraz simplificando antes de clasificar, y usa la distributiva para calcular más rápido.",
       visual: {
         type: "list",
         title: "Las Muñecas Rusas de los Números",
         items: [
-          "📦 Inclusión: ℕ (naturales) ⊂ ℤ (enteros) ⊂ ℚ (racionales).",
-          "🎯 Simplifica las fracciones antes de buscar su conjunto más pequeño.",
-          "💡 Agrupa y usa la distributiva para simplificar cálculos mentales.",
+          "🪆 Muñecas rusas: ℕ (naturales) ⊂ ℤ (enteros) ⊂ ℚ (racionales).",
+          "⚠️ Quita el disfraz: simplifica fracciones antes de clasificar (−12/4 = −3 ∈ ℤ).",
+          "💡 Usa la propiedad distributiva a·b + a·c = a·(b + c) para simplificar.",
         ],
       },
       eq: "",

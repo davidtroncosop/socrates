@@ -57,6 +57,7 @@ export const api = {
   unlinkTelegram: () => request("DELETE", "/api/telegram"),
   reviewWork: (data) => request("POST", "/api/work/review", data),
   billingStatus: () => request("GET", "/api/billing/status"),
+  pricing: () => request("GET", "/api/billing/pricing"),
   checkout: (plan) => request("POST", "/api/billing/checkout", { plan }),
   cancelPlan: () => request("POST", "/api/billing/cancel", {}),
   reflect: (data) => request("POST", "/api/coach/reflection", data),

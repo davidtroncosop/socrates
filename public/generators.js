@@ -3708,6 +3708,62 @@ function inecuacionesRacionales(rng, level) {
     `x ${plus(b)} ≥ ${a * c} → x ≥ ${num(a * c - b)}. Como puede ser igual, el menor entero es ${num(a * c - b)}.`, [[a * c - b + 1, "Con «≥» el borde también sirve."]]];
 }
 
+function sistemasInecuaciones(rng, level) {
+  if (level === 0) {
+    const a = int(rng, 1, 7);
+    const span = int(rng, 3, 7);
+    const b = a + span + 1;
+    return [
+      `x > ${a} y x < ${b}: ¿cuántos enteros sirven?`,
+      span,
+      "Cuenta los números enteros que cumplen las dos desigualdades a la vez.",
+      `Con > y < estrictos, los bordes ${a} y ${b} no entran: cuenta solo los enteros entre medio.`,
+      `Sirven los enteros desde ${a + 1} hasta ${b - 1}: son ${span} enteros.`,
+      [[span + 1, `Ni ${a} ni ${b} entran cuando los signos son estrictos (> y <).`], [span + 2, `Los bordes ${a} y ${b} quedan fuera.`]],
+    ];
+  }
+  if (level === 1) {
+    const [a, lo, gap, c] = [int(rng, 2, 7), int(rng, 3, 9), int(rng, 3, 6), int(rng, 2, 4)];
+    const hi = lo + gap;
+    const b = lo + a;
+    const d = c * hi;
+    return [
+      `x + ${a} ≥ ${b} y ${c}x ≤ ${d}: menor entero`,
+      lo,
+      "Resuelve cada inecuación y encuentra el menor entero que cumple las dos.",
+      `Despeja x + ${a} ≥ ${b} y ${c}x ≤ ${d} por separado, luego mira el borde izquierdo de la intersección.`,
+      `x ≥ ${lo} y x ≤ ${hi}. Como ${lo} está incluido (≥), el menor entero es ${lo}.`,
+      [[lo + 1, `Con «≥», el borde ${lo} sí está incluido.`], [hi, `${hi} es el mayor entero de la zona; se pide el menor.`]],
+    ];
+  }
+  if (level === 2) {
+    const [a, lo, hi] = [int(rng, 2, 4), int(rng, 2, 6), int(rng, 8, 14)];
+    const b = int(rng, 1, 5);
+    const c = a * lo - b;
+    return [
+      `${a}x − ${b} > ${c} y −x ≥ −${hi}: mayor entero`,
+      hi,
+      "Encuentra el mayor entero que cumple ambas condiciones. Ojo con el signo negativo.",
+      `Al multiplicar −x ≥ −${hi} por −1, la desigualdad se da vuelta: x ≤ ${hi}.`,
+      `x > ${lo} y x ≤ ${hi}. El mayor entero de la intersección es ${hi}.`,
+      [[hi - 1, `Al dar vuelta −x ≥ −${hi} queda x ≤ ${hi}: el ${hi} sí está incluido.`], [lo + 1, `${lo + 1} es el menor entero de la zona; se pide el mayor.`]],
+    ];
+  }
+  const [minQty, price, extra] = [int(rng, 2, 5), pick(rng, [1000, 1500, 2000, 2500]), int(rng, 2, 5)];
+  const maxQty = minQty + extra;
+  const budget = maxQty * price + Math.floor(price / 2);
+  const priceFmt = price.toLocaleString("es-CL");
+  const budgetFmt = budget.toLocaleString("es-CL");
+  return [
+    `Mínimo ${minQty} cuadernos (x ≥ ${minQty}) y presupuesto $${budgetFmt} a $${priceFmt} c/u (${priceFmt}x ≤ ${budgetFmt}): mayor entero`,
+    maxQty,
+    "¿Cuál es la mayor cantidad entera de cuadernos que cumple ambas condiciones?",
+    `Divide ${budgetFmt} por ${priceFmt} y quédate con el mayor entero que no pase el presupuesto.`,
+    `x ≥ ${minQty} y x ≤ ${dec(budget / price)}. Como deben ser enteros, el máximo es ${maxQty}.`,
+    [[maxQty + 1, `${maxQty + 1} cuadernos pasan el presupuesto de $${budgetFmt}.`], [minQty, `${minQty} es el mínimo exigido; se pide el máximo posible.`]],
+  ];
+}
+
 function nubesComparar(rng, level) {
   if (level === 0) {
     const [m1, m2] = shuffle(rng, [0.5, 1, 1.5, 2, 3]).slice(0, 2);
@@ -4322,6 +4378,7 @@ export const generators = {
   "base-numeros-mil": baseNumerosMil,
   "base-rectangulos-disenar": baseRectangulosDisenar,
   "inecuaciones-racionales": inecuacionesRacionales,
+  "sistemas-inecuaciones": sistemasInecuaciones,
   "nubes-comparar": nubesComparar,
   "sistemas-metodos": sistemasMetodos,
   "rectas-ax-by": rectasAxBy,

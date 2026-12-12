@@ -5,40 +5,46 @@ export default {
   grade: "2° Medio",
   beats: [
     {
-      say: "Equis al cuadrado es cuarenta y nueve. ¿Qué número al cuadrado da cuarenta y nueve? El siete. Pero también menos siete: menos por menos es más.",
-      visual: { type: "parabola", a: 1, h: 0, k: -49, window: [-9, 9, -55, 25], roots: [-7, 7] },
-      eq: "x² = 49  →  x = {{7}} o x = {{−7}}",
-    },
-    {
-      say: "En el gráfico, las soluciones son exactamente los aterrizajes del balón: los puntos donde la parábola corta el eje equis. Aquí aterriza en dos y en tres.",
+      say: "Una ecuación cuadrática es una igualdad donde la incógnita aparece al cuadrado, con la forma a equis al cuadrado más be equis más ce igual cero. Resolverla significa encontrar los aterrizajes del balón: los puntos donde la parábola toca el eje equis.",
       visual: { type: "parabola", a: 1, h: 2.5, k: -0.25, window: [-1, 6, -2, 6], roots: [2, 3] },
-      eq: "x² − 5x + 6 = 0",
+      eq: "ax² + bx + c = 0   →   cortes con el eje x",
     },
     {
-      say: "Para factorizar equis al cuadrado menos cinco equis más seis, busca dos números que multiplicados den seis y sumados den menos cinco: menos dos y menos tres. Por eso las raíces, dos y tres, suman cinco, es decir, menos be.",
-      visual: { type: "lines", lines: ["Factores: (−2) + (−3) = −5 (b)  ·  (−2)(−3) = 6 (c)", "(x − 2)(x − 3) = 0", "Raíces: 2 + 3 = {{5}} (−b)"] },
+      say: "Primer caso rápido: equis al cuadrado igual cuarenta y nueve. ¿Qué número al cuadrado da cuarenta y nueve? El siete, pero cuidado: también menos siete, porque menos por menos es más. Siempre salen dos signos al sacar raíz.",
+      visual: { type: "parabola", a: 1, h: 0, k: -49, window: [-9, 9, -55, 25], roots: [-7, 7] },
+      eq: "x² = 49  →  x = {{+7}} o x = {{−7}}",
     },
     {
-      say: "Si una multiplicación da cero, uno de los factores vale cero. Equis menos dos es cero, o equis menos tres es cero. Los dos aterrizajes son dos y tres.",
-      visual: { type: "lines", lines: ["x − 2 = 0 → x = {{2}}", "x − 3 = 0 → x = {{3}}"] },
-      eq: "",
+      say: "Segundo caso, trinomio completo: equis al cuadrado menos cinco equis más seis igual cero. Usa el truco de suma y producto: busca dos números que multiplicados den seis y sumados den menos cinco, menos dos y menos tres.",
+      visual: { type: "lines", lines: ["x² − 5x + 6 = 0", "Suma = −5  ·  Producto = 6  →  −2 y −3", "(x − 2)(x − 3) = 0"] },
+      eq: "(x − 2)(x − 3) = 0",
     },
     {
-      say: "Si no hay número solo, como equis al cuadrado más tres equis, saca equis de factor común: equis por equis más tres. Las soluciones son cero y menos tres.",
+      say: "Si una multiplicación da cero, al menos uno de sus factores vale cero. Igualas equis menos dos a cero y equis menos tres a cero: los dos aterrizajes son dos y tres.",
+      visual: { type: "lines", lines: ["x − 2 = 0  →  x = {{2}}", "x − 3 = 0  →  x = {{3}}"] },
+      eq: "Raíces: x = {{2}} y x = {{3}}",
+    },
+    {
+      say: "Tercer caso, cuando falta el número solo: equis al cuadrado más tres equis igual cero. Factoriza sacando equis: equis por equis más tres igual cero, así las soluciones son cero y menos tres. Ojo con la trampa: nunca dividas todo por equis, porque borras la solución equis igual cero.",
       visual: { type: "parabola", a: 1, h: -1.5, k: -2.25, window: [-5, 2, -4, 6], roots: [-3, 0] },
       eq: "x(x + 3) = 0  →  x = {{0}} o x = {{−3}}",
     },
     {
-      say: "Paso a paso, con equis al cuadrado menos trece equis más veintidós igual cero. Paso uno: busca dos raíces que sumen trece, menos be, y multipliquen veintidós: dos y once. Paso dos: factoriza. Paso tres: iguala cada factor a cero.",
-      visual: { type: "lines", lines: ["Paso 1: raíces suman −b = 13 y multiplican 22 → 2 y 11", "Paso 2: (x − 2)(x − 11) = 0", "Paso 3: x = {{2}} o x = {{11}}"] },
+      say: "Paso a paso con equis al cuadrado menos trece equis más veintidós igual cero. Busca dos números que sumen menos trece y multipliquen veintidós: menos dos y menos once. Factoriza e iguala cada paréntesis a cero: equis vale dos u once.",
+      visual: { type: "lines", lines: ["Paso 1: (−2) + (−11) = −13  y  (−2)(−11) = 22", "Paso 2: (x − 2)(x − 11) = 0", "Paso 3: x = {{2}} o x = {{11}}"] },
       eq: "x² − 13x + 22 = 0",
     },
     {
-      say: "Recuerda: una ecuación cuadrática puede tener dos soluciones. Las raíces suman menos be y multiplican ce; factoriza y haz cero cada factor.",
+      say: "Recuerda los aterrizajes del balón: una ecuación cuadrática igualada a cero suele tener dos soluciones. Factoriza, iguala cada factor a cero, no olvides el doble signo al sacar raíz y jamás dividas por equis.",
       visual: {
         type: "list",
         title: "Los Aterrizajes del Balón",
-        items: ["🎯 Puede tener dos soluciones (cortes con el eje x).", "💡 En x² + bx + c = 0, las raíces suman −b y multiplican c.", "0️⃣ Cada factor igual a cero."],
+        items: [
+          "🎯 Iguala a 0: las soluciones son donde la parábola toca el eje x.",
+          "➕➖ En x² = k siempre salen dos respuestas: +√k y −√k.",
+          "0️⃣ Factoriza e iguala cada paréntesis a cero.",
+          "⚠️ Nunca dividas por x: perderías la solución x = 0.",
+        ],
       },
       eq: "",
     },

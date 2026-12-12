@@ -5,7 +5,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Mira dos líneas en el espacio: si corren como vías de tren manteniendo siempre exactamente la misma distancia sin tocarse nunca, son rectas paralelas.",
+      say: "Dos rectas son paralelas cuando mantienen siempre exactamente la misma distancia y jamás se cruzan, por más que las alargues, igual que dos vías de tren. En un rectángulo, el lado de arriba es paralelo al de abajo, y el izquierdo es paralelo al derecho.",
       visual: {
         type: "shape",
         kind: "rect",
@@ -13,39 +13,39 @@ export default {
         height: 3,
         labels: { base: "arriba y abajo son paralelas", height: "izquierda y derecha paralelas" },
       },
-      eq: "Paralelas: nunca se cruzan",
+      eq: "Paralelas (∥): como vías de tren, nunca se cruzan",
     },
     {
-      say: "En cambio, si dos rectas se cruzan formando exactamente una esquina de cuaderno, es decir noventa grados, son rectas perpendiculares.",
+      say: "En cambio, dos rectas son perpendiculares cuando se cruzan formando exactamente una esquina de cuaderno, es decir un ángulo recto de noventa grados.",
       visual: {
         type: "angles",
         kind: "cross",
         a: 90,
         labels: ["90°", "90°", "90°", "90°"],
       },
-      eq: "Perpendiculares: se cruzan en {{90°}}",
+      eq: "Perpendiculares (⊥): se cruzan justo en {{90°}}",
     },
     {
-      say: "Si dos rectas se cortan formando un ángulo de cincuenta grados, todavía no son perpendiculares: les faltan noventa menos cincuenta, cuarenta grados para llegar a la esquina exacta.",
+      say: "Ojo con la trampa más común: no toda cruz es perpendicular. Si dos rectas se cortan formando un ángulo de cincuenta grados, se cruzan pero no son perpendiculares; todavía les faltan noventa menos cincuenta, cuarenta grados, para llegar a la esquina exacta de noventa.",
       visual: {
         type: "lines",
         lines: [
-          "Rectángulo: 2 pares de lados paralelos y 4 ángulos rectos",
-          "En un prisma de base cuadrada, las 4 aristas de pie son paralelas entre sí",
-          "Ángulo de 50° → falta 90° − 50° = {{40°}} para ser perpendiculares",
+          "⚠️ Cruz de 50° NO es perpendicular (le faltan 90° − 50° = {{40°}})",
+          "Rectángulo: 2 pares de lados paralelos y 4 esquinas de 90°",
+          "En un prisma, las 4 aristas verticales son paralelas entre sí",
         ],
       },
-      eq: "90° − 50° = {{40°}}",
+      eq: "90° − 50° = {{40°}} para ser perpendiculares",
     },
     {
-      say: "Recuerda las vías y la esquina: paralelas son vías de tren que jamás se juntan, y perpendiculares se cortan justo en noventa grados como la esquina del cuaderno.",
+      say: "Recuerda las vías y la esquina: paralelas son vías de tren que jamás se juntan, perpendiculares forman una esquina exacta de noventa grados como tu cuaderno, y cuidado: si se cruzan con otro ángulo, no son perpendiculares.",
       visual: {
         type: "list",
         title: "Las Vías y la Esquina",
         items: [
-          "📏 Paralelas: mantienen la misma distancia y nunca se cruzan.",
-          "📐 Perpendiculares: se cruzan formando un ángulo recto de 90°.",
-          "📦 En un prisma, las otras aristas verticales son paralelas a cualquier arista de pie.",
+          "🚆 Paralelas (∥): misma distancia siempre, jamás se cruzan.",
+          "📐 Perpendiculares (⊥): se cruzan formando exactamente 90°.",
+          "⚠️ Si se cruzan pero el ángulo no es 90°, NO son perpendiculares.",
         ],
       },
       eq: "",

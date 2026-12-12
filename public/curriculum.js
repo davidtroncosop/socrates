@@ -2335,7 +2335,7 @@ export const curriculumLessons = [
     "subject": "matematica",
     "grade": "6b",
     "description": "MA06 OA 06 · Partes del mismo tamaño",
-    "concept": "Solo puedes sumar trozos de pizza del mismo tamaño: si el número de abajo es igual, suma solo los de arriba (1/5 + 2/5 = 3/5). Si es distinto, primero corta en partes iguales (1/2 = 2/4). El número de abajo nunca se suma.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-06\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "concept": "Solo puedes sumar trozos de barra de chocolate del mismo tamaño: si el número de abajo es igual, suma solo los de arriba (1/5 + 2/5 = 3/5). Si es distinto, primero corta la barra en partes iguales (1/2 = 2/4). El número de abajo nunca se suma.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/1o-6o-basico/matematica/6-basico/ma06-oa-06\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
     "examples": "1/2 + 1/4: la mitad son 2 cuartos, así que 2/4 + 1/4 = 3/4.",
     "status": "published",
     "questions": [
@@ -15274,6 +15274,124 @@ export const curriculumLessons = [
         [
           36,
           "Falta sacar la raíz."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "sistemas-inecuaciones",
+    "since": "2026-12-12",
+    "title": "Sistemas de inecuaciones lineales",
+    "subject": "matematica",
+    "grade": "4m",
+    "description": "MA4M AE 02 · Dos condiciones a la vez",
+    "concept": "Un sistema de inecuaciones es la zona donde cumplen las dos condiciones a la vez. Resuelve cada inecuación por separado en la recta y quédate solo con la intersección: si x > 2 y x ≤ 7, sirven los números entre 2 (sin incluir) y 7 (incluido). Si multiplicas o divides por un negativo, la desigualdad se da vuelta.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/3o-4o-medio/matematica/4-medio\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "x + 1 > 3 y 2x ≤ 14: despejas cada una → x > 2 y x ≤ 7. En la intersección entran los enteros 3, 4, 5, 6 y 7.",
+    "status": "published",
+    "questions": [
+      [
+        "x > 4 y x < 9: ¿cuántos enteros sirven?",
+        4,
+        "Cuenta los números enteros que cumplen las dos desigualdades a la vez.",
+        "Con > y < estrictos, los bordes 4 y 9 no entran: cuenta solo los enteros entre medio.",
+        "Los enteros mayores que 4 y menores que 9 son 5, 6, 7 y 8: son 4 enteros.",
+        [
+          [
+            5,
+            "Como es estricto (> y <), ni 4 ni 9 entran: solo 5, 6, 7 y 8."
+          ],
+          [
+            6,
+            "Ni 4 ni 9 cumplen signos estrictos: cuenta solo los de adentro (5, 6, 7 y 8)."
+          ],
+          [
+            3,
+            "Cuenta con cuidado los enteros entre 4 y 9: 5, 6, 7 y 8 son 4."
+          ]
+        ]
+      ],
+      [
+        "x + 2 ≥ 8 y 3x ≤ 30: menor entero",
+        6,
+        "Resuelve cada inecuación y encuentra el menor entero que cumple las dos.",
+        "Despeja x + 2 ≥ 8 y 3x ≤ 30 por separado, luego mira el borde izquierdo de la intersección.",
+        "x ≥ 6 y x ≤ 10. Como 6 está incluido (≥), el menor entero es 6.",
+        [
+          [
+            7,
+            "Con «≥», el borde 6 sí está incluido en la zona solución."
+          ],
+          [
+            10,
+            "10 es el mayor entero de la zona; la pregunta pide el menor."
+          ],
+          [
+            8,
+            "Primero resta 2 en x + 2 ≥ 8 para despejar x ≥ 6."
+          ]
+        ]
+      ],
+      [
+        "2x − 1 > 5 y −x ≥ −11: mayor entero",
+        11,
+        "Encuentra el mayor entero que cumple ambas condiciones. Ojo con el signo negativo.",
+        "Al multiplicar −x ≥ −11 por −1, la desigualdad se da vuelta: x ≤ 11.",
+        "2x > 6 → x > 3, y −x ≥ −11 → x ≤ 11. El mayor entero en la intersección es 11.",
+        [
+          [
+            10,
+            "Al dar vuelta −x ≥ −11 queda x ≤ 11: el 11 sí está incluido."
+          ],
+          [
+            4,
+            "4 es el menor entero de la zona; se pide el mayor."
+          ],
+          [
+            -11,
+            "Al multiplicar por −1 se invierte la desigualdad y cambia el signo: x ≤ 11."
+          ]
+        ]
+      ],
+      [
+        "Mínimo 4 cuadernos (x ≥ 4) y presupuesto $15.000 a $2.000 c/u (2.000x ≤ 15.000): mayor entero",
+        7,
+        "¿Cuál es la mayor cantidad entera de cuadernos que cumple ambas condiciones?",
+        "Divide 15.000 por 2.000 para ver el techo del presupuesto y quédate con el mayor entero.",
+        "x ≥ 4 y x ≤ 7,5. Como solo puedes comprar cuadernos enteros, el máximo es 7.",
+        [
+          [
+            8,
+            "8 cuadernos cuestan $16.000 y se pasan del presupuesto de $15.000."
+          ],
+          [
+            4,
+            "4 es el mínimo exigido; se pregunta por la mayor cantidad posible."
+          ],
+          [
+            7.5,
+            "No se puede comprar medio cuaderno: el mayor entero es 7."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "x − 3 > 2 y 2x ≤ 18: ¿cuántos enteros sirven?",
+      4,
+      "Despeja ambas inecuaciones y cuenta cuántos enteros quedan en la intersección.",
+      "Primero resuelve x − 3 > 2 y 2x ≤ 18; luego cuenta los enteros entre esos bordes.",
+      "x > 5 y x ≤ 9: los enteros que cumplen ambas son 6, 7, 8 y 9 (4 enteros).",
+      [
+        [
+          5,
+          "Como x > 5 es estricto, el 5 no entra: solo 6, 7, 8 y 9."
+        ],
+        [
+          3,
+          "Con x ≤ 9 el borde 9 sí entra: 6, 7, 8 y 9 son 4 enteros."
+        ],
+        [
+          9,
+          "9 es el mayor entero, pero la pregunta pide cuántos enteros sirven."
         ]
       ]
     ]

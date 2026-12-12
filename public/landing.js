@@ -30,16 +30,29 @@ const destination = (role = getSession()?.role) =>
 const storageError =
   "No pudimos guardar la sesión. Permite el almacenamiento del navegador e inténtalo de nuevo.";
 
-function show(panel, focus = false) {
+const panelFirstFocus = {
+  "panel-login": "#login-user",
+  "panel-register": "#register-name",
+  "panel-demo": "#demo-login",
+  "panel-recover": "#recover-login",
+};
+
+function focusPanelField(panel) {
+  const sel = panelFirstFocus[panel];
+  const el = sel ? $(sel) : null;
+  if (el && !el.hidden) el.focus();
+}
+
+function show(panel, focusTab = false) {
   for (const id of panels) $("#" + id).hidden = id !== panel;
   for (const tab of tabs) {
     const selected = tab.getAttribute("aria-controls") === panel;
     tab.setAttribute("aria-selected", selected);
     tab.tabIndex = selected ? 0 : -1;
-    if (selected && focus) tab.focus();
+    if (selected && focusTab) tab.focus();
   }
   // Recuperación y código no son pestañas: se ocultan las pestañas.
-  $(".auth-tabs").hidden = panel === "panel-code";
+  $(".auth-tabs").hidden = panel === "panel-code" || panel === "panel-recover";
   error.textContent = "";
 }
 tabs.forEach((tab, i) => {
@@ -51,7 +64,10 @@ tabs.forEach((tab, i) => {
   };
 });
 for (const link of document.querySelectorAll("[data-show]"))
-  link.onclick = () => show(link.dataset.show);
+  link.onclick = () => {
+    show(link.dataset.show);
+    focusPanelField(link.dataset.show);
+  };
 
 // Estudiantes: solo desde los 14 años (Ley 21.719). Menores: su apoderado.
 const register = $("#panel-register");
@@ -77,8 +93,10 @@ document.querySelectorAll("[data-login], [data-signup]").forEach((button) => {
           syncRole();
         }
       }
-      show(isSignup ? "panel-register" : "panel-login");
+      const targetPanel = isSignup ? "panel-register" : "panel-login";
+      show(targetPanel);
       dialog.showModal();
+      focusPanelField(targetPanel);
     }
   };
 });
@@ -348,3 +366,57 @@ if (hero && visual && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     });
   }
 }
+
+// Menú móvil accesible (≤ 720 px): abre/cierra los enlaces de sección.
+const navToggle = $("#nav-toggle");
+const navMenu = $("#nav-menu");
+if (navToggle && navMenu) {
+  const setMenuOpen = (open) => {
+    navToggle.setAttribute("aria-expanded", String(open));
+    navMenu.classList.toggle("is-open", open);
+  };
+  navToggle.onclick = () => setMenuOpen(navToggle.getAttribute("aria-expanded") !== "true");
+  for (const a of navMenu.querySelectorAll("a")) a.onclick = () => setMenuOpen(false);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navMenu.classList.contains("is-open")) {
+      setMenuOpen(false);
+      navToggle.focus();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (navMenu.classList.contains("is-open") && !navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+      setMenuOpen(false);
+    }
+  });
+}
+
+// Precio fundador dinámico desde el backend (GET /api/billing/pricing):
+// muestra los cupos reales y pasa a $14.990 sin insignia cuando se agotan.
+const clp = (n) => `$${Number(n).toLocaleString("es-CL")}`;
+(async () => {
+  try {
+    const p = await api.pricing();
+    if (!p || typeof p.studentPrice !== "number") return;
+    const priceEl = document.querySelector("[data-student-price]");
+    const badgeEl = document.querySelector("[data-founder-badge]");
+    const anchorEl = document.querySelector("[data-founder-anchor]");
+    const heroPriceEl = document.querySelector("[data-hero-price]");
+    const formatted = clp(p.studentPrice);
+    if (priceEl) priceEl.textContent = formatted;
+    if (heroPriceEl) {
+      heroPriceEl.textContent = `$0 hoy · Después desde ${formatted}/mes · Cancelas cuando quieras`;
+    }
+    if (p.founderActive && p.founderLeft > 0) {
+      if (badgeEl) {
+        badgeEl.hidden = false;
+        badgeEl.textContent = `Precio fundador · Quedan ${p.founderLeft} de ${p.founderCap} cupos`;
+      }
+      if (anchorEl) anchorEl.hidden = false;
+    } else {
+      if (badgeEl) badgeEl.hidden = true;
+      if (anchorEl) anchorEl.hidden = true;
+    }
+  } catch {
+    // Si la API no responde (p. ej. vista estática), conserva el precio base en HTML.
+  }
+})();

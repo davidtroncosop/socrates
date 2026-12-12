@@ -8,6 +8,29 @@
       name="description"
       content="socatres combina videos cortos y minijuegos con hojas cortas en papel que se repiten hasta dominarlas y un búho tutor IA. 14 días gratis sin tarjeta."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content="socatres" />
+    <meta
+      property="og:title"
+      content="socatres · Entiende la matemática y domínala en 10 min al día"
+    />
+    <meta
+      property="og:description"
+      content="Sube una foto del cuaderno y el búho tutor muestra en qué paso te equivocaste. 181 lecciones MINEDUC de 5° Básico a 4° Medio. 14 días gratis sin tarjeta."
+    />
+    <meta property="og:url" content="https://socatres.pages.dev/" />
+    <meta property="og:image" content="https://socatres.pages.dev/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="socatres · Entiende la matemática y domínala en 10 min al día"
+    />
+    <meta
+      name="twitter:description"
+      content="Videos cortos, minijuegos, hojas en papel y búho tutor IA. 14 días gratis sin tarjeta."
+    />
+    <meta name="twitter:image" content="https://socatres.pages.dev/icon-512.png" />
     <title>socatres · Entiende la matemática y domínala en 10 min al día</title>
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2" />
     <link rel="icon" href="favicon.ico?v=2" sizes="any" />
@@ -35,14 +58,25 @@
           ><img src="logo-buho.png" alt="" width="40" height="40" /></span
         >socatres <span class="beta">Chile</span></a
       >
-      <nav aria-label="Principal">
+      <nav id="nav-menu" aria-label="Principal">
         <a href="#por-que">Método</a
         ><a href="#soporte">Apoyo</a
         ><a href="#planes">Planes</a
         ><a href="#colegios">Colegios y PIE</a
         ><a href="#preguntas">Preguntas</a>
       </nav>
-      <button class="nav-login" data-login>Entrar ↗</button>
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          Menú
+        </button>
+        <button class="nav-login" data-login>Entrar ↗</button>
+      </div>
     </header>
 
     <main id="principal">
@@ -51,7 +85,7 @@
         <div class="hero-copy">
           <p class="hero-scope">
             <span class="status-dot" aria-hidden="true"></span>
-            Tutor de matemática · 5° Básico a 2° Medio · Currículum MINEDUC
+            Tutor de matemática · 5° Básico a 4° Medio · Currículum MINEDUC
           </p>
           <h1>
             Cierra los vacíos en matemática<br /><span>con 10 minutos al día.</span>
@@ -88,7 +122,7 @@
                 <span aria-hidden="true">↓</span>
               </a>
             </div>
-            <p class="hero-meta tabular">
+            <p class="hero-meta tabular" data-hero-price>
               $0 hoy · Después desde $11.990/mes · Cancelas cuando quieras
             </p>
           </div>
@@ -176,7 +210,7 @@
       <div class="subject-strip">
         <div class="wrap">
           <span class="strip-label">Currículum MINEDUC</span>
-          <span class="tabular">180 lecciones con minijuegos <b class="accent-coral">✦</b></span>
+          <span class="tabular">181 lecciones con minijuegos <b class="accent-coral">✦</b></span>
           <span>Del nivel que necesita, no del curso <b class="accent-blue">↗</b></span>
           <span>Cada hoja se repite hasta el 100 % <b class="accent-indigo">✓</b></span>
         </div>
@@ -243,7 +277,7 @@
                   <text x="257" y="52" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">19</text>
                 </svg>
                 <div class="mock-footer">
-                  <span class="mock-chip">●●●○ Dominado</span>
+                  <span class="mock-chip">●●●● Dominado</span>
                   <span class="muted-sm">Sin puntaje · Solo entender</span>
                 </div>
               </div>
@@ -335,8 +369,13 @@
 
             <div class="pillar-list">
               <article class="pillar-item">
-                <span class="mini-medallion med-coral" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                <span class="medallion" aria-hidden="true">
+                  <svg width="52" height="52" viewBox="0 0 58 58" fill="none">
+                    <circle cx="29" cy="29" r="29" fill="#f26c3d" />
+                    <path d="M29 14C23.5 14 19 18.5 19 24C19 27.6 20.9 30.8 23.8 32.5V36C23.8 37.1 24.7 38 25.8 38H32.2C33.3 38 34.2 37.1 34.2 36V32.5C37.1 30.8 39 27.6 39 24C39 18.5 34.5 14 29 14Z" fill="#fff7ec" />
+                    <rect x="24.5" y="40.5" width="9" height="3" rx="1.5" fill="#252354" />
+                    <circle cx="29" cy="24" r="3.5" fill="#f6c445" />
+                  </svg>
                 </span>
                 <div>
                   <h3>Pistas que enseñan y voz alta.</h3>
@@ -348,8 +387,13 @@
               </article>
 
               <article class="pillar-item">
-                <span class="mini-medallion med-gold" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                <span class="medallion" aria-hidden="true">
+                  <svg width="52" height="52" viewBox="0 0 58 58" fill="none">
+                    <circle cx="29" cy="29" r="29" fill="#f6c445" />
+                    <path d="M19 29A10 10 0 1 1 22 36.2" stroke="#252354" stroke-width="4" stroke-linecap="round" />
+                    <polygon points="15,24 23,25.5 17.5,32" fill="#f26c3d" />
+                    <circle cx="29" cy="29" r="3.5" fill="#252354" />
+                  </svg>
                 </span>
                 <div>
                   <h3>Repasos e impresión sin internet.</h3>
@@ -361,8 +405,14 @@
               </article>
 
               <article class="pillar-item">
-                <span class="mini-medallion med-blue" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span class="medallion" aria-hidden="true">
+                  <svg width="52" height="52" viewBox="0 0 58 58" fill="none">
+                    <circle cx="29" cy="29" r="29" fill="#252354" />
+                    <circle cx="23.5" cy="23.5" r="5" fill="#f6c445" />
+                    <path d="M14.5 39C14.5 34 18.5 31 23.5 31C28.5 31 32.5 34 32.5 39" fill="#f6c445" />
+                    <circle cx="36" cy="25" r="4" fill="#fff7ec" />
+                    <path d="M31.5 39C31.8 35.2 34.4 33 37.8 33C41.2 33 43.5 35.2 43.5 39" fill="#f26c3d" />
+                  </svg>
                 </span>
                 <div>
                   <h3>Resumen semanal para su familia.</h3>
@@ -447,55 +497,87 @@
         </div>
       </section>
 
-      <!-- 3. CONFIANZA: 1 titular, 1 frase y 3 puntos -->
-      <section class="trust wrap" id="confianza">
-        <div class="section-heading">
-          <p class="section-context">Confianza y privacidad</p>
-          <h2 class="display-blue">Reglas claras,<br />sin letra chica.</h2>
-          <p>
-            Sabes qué datos guarda y cuánto cuesta desde el primer día. Revisa
-            nuestra <a href="/privacidad">política de privacidad</a>.
-          </p>
-        </div>
-
-        <div class="trust-list">
-          <article class="trust-item">
-            <div>
-              <h3>Privacidad para menores (Ley 21.719).</h3>
-              <p>
-                Cuentas bajo 14 años sin correo, cero publicidad y fotos del
-                cuaderno que nunca se guardan en el servidor.
-              </p>
+      <!-- 3. CONFIANZA: 1 titular, ancla visual propia y 3 puntos -->
+      <section class="trust-band" id="confianza">
+        <div class="trust wrap">
+          <div class="section-heading">
+            <p class="section-context">Confianza y privacidad</p>
+            <h2 class="display-blue">Reglas claras,<br />sin letra chica.</h2>
+            <p>
+              Sabes qué datos guarda y cuánto cuesta desde el primer día. Revisa
+              nuestra <a href="/privacidad">política de privacidad</a>.
+            </p>
+            <div class="trust-seal" aria-hidden="true">
+              <svg width="156" height="128" viewBox="0 0 156 128" fill="none">
+                <path
+                  d="M22 34C36 12 72 4 104 16C136 28 152 60 140 92C128 124 88 128 52 118C16 108 8 56 22 34Z"
+                  fill="#eef3fc"
+                />
+                <path
+                  d="M78 16L116 30V60C116 86 99 104 78 112C57 104 40 86 40 60V30L78 16Z"
+                  fill="#252354"
+                />
+                <path
+                  d="M78 24L108 35V59C108 80 94 95 78 102C62 95 48 80 48 59V35L78 24Z"
+                  fill="#3572db"
+                />
+                <path
+                  d="M64 62L74 72L94 50"
+                  stroke="#f6c445"
+                  stroke-width="6.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="126" cy="30" r="9" fill="#f26c3d" />
+                <circle cx="30" cy="94" r="6" fill="#f6c445" />
+              </svg>
+              <div class="trust-seal-pills">
+                <span>Ley 21.719</span>
+                <span>0 publicidad</span>
+                <span>Fotos locales</span>
+              </div>
             </div>
-          </article>
+          </div>
 
-          <article class="trust-item">
-            <div>
-              <h3>Sin tarjeta ni cobros sorpresa.</h3>
-              <p>
-                Pruebas 14 días gratis sin ingresar medio de pago y puedes
-                borrar tu cuenta cuando quieras.
-              </p>
-            </div>
-          </article>
+          <div class="trust-list">
+            <article class="trust-item">
+              <div>
+                <h3>Privacidad para menores (Ley 21.719).</h3>
+                <p>
+                  Cuentas bajo 14 años sin correo, cero publicidad y fotos del
+                  cuaderno que nunca se guardan en el servidor.
+                </p>
+              </div>
+            </article>
 
-          <article class="trust-item">
-            <div>
-              <h3>Quién hace socatres.</h3>
-              <p>
-                Proyecto independiente hecho en Chile sobre el currículum
-                MINEDUC: el búho guía con pistas, nunca hace la tarea.
-              </p>
-            </div>
-          </article>
+            <article class="trust-item">
+              <div>
+                <h3>Sin tarjeta ni cobros sorpresa.</h3>
+                <p>
+                  Pruebas 14 días gratis sin ingresar medio de pago. Al vencer la
+                  prueba no pierdes tu avance y puedes borrar tu cuenta cuando quieras.
+                </p>
+              </div>
+            </article>
+
+            <article class="trust-item">
+              <div>
+                <h3>Quién hace socatres.</h3>
+                <p>
+                  Proyecto independiente hecho en Chile sobre el currículum
+                  MINEDUC: el búho guía con pistas, nunca hace la tarea.
+                </p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <!-- 4. PLANES EN CLP + BLOQUE COLEGIOS/PIE (3 puntos por plan) -->
+      <!-- 4. PLANES FAMILIARES EN CLP -->
       <section class="pricing-band" id="planes">
         <div class="wrap">
           <div class="pricing-head">
-            <p class="section-context">Planes en Chile · IVA incluido</p>
+            <p class="section-context">Planes para familias · IVA incluido</p>
             <h2 class="display-blue">
               Lo que cuesta una clase particular.<br />Todo el mes.
             </h2>
@@ -508,15 +590,15 @@
           <div class="pricing-grid">
             <article class="plan-card plan-featured">
               <div class="plan-top">
-                <span class="plan-badge">Precio fundador · Primeras 50 familias</span>
+                <span class="plan-badge" data-founder-badge>Precio fundador · Primeras 50 familias</span>
                 <h3>Plan Estudiante</h3>
                 <p class="plan-desc">
                   1 estudiante + acceso completo para su apoderado.
                 </p>
                 <div class="plan-price">
-                  <strong class="tabular">$11.990</strong><span>/ mes</span>
+                  <strong class="tabular" data-student-price>$11.990</strong><span>/ mes</span>
                 </div>
-                <p class="plan-anchor tabular">
+                <p class="plan-anchor tabular" data-founder-anchor>
                   <s>$14.990/mes</s> · se mantiene mientras sigas suscrito
                 </p>
                 <p class="plan-anchor tabular">
@@ -527,19 +609,19 @@
                 <li>
                   <span aria-hidden="true">✓</span>
                   <div>
-                    180 lecciones con videos y minijuegos, desde el nivel que necesite
+                    181 lecciones con minijuegos y videos, desde el nivel que necesite
                   </div>
                 </li>
                 <li>
                   <span aria-hidden="true">✓</span>
                   <div>
-                    Hojas cortas para practicar en papel y un búho que revisa el desarrollo
+                    Cuenta de tu hijo menor de 14 años sin correo (la creas tú)
                   </div>
                 </li>
                 <li>
                   <span aria-hidden="true">✓</span>
                   <div>
-                    Resumen semanal familiar, premios en casa y modo sin conexión
+                    Hojas cortas en papel, búho que revisa el desarrollo y resumen semanal
                   </div>
                 </li>
               </ul>
@@ -551,7 +633,7 @@
                 >
                   Empezar 14 días gratis <span aria-hidden="true">↗</span>
                 </button>
-                <p class="plan-fine">Sin matrícula · Cancela cuando quieras</p>
+                <p class="plan-fine">Sin matrícula · La prueba se pausa, no se pierde tu avance</p>
               </div>
             </article>
 
@@ -579,7 +661,7 @@
                 <li>
                   <span aria-hidden="true">✓</span>
                   <div>
-                    Cuentas de menores de 14 años sin correo (creadas por ti)
+                    Cuentas sin correo para hasta 3 hijos menores de 14 años
                   </div>
                 </li>
                 <li>
@@ -598,17 +680,22 @@
                   Probar Plan Familia gratis <span aria-hidden="true">↗</span>
                 </button>
                 <p class="plan-fine">
-                  Sin matrícula · Pago en pesos chilenos (IVA incluido)
+                  Sin matrícula · La prueba se pausa, no se pierde tu avance · IVA incluido
                 </p>
               </div>
             </article>
           </div>
+        </div>
+      </section>
 
-          <section
-            class="school-band"
-            id="colegios"
-            aria-labelledby="colegios-title"
-          >
+      <!-- 5. COLEGIOS, SOSTENEDORES Y EQUIPOS PIE (SECCIÓN PROPIA) -->
+      <section
+        class="school-section"
+        id="colegios"
+        aria-labelledby="colegios-title"
+      >
+        <div class="wrap">
+          <div class="school-band">
             <div class="school-pitch">
               <div class="school-badge-row">
                 <span class="school-medallion" aria-hidden="true">
@@ -623,23 +710,23 @@
                   Colegios, sostenedores y equipos PIE
                 </p>
               </div>
-              <h3 id="colegios-title">
+              <h2 id="colegios-title" class="display-blue">
                 Al servicio del profesor.<br />Hecho para cerrar brechas.
-              </h3>
+              </h2>
               <p class="school-lead">
                 Licencias anuales desde
                 <strong class="school-price tabular"
                   >$1.500/alumno al mes</strong
                 >
-                (financiables vía SEP/PIE), con 10 minutos diarios sin carga
-                administrativa.
+                (desde 1 curso, con factura a sostenedor o vía SEP/PIE), con 10
+                minutos diarios sin carga administrativa.
               </p>
               <ul class="school-points">
                 <li>
                   <span aria-hidden="true">✓</span>
                   <div>
-                    <strong>Mapa grupal de brechas</strong> alineado a objetivos
-                    MINEDUC, sin exponer notas ni fotos.
+                    <strong>Mapa grupal de brechas y ficha docente</strong>
+                    alineados a objetivos MINEDUC, sin exponer notas ni fotos.
                   </div>
                 </li>
                 <li>
@@ -665,7 +752,7 @@
             </div>
 
             <div class="school-form-card">
-              <h4>Solicita un piloto o escríbenos</h4>
+              <h3>Solicita un piloto o cotización</h3>
               <p class="school-form-sub">
                 Te respondemos en menos de 48 horas hábiles.
               </p>
@@ -709,6 +796,16 @@
                   placeholder="nombre@colegio.cl"
                   required
                 />
+                <label for="school-students"
+                  >Cantidad estimada de alumnos <span class="opt">(opcional)</span></label
+                >
+                <input
+                  id="school-students"
+                  name="students"
+                  type="text"
+                  maxlength="40"
+                  placeholder="Ej. 1 curso (35 alumnos) o grupo PIE (15)"
+                />
                 <label for="school-message"
                   >Cursos o consulta <span class="opt">(opcional)</span></label
                 >
@@ -730,7 +827,7 @@
                 ></p>
               </form>
             </div>
-          </section>
+          </div>
         </div>
       </section>
 
@@ -756,7 +853,7 @@
             <summary>¿Para qué cursos sirve?</summary>
             <p>
               El foco principal va de 5° Básico a 2° Medio, e incluye nivelación
-              desde 3° Básico y unidades hasta 4° Medio: 180 lecciones, y cada
+              desde 3° Básico y unidades hasta 4° Medio: 181 lecciones, y cada
               estudiante parte del nivel que necesita.
             </p>
           </details>
@@ -765,6 +862,14 @@
             <p>
               No. Empiezas sin tarjeta ni matrícula, por lo que jamás hay un
               cobro automático al terminar la prueba.
+            </p>
+          </details>
+          <details>
+            <summary>¿Qué pasa cuando terminen los 14 días?</summary>
+            <p>
+              Al vencer no se pierde nada: tu avance y tu cuaderno siguen
+              guardados. Solo se pausa la práctica nueva y lo que usa IA hasta
+              que elijas activar un plan.
             </p>
           </details>
           <details>
@@ -841,10 +946,12 @@
       aria-labelledby="login-title"
       aria-describedby="login-description"
     >
-      <button id="close-login" class="close" aria-label="Cerrar">×</button
-      ><span class="logo-mark"
-        ><img src="logo-buho.png" alt="" width="40" height="40"
-      /></span>
+      <div class="dialog-top">
+        <span class="logo-mark"
+          ><img src="logo-buho.png" alt="" width="40" height="40"
+        /></span>
+        <button id="close-login" class="close" aria-label="Cerrar">×</button>
+      </div>
       <h2 id="login-title">Empieza con<br />un pequeño paso.</h2>
       <p class="dialog-sub">14 días gratis sin tarjeta</p>
       <p id="login-description">

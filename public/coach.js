@@ -184,6 +184,7 @@ export const HOOKS = {
   semejanza: "En un plano 1:200, ¿6 cm son 12 m reales?",
   signs: "−3(x − 4): ¿el −4 queda negativo o positivo?",
   sistemas: "2 completos + 1 jugo = $5.000; 2 completos + 3 jugos = $7.000. ¿Cuánto cuesta el jugo?",
+  "sistemas-inecuaciones": "Si x debe ser mayor que 2 y menor o igual que 7, ¿qué enteros sirven?",
   "sistemas-metodos": "y = 2x + 1 e y = 2x + 3: ¿dónde se cruzan?",
   "sueldo-impuestos": "Un producto cuesta $23.800 con IVA: ¿el IVA son $4.522?",
   tales: "Un poste de 2 m da 3 m de sombra. ¿Qué sombra da un árbol de 6 m?",

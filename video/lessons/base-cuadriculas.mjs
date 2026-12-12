@@ -1,11 +1,11 @@
-// Metáfora: La Batalla Naval — primero columna (horizontal), después fila (vertical), y cuenta pasos por la cuadrícula.
+// Metáfora: La Batalla Naval — primero caminas (columna horizontal), después subes (fila vertical).
 export default {
   id: "base-cuadriculas",
   title: "Moverse en una cuadrícula",
   grade: "6° Básico",
   beats: [
     {
-      say: "Ubicar un lugar en una cuadrícula funciona exactamente igual que la batalla naval: primero miras la columna en horizontal y después la fila en vertical.",
+      say: "Una coordenada es la dirección exacta de un punto en una cuadrícula, y funciona igual que la batalla naval. Usa el truco del edificio: primero caminas en horizontal para entrar por la columna, y después subes en vertical en el ascensor por la fila.",
       visual: {
         type: "plane",
         min: 0,
@@ -13,10 +13,10 @@ export default {
         walk: [3, 5],
         points: [[3, 5, "Barco (3, 5)", "#145ce6"]],
       },
-      eq: "(columna, fila) = {{(3, 5)}}",
+      eq: "(primero caminas, después subes) = {{(3, 5)}}",
     },
     {
-      say: "Si te mueves hacia la derecha sumas columnas; hacia la izquierda restas columnas. Si subes sumas filas; si bajas restas filas.",
+      say: "Cuidado con la trampa más común: el orden importa siempre. El punto tres coma cinco no es lo mismo que cinco coma tres; si das vuelta los números, tu disparo cae en otro lugar del mapa. Además, a la derecha sumas columnas, a la izquierda restas, arriba sumas filas y abajo restas.",
       visual: {
         type: "plane",
         min: 0,
@@ -27,7 +27,7 @@ export default {
         ],
         vector: [[2, 2], [4, 3]],
       },
-      eq: "De (2, 2) a (6, 5): 4 derecha + 3 arriba = {{7 pasos}}",
+      eq: "⚠️ (3, 5) ≠ (5, 3)  ·  (2, 2) → (6, 5): 4 der. + 3 arr.",
     },
     {
       say: "Para contar los pasos mínimos entre dos casillas moviéndote solo por las líneas, suma la distancia horizontal más la vertical: de dos coma dos a seis coma cinco son cuatro pasos al lado y tres arriba, siete pasos en total.",
@@ -53,14 +53,15 @@ export default {
       eq: "6 · 20 m = {{120 m}}",
     },
     {
-      say: "Recuerda la batalla naval: primero columna, después fila; suma los pasos horizontales y verticales para la ruta más corta, y multiplica por la escala si te piden metros.",
+      say: "Recuerda la batalla naval y el truco del edificio: primero caminas en columna y después subes en fila sin invertir el orden, suma pasos horizontales y verticales para la ruta más corta, y multiplica por la escala si te piden metros.",
       visual: {
         type: "list",
         title: "La Batalla Naval",
         items: [
-          "🎯 Coordenadas: primero horizontal (columna), después vertical (fila).",
+          "🏢 Primero caminas (columna), después subes (fila).",
+          "⚠️ El orden importa: (3, 5) ≠ (5, 3).",
           "➕ Pasos mínimos = diferencia horizontal + diferencia vertical.",
-          "📏 Con escala: multiplica el número de cuadrados por los metros de cada uno.",
+          "📏 Con escala: multiplica cuadrados por los metros de cada uno.",
         ],
       },
       eq: "",

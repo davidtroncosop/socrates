@@ -1305,6 +1305,12 @@ test("precio fundador: las primeras 50 suscripciones del Plan Estudiante quedan 
   const e = env(FLOW_ENV);
   const sim = flowSim();
   await withFlow(sim, async () => {
+    const anon = client(e);
+    const pubBefore = await anon.call("GET", "/api/billing/pricing");
+    assert.equal(pubBefore.status, 200);
+    assert.equal(pubBefore.body.founderLeft, FOUNDER_SEATS);
+    assert.equal(pubBefore.body.founderActive, true);
+    assert.equal(pubBefore.body.studentPrice, 11990);
     const mom = client(e);
     await parent(mom, "Carla", "carla@correo.cl");
     assert.equal((await mom.call("GET", "/api/billing/status")).body.founderLeft, FOUNDER_SEATS);
@@ -1315,10 +1321,15 @@ test("precio fundador: las primeras 50 suscripciones del Plan Estudiante quedan 
     const st = (await mom.call("GET", "/api/billing/status")).body;
     assert.equal(st.planKey, "estudiante-fundador");
     assert.equal(st.founderLeft, FOUNDER_SEATS - 1);
-    // Sin cupos, el mismo botón contrata el precio normal.
+    assert.equal((await anon.call("GET", "/api/billing/pricing")).body.founderLeft, FOUNDER_SEATS - 1);
+    // Sin cupos, el mismo botón contrata el precio normal y la portada pasa a $14.990.
     await e.DB.prepare("UPDATE users SET plan_key = 'estudiante-fundador' WHERE email = 'carla@correo.cl'").run();
     for (let i = 0; i < FOUNDER_SEATS; i++)
       await e.DB.prepare("INSERT INTO users (id, email, name, role, password_hash, created_at, plan_key) VALUES (?, ?, 'x', 'teacher', 'x', 0, 'estudiante-fundador')").bind(`f${i}`, `f${i}@correo.cl`).run();
+    const pubAfter = (await anon.call("GET", "/api/billing/pricing")).body;
+    assert.equal(pubAfter.founderLeft, 0);
+    assert.equal(pubAfter.founderActive, false);
+    assert.equal(pubAfter.studentPrice, 14990);
     const dad = client(e);
     await parent(dad, "Pedro", "pedro@correo.cl");
     assert.equal((await dad.call("GET", "/api/billing/status")).body.founderLeft, 0);

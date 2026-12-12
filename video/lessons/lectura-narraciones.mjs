@@ -9,19 +9,15 @@ export default {
   grade: "7° Básico",
   beats: [
     {
-      say: "Para comprender una narración, lee como detective: lo que concluyes tiene que apoyarse en pistas del texto, no en lo que te imaginas.",
-      visual: { type: "cards", items: [{ icon: "🕵️", title: "Lee como detective", text: "Toda conclusión necesita una pista del texto" }] },
+      say: "Inferir es descubrir algo que el texto no dice con todas sus letras, apoyándote en pistas concretas. Para comprender una narración lee como un detective: cada conclusión necesita pruebas del texto, nunca suposiciones inventadas.",
+      visual: { type: "cards", items: [{ icon: "🕵️", title: "Inferir = leer como detective", text: "Conclusión + pista concreta del texto" }] },
     },
     {
       say: "Lee: Antes de salir, Inés revisó tres veces su mochila. Al encontrar la autorización, soltó el aire y sonrió.",
       visual: { type: "passage", text: ines },
     },
     {
-      say: "¿Qué pistas hay? Revisó tres veces: estaba preocupada. Soltó el aire y sonrió: sintió alivio.",
-      visual: { type: "passage", text: inesMarked, notes: [{ label: "Pistas", text: "Revisa tres veces · suelta el aire · sonríe" }] },
-    },
-    {
-      say: "Conclusión: Inés temía haber perdido la autorización. El texto no lo dice directamente, pero las pistas lo sostienen. Eso es una inferencia.",
+      say: "Busca las pistas como lupa de detective: revisó tres veces muestra preocupación; soltó el aire y sonrió muestra alivio. Con esas pistas inferimos que temía haber perdido la autorización.",
       visual: {
         type: "passage",
         text: inesMarked,
@@ -32,15 +28,15 @@ export default {
       },
     },
     {
-      say: "Inferir no es inventar. Si alguien dijera que Inés no quería ir al paseo, no habría ninguna pista que lo apoye: su sonrisa dice lo contrario.",
-      visual: { type: "cards", items: [{ icon: "🚫", title: "Inferir no es inventar", text: "«Inés no quería ir» no tiene ninguna pista que lo apoye" }] },
+      say: "Cuidado con la trampa más común: inferir jamás es inventar. Si alguien dijera que Inés no quería ir al paseo, no hay ninguna pista que lo respalde; al contrario, su sonrisa desmiente esa idea.",
+      visual: { type: "cards", items: [{ icon: "⚠️", title: "Inferir NO es inventar", text: "«Inés no quería ir» contradice las pistas del texto" }] },
     },
     {
-      say: "Además, en un relato las acciones caen como fichas de dominó: hay un conflicto, alguien actúa, y eso trae consecuencias.",
-      visual: { type: "steps", title: "Efecto dominó", steps: ["Conflicto", "Acción", "Consecuencia"] },
+      say: "Además, en toda narración los hechos caen como fichas de dominó: un conflicto o causa empuja una acción, y esa acción produce una consecuencia.",
+      visual: { type: "steps", title: "Efecto dominó", steps: ["Conflicto / Causa", "Acción", "Consecuencia"] },
     },
     {
-      say: "Por ejemplo: Luis oyó el timbre. Aunque llevaba todo el recreo esperando jugar, dejó la pelota y volvió a la sala. ¿Por qué volvió? Por el timbre: esa es la causa. Y volver a la sala es la consecuencia.",
+      say: "Por ejemplo: Luis oyó el timbre. Aunque llevaba todo el recreo esperando jugar, dejó la pelota y volvió a la sala. El timbre es la causa, y volver a la sala es la consecuencia.",
       visual: {
         type: "passage",
         text: luis,
@@ -51,11 +47,15 @@ export default {
       },
     },
     {
-      say: "Recuerda al detective y el dominó: sigue la cadena conflicto, acción y consecuencia, y apoya cada inferencia con pistas concretas del texto sin inventar.",
+      say: "Recuerda al detective y el dominó: sigue la cadena causa, acción y consecuencia, y apoya siempre cada inferencia en pistas reales del texto sin inventar.",
       visual: {
         type: "list",
         title: "El Detective y el Dominó",
-        items: ["🔗 Dominó: sigue conflicto → acción → consecuencia.", "🕵️ Detective: apoya cada inferencia en pistas del texto.", "🚫 Inferir nunca es inventar sin respaldo."],
+        items: [
+          "🕵️ Inferencia = pista del texto + conclusión lógica.",
+          "⚠️ Nunca confundas inferir con inventar sin pruebas.",
+          "🔗 Dominó narrativo: conflicto/causa → acción → consecuencia.",
+        ],
       },
     },
   ],

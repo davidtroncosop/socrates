@@ -5,7 +5,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "¿Qué número es más grande: cero coma cuatro o cero coma treinta y cinco? Mucha gente cae en la trampa de mirar treinta y cinco versus cuatro. Usa el desempate con ceros.",
+      say: "Un número decimal representa enteros antes de la coma y partes más pequeñas que uno después de la coma. ¿Qué es más grande: cero coma cuatro o cero coma treinta y cinco? Mucha gente cae en la trampa de mirar treinta y cinco versus cuatro, pero el truco infalible es el desempate con ceros.",
       visual: {
         type: "bar",
         parts: 10,
@@ -17,7 +17,21 @@ export default {
       eq: "0,4 = {{0,40}}  >  0,35",
     },
     {
-      say: "Agregar ceros al final de un decimal no cambia su valor. Así cero coma cuatro se convierte en cero coma cuarenta, y ahora ves al instante que cuarenta centésimos le ganan a treinta y cinco.",
+      say: "Agregar ceros a la derecha de un decimal nunca cambia su valor, solo empareja el largo para comparar limpio. En la recta numérica ves al instante que cero coma cuatro, o sea cero coma cuarenta, queda más a la derecha que cero coma treinta y cinco.",
+      visual: {
+        type: "numberline",
+        min: 0,
+        max: 1,
+        every: 0.2,
+        arrows: [
+          { from: 0, to: 0.35, label: "0,35", color: "#d97706", row: 0 },
+          { from: 0, to: 0.4, label: "0,40 > 0,35", color: "#047857", row: 1 },
+        ],
+      },
+      eq: "0,40 > 0,35   (⚠️ más largo NO es más grande)",
+    },
+    {
+      say: "Hagamos otro ejemplo: compara uno coma tres con uno coma veintiocho. Rellena con un cero para tener uno coma treinta versus uno coma veintiocho: como treinta es mayor que veintiocho, uno coma tres es el mayor.",
       visual: {
         type: "lines",
         lines: [
@@ -29,7 +43,7 @@ export default {
       eq: "1,30 > 1,28",
     },
     {
-      say: "También puedes pasar una fracción a decimal dividiendo el de arriba por el de abajo, o escribir un decimal como fracción poniendo tantos ceros abajo como cifras decimales tenga.",
+      say: "También puedes pasar una fracción a decimal dividiendo el de arriba por el de abajo, o escribir un decimal como fracción poniendo abajo un uno con tantos ceros como cifras decimales tenga.",
       visual: {
         type: "lines",
         lines: [
@@ -40,7 +54,7 @@ export default {
       eq: "0,42 = {{42/100}}",
     },
     {
-      say: "Recuerda el desempate con ceros: nunca te dejes engañar por el largo del número; rellena con ceros a la derecha hasta que tengan las mismas cifras y compara de izquierda a derecha.",
+      say: "Recuerda el desempate con ceros: nunca te dejes engañar por el largo del número; agrega ceros a la derecha para igualar la cantidad de decimales y compara de izquierda a derecha.",
       visual: {
         type: "list",
         title: "El Desempate con Ceros",

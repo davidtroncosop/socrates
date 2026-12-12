@@ -195,6 +195,7 @@ export const SKILL_GRAPH = {
   "funcion-potencia": ["potencias-negativas", "funcion"],
   "funciones-trigonometricas": ["trigonometria"],
   "geometria-analitica": ["recta-pendiente", "pitagoras"],
+  "sistemas-inecuaciones": ["inecuaciones-racionales", "sistemas"],
 
   // Electivo
   "valor-absoluto": ["enteros", "funcion"],
