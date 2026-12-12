@@ -1,15 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { GAMES, createGame, gameAction, gameView, hasGame, fmt, parseExpression, nextOperation } from "../public/minigames.js";
+import { GAMES, createGame, gameAction, gameView, hasGame, fmt, parseExpression, nextOperation, blankLine, methodRound } from "../public/minigames.js";
+import { METHODS } from "../public/methods.js";
 import { seedCatalog } from "../public/content.js";
 
 const play = (game, ...actions) => actions.reduce((g, a) => gameAction(g, a), game);
 
 test("every game belongs to a lesson and renders each round", () => {
   const ids = new Set(seedCatalog().lessons.map((l) => l.id));
-  for (const [id, rounds] of Object.entries(GAMES)) {
+  for (const id of Object.keys(GAMES)) {
     assert.ok(ids.has(id), `${id} is a lesson`);
     const game = createGame(id);
+    const rounds = game.rounds;
     for (let i = 0; i < rounds.length; i++) {
       game.index = i;
       gameAction(game, "reset");
@@ -95,9 +97,13 @@ test("every round can be won", () => {
       gameAction(g, "go:1");
       for (let i = 0; i < 10 && !g.round.won; i++) gameAction(g, "go:10");
     },
+    steps: (g) => {
+      for (const part of g.round.parts) gameAction(g, part ? `pick:${part.options.indexOf(part.answer)}` : "go");
+    },
   };
-  for (const [id, rounds] of Object.entries(GAMES)) {
+  for (const id of Object.keys(GAMES)) {
     const game = createGame(id);
+    const rounds = game.rounds;
     rounds.forEach((r, i) => {
       solve[r.kind](game, r);
       assert.equal(game.round.won, true, `${id} round ${i} (${r.kind})`);
@@ -214,4 +220,36 @@ test("machines, counters and experiments show what happens while playing", () =>
   play(coin, "go:10", "go:10");
   assert.equal(coin.round.tally[0] + coin.round.tally[1], 20);
   assert.match(coin.round.msg, /de 20 veces/);
+});
+
+test("each game ends by walking through the lesson's method with its worked example", () => {
+  for (const id of Object.keys(METHODS)) {
+    const game = createGame(id);
+    const last = game.rounds.at(-1);
+    assert.equal(last.kind, "steps", id);
+    assert.deepEqual(last, methodRound(id));
+    assert.equal(game.rounds.length, GAMES[id].length + 1);
+  }
+  // En equations: elegir mal explica y no avanza; elegir bien pasa al paso siguiente.
+  const g = createGame("equations");
+  g.index = g.rounds.length - 1;
+  gameAction(g, "reset");
+  assert.match(gameView(g), /Ahora con los pasos: 3x \+ 8 = 29/);
+  const part = g.round.parts[1];
+  assert.equal(part.answer, "21", "after «=», the hidden number is the result");
+  assert.equal(part.options.length, 3);
+  assert.ok(part.options.includes("21"));
+  gameAction(g, `pick:${g.round.parts[0].options.indexOf("8")}`);
+  assert.equal(g.round.at, 1);
+  gameAction(g, `pick:${part.options.findIndex((o) => o !== "21")}`);
+  assert.equal(g.round.at, 1);
+  assert.match(g.round.msg, /Todavía no. Vuelve a leer el paso 2/);
+  // Los distractores son errores cercanos, a la chilena, nunca el mismo valor.
+  assert.deepEqual(blankLine("60 · 30 ÷ 100 = 18.").answer, "18");
+  const big = blankLine("12.000 − 3.000 = $9.000.");
+  assert.ok(big.options.every((o) => /00$/.test(o)), big.options.join(" "));
+  const frac = blankLine("P = 4/10.");
+  assert.equal(frac.answer, "4/10");
+  assert.equal(new Set(frac.options).size, 3);
+  assert.equal(blankLine("Sin números aquí."), null);
 });

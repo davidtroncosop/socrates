@@ -8699,3 +8699,59 @@ div.level-progress-diag,
   padding-left: 24px;
   line-height: 1.5;
 }
+
+/* Ronda «Ahora con los pasos» */
+.mg-steps {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: mgstep;
+  display: grid;
+  gap: 12px;
+}
+.mg-steps li {
+  counter-increment: mgstep;
+  position: relative;
+  padding: 10px 12px 10px 48px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.mg-steps li::before {
+  content: counter(mgstep);
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+.mg-steps li.current {
+  border: 2px solid var(--blue);
+}
+.mg-steps li.done {
+  opacity: 0.8;
+}
+.mg-step-text {
+  display: block;
+  font-weight: 700;
+}
+.mg-step-line {
+  display: block;
+  margin-top: 6px;
+  font-size: 18px;
+}
+.mg-blank {
+  display: inline-block;
+  min-width: 2.2em;
+  margin: 0 2px;
+  padding: 0 6px;
+  border-bottom: 3px solid var(--blue);
+  color: var(--blue);
+  font-weight: 800;
+  text-align: center;
+}

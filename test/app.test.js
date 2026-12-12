@@ -1026,11 +1026,11 @@ test("lessons with a minigame add a play step that never blocks the lesson", asy
   for (let i = 0; i < 3; i++) h.click("game:take");
   assert.match(h.node("#minigame").innerHTML, /x = 5/);
   h.click("game:next");
-  assert.match(h.node("#minigame").innerHTML, /2 de 3/);
+  assert.match(h.node("#minigame").innerHTML, /2 de 4/, "3 rondas de balanza y la de los pasos");
   h.click("intro-next");
   assert.match(h.node("#app").innerHTML, /intro-example-card/, "the example follows the game");
   h.click("intro-prev");
-  assert.match(h.node("#app").innerHTML, /2 de 3/, "coming back keeps the game where it was");
+  assert.match(h.node("#app").innerHTML, /2 de 4/, "coming back keeps the game where it was");
 
   h.click("exit");
   h.click("lesson:signs");

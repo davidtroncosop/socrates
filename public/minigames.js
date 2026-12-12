@@ -14,10 +14,14 @@
 //   machine  botones: mover una perilla y ver cómo cambia el resultado.
 //   counters botones: subir y bajar varias cantidades hasta que calcen.
 //   draw     botón: repetir un experimento al azar y ver qué se junta.
+//   steps    botones: la ronda final de cada juego. Recorre el método de la
+//            lección (public/methods.js) con su ejemplo resuelto: en cada paso
+//            el estudiante elige el número que falta entre tres opciones.
 //
 // La lógica es pura (estado → estado, estado → HTML) para poder probarla sin
 // navegador; `enableDrag` es lo único que toca el DOM.
 import { escape } from "./ui.js";
+import { METHODS } from "./methods.js";
 
 // Números a la chilena: coma decimal, punto de miles y signo menos largo.
 export function fmt(n) {
@@ -452,7 +456,83 @@ const draw = {
   },
 };
 
-const KINDS = { balance, elevator, paint, first, sort, share, build, point, machine, counters, draw };
+// ── Con los pasos del método ─────────────────────────────────────────────────
+// Números escritos a la chilena: −3, 12.000, 0,4, 4/10.
+const NUMBER = /−?\d+(?:\.\d{3})*(?:,\d+)?(?:\/\d+)?/g;
+const toValue = (text) => Number(text.replace("−", "-").replace(/\./g, "").replace(",", "."));
+const hashOf = (text) => [...text].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7);
+// Errores parecidos al correcto: uno más o menos, diez veces, el doble; en
+// fracciones, darla vuelta o mover el numerador o el denominador.
+function nearMisses(text) {
+  const frac = text.match(/^(−?)(\d+)\/(\d+)$/);
+  if (frac) {
+    const [, sign, a, b] = frac.map((x, i) => (i > 1 ? Number(x) : x));
+    return [`${b}/${a}`, `${a + 1}/${b}`, `${a}/${b + 1}`, `${Math.max(1, a - 1)}/${b}`].map((t) => sign + t);
+  }
+  const v = toValue(text),
+    decimals = (text.split(",")[1] ?? "").length,
+    // En números redondos, el error típico está en la cifra que no es cero.
+    unit = decimals ? 10 ** -decimals : v && Math.abs(v) >= 100 ? 10 ** (String(Math.abs(v)).match(/0*$/)[0].length) : 1;
+  return [v + unit, v - unit, v * 10, v + 10 * unit, v * 2, v / 10]
+    .map((n) => round6(n))
+    .filter((n) => (v < 0 || n >= 0) && (decimals || Number.isInteger(n)))
+    .map((n) => fmt(decimals ? Number(n.toFixed(Math.max(decimals, 1))) : n));
+}
+// Separa una línea del ejemplo en lo de antes, el número que falta y lo de después.
+export function blankLine(line) {
+  // Si hay «=» o «→», lo que falta es el resultado: el primer número después
+  // del último signo. Si no, el último número de la línea.
+  const sign = Math.max(line.lastIndexOf("="), line.lastIndexOf("→"));
+  const all = [...line.matchAll(NUMBER)];
+  const found = (sign >= 0 && all.find((m) => m.index > sign)) || all.pop();
+  if (!found) return null;
+  const answer = found[0],
+    h = hashOf(line);
+  const wrong = [...new Set(nearMisses(answer))].filter((t) => t !== answer && toValue(t) !== toValue(answer));
+  const picks = [wrong[h % wrong.length], wrong[(h + 1 + (h % Math.max(1, wrong.length - 1))) % wrong.length]];
+  const options = [...new Set([answer, ...picks.filter(Boolean)])];
+  const shift = h % options.length;
+  return { before: line.slice(0, found.index), answer, after: line.slice(found.index + answer.length), options: [...options.slice(shift), ...options.slice(0, shift)] };
+}
+export function methodRound(lessonId) {
+  const m = METHODS[lessonId];
+  if (!m?.example?.lines?.length) return null;
+  const n = Math.min(m.steps.length, m.example.lines.length);
+  return { kind: "steps", prompt: `🧭 Ahora con los pasos: ${m.example.problem}`, steps: m.steps.slice(0, n), lines: m.example.lines.slice(0, n), check: m.example.check || "" };
+}
+const steps = {
+  init: (r) => ({ at: 0, parts: r.lines.map(blankLine) }),
+  act(s, r, action, arg) {
+    const part = s.parts[s.at];
+    if (action === "go" && !part) return advance(s, r);
+    if (action !== "pick" || !part) return s;
+    if (part.options[Number(arg)] !== part.answer) return { ...s, msg: `Todavía no. Vuelve a leer el paso ${s.at + 1} y fíjate qué cuenta pide.` };
+    return advance(s, r);
+  },
+  view(s, r) {
+    const items = r.steps.slice(0, s.at + 1).map((step, i) => {
+      const part = s.parts[i],
+        done = i < s.at || s.won;
+      const line = done || !part
+        ? `<span class="mg-step-line">${escape(r.lines[i])}${done ? " ✓" : ""}</span>`
+        : `<span class="mg-step-line">${escape(part.before)}<span class="mg-blank">?</span>${escape(part.after)}</span>`;
+      const choose = done
+        ? ""
+        : part
+          ? `<div class="mg-controls">${part.options.map((o, k) => act(`pick:${k}`, escape(o))).join("")}</div>`
+          : `<div class="mg-controls">${act("go", "Entendido, siguiente paso →", "primary")}</div>`;
+      return `<li class="${done ? "done" : "current"}"><span class="mg-step-text">${escape(step)}</span>${line}${choose}</li>`;
+    });
+    return `<ol class="mg-steps">${items.join("")}</ol>`;
+  },
+};
+function advance(s, r) {
+  const at = s.at + 1;
+  if (at < r.steps.length) return { ...s, at, msg: `Bien, sigue con el paso ${at + 1}.` };
+  return { ...s, won: true, msg: r.check ? `¡Listo! Comprueba: ${r.check}` : "¡Listo! Recorriste todos los pasos." };
+}
+
+const KINDS = { balance, elevator, paint, first, sort, share, build, point, machine, counters, draw, steps };
 
 // ── Juegos por lección ───────────────────────────────────────────────────────
 const bal = (a, b, c, a2 = 0) => ({
@@ -760,7 +840,9 @@ const startRound = (game) => {
 };
 export function createGame(lessonId) {
   if (!hasGame(lessonId)) return null;
-  return startRound({ lesson: lessonId, rounds: GAMES[lessonId], index: 0, done: false });
+  // Después de ver la idea, la última ronda ensaya los pasos del método.
+  const final = methodRound(lessonId);
+  return startRound({ lesson: lessonId, rounds: final ? [...GAMES[lessonId], final] : GAMES[lessonId], index: 0, done: false });
 }
 // `action` es lo que va después de «game:» en data-action.
 export function gameAction(game, action) {
@@ -790,8 +872,8 @@ export function gameView(game) {
   return `<div class="mg-head"><span class="example-pill">Juega para entenderlo${game.rounds.length > 1 ? ` · ${game.index + 1} de ${game.rounds.length}` : ""}</span>${act("reset", "↺ Empezar de nuevo", "mg-reset")}</div>
     <p class="minigame-prompt">${escape(r.prompt)}</p>
     <div class="mg-stage mg-${r.kind}-stage">${KINDS[r.kind].view(s, r)}</div>
-    <p class="mg-msg${s.won || /^(Bien|Quitaste)/.test(s.msg) ? " good" : ""}" role="status">${escape(s.msg || "")}</p>
-    ${s.won ? (last ? '<p class="mg-done">🎉 ¡Lo lograste! Ahora mira el ejemplo.</p>' : `<div class="mg-controls">${act("next", "Otro más →", "primary")}</div>`) : ""}`;
+    <p class="mg-msg${s.won || /^(Bien|Quitaste|¡Listo)/.test(s.msg) ? " good" : ""}" role="status">${escape(s.msg || "")}</p>
+    ${s.won ? (last ? '<p class="mg-done">🎉 ¡Lo lograste! Ahora repasa los pasos y practica.</p>' : `<div class="mg-controls">${act("next", "Otro más →", "primary")}</div>`) : ""}`;
 }
 
 // Arrastrar con mouse o dedo: lo que tenga data-drag se puede soltar sobre lo

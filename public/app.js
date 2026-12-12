@@ -1403,8 +1403,13 @@ function backFromBoost() {
   session = back;
   renderExercise();
 }
-// Ejercicio 0–3 de una lección; 9 para repasos, práctica diaria y diagnóstico.
-const metricStep = (s) => (s.mode === "lesson" ? s.index : 9);
+// Ejercicio 0–8 de una lección (del 9.º en adelante cuentan como 8); 9 para
+// repasos, práctica diaria y diagnóstico.
+const metricStep = (s) => (s.mode === "lesson" ? Math.min(s.index, 8) : 9);
+// Primer intento sin pistas: en la lección mide si se entendió; en repasos y
+// desafío diario, si se recuerda días después.
+const firstKind = (s, correct) =>
+  s.wrong || s.hints ? null : s.mode === "lesson" ? (correct ? "first-right" : "first-miss") : ["review", "daily"].includes(s.mode) ? (correct ? "review-right" : "review-miss") : null;
 const dailyGoal = () => state.dailyGoal ?? DEFAULT_GOAL;
 function startDaily() {
   const items = buildDailyPlan({ lessons, state });
@@ -2037,6 +2042,8 @@ function check(e) {
     lesson = lessonAt(s).id;
   state.attempts.push({ lesson, correct, hints: s.hints, at: Date.now() });
   track(lesson, metricStep(s), correct ? "correct" : "wrong");
+  const first = firstKind(s, correct);
+  if (first) track(lesson, metricStep(s), first);
   const work = $("#work") ? $("#work").value.trim() : "";
   const photo = s.workPhoto || null;
   const hasWork = Boolean(work || photo);
@@ -3130,6 +3137,17 @@ function finishTask() {
   session = null;
 }
 enableDrag(app, (from, to) => playGame(`drop:${from}:${to}`));
+// Cuántas veces se abren los pasos del método durante la práctica (una por ejercicio).
+app.addEventListener(
+  "toggle",
+  (e) => {
+    const s = session;
+    if (!e.target.matches?.(".method-mini") || !e.target.open || !s || s.methodSeen === s.index) return;
+    s.methodSeen = s.index;
+    track(lessonAt(s).id, metricStep(s), "method");
+  },
+  true,
+);
 app.addEventListener("click", (e) => {
   const b = e.target.closest("[data-action]");
   if (!b || b.disabled) return;

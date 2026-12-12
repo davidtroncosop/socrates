@@ -336,6 +336,14 @@ test("anonymous metrics count events per lesson and exercise; only admins read t
     metrics.map((m) => [m.lesson, m.step, m.kind, m.count]).sort(),
     [["equations", 0, "correct", 1], ["equations", 0, "wrong", 2]],
   );
+  // Primer intento, repaso y pasos del método: totales por día para comparar antes y después.
+  assert.equal((await send([{ lesson: "equations", step: 1, kind: "first-right" }, { lesson: "equations", step: 9, kind: "review-miss" }, { lesson: "equations", step: 1, kind: "method" }])).status, 200);
+  const { daily } = (await admin.call("GET", "/api/metrics")).body;
+  const today = new Date().toISOString().slice(0, 10);
+  assert.deepEqual(
+    daily.map((d) => [d.day, d.kind, d.count]).sort(),
+    [[today, "correct", 1], [today, "first-right", 1], [today, "method", 1], [today, "review-miss", 1], [today, "wrong", 2]],
+  );
 });
 
 test("premios en casa: el apoderado define, el estudiante pide y el apoderado aprueba", async () => {

@@ -954,7 +954,14 @@ const routes = {
     )
       .bind(since)
       .all();
-    return json({ since, metrics: results });
+    // Totales por día para comparar antes y después de un cambio (180 días).
+    const from = new Date(Date.now() - 180 * 86400000).toISOString().slice(0, 10);
+    const { results: daily } = await env.DB.prepare(
+      "SELECT day, kind, SUM(count) AS count FROM lesson_metrics WHERE day >= ? GROUP BY day, kind ORDER BY day",
+    )
+      .bind(from)
+      .all();
+    return json({ since, metrics: results, daily });
   },
 
   // Revisión con IA del desarrollo a mano ----------------------------------------
@@ -1141,7 +1148,9 @@ const routes = {
 };
 
 // «photo»: la foto obligatoria frenó la respuesta; «game»: terminó el minijuego; «sheet»: completó una hoja al 100 %.
-const METRIC_KINDS = ["correct", "wrong", "hint", "revealed", "photo", "game", "sheet"];
+// first-*: primer intento sin pistas en una lección; review-*: lo mismo en
+// repasos y desafío diario (¿se recuerda a los días?); method: abrió los pasos.
+const METRIC_KINDS = ["correct", "wrong", "hint", "revealed", "photo", "game", "sheet", "first-right", "first-miss", "review-right", "review-miss", "method"];
 
 const PUBLIC = new Set([
   "POST /api/metrics",

@@ -182,12 +182,18 @@ export function createAdmin({ app, getCatalog, commit, warning = () => "" }) {
     }
     const target = app.querySelector("#metrics-body");
     if (!target) return;
+    target.insertAdjacentHTML("beforebegin", compareSection(data.daily ?? []));
+    const cut = app.querySelector("#metrics-cut");
+    cut?.addEventListener("change", () => {
+      localStorage.setItem("socatres-metrics-cut", cut.value);
+      app.querySelector("#metrics-compare").outerHTML = compareTable(data.daily ?? [], cut.value);
+    });
     const titles = new Map(getCatalog().lessons.map((l) => [l.id, l.title]));
     const byLesson = new Map();
     for (const m of data.metrics) {
       const row = byLesson.get(m.lesson) ?? { correct: 0, wrong: 0, hint: 0, revealed: 0, photo: 0, game: 0, sheet: 0, steps: {} };
       row[m.kind] = (row[m.kind] ?? 0) + m.count;
-      if (m.step <= 3) {
+      if (m.step <= 8) {
         const st = (row.steps[m.step] ??= { correct: 0, wrong: 0 });
         if (m.kind in st) st[m.kind] += m.count;
       }
@@ -208,6 +214,48 @@ export function createAdmin({ app, getCatalog, commit, warning = () => "" }) {
           .map((r) => `<tr><td>${esc(titles.get(r.id) ?? r.id)}</td><td>${r.tries}</td><td>${r.tries ? `${Math.round(r.rate * 100)} %` : "—"}</td><td>${r.hint}</td><td>${r.revealed}</td><td>${r.photo}</td><td>${r.game}</td><td>${r.sheet}</td><td>${r.hardest ?? "—"}</td></tr>`)
           .join("")}</tbody></table></div>`
       : `<p class="muted">Todavía no hay respuestas registradas.</p>`;
+  }
+  // Antes y después de un cambio (por ejemplo, el método «Cómo se resuelve»,
+  // publicado el 2026-12-09): mismos indicadores a cada lado de la fecha.
+  const METHOD_RELEASE = "2026-12-09";
+  function compareSection(daily) {
+    const cut = localStorage.getItem("socatres-metrics-cut") || METHOD_RELEASE;
+    return `<h2>Antes y después de un cambio</h2><p class="muted">Compara los días anteriores con los días desde la fecha del cambio. «A la primera» (primer intento sin pistas) y «abren los pasos» se registran desde que se publicó esta medición: antes aparecen como «—».</p><label for="metrics-cut">Fecha del cambio</label><input id="metrics-cut" type="date" value="${esc(cut)}">${compareTable(daily, cut)}<h2>Por lección (90 días)</h2>`;
+  }
+  function compareTable(daily, cut) {
+    const sum = (after) => {
+      const t = {};
+      for (const d of daily) if (d.day >= cut === after) t[d.kind] = (t[d.kind] ?? 0) + d.count;
+      return t;
+    };
+    const pct = (a, b) => (a + b ? `${Math.round((a / (a + b)) * 100)} % <span class="muted">(${a + b})</span>` : "—");
+    const per = (a, b) => (b ? (a / b).toFixed(2) : "—");
+    const sides = [sum(false), sum(true)].map((t) => {
+      const n = (k) => t[k] ?? 0;
+      const answers = n("correct") + n("wrong");
+      return {
+        accuracy: pct(n("correct"), n("wrong")),
+        first: pct(n("first-right"), n("first-miss")),
+        review: pct(n("review-right"), n("review-miss")),
+        hints: per(n("hint"), answers),
+        revealed: per(n("revealed"), answers),
+        method: per(n("method"), answers),
+        answers,
+      };
+    });
+    const rows = [
+      ["Respuestas registradas", "answers"],
+      ["Aciertos (todas las respuestas)", "accuracy"],
+      ["A la primera, en lecciones", "first"],
+      ["A la primera, en repasos y desafío diario", "review"],
+      ["Pistas por respuesta", "hints"],
+      ["Soluciones vistas por respuesta", "revealed"],
+      ["Veces que abren los pasos, por respuesta", "method"],
+    ];
+    const few = sides.some((x) => x.answers < 300);
+    return `<div id="metrics-compare"><div class="table-scroll"><table class="metrics-table"><thead><tr><th>Indicador</th><th>Antes</th><th>Desde ${esc(cut)}</th></tr></thead><tbody>${rows
+      .map(([label, k]) => `<tr><td>${label}</td><td>${sides[0][k]}</td><td>${sides[1][k]}</td></tr>`)
+      .join("")}</tbody></table></div>${few ? `<p class="callout">Pocos datos todavía: con menos de 300 respuestas por lado, una diferencia puede ser puro azar. Espera a tener más antes de concluir.</p>` : ""}</div>`;
   }
   async function inquiriesView() {
     app.innerHTML = `<button class="back" data-admin="back">← Biblioteca de contenido</button><div class="eyebrow">COLEGIOS Y PIE</div><h1>Solicitudes de piloto</h1><p class="intro">Mensajes enviados desde la sección «Colegios y PIE» de la portada.</p><div id="inquiries-body" class="muted">Cargando…</div>`;
