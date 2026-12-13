@@ -25,10 +25,28 @@ async function put(name, previous) {
   const key = `lessons/${name}-${hash}.mp4`;
   const src = `/media/${key}`;
   if (previous !== src) {
-    execFileSync("npx", ["wrangler", "r2", "object", "put", `${BUCKET}/${key}`, "--file", fileURLToPath(file), "--content-type", "video/mp4", "--remote"], { stdio: ["ignore", "ignore", "inherit"], shell: process.platform === "win32" });
+    for (let attempt = 1; ; attempt++) {
+      try {
+        execFileSync("npx", ["wrangler", "r2", "object", "put", `${BUCKET}/${key}`, "--file", fileURLToPath(file), "--content-type", "video/mp4", "--remote"], { stdio: ["ignore", "ignore", "inherit"], shell: process.platform === "win32" });
+        break;
+      } catch (err) {
+        if (attempt >= 3) throw err;
+        console.warn(`Reintentando ${key} (intento ${attempt + 1}/3)…`);
+        await new Promise((r) => setTimeout(r, 2000 * attempt));
+      }
+    }
     console.log(`Subido ${key} (${(data.length / 1e6).toFixed(1)} MB)`);
   }
   return src;
+}
+async function saveManifest() {
+  const body = Object.entries(videos)
+    .map(([id, v]) => `  ${JSON.stringify(id)}: ${JSON.stringify(v)},`)
+    .join("\n");
+  await writeFile(
+    manifestFile,
+    `// Generado por \`npm run upload\` en video/. No editar a mano.\n// Videos propios de cada lección (animados y narrados), servidos desde R2.\nexport const lessonVideos = {\n${body}\n};\n`,
+  );
 }
 for (const lesson of lessons.filter((l) => !wanted.length || wanted.includes(l.id))) {
   const src = await put(lesson.id, videos[lesson.id]?.src);
@@ -38,12 +56,7 @@ for (const lesson of lessons.filter((l) => !wanted.length || wanted.includes(l.i
   const narration = JSON.parse(await readFile(new URL(`./src/generated/${lesson.id}.json`, import.meta.url), "utf8"));
   const duration = Math.round(buildTimeline(lesson, narration).duration / FPS);
   videos[lesson.id] = { src, ...(vertical ? { vertical } : {}), title: `${lesson.title}: explicado en video`, duration };
+  await saveManifest();
 }
-const body = Object.entries(videos)
-  .map(([id, v]) => `  ${JSON.stringify(id)}: ${JSON.stringify(v)},`)
-  .join("\n");
-await writeFile(
-  manifestFile,
-  `// Generado por \`npm run upload\` en video/. No editar a mano.\n// Videos propios de cada lección (animados y narrados), servidos desde R2.\nexport const lessonVideos = {\n${body}\n};\n`,
-);
+await saveManifest();
 console.log(`public/lesson-videos.js: ${Object.keys(videos).length} videos.`);

@@ -670,16 +670,17 @@ export function Parabola({ prev, cur, t, beat }) {
         const vx = X(h);
         const vy = Y(k);
         const happy = a > 0;
-        const eyeY = happy ? Math.max(y0 + 70, vy - 135) : Math.min(y0 + H - 70, vy + 135);
+        const eyeY = happy ? Math.max(y0 + 72, vy - 195) : Math.max(y0 + 42, vy - 54);
+        const pillY = happy ? y0 + 22 : y0 + H - 86;
         const pillFill = happy ? C.greenSoft : "#fee2e2";
         const pillStroke = happy ? C.green : C.red;
         const label = happy ? "a > 0  ·  carita feliz (mínimo)" : "a < 0  ·  carita triste (máximo)";
         return (
           <g>
-            <circle cx={vx - 54} cy={eyeY} r={14} fill={pillStroke} />
-            <circle cx={vx + 54} cy={eyeY} r={14} fill={pillStroke} />
-            <rect x={x0 + W - 510} y={y0 + 22} width={488} height={64} rx={32} fill={pillFill} stroke={pillStroke} strokeWidth={3} />
-            <text x={x0 + W - 266} y={y0 + 64} textAnchor="middle" fontSize={30} fontWeight={800} fill={pillStroke}>{label}</text>
+            <circle cx={vx - 54} cy={eyeY} r={16} fill={pillStroke} stroke="#ffffff" strokeWidth={5} />
+            <circle cx={vx + 54} cy={eyeY} r={16} fill={pillStroke} stroke="#ffffff" strokeWidth={5} />
+            <rect x={x0 + W - 510} y={pillY} width={488} height={64} rx={32} fill={pillFill} stroke={pillStroke} strokeWidth={3} />
+            <text x={x0 + W - 266} y={pillY + 42} textAnchor="middle" fontSize={30} fontWeight={800} fill={pillStroke}>{label}</text>
           </g>
         );
       })()}
