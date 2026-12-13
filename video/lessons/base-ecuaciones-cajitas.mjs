@@ -26,7 +26,7 @@ export default {
       eq: "□ = 12 − 5 = {{7}}",
     },
     {
-      say: "La misma idea sirve para las cuatro operaciones: si le restaron, suma; si lo multiplicaron, divide; y si lo dividieron, multiplica.",
+      say: "La misma idea sirve para las cuatro operaciones: si le restaron, suma; si lo multiplicaron, divide; y si lo dividieron, multiplica. Ojo con la trampa: nunca repitas la misma operación que acompaña a la caja; en caja menos cuatro igual a nueve, nunca restes cuatro al nueve, aplica siempre la operación contraria.",
       visual: {
         type: "lines",
         lines: [
@@ -46,6 +46,7 @@ export default {
           "⚖️ Para despejar □, aplica la operación contraria al otro lado.",
           "⚙️ Suma se deshace con resta; multiplicación con división.",
           "🔁 Comprueba siempre reemplazando tu respuesta en la caja.",
+          "⚠️ Trampa: nunca repitas la misma operación; siempre deshazla con la contraria.",
         ],
       },
       eq: "",

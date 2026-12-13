@@ -7,7 +7,7 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "Imagina un ascensor donde cada piso multiplica por dos. En el piso cero tienes una hoja; cada piso que subes, las hojas se duplican.",
+      say: "Una potencia es una multiplicación repetida de la misma base tantas veces como indica el exponente. Imagina un ascensor donde cada piso multiplica por dos: en el piso cero tienes una hoja, y cada piso que subes las hojas se duplican.",
       visual: { type: "cards", items: [{ icon: "🛗", title: "Cada piso multiplica por 2", text: "El exponente es el piso: 2³ es subir 3 pisos" }] },
     },
     { say: "Piso uno: dos hojas.", visual: sheets(2, "una vez: 2") },

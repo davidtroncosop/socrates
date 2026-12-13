@@ -23,7 +23,7 @@ export default {
       eq: "a · 10ⁿ   (con 1 ≤ a < 10)",
     },
     {
-      say: "La regla es estricta: delante de la coma queda una sola cifra distinta de cero, entre uno y diez. En cinco millones doscientos mil, corremos la coma seis lugares a la izquierda: cinco coma dos por diez elevado a seis.",
+      say: "La regla es estricta: delante de la coma queda una sola cifra distinta de cero, entre uno y diez. Ojo con la trampa: nunca dejes cincuenta y dos por diez a la cinco ni cero coma cinco dos por diez a la siete; en cinco millones doscientos mil corremos la coma seis lugares hasta cinco coma dos por diez elevado a seis.",
       visual: {
         type: "powerladder",
         base: "10",
@@ -78,6 +78,7 @@ export default {
           "🔟 Forma obligatoria: a · 10ⁿ con 1 ≤ a < 10.",
           "🚀 Número grande → exponente positivo; número chico (0,00…) → negativo.",
           "➕ Al multiplicar potencias de 10, suma los exponentes.",
+          "⚠️ Cuidado: nunca dejes a ≥ 10 ni a < 1 (52 · 10⁵ no es notación científica).",
         ],
       },
       eq: "",

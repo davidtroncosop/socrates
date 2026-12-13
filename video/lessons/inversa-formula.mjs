@@ -37,7 +37,7 @@ export default {
       eq: "f(2) = 5  ⇒  f⁻¹(5) = {{2}}",
     },
     {
-      say: "Para encontrar la fórmula algebraica de la inversa en tres pasos: escribe ye igual dos equis más uno, intercambia equis con ye, y despeja la nueva ye.",
+      say: "Para encontrar la fórmula algebraica de la inversa en tres pasos: escribe ye igual dos equis más uno, intercambia equis con ye, y despeja la nueva ye. Ojo con la trampa: efe a la menos uno nunca significa uno dividido en efe, sino la función que deshace el camino al revés.",
       visual: {
         type: "lines",
         lines: [
@@ -69,6 +69,7 @@ export default {
           "🪞 Gráficamente, f⁻¹ es el reflejo de f sobre y = x.",
           "🔄 Si (a, b) está en f, entonces (b, a) está en f⁻¹.",
           "⚙️ Fórmula: escribe y = f(x), cambia x ↔ y y despeja y.",
+          "⚠️ Cuidado: f⁻¹(x) es la función inversa, nunca 1 / f(x).",
         ],
       },
       eq: "",

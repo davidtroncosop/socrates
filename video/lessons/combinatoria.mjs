@@ -8,7 +8,7 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "Abres el clóset: tienes cuatro poleras y tres pantalones. ¿Cuántas tenidas distintas puedes armar?",
+      say: "La combinatoria consiste en contar todas las formas distintas de combinar opciones sin tener que listarlas una por una. Imagina el truco del árbol del clóset: tienes cuatro poleras y tres pantalones; ¿cuántas tenidas distintas puedes armar?",
       visual: { type: "cards", items: [{ icon: "👕", title: "4 poleras", text: "" }, { icon: "👖", title: "3 pantalones", text: "" }] },
     },
     {

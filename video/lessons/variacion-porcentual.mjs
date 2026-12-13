@@ -15,7 +15,7 @@ export default {
       eq: "12.000 · 0,75 = {{9.000}}",
     },
     {
-      say: "Un aumento estira la barra. Un pasaje de seis mil sube un quince por ciento: al cien por ciento se le pega un trozo de quince. Ahora vale el ciento quince por ciento: multiplicas por uno coma quince.",
+      say: "Imagina el precio como una barra elástica del cien por ciento que se encoge con descuentos o se estira con aumentos. Un pasaje de seis mil sube un quince por ciento: al cien por ciento se le pega un trozo de quince y ahora vale el ciento quince por ciento, así que multiplicas por uno coma quince.",
       visual: { type: "bars", ymax: 8000, ystep: 2000, bars: [{ label: "Antes (100 %)", values: [6000] }, { label: "Después (115 %)", values: [6000, 900] }], highlight: 1 },
       eq: "6.000 · 1,15 = {{6.900}}",
     },
@@ -24,7 +24,7 @@ export default {
       visual: { type: "table", headers: ["Cambio", "Factor"], rows: [["−25 %", "0,75"], ["−10 %", "0,9"], ["+15 %", "1,15"], ["+50 %", "1,5"]] },
     },
     {
-      say: "¿Y en qué porcentaje cambió algo? Un club pasó de sesenta a setenta y cinco socios. Aumentó quince, y quince de sesenta es un cuarto: veinticinco por ciento. Siempre se compara con el valor de antes.",
+      say: "¿Y en qué porcentaje cambió algo? Un club pasó de sesenta a setenta y cinco socios. Aumentó quince, y quince de sesenta es un cuarto: veinticinco por ciento. Ojo con la trampa: nunca dividas por el valor nuevo en vez del inicial, ni creas que subir diez por ciento y bajar diez por ciento vuelve al mismo precio.",
       visual: { type: "lines", lines: ["75 − 60 = 15", "15 ÷ 60 = 0,25 = {{25 %}}"] },
     },
     {
@@ -32,7 +32,7 @@ export default {
       visual: {
         type: "list",
         title: "La Barra Elástica del 100%",
-        items: ["⬇️ Descuento de p %: · (1 − p/100).", "⬆️ Aumento de p %: · (1 + p/100).", "📐 % de cambio = cambio ÷ valor inicial."],
+        items: ["⬇️ Descuento de p %: · (1 − p/100).", "⬆️ Aumento de p %: · (1 + p/100).", "📐 % de cambio = cambio ÷ valor inicial.", "⚠️ Ojo con la trampa: divide siempre por el valor inicial, nunca por el valor final."],
       },
     },
   ],

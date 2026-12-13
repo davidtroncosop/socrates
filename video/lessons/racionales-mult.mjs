@@ -11,7 +11,7 @@ export default {
       visual: { type: "cards", items: [{ icon: "🍫", title: "Parte de una parte", text: "el número" }, { icon: "🔄", title: "Media vuelta", text: "el signo" }] },
     },
     {
-      say: "Menos un medio por dos tercios. Primero el tamaño: la mitad de dos tercios es un tercio.",
+      say: "Menos un medio por dos tercios. Imagina una barra de chocolate donde cortas dos tercios y luego tomas la mitad: el truco es ver la multiplicación como una parte de una parte, así que la mitad de dos tercios es un tercio.",
       visual: { type: "bar", total: "1 entero", parts: 6, filled: 2, partLabel: "1/6", caption: "la mitad de 2/3 = 2/6 = 1/3" },
       eq: "1/2 · 2/3 = {{1/3}}",
     },
@@ -42,7 +42,7 @@ export default {
       eq: "−1,5 · 3 = {{−4,5}}",
     },
     {
-      say: "Para dividir, pregunta cuántas veces cabe. Menos dos tercios dividido en un tercio: en dos tercios caben dos tercios, y como hay un signo menos, el resultado es menos dos.",
+      say: "Para dividir, pregunta cuántas veces cabe. Menos dos tercios dividido en un tercio: en dos tercios caben dos tercios, y como hay un signo menos, el resultado es menos dos. Ojo con la trampa: nunca busques denominador común para multiplicar ni digas que menos por menos da menos.",
       visual: { type: "bar", total: "2/3", parts: 2, filled: 2, partLabel: "1/3", caption: "caben 2 tercios → con el signo, −2" },
       eq: "−2/3 ÷ 1/3 = {{−2}}",
     },
@@ -51,7 +51,7 @@ export default {
       visual: {
         type: "list",
         title: "Parte de una Parte, con Media Vuelta",
-        items: ["🍫 · es una parte de una parte.", "🔍 ÷ es cuántas veces cabe.", "🔄 Signos iguales: +. Distintos: −."],
+        items: ["🍫 · es una parte de una parte.", "🔍 ÷ es cuántas veces cabe.", "🔄 Signos iguales: +. Distintos: −.", "⚠️ Ojo con la trampa: no busques denominador común para multiplicar, y (−)·(−) siempre da +."],
       },
     },
   ],

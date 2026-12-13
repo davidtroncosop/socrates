@@ -7,7 +7,7 @@ export default {
   grade: "Base",
   beats: [
     {
-      say: "Toma una barra de chocolate cortada en dos partes iguales, y quédate con una: media barra.",
+      say: "Las fracciones equivalentes son fracciones escritas con números distintos que representan exactamente la misma cantidad. Toma una barra de chocolate cortada en dos partes iguales y quédate con una: media barra.",
       visual: bar(2, 1, "1/2", "1/2"),
     },
     {

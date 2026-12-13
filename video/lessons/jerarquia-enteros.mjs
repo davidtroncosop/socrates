@@ -9,7 +9,7 @@ export default {
   grade: "7° Básico",
   beats: [
     {
-      say: "Con números negativos el orden no cambia. Las multiplicaciones y divisiones son paquetes cerrados: primero los abres, de izquierda a derecha. Recién después mueves el ascensor: sumar es subir y restar es bajar.",
+      say: "La jerarquía de operaciones es el orden fijo que indica qué se resuelve primero: PAPOMUDAS, y con números negativos no cambia. Las multiplicaciones y divisiones son paquetes cerrados: primero los abres de izquierda a derecha, y recién después mueves el ascensor para sumar y restar.",
       visual: { type: "cards", items: [{ icon: "🛗", title: "La misma jerarquía, también bajo cero", text: "Primero los paquetes; después subes o bajas en el ascensor" }] },
     },
     {
@@ -23,7 +23,7 @@ export default {
       eq: "−8 + 12 = 4",
     },
     {
-      say: "Si hubieras sumado primero, menos ocho más dos, y después por seis, te daría menos treinta y seis. Muy lejos: por eso el orden importa.",
+      say: "Ojo con la trampa: nunca resuelvas de corrido saltándote PAPOMUDAS. Si hubieras sumado primero menos ocho más dos y después por seis, te daría menos treinta y seis, un resultado totalmente distinto.",
       visual: { type: "cards", items: [{ icon: "⚠️", title: "Si sumas primero", text: "(−8 + 2) · 6 = −36: otra cuenta distinta" }] },
       eq: "",
     },
@@ -56,7 +56,7 @@ export default {
       visual: {
         type: "list",
         title: "Paquetes Cerrados y Ascensor",
-        items: ["🎁 Paréntesis primero.", "📦 Después multiplicaciones y divisiones.", "🛗 Al final sumas y restas: sube o baja en el ascensor."],
+        items: ["🎁 Paréntesis primero.", "📦 Después multiplicaciones y divisiones.", "🛗 Al final sumas y restas: sube o baja en el ascensor.", "⚠️ Ojo: nunca sumes antes de multiplicar; sigue PAPOMUDAS."],
       },
     },
   ],

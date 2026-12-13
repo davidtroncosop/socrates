@@ -7,7 +7,7 @@ export default {
   grade: "Base",
   beats: [
     {
-      say: "Imagina abrir tu billetera con monedas de uno, de diez y de cien pesos. En los números pasa igual: cada cifra vale según la moneda de su lugar.",
+      say: "El valor posicional indica cuánto vale cada dígito según el lugar que ocupa dentro de un número. Imagina abrir tu billetera con monedas de uno, de diez y de cien pesos: en los números pasa igual, cada cifra vale según la moneda de su lugar.",
       visual: { type: "cards", items: [{ icon: "💰", title: "Monedas de $1, $10 y $100", text: "Cada cifra vale según la moneda de su posición" }] },
     },
     {

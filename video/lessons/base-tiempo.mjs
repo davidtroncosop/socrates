@@ -15,7 +15,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "El tiempo nunca va de cien en cien: va de sesenta en sesenta. En el círculo del reloj, una vuelta entera son sesenta minutos, media vuelta son treinta minutos y un cuarto de vuelta son quince.",
+      say: "El tiempo mide cuánto dura un suceso o cuánto pasa entre dos instantes, usando horas, minutos y segundos. A diferencia de los metros, el tiempo nunca va de cien en cien, sino de sesenta en sesenta: en el círculo del reloj, una vuelta entera son sesenta minutos, media vuelta son treinta y un cuarto de vuelta son quince.",
       visual: { type: "sector", angle: 180, label: "Media vuelta = 0,5 h = 30 min" },
       eq: "1 h = {{60 min}}",
     },

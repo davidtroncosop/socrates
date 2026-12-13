@@ -34,7 +34,7 @@ export default {
       eq: "3 cámaras: Frente · Arriba · De lado",
     },
     {
-      say: "Fíjate en un muro de cinco cubos de largo por cuatro de alto: de frente ves todos los veinte cuadrados, pero desde arriba solo ves la fila superior de cinco cuadrados.",
+      say: "Fíjate en un muro de cinco cubos de largo por cuatro de alto: de frente ves todos los veinte cuadrados, pero desde arriba solo ves la fila superior de cinco cuadrados. Ojo con la trampa: en la vista desde arriba nunca cuentes los cubos ocultos debajo del techo, ni aceptes una red cuyas caras se superpongan al doblar.",
       visual: {
         type: "lines",
         lines: [
@@ -54,6 +54,7 @@ export default {
           "📦 Red de un prisma: n + 2 figuras · Pirámide: n + 1 figuras.",
           "🔦 Vista de frente: ancho × alto visible.",
           "🎯 Vista desde arriba: solo la huella del techo.",
+          "⚠️ Trampa: desde arriba no cuentes cubos ocultos debajo, y en una red las caras no se superponen.",
         ],
       },
       eq: "",

@@ -7,7 +7,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Una letra en álgebra es como el sobre de la incógnita: un sobre cerrado que guarda un número adentro, y ese número puede cambiar.",
+      say: "Una expresión algebraica es una combinación de números, letras y operaciones que representa un valor que puede cambiar. Cada letra funciona como el sobre de la incógnita: un sobre cerrado que guarda un número adentro.",
       visual: { type: "cards", items: [{ icon: "✉️", title: "El sobre guarda un número", text: "n puede valer 4, 10 o cualquier otro" }] },
     },
     {

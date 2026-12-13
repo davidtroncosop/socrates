@@ -10,7 +10,7 @@ export default {
   grade: "Base",
   beats: [
     {
-      say: "Imagina ordenar cuatro bandejas con tres galletas cada una formando un rectángulo de doce galletas. Multiplicar es contar esa parrilla de filas iguales, y con unos atajos que se ven en la parrilla no necesitas memorizar todas las tablas.",
+      say: "Multiplicar es sumar varias veces el mismo número de forma rápida contando grupos iguales. Imagina ordenar cuatro bandejas con tres galletas cada una formando una parrilla de doce galletas: con unos atajos visuales no necesitas memorizar todas las tablas.",
       visual: { type: "tokens", size: 64, groups: [group, { op: "+" }, group, { op: "+" }, group, { op: "+" }, group] },
       eq: "4 · 3 = 3 + 3 + 3 + 3 = 12",
     },
@@ -38,7 +38,7 @@ export default {
       eq: "6 · 10 = 60",
     },
     {
-      say: "Ahora recorta una columna: quitas una fila de seis. Quedan nueve columnas: sesenta menos seis, cincuenta y cuatro.",
+      say: "Ahora recorta una columna: quitas una fila de seis. Quedan nueve columnas: sesenta menos seis, cincuenta y cuatro. Ojo con la trampa: en el atajo por nueve nunca restes uno ni restes nueve; siempre resta el número que estás multiplicando, aquí el seis.",
       visual: grid(9, 6, { base: "9", height: "6" }),
       eq: "6 · 9 = 60 − 6 = {{54}}",
     },
@@ -60,7 +60,7 @@ export default {
       visual: {
         type: "list",
         title: "La Parrilla que se Recorta",
-        items: ["✌️ · 2: el doble. · 4: el doble del doble.", "✂️ · 5: la mitad de · 10.", "➖ · 9: · 10 menos una vez.", "🔗 Si no recuerdas uno, combina atajos."],
+        items: ["✌️ · 2: el doble. · 4: el doble del doble.", "✂️ · 5: la mitad de · 10.", "➖ · 9: · 10 menos una vez.", "🔗 Si no recuerdas uno, combina atajos.", "⚠️ Trampa en · 9: resta el número que multiplicas (60 − 6), nunca 1 ni 9."],
       },
     },
   ],

@@ -7,7 +7,7 @@ export default {
   grade: "4° Medio",
   beats: [
     {
-      say: "En la vida real casi nunca tienes una sola restricción: quieres comprar al menos dos entradas, pero sin pasarte de diez mil pesos. Un sistema de inecuaciones busca la zona donde cumplen las dos condiciones a la vez.",
+      say: "Un sistema de inecuaciones lineales es un conjunto de dos o más desigualdades que deben cumplirse al mismo tiempo, y resolverlo consiste en hallar la zona común donde valen todas. En la vida real casi nunca tienes una sola restricción: quieres comprar al menos dos entradas, pero sin pasarte de diez mil pesos.",
       visual: {
         type: "cards",
         items: [
@@ -31,7 +31,7 @@ export default {
       eq: "x ≥ 1   ∩   x < 6",
     },
     {
-      say: "La solución del sistema es solo la zona donde se cruzan las dos flechas: entre uno y seis. Ojo con los bordes: como tiene rayita abajo, el uno sí entra; como el seis es estricto, el seis queda fuera.",
+      say: "Imagina dos focos de colores apuntando sobre la recta: la solución del sistema es solo la zona iluminada por ambos focos a la vez, entre uno y seis. Ojo con los bordes: como tiene rayita abajo, el uno sí entra; como el seis es estricto, el seis queda fuera.",
       visual: line([{ from: 1, to: 6, label: "1 ≤ x < 6", row: 0 }], { marker: 1 }),
       eq: "Enteros: 1, 2, 3, 4, 5",
     },

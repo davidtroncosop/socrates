@@ -11,7 +11,7 @@ export default {
       visual: { type: "plane", max: 13, points: pts.map(([x, y]) => [x, y, ""]) },
     },
     {
-      say: "La nube sube: quienes estudian más tienden a sacar más puntaje. Una recta que pasa por el medio de la nube se llama recta de ajuste.",
+      say: "La nube sube: quienes estudian más tienden a sacar más puntaje. Imagina una flecha que atraviesa el enjambre equilibrando los puntos arriba y abajo: esa recta que pasa por el medio de la nube se llama recta de ajuste.",
       visual: { type: "plane", max: 13, points: pts.map(([x, y]) => [x, y, ""]), line: [2, 1] },
       eq: "y = 2x + 1",
     },

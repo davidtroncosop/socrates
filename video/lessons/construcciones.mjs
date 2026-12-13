@@ -18,7 +18,7 @@ export default {
       eq: "12 ÷ 2 = {{6 cm}}",
     },
     {
-      say: "La bisectriz es el doblez exacto de un abanico: parte un ángulo en dos iguales. La bisectriz de setenta grados deja dos ángulos de treinta y cinco.",
+      say: "Imagina la bisectriz como el doblez exacto de un abanico: parte un ángulo en dos iguales. La bisectriz de setenta grados deja dos ángulos de treinta y cinco.",
       visual: { type: "angles", kind: "bisector", a: 70, labels: ["35°", "35°"], badge: "bisectriz" },
       eq: "70° ÷ 2 = {{35°}}",
     },
@@ -31,7 +31,7 @@ export default {
       visual: { type: "angles", kind: "medians", show: 3, badge: "G" },
     },
     {
-      say: "El centro de gravedad queda a dos tercios del vértice. Si la transversal mide doce centímetros, está a ocho del vértice y a cuatro del lado.",
+      say: "El centro de gravedad queda a dos tercios del vértice. Si la transversal mide doce centímetros, está a ocho del vértice y a cuatro del lado. Ojo con la trampa: nunca confundas simetral con bisectriz ni midas los dos tercios desde el lado, porque el tramo más largo siempre sale desde el vértice.",
       visual: { type: "bar", total: "Transversal de 12 cm", parts: 3, filled: 2, partLabel: "4 cm", caption: "Desde el vértice: 2/3 = 8 cm" },
       eq: "2/3 de 12 = {{8 cm}}",
     },
@@ -40,7 +40,7 @@ export default {
       visual: {
         type: "list",
         title: "La Frontera Justa y el Doblez",
-        items: ["📏 Simetral: mitad del segmento, en 90°.", "🪭 Bisectriz: dobla el ángulo en dos iguales.", "⚖️ Transversales: se cruzan en el centro de gravedad, a 2/3 del vértice."],
+        items: ["📏 Simetral: mitad del segmento, en 90°.", "🪭 Bisectriz: dobla el ángulo en dos iguales.", "⚖️ Transversales: se cruzan en el centro de gravedad, a 2/3 del vértice.", "⚠️ No confundas simetral (lados en 90°) con bisectriz (ángulos), ni midas 2/3 desde el lado."],
       },
     },
   ],

@@ -5,7 +5,7 @@ export default {
   grade: "4° Medio",
   beats: [
     {
-      say: "Imagina recorrer una galería de curvas donde el exponente decide la forma del cuadro. El primer cuadro es exponente par, como equis al cuadrado, que dibuja una U perfecta.",
+      say: "Una función potencia es una función de la forma f de equis igual a por equis elevado a ene, donde el exponente decide la forma de la curva. Imagina recorrer una galería de cuadros: el primero tiene exponente par, como equis al cuadrado, que dibuja una U perfecta.",
       visual: { type: "curve", f: { kind: "pow", n: 2 }, window: [-3, 3, -1, 9], points: [[-2, 4, "(−2, 4)"], [2, 4, "(2, 4)"]] },
       eq: "f(x) = x²",
     },

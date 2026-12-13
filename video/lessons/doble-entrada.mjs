@@ -6,7 +6,7 @@ export default {
   grade: "1° Medio",
   beats: [
     {
-      say: "Una tabla de doble entrada funciona como un cruce de calles: las filas dicen el curso y las columnas dicen el taller elegido. El número doce vive justo en la esquina del segundo A con música.",
+      say: "Una tabla de doble entrada es un cuadro que organiza y cruza dos variables a la vez, funcionando como un cruce de calles: las filas indican el curso y las columnas indican el taller elegido. El número doce vive justo en la esquina del segundo A con música.",
       visual: {
         type: "table",
         headers: ["Curso", "Música", "Arte", "Total"],

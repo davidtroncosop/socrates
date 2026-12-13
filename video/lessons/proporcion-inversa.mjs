@@ -16,7 +16,7 @@ export default {
       eq: "10 · 3 = {{30}}",
     },
     {
-      say: "Eso es una proporción inversa: cuando una cantidad sube, la otra baja. Lo que no cambia es el producto: el largo de la barra.",
+      say: "Eso es una proporción inversa: imagina un subibaja donde cuando una cantidad sube, la otra baja al mismo ritmo. Como en una barra de trabajo fija que se reparte, lo que nunca cambia es el producto: el largo de la barra.",
       visual: { type: "table", headers: ["Técnicos", "Horas", "Producto"], rows: [["5", "6", "30"], ["10", "3", "30"], ["6", "?", "30"]] },
     },
     {

@@ -13,7 +13,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Quieres una bicicleta de cuarenta y cinco mil pesos. Tienes nueve mil y puedes ahorrar seis mil cada semana. ¿Cuántas semanas necesitas?",
+      say: "Un problema de meta de ahorro consiste en calcular cuánto tiempo toma juntar el dinero que falta aportando una cuota fija cada período. Por ejemplo, quieres una bicicleta de cuarenta y cinco mil pesos, tienes nueve mil y ahorras seis mil cada semana: ¿cuántas semanas necesitas?",
       visual: { type: "cards", items: [{ icon: "🚲", title: "Meta: $45.000", text: "Tienes $9.000 · ahorras $6.000 por semana" }] },
     },
     {
@@ -32,7 +32,7 @@ export default {
       eq: "14.000 ÷ 4.000 = 3,5",
     },
     {
-      say: "Con tres semanas juntas doce mil: no llegas. Para subir ese trocito de escalón necesitas una semana entera más: cuatro semanas.",
+      say: "Ojo con la trampa: nunca redondees hacia abajo cuando queda un resto ni olvides restar primero lo que ya tenías. Con tres semanas juntas doce mil y no llegas; para subir ese trocito de escalón necesitas una semana entera más: cuatro semanas.",
       visual: { type: "lines", lines: ["3 semanas: 12.000 ✗", "{{4}} semanas: 16.000 ✓"] },
     },
     {
@@ -40,7 +40,7 @@ export default {
       visual: {
         type: "list",
         title: "La Escalera de la Alcancía",
-        items: ["1️⃣ Falta = meta − lo que tengo.", "2️⃣ Semanas = falta ÷ ahorro semanal.", "3️⃣ Si no es exacto, una semana más."],
+        items: ["1️⃣ Falta = meta − lo que tengo.", "2️⃣ Semanas = falta ÷ ahorro semanal.", "3️⃣ Si no es exacto, una semana más.", "⚠️ Cuidado: nunca redondees hacia abajo si aún falta dinero."],
       },
     },
   ],

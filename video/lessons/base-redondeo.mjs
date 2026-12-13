@@ -7,7 +7,7 @@ export default {
   grade: "Base",
   beats: [
     {
-      say: "Imagina una loma entre el cuarenta y el cincuenta, con la cima justo en el cuarenta y cinco. Si sueltas una pelota en el cuarenta y siete, ¿hacia qué lado rueda?",
+      say: "Redondear consiste en reemplazar un número por otro más cercano y terminado en ceros para calcular más fácil. Imagina una loma entre el cuarenta y el cincuenta, con la cima justo en el cuarenta y cinco: si sueltas una pelota en el cuarenta y siete, ¿hacia qué lado rueda?",
       visual: line(47),
     },
     {
@@ -21,7 +21,7 @@ export default {
       eq: "43 → 40",
     },
     {
-      say: "Para redondear a la centena miras la decena, que marca la loma. En trescientos sesenta y dos la decena es seis, desde cinco en adelante: rueda hacia cuatrocientos.",
+      say: "Para redondear a la centena miras la decena, que marca la loma. En trescientos sesenta y dos la decena es seis, desde cinco en adelante: rueda hacia cuatrocientos. Ojo con la trampa: después de redondear, todas las cifras de la derecha se vuelven cero; nunca escribas cuatrocientos sesenta y dos, ni mires el último dígito en vez del vecino inmediato.",
       visual: { type: "lines", lines: ["3[[6]]2", "6 es 5 o más → {{400}}"] },
       eq: "",
     },
@@ -34,7 +34,7 @@ export default {
       visual: {
         type: "list",
         title: "La Loma del 5",
-        items: ["👀 Mira la cifra de la derecha.", "⬆️ Desde 5: la pelota rueda hacia arriba.", "⬇️ Antes de 5: vuelve atrás.", "🔍 Estima con números redondos para revisar."],
+        items: ["👀 Mira la cifra de la derecha.", "⬆️ Desde 5: la pelota rueda hacia arriba.", "⬇️ Antes de 5: vuelve atrás.", "🔍 Estima con números redondos para revisar.", "⚠️ Trampa: tras redondear, la derecha pasa a cero (362 → 400, nunca 462)."],
       },
     },
   ],

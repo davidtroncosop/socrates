@@ -12,7 +12,7 @@ export default {
       eq: "(1, 4)",
     },
     {
-      say: "Para sumar vectores, pon uno detrás del otro: la cola del segundo en la punta del primero. Desde uno, cuatro, sigue el tres, menos dos.",
+      say: "Imagina el viaje de un mapa donde encadenas dos vuelos seguidos: para sumar vectores, pon uno detrás del otro como una cadena, la cola del segundo en la punta del primero. Desde uno, cuatro, sigue el tres, menos dos.",
       visual: plane({ vectors: [[[0, 0], [1, 4]]], vector: [[1, 4], [3, -2]], points: [[0, 0, "inicio"], [1, 4], [4, 2]] }),
       eq: "(1, 4) + (3, −2)",
     },
@@ -22,7 +22,7 @@ export default {
       eq: "(1 + 3, 4 − 2) = {{(4, 2)}}",
     },
     {
-      say: "El largo de un vector se llama módulo. El vector cinco, doce forma un triángulo rectángulo: por Pitágoras, raíz de veinticinco más ciento cuarenta y cuatro, trece.",
+      say: "El largo de un vector se llama módulo. El vector cinco, doce forma un triángulo rectángulo: por Pitágoras, raíz de veinticinco más ciento cuarenta y cuatro, trece. Ojo con la trampa: nunca sumes cinco más doce para sacar el módulo, ni mezcles equis con ye al sumar dos vectores.",
       visual: { type: "plane", min: -1, max: 13, vector: [[0, 0], [5, 12]], walk: [5, 12], points: [[0, 0, ""], [5, 12]] },
       eq: "|(5, 12)| = √(25 + 144) = {{13}}",
     },
@@ -36,7 +36,7 @@ export default {
       visual: {
         type: "list",
         title: "La Flecha del Viaje",
-        items: ["➡️ Suma punta con cola: componente a componente.", "📏 Módulo: √(a² + b²).", "✖️ k · (a, b) = (ka, kb)."],
+        items: ["➡️ Suma punta con cola: componente a componente.", "📏 Módulo: √(a² + b²).", "✖️ k · (a, b) = (ka, kb).", "⚠️ Ojo con la trampa: el módulo no es a + b (usa Pitágoras), y jamás mezcles x con y."],
       },
     },
   ],

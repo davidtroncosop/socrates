@@ -35,7 +35,7 @@ export default {
       eq: "P(Cara y 6) = 1/2 · 1/6 = {{1/12}}",
     },
     {
-      say: "Lo mismo con dos lanzamientos de una ruleta dividida en tres colores iguales: sacar verde dos veces seguidas es un tercio por un tercio, un noveno.",
+      say: "Lo mismo con dos lanzamientos de una ruleta dividida en tres colores iguales: sacar verde dos veces seguidas es un tercio por un tercio, un noveno. Ojo con la trampa: nunca sumes cuando el problema dice «y» en eventos independientes, ni multipliques cuando dice «o» en casos excluyentes.",
       visual: {
         type: "probspace",
         kind: "tree",
@@ -53,7 +53,7 @@ export default {
       visual: {
         type: "list",
         title: "El Árbol «Y» y «O»",
-        items: ["➕ «O» (excluyentes): suma probabilidades.", "✖️ «Y» (independientes): multiplica probabilidades.", "🌳 Si dudas, dibuja el árbol de caminos."],
+        items: ["➕ «O» (excluyentes): suma probabilidades.", "✖️ «Y» (independientes): multiplica probabilidades.", "🌳 Si dudas, dibuja el árbol de caminos.", "⚠️ Ojo con la trampa: nunca sumes en «Y» ni multipliques en «O»."],
       },
       eq: "",
     },

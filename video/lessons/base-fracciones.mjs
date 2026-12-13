@@ -7,7 +7,7 @@ export default {
   grade: "Base",
   beats: [
     {
-      say: "Imagina una barra de chocolate cortada en cuatro trozos del mismo tamaño. Una fracción cuenta esos trozos iguales.",
+      say: "Una fracción es un número que representa una o más partes iguales de un entero o de un grupo. Imagina una barra de chocolate cortada en cuatro trozos del mismo tamaño: una fracción indica cuántos de esos trozos iguales tomas.",
       visual: bar("1 barra entera", 4, 0, "1/4", "Cortada en 4 trozos iguales"),
     },
     {

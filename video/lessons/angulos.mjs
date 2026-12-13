@@ -30,7 +30,7 @@ export default {
       eq: "180° − 110° = 70°",
     },
     {
-      say: "Un cuadrilátero se parte en dos triángulos, es decir, dos abanicos completos. Por eso sus cuatro ángulos siempre suman trescientos sesenta grados.",
+      say: "Un cuadrilátero se parte en dos triángulos, es decir, dos abanicos completos. Por eso sus cuatro ángulos siempre suman trescientos sesenta grados. Ojo con la trampa: nunca uses trescientos sesenta en un triángulo ni creas que un triángulo más grande suma más de ciento ochenta.",
       visual: { type: "angles", kind: "quad", labels: ["?", "?", "?", "?"] },
       eq: "2 · 180° = 360°",
     },
@@ -39,7 +39,7 @@ export default {
       visual: {
         type: "list",
         title: "El Abanico de 180°",
-        items: ["🪭 Recta y triángulo llenan 180°.", "✖️ Opuestos por el vértice: iguales.", "◻️ Cuadrilátero: 2 abanicos = 360°."],
+        items: ["🪭 Recta y triángulo llenan 180°.", "✖️ Opuestos por el vértice: iguales.", "◻️ Cuadrilátero: 2 abanicos = 360°.", "⚠️ Trampa: ningún triángulo suma 360°; por grande que sea, siempre da 180°."],
       },
       eq: "",
     },

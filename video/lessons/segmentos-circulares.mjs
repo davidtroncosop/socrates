@@ -16,7 +16,7 @@ export default {
       eq: "P_sector = arco + {{2 · r}}",
     },
     {
-      say: "Con ángulo noventa grados, el arco es un cuarto de la circunferencia: un cuarto de dos por tres coma catorce por cuatro da seis coma veintiocho. Sumando los dos radios de cuatro, el perímetro es catorce coma veintiocho centímetros.",
+      say: "Con ángulo noventa grados, el arco es un cuarto de la circunferencia: un cuarto de dos por tres coma catorce por cuatro da seis coma veintiocho. Sumando los dos radios de cuatro, el perímetro es catorce coma veintiocho centímetros. Ojo con la trampa: nunca entregues solo el arco como perímetro del sector, porque sin los dos radios rectos el borde queda abierto.",
       visual: {
         type: "lines",
         lines: [
@@ -57,7 +57,7 @@ export default {
         items: [
           "🛞 Perímetro del sector = arco + 2r (no olvides los dos radios).",
           "🍕 Área del segmento = área del sector − área del triángulo.",
-          "⚠️ En un semicírculo (180°), el perímetro es π·r + 2r.",
+          "⚠️ Ojo con la trampa: nunca olvides sumar los dos radios al arco (en un semicírculo: π·r + 2r).",
         ],
       },
       eq: "",

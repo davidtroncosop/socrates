@@ -9,7 +9,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Piensa en las décimas como monedas de diez centavos: cero coma tres son tres monedas. Cero coma tres por cinco son cinco grupos de tres monedas: quince monedas.",
+      say: "Multiplicar un decimal significa repetir partes de un entero varias veces, y dividirlo consiste en repartir esas partes en grupos iguales. Piensa en las décimas como monedas de diez centavos: cero coma tres son tres monedas, y cero coma tres por cinco son cinco grupos de tres monedas, quince monedas.",
       visual: { type: "tokens", size: 46, groups: [coins(3, "0,3"), coins(3, "0,3"), coins(3, "0,3"), coins(3, "0,3"), coins(3, "0,3")] },
       eq: "0,3 · 5 = 15 décimas",
     },
@@ -23,7 +23,7 @@ export default {
       visual: { type: "lines", lines: ["3 · 5 = 15", "1 decimal → {{1,5}}"] },
     },
     {
-      say: "Por diez, cada décima se vuelve un entero: diez monedas de diez centavos forman un peso. Las cifras suben un lugar: las décimas pasan a unidades y las unidades, a decenas. Tres coma siete por diez es treinta y siete: la coma se corrió un lugar a la derecha.",
+      say: "Por diez, cada décima se vuelve un entero: diez monedas de diez centavos forman un peso. Las cifras suben un lugar: las décimas pasan a unidades y las unidades, a decenas. Tres coma siete por diez es treinta y siete: la coma se corrió un lugar a la derecha. Ojo con la trampa: nunca agregues un cero al final dejando tres coma setenta, porque eso no cambia el valor.",
       visual: { type: "table", headers: ["", "D", "U", ",", "d"], rows: [["3,7", "", "3", ",", "7"], ["· 10", "3", "7", ",", ""]] },
       eq: "3,7 · 10 = {{37}}",
     },
@@ -45,7 +45,7 @@ export default {
       visual: {
         type: "list",
         title: "Décimas que se Vuelven Enteros",
-        items: ["🪙 Una décima = una moneda de 0,1.", "🔟 10 décimas = 1 entero.", "⬆️ · 10: cada décima se vuelve un entero; las cifras suben un lugar.", "➗ Para dividir, reparte enteros y décimas."],
+        items: ["🪙 Una décima = una moneda de 0,1.", "🔟 10 décimas = 1 entero.", "⬆️ · 10: cada décima se vuelve un entero; las cifras suben un lugar.", "➗ Para dividir, reparte enteros y décimas.", "⚠️ Al multiplicar un decimal por 10, corre la coma: nunca agregues un cero al final."],
       },
     },
   ],

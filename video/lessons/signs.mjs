@@ -10,7 +10,7 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "Imagina caminar sobre una calle numerada dando medias vueltas con cada signo menos, y un cartero que reparte multiplicaciones en cada casa del paréntesis. Con las medias vueltas harás las paces con los signos.",
+      say: "La regla de los signos indica qué signo tiene el resultado al multiplicar o dividir números positivos y negativos. Imagina caminar sobre una calle numerada dando medias vueltas con cada signo menos, y un cartero que reparte multiplicaciones en cada casa del paréntesis. Con las medias vueltas harás las paces con los signos.",
       visual: { type: "cards", items: [{ icon: "🧭", title: "Las Medias Vueltas", text: "Cada menos da media vuelta; el cartero reparte en cada casa" }] },
     },
     {
@@ -46,7 +46,7 @@ export default {
       eq: "−2(x − 3)",
     },
     {
-      say: "Primera casa: menos dos por equis, menos dos equis. Segunda casa: menos dos por menos tres. Dos medias vueltas: más seis.",
+      say: "Primera casa: menos dos por equis, menos dos equis. Segunda casa: menos dos por menos tres. Dos medias vueltas: más seis. Ojo con la trampa: nunca olvides multiplicar el signo menos por el segundo término del paréntesis; menos dos por menos tres da más seis, nunca menos seis.",
       visual: { type: "lines", lines: ["−2 · x = [[−2x]]", "−2 · (−3) = [[+6]]"] },
     },
     {
@@ -76,7 +76,7 @@ export default {
       visual: {
         type: "list",
         title: "Las Medias Vueltas",
-        items: ["🔄 Cada signo menos da media vuelta: dos se cancelan.", "📬 El número de afuera multiplica a todos dentro del paréntesis."],
+        items: ["🔄 Cada signo menos da media vuelta: dos se cancelan.", "📬 El número de afuera multiplica a todos dentro del paréntesis.", "⚠️ Ojo con la trampa: nunca olvides repartir el signo menos al segundo término del paréntesis."],
       },
     },
   ],

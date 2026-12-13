@@ -5,7 +5,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Imagina un termómetro de la certeza que va desde cero hasta cien por ciento. Si algo no puede pasar jamás, está en cero y es imposible. Si pasa sí o sí en todos los casos, está al máximo y es seguro.",
+      say: "La posibilidad indica qué tan seguro, probable o imposible es que ocurra un suceso al azar. Imagina un termómetro de la certeza que va desde cero hasta cien por ciento: si algo no puede pasar jamás, está en cero y es imposible; si pasa sí o sí en todos los casos, está al máximo y es seguro.",
       visual: {
         type: "prob_urn3d",
         groups: [{ color: "blue", count: 6, label: "Azul", highlight: true }],

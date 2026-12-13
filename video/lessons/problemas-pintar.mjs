@@ -5,7 +5,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Quieres pintar un muro de seis metros de largo y tres de alto. Cada tarro de pintura alcanza para cuatro metros cuadrados. ¿Cuántos tarros compras?",
+      say: "Resolver problemas de pintar y embaldosar consiste en calcular el área total de una superficie y dividirla por lo que cubre cada tarro o caja. Quieres pintar un muro de seis metros de largo y tres de alto. Cada tarro de pintura alcanza para cuatro metros cuadrados. ¿Cuántos tarros compras?",
       visual: { type: "shape", kind: "rect", base: 6, height: 3, grid: true, labels: { base: "6 m", height: "3 m" } },
     },
     {

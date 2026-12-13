@@ -18,7 +18,7 @@ export default {
   grade: "3° Medio",
   beats: [
     {
-      say: "Imagina un banco muy generoso: paga cien por ciento de interés al año. Un peso se convierte en dos.",
+      say: "El número e es una constante matemática cercana a dos coma siete uno ocho que representa el límite del crecimiento continuo. Imagina un banco muy generoso: paga cien por ciento de interés al año, así que un peso se convierte en dos.",
       visual: banco(1),
     },
     {

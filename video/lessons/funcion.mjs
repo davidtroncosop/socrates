@@ -32,7 +32,7 @@ export default {
       visual: chart({ points: [0, 1, 2, 3, 4, 5], stairs: true, line: true, highlight: 3 }),
     },
     {
-      say: "En f de equis igual a eme equis más ene: eme es la pendiente, cuánto sube en cada paso; y ene es el punto de partida.",
+      say: "En f de equis igual a eme equis más ene: eme es la pendiente, cuánto sube en cada paso; y ene es el punto de partida. Ojo con la trampa: nunca confundas eme con ene; la pendiente siempre acompaña a la equis, aunque la fórmula venga escrita al revés.",
       visual: {
         type: "cards",
         items: [
@@ -52,7 +52,7 @@ export default {
       visual: {
         type: "list",
         title: "La Entrada al Parque",
-        items: ["🎡 n: la entrada fija (cuando x = 0).", "🧗 m: lo que suma o resta cada juego.", "🔁 Para evaluar, reemplaza x y calcula."],
+        items: ["🎡 n: la entrada fija (cuando x = 0).", "🧗 m: lo que suma o resta cada juego.", "🔁 Para evaluar, reemplaza x y calcula.", "⚠️ Ojo: m siempre acompaña a x; n es el valor solo."],
       },
     },
   ],

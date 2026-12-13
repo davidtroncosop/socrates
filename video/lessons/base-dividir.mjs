@@ -7,7 +7,7 @@ export default {
   grade: "Base",
   beats: [
     {
-      say: "Imagina que repartes monedas entre tres amigos: tienes doce monedas y das vueltas parejas, una para cada uno.",
+      say: "Dividir consiste en repartir una cantidad en partes iguales o averiguar cuántos grupos del mismo tamaño caben en ella. Imagina que repartes doce monedas entre tres amigos y das vueltas parejas, una para cada uno.",
       visual: { type: "tokens", size: 66, groups: [candies(12, "12 monedas")] },
       eq: "12 ÷ 3",
     },

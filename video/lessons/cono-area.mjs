@@ -37,7 +37,7 @@ export default {
       eq: "Área lateral = {{π · r · g}}",
     },
     {
-      say: "Con radio cinco y generatriz trece, el manto mide tres coma catorce por cinco por trece: doscientos cuatro coma uno centímetros cuadrados.",
+      say: "Con radio cinco y generatriz trece, el manto mide tres coma catorce por cinco por trece: doscientos cuatro coma uno centímetros cuadrados. Ojo con la trampa: nunca uses la altura vertical h en vez de la generatriz inclinada g para calcular el manto.",
       visual: {
         type: "lines",
         lines: [
@@ -65,6 +65,7 @@ export default {
           "📐 Generatriz con Pitágoras: g = √(r² + h²).",
           "🎩 Manto lateral: π · r · g (usa g, nunca la altura h).",
           "🍕 Área total = manto (π·r·g) + tapa circular (π·r²).",
+          "⚠️ Trampa clásica: usa siempre la generatriz g, nunca la altura h.",
         ],
       },
       eq: "",

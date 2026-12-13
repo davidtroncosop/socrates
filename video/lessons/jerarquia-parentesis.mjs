@@ -33,7 +33,7 @@ export default {
       eq: "(2 + 5) · 3 = 7 · 3 = {{21}}",
     },
     {
-      say: "Mismos números, distinta respuesta: poner una caja alrededor de dos más cinco obliga a resolver la suma primero, y por eso el resultado cambia de diecisiete a veintiuno.",
+      say: "Ojo con la trampa: nunca ignores los paréntesis ni resuelvas todo de corrido. En PAPOMUDAS los paréntesis mandan primeros: poner una caja alrededor de dos más cinco obliga a sumar antes de multiplicar, cambiando el resultado de diecisiete a veintiuno.",
       visual: {
         type: "machine",
         input: "2 y 5",
@@ -91,6 +91,7 @@ export default {
           "🎯 Cajas dentro de cajas: abre siempre de adentro hacia afuera.",
           "✖️ Después multiplica y divide antes de sumar y restar.",
           "🪆 Como muñecas rusas: de la más chica a la más grande.",
+          "⚠️ Ojo: en PAPOMUDAS nunca saltes los paréntesis; siempre van primero.",
         ],
       },
       eq: "",

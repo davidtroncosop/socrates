@@ -6,7 +6,7 @@ export default {
   grade: "4° Medio",
   beats: [
     {
-      say: "Cuando te ofrecen un sueldo bruto de ochocientos mil pesos, esa es la barra completa del cien por ciento antes de descuentos. De ahí se recortan dos bloques legales: salud y AFP.",
+      say: "Imagina tu sueldo bruto como una barra o torta entera de ochocientos mil pesos antes de cortar tajadas: esa es la barra completa del cien por ciento antes de descuentos, y de ahí se recortan dos bloques legales, salud y AFP.",
       visual: {
         type: "bars3d",
         stacked: true,

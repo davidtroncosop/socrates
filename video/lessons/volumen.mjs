@@ -29,7 +29,7 @@ export default {
       eq: "(6 · 4 ÷ 2) · 8 = 12 · 8 = {{96 cm³}}",
     },
     {
-      say: "Un cilindro, como un tarro, tiene un círculo de piso. Con radio tres, una capa mide tres coma catorce por nueve: veintiocho coma veintiséis. Con cuatro de alto: ciento trece coma cero cuatro.",
+      say: "Un cilindro, como un tarro, tiene un círculo de piso. Con radio tres, una capa mide tres coma catorce por nueve: veintiocho coma veintiséis. Con cuatro de alto: ciento trece coma cero cuatro. Ojo con la trampa: nunca uses el diámetro en vez del radio en pi por erre al cuadrado, ni confundas el perímetro del piso con el área de la base.",
       visual: { type: "sector", angle: 360, r: "3 cm", label: "base: 3,14 · 9 = 28,26 cm²" },
       eq: "28,26 · 4 = {{113,04 cm³}}",
     },
@@ -38,7 +38,7 @@ export default {
       visual: {
         type: "list",
         title: "El Edificio por Pisos",
-        items: ["🟦 Piso: área de la base.", "📚 Capas: la altura.", "✖️ V = base · altura.", "🥫 Cilindro: base = π · r²."],
+        items: ["🟦 Piso: área de la base.", "📚 Capas: la altura.", "✖️ V = base · altura.", "🥫 Cilindro: base = π · r².", "⚠️ Ojo con la trampa: usa el radio (no el diámetro) en π · r², y nunca uses el perímetro como base."],
       },
     },
   ],

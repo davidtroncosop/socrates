@@ -9,7 +9,7 @@ export default {
       visual: { type: "bars", ymax: 16, ystep: 4, bars: [{ label: "manzana", values: [8] }, { label: "plátano", values: [15] }, { label: "pera", values: [6] }, { label: "naranja", values: [11] }] },
     },
     {
-      say: "Con la escala leída, ves al instante que ganó el plátano con quince votos y que la pera tiene menos: seis.",
+      say: "Con la escala leída, ves al instante que ganó el plátano con quince votos y que la pera tiene menos: seis. Ojo con la trampa: nunca cuentes cuadritos de uno en uno sin revisar de cuánto en cuánto sube el eje.",
       visual: { type: "bars", ymax: 16, ystep: 4, highlight: 1, bars: [{ label: "manzana", values: [8] }, { label: "plátano", values: [15] }, { label: "pera", values: [6] }, { label: "naranja", values: [11] }] },
     },
     {
@@ -37,7 +37,7 @@ export default {
       visual: {
         type: "list",
         title: "El Mapa sin Leyenda",
-        items: ["🗺️ Lee primero qué mide cada eje y su escala.", "📊 En barras, compara las alturas según la leyenda.", "🥧 En el círculo, cada parte es una fracción del total."],
+        items: ["🗺️ Lee primero qué mide cada eje y su escala.", "📊 En barras, compara las alturas según la leyenda.", "🥧 En el círculo, cada parte es una fracción del total.", "⚠️ Ojo: nunca cuentes cuadritos sin revisar la escala del eje."],
       },
       eq: "",
     },

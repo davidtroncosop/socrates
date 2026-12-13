@@ -7,7 +7,7 @@ export default {
   grade: "7° Básico",
   beats: [
     {
-      say: "Cuando quieres resumir tus notas del semestre, hay tres herramientas distintas: las torres niveladas del promedio, el valor central de la mediana y el más repetido de la moda.",
+      say: "El promedio, la mediana y la moda son medidas de tendencia central que indican cómo se resume un conjunto de datos con un solo valor típico: las torres niveladas del promedio, el valor central de la mediana y el más repetido de la moda.",
       visual: { type: "cards", items: [{ icon: "📊", title: "Las Torres Niveladas", text: "Promedio, mediana y moda" }] },
     },
     {

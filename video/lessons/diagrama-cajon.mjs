@@ -5,7 +5,7 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "Imagina guardar las notas de todo un curso en una caja con dos bigotes a los costados: solo necesitas cinco marcas para ver cuatro tramos de veinticinco por ciento, desde el mínimo hasta el máximo.",
+      say: "Un diagrama de cajón es un gráfico que resume un conjunto de datos con cinco marcas clave para mostrar cómo se reparten. Imagina guardar las notas de todo un curso en una caja con dos bigotes a los costados: así ves cuatro tramos de veinticinco por ciento, desde el mínimo hasta el máximo.",
       visual: {
         type: "bar",
         parts: 4,
@@ -17,7 +17,7 @@ export default {
       eq: "4 tramos de {{25 %}} cada uno",
     },
     {
-      say: "La caja del medio va desde cu uno hasta cu tres y encierra exactamente el cincuenta por ciento central de los datos. Los bigotes se estiran hacia afuera hasta el mínimo y el máximo.",
+      say: "La caja del medio va desde cu uno hasta cu tres y encierra exactamente el cincuenta por ciento central de los datos. Los bigotes se estiran hacia afuera hasta el mínimo y el máximo. Ojo con la trampa: nunca pienses que un bigote más largo tiene más datos; cada tramo siempre guarda exactamente el veinticinco por ciento, solo que más disperso.",
       visual: {
         type: "numberline",
         min: 0,
@@ -62,6 +62,7 @@ export default {
           "📦 Caja: va de Q1 a Q3 y guarda el 50 % central (RIC = Q3 − Q1).",
           "📏 Rango total: Máximo − Mínimo.",
           "🔦 Límite atípico superior: Q3 + 1,5 · RIC.",
+          "⚠️ Un tramo más largo no tiene más datos: cada tramo guarda siempre el 25 %.",
         ],
       },
       eq: "",

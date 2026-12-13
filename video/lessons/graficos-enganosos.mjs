@@ -7,7 +7,7 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "Mira este gráfico de votos: la barra B parece mucho más grande que la A, como el triple.",
+      say: "Un gráfico engañoso es una representación que distorsiona visualmente los datos, por ejemplo recortando el eje, para exagerar diferencias pequeñas. Mira este gráfico de votos: la barra B parece mucho más grande que la A, como el triple.",
       visual: bars(47),
     },
     {
@@ -26,7 +26,7 @@ export default {
       eq: "El eje parte en 0",
     },
     {
-      say: "Antes de creerle a un gráfico, revisa dónde parte el eje y calcula la diferencia con los números, no con el tamaño de las barras.",
+      say: "Ojo con la trampa: nunca juzgues un gráfico solo por el tamaño de las barras. Antes de creerle, revisa dónde parte el eje y calcula la diferencia real con los números.",
       visual: { type: "cards", items: [{ icon: "🔍", title: "Lee el eje", text: "¿Parte en cero?" }, { icon: "🔢", title: "Usa los números", text: "Resta o calcula el %" }] },
     },
     {
@@ -34,7 +34,7 @@ export default {
       visual: {
         type: "list",
         title: "El Eje Recortado",
-        items: ["🔍 ¿El eje parte en 0?", "🔢 Compara con los números.", "📊 La altura puede engañar."],
+        items: ["🔍 ¿El eje parte en 0?", "🔢 Compara con los números.", "📊 La altura puede engañar.", "⚠️ Cuidado: nunca juzgues solo por el tamaño visual de las barras."],
       },
     },
   ],

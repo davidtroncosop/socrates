@@ -5,7 +5,7 @@ export default {
   grade: "Base",
   beats: [
     {
-      say: "El perímetro es lo que caminas al dar una vuelta completa por el borde de una figura. Mira este rectángulo de seis por dos.",
+      say: "El perímetro es la medida del borde completo de una figura. Imagina el truco de la reja del patio: caminas como una hormiguita dando una vuelta entera por todo el contorno sin entrar al centro. Mira este rectángulo de seis por dos.",
       visual: { type: "shape", kind: "rect", base: 6, height: 2, labels: { base: "6 cm", height: "2 cm" } },
     },
     {

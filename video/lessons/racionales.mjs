@@ -7,7 +7,7 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "¿Te complican los decimales en una ecuación? Primero míralo en la balanza: cero coma cinco equis es media bolsa, y pronto vas a agrandar ambos platillos por diez para borrar cualquier coma. Aquí media bolsa y tres bolitas pesan siete bolitas.",
+      say: "Una ecuación con racionales y decimales es una igualdad con números con coma donde puedes multiplicar ambos platillos por diez o por cien para trabajar solo con enteros. Primero míralo en la balanza: cero coma cinco equis es media bolsa, y aquí media bolsa y tres bolitas pesan siete bolitas.",
       visual: bal({ halves: 1, balls: 3 }, { balls: 7 }),
       eq: "0,5x + 3 = 7",
     },

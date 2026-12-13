@@ -5,7 +5,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Para medir el volumen de una caja con cubitos de uno por uno por uno, no los cuentes desordenados: cuenta primero cuántos cubitos forman un solo piso.",
+      say: "Imagina la caja como un edificio de cubitos apilados: para medir su volumen, no los cuentes desordenados; cuenta primero cuántos cubitos forman un solo piso.",
       visual: {
         type: "geoproof",
         kind: "unit_cubes_3d",
@@ -27,7 +27,7 @@ export default {
       eq: "Volumen = 4 · 3 · 3 = {{36 cubitos}}",
     },
     {
-      say: "Doce cubitos por piso multiplicado por tres pisos da treinta y seis cubitos en total, incluyendo los cubitos ocultos de adentro que sostienen los pisos de arriba.",
+      say: "Doce cubitos por piso multiplicado por tres pisos da treinta y seis cubitos en total. Ojo con la trampa: nunca cuentes solo los cubitos visibles por fuera, porque los cubitos ocultos de adentro también sostienen los pisos de arriba.",
       visual: {
         type: "lines",
         lines: [
@@ -57,6 +57,7 @@ export default {
           "📦 Cubitos por piso = largo × ancho.",
           "🪜 Volumen total = cubitos por piso × número de pisos.",
           "➗ Si buscas las capas: divide el volumen total por el piso.",
+          "⚠️ No cuentes solo los cubitos visibles: incluye los ocultos de adentro.",
         ],
       },
       eq: "",

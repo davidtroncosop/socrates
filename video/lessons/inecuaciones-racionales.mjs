@@ -5,7 +5,7 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "Imagina una balanza inclinada con fracciones en sus platillos. Para borrar las fracciones sin cambiar hacia dónde se inclina, multiplica ambos lados por el mínimo común múltiplo positivo.",
+      say: "Una inecuación es una desigualdad con incógnita que busca todos los valores que la hacen verdadera. Imagina una balanza inclinada con fracciones en sus platillos: para borrar las fracciones sin cambiar hacia dónde se inclina, multiplica ambos lados por el mínimo común múltiplo positivo.",
       visual: {
         type: "lines",
         lines: [

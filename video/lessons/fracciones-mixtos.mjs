@@ -7,7 +7,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Imagina que tienes siete cuartos de barra de chocolate sobre la mesa. Como el de arriba es mayor que el de abajo, tienes más de una barra entera.",
+      say: "Una fracción impropia es aquella cuyo numerador es mayor o igual que el denominador, y un número mixto consiste en escribir esa cantidad como enteros más una fracción propia. Imagina que tienes siete cuartos de barra de chocolate sobre la mesa: como el de arriba es mayor que el de abajo, tienes más de una barra entera.",
       visual: { type: "cards", items: [{ icon: "🍫", title: "7/4 de barra", text: "Arriba hay más que abajo: armas barras enteras y sobran trozos" }] },
       eq: "7/4",
     },

@@ -17,7 +17,7 @@ export default {
       eq: "Perímetro = 16 m  →  largo + ancho = 8  ·  Área = 7 m²",
     },
     {
-      say: "Ahora dobla esa misma reja de dieciséis metros para armar un cuadrado de cuatro por cuatro. Sigue usando exactamente los mismos dieciséis metros de cerco, pero el área salta de siete a dieciséis metros cuadrados.",
+      say: "Ahora dobla esa misma reja de dieciséis metros para armar un cuadrado de cuatro por cuatro. Sigue usando exactamente los mismos dieciséis metros de cerco, pero el área salta de siete a dieciséis metros cuadrados. Ojo con la trampa: nunca creas que dos rectángulos con el mismo perímetro tienen igual área, ni hagas que largo más ancho sume el perímetro entero en vez de la mitad.",
       visual: {
         type: "shape",
         kind: "rect",
@@ -59,6 +59,7 @@ export default {
           "📏 Con perímetro P: largo + ancho = P ÷ 2.",
           "📦 El mayor área posible con perímetro fijo es el cuadrado (lado = P ÷ 4).",
           "➗ Con área fija, busca los pares de números que multiplicados dan esa área.",
+          "⚠️ Trampa: igual perímetro NO implica igual área, y largo + ancho es P ÷ 2, nunca P.",
         ],
       },
       eq: "",

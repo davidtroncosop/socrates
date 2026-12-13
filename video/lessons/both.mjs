@@ -8,7 +8,7 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "Volvamos a la balanza y a las bolsas misteriosas. Esta vez hay bolsas en los dos platos: tres bolsas y una bolita a la izquierda; una bolsa y nueve bolitas a la derecha.",
+      say: "Una ecuación con incógnita en ambos lados es una balanza que tiene bolsas misteriosas en los dos platos: tres bolsas y una bolita a la izquierda; una bolsa y nueve bolitas a la derecha.",
       visual: bal({ bags: 3, balls: 1 }, { bags: 1, balls: 9 }),
     },
     {
@@ -50,7 +50,7 @@ export default {
       eq: "3 · 4 + 1 = 4 + 9 = 13 {{✓}}",
     },
     {
-      say: "Sin dibujar la balanza funciona igual. En cuatro equis más dos, igual a dos equis más dieciocho: quitamos dos equis de cada lado, después dos, y repartimos entre dos. Equis es ocho.",
+      say: "Sin dibujar la balanza funciona igual. En cuatro equis más dos, igual a dos equis más dieciocho: quitamos dos equis de cada lado, después dos, y repartimos entre dos; equis es ocho. Ojo con la trampa: nunca sumes las equis de lados opuestos ni quites algo de un solo lado sin quitarlo del otro.",
       visual: { type: "lines", lines: ["4x + 2 = 2x + 18", "4x + 2 [[− 2x]] = 2x + 18 [[− 2x]]", "2x + 2 = 18", "2x = 16", "x = 8"] },
       eq: "",
     },
@@ -64,7 +64,7 @@ export default {
       visual: {
         type: "list",
         title: "Incógnitas en los Dos Platillos",
-        items: ["🧺 Junta las x en un lado y los números en el otro.", "⚖️ Lo que quitas de un lado, quítalo también del otro.", "✅ Comprueba en la ecuación original."],
+        items: ["🧺 Junta las x en un lado y los números en el otro.", "⚖️ Lo que quitas de un lado, quítalo también del otro.", "✅ Comprueba en la ecuación original.", "⚠️ No sumes las x de lados opuestos: resta la misma x en ambos lados."],
       },
     },
   ],

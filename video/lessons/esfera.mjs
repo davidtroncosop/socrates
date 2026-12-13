@@ -28,7 +28,7 @@ export default {
       eq: "V = [[2/3]] · 2πr³ = {{4/3 · π · r³}}",
     },
     {
-      say: "Por ejemplo, con radio tres: tres al cubo es veintisiete; cuatro tercios de veintisiete es treinta y seis; por tres coma catorce, ciento trece coma cero cuatro centímetros cúbicos.",
+      say: "Por ejemplo, con radio tres: tres al cubo es veintisiete; cuatro tercios de veintisiete es treinta y seis; por tres coma catorce, ciento trece coma cero cuatro centímetros cúbicos. Ojo con la trampa: nunca pongas el diámetro en lugar del radio ni olvides usar radio al cubo en el volumen y radio al cuadrado en el área.",
       visual: { type: "pouring3d", scene: "archimedes", stage: "equation", step: "full" },
       eq: "4/3 · 3,14 · 3³ = {{113,04 cm³}}",
     },
@@ -51,6 +51,7 @@ export default {
           "🔵 Volumen: 2/3 del cilindro (2πr³) = 4/3 · π · r³.",
           "🟡 Los 2 conos completan el 1/3 restante.",
           "🟠 Área: etiqueta del cilindro = 4 círculos = 4 · π · r².",
+          "⚠️ Trampa clásica: usa el radio (nunca el diámetro), r³ en volumen y r² en área.",
         ],
       },
       eq: "",

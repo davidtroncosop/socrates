@@ -5,7 +5,7 @@ export default {
   grade: "1° Medio",
   beats: [
     {
-      say: "Toma un triángulo rectángulo y baja la altura h desde el ángulo recto hasta la hipotenusa. La hipotenusa queda dividida en dos sombras: p y q.",
+      say: "Imagina una linterna iluminando desde arriba un triángulo rectángulo: al bajar la altura h desde el ángulo recto hasta la hipotenusa, cada cateto proyecta en el suelo su propia sombra, p y q. El truco de los triángulos gemelos sale de esas dos sombras.",
       visual: { type: "geoproof", kind: "euclides", stage: "whole" },
     },
     {

@@ -5,7 +5,7 @@ export default {
   grade: "7° Básico",
   beats: [
     {
-      say: "Para saber si la sopa está salada no te tomas toda la olla: pruebas una cucharada. Eso es una muestra.",
+      say: "Imagina una olla de sopa: para saber si está salada no te la tomas entera, pruebas solo una cucharada. Una muestra es como esa cucharada: una parte pequeña que representa al grupo completo.",
       visual: { type: "cards", items: [{ icon: "🥣", title: "Una cucharada", text: "una parte que representa al todo" }] },
     },
     {
@@ -24,7 +24,7 @@ export default {
       eq: "700 · 0,2 = {{140}}",
     },
     {
-      say: "Una buena muestra se elige al azar, de distintos cursos. Si solo preguntas en el taller de natación, la cucharada sale de un solo rincón de la olla y el resultado engaña.",
+      say: "Ojo con la trampa: nunca elijas una muestra solo de un grupo interesado porque queda sesgada y engaña. Si solo preguntas en el taller de natación, la cucharada sale de un solo rincón de la olla; una buena muestra siempre se elige al azar.",
       visual: { type: "cards", items: [{ icon: "🎲", title: "Al azar", text: "de todos los cursos" }, { icon: "⚠️", title: "Muestra sesgada", text: "solo un grupo: engaña" }] },
     },
     {
@@ -32,7 +32,7 @@ export default {
       visual: {
         type: "list",
         title: "La Cucharada de Sopa",
-        items: ["🥣 La muestra es una cucharada del todo.", "➗ Parte en la muestra: casos ÷ tamaño.", "✖️ Estimación: esa parte · el grupo completo.", "🎲 Elige la muestra al azar."],
+        items: ["🥣 La muestra es una cucharada del todo.", "➗ Parte en la muestra: casos ÷ tamaño.", "✖️ Estimación: esa parte · el grupo completo.", "🎲 Elige la muestra al azar.", "⚠️ Cuidado: nunca encuestes solo a un grupo interesado (muestra sesgada)."],
       },
     },
   ],

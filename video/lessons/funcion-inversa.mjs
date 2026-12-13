@@ -5,7 +5,7 @@ export default {
   grade: "2° Medio",
   beats: [
     {
-      say: "Piensa en vestirte por la mañana con calcetines y zapatos: el orden importa. En efe de equis igual a dos equis más tres, entra un cuatro: primero se multiplica por dos y sale ocho; luego se le suma tres y sale once.",
+      say: "La función inversa es la función que deshace exactamente lo que hace la función original, devolviendo cada salida a su valor de entrada. Piensa en vestirte por la mañana con calcetines y zapatos: el orden importa. En efe de equis igual a dos equis más tres, entra un cuatro: primero se multiplica por dos y sale ocho; luego se le suma tres y sale once.",
       visual: {
         type: "machine",
         input: "4",
@@ -43,7 +43,7 @@ export default {
       eq: "",
     },
     {
-      say: "Si lo escribes con fórmula: parte de y igual dos x más tres, resta tres y divide por dos. Así obtienes f inversa de x igual a x menos tres, dividido en dos.",
+      say: "Si lo escribes con fórmula: parte de y igual dos x más tres, resta tres y divide por dos. Así obtienes f inversa de x igual a x menos tres, dividido en dos. Ojo con la trampa: nunca confundas f a la menos uno con uno dividido por la función, ni deshagas las operaciones en el mismo orden en que entraron.",
       visual: { type: "lines", lines: ["y = 2x + 3", "y − 3 = 2x", "x = (y − 3) ÷ 2  ⇒  {{f⁻¹(x) = (x − 3) / 2}}"] },
       eq: "f⁻¹(x) = {{(x − 3) / 2}}",
     },
@@ -52,7 +52,7 @@ export default {
       visual: {
         type: "list",
         title: "Zapatos y Calcetines",
-        items: ["⚙️ Invierte cada operación (+ ↔ −, × ↔ ÷).", "👟 Deshace en orden inverso (primero zapatos, luego calcetines).", "🔁 Comprobación: f⁻¹(f(x)) = x."],
+        items: ["⚙️ Invierte cada operación (+ ↔ −, × ↔ ÷).", "👟 Deshace en orden inverso (primero zapatos, luego calcetines).", "🔁 Comprobación: f⁻¹(f(x)) = x.", "⚠️ Cuidado: f⁻¹(x) no significa 1/f(x), y nunca deshagas en el mismo orden."],
       },
       eq: "",
     },

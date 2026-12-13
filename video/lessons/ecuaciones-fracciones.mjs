@@ -5,7 +5,7 @@ export default {
   grade: "1° Medio",
   beats: [
     {
-      say: "Cuando una ecuación tiene fracciones, no sufras sumando denominadores distintos. Usa el borrador de fracciones: multiplica ambos platos de la balanza por el mínimo común múltiplo.",
+      say: "Una ecuación con fracciones es una igualdad donde la incógnita o los números aparecen divididos por denominadores; resolverla consiste en eliminar primero esos denominadores para despejar. Usa el borrador de fracciones: multiplica ambos platos de la balanza por el mínimo común múltiplo.",
       visual: {
         type: "balance",
         x: 12,

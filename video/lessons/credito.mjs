@@ -9,7 +9,7 @@ export default {
       visual: { type: "lines", lines: ["Recibes: $100.000", "Pagas: 12 · $10.000"] },
     },
     {
-      say: "Al multiplicar doce por diez mil ves el precio grande: pagas ciento veinte mil. Lo que pagaste de más, veinte mil, es el costo del crédito.",
+      say: "Usa este truco mental: imagina cada cuota como un ladrillo que apilas hasta ver la torre completa. Al multiplicar doce por diez mil ves el precio grande: pagas ciento veinte mil. Lo que pagaste de más, veinte mil, es el costo del crédito.",
       visual: { type: "lines", lines: ["Pagas: $120.000", "Recibiste: $100.000", "Costo: {{$20.000}}"] },
     },
     {

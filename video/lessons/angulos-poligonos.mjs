@@ -5,7 +5,7 @@ export default {
   grade: "7° Básico",
   beats: [
     {
-      say: "Imagina que quieres cubrir un pentágono de cinco lados con un mosaico de triángulos sin que se crucen. ¿Cuántos triángulos caben adentro?",
+      say: "Un polígono es una figura plana cerrada formada solo por lados rectos, y sus ángulos interiores son las esquinas de adentro. Imagina que quieres cubrir un pentágono de cinco lados con un mosaico de triángulos sin que se crucen. ¿Cuántos triángulos caben adentro?",
       visual: { type: "poly", n: 5 },
     },
     {

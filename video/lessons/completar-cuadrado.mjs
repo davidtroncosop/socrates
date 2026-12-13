@@ -14,7 +14,7 @@ export default {
       eq: "x² + 6x = x² + 3x + 3x",
     },
     {
-      say: "Fíjate abajo a la derecha: queda un hueco cuadrado exacto de tres por tres, que mide nueve. Esa es la esquina que falta para cerrar el cuadrado grande.",
+      say: "Imagina el truco de la esquina que falta como un rompecabezas: abajo a la derecha queda un hueco cuadrado exacto de tres por tres, que mide nueve; parte el seis por la mitad y elévalo al cuadrado para cerrar el cuadrado grande.",
       visual: {
         type: "area",
         show: 4,

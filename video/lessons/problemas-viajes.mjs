@@ -63,7 +63,7 @@ export default {
       eq: "",
     },
     {
-      say: "Pero setenta y cinco minutos se pasan de sesenta: sesenta minutos completan otra hora entera y sobran quince minutos. De las catorce cuarenta pasas a las quince quince.",
+      say: "Pero setenta y cinco minutos se pasan de sesenta: sesenta minutos completan otra hora entera y sobran quince minutos. De las catorce cuarenta pasas a las quince quince. Ojo con la trampa: nunca sumes los minutos como si una hora tuviera cien, ni mezcles kilómetros por hora con minutos sin convertir.",
       visual: {
         type: "bar",
         total: "75 minutos = 1 hora + 15 min",
@@ -84,6 +84,7 @@ export default {
           "📏 Tiempo = distancia ÷ velocidad (cuántos bloques caben).",
           "🧭 En horarios: cada 60 minutos completan 1 hora (no 100).",
           "🔁 Revisa al final si las unidades y la hora tienen sentido.",
+          "⚠️ Ojo con la trampa: nunca trates la hora como de 100 minutos ni mezcles horas con minutos.",
         ],
       },
       eq: "",

@@ -5,7 +5,7 @@ export default {
   grade: "2° Medio",
   beats: [
     {
-      say: "No necesitas memorizar los ángulos de treinta, cuarenta y cinco y sesenta grados: se deducen. Parte un triángulo equilátero por la mitad: salen treinta y sesenta grados, y el cateto chico es la mitad de la hipotenusa, por eso seno de treinta y coseno de sesenta valen cero coma cinco. Parte un cuadrado por la diagonal: salen cuarenta y cinco grados con dos catetos iguales, por eso tangente de cuarenta y cinco vale uno.",
+      say: "Truco para no memorizar los ángulos de treinta, cuarenta y cinco y sesenta grados: imagina partir un triángulo equilátero por la mitad como una escuadra; salen treinta y sesenta grados, y el cateto chico es la mitad de la hipotenusa, por eso seno de treinta y coseno de sesenta valen cero coma cinco. Luego parte un cuadrado por la diagonal como un sándwich triangular: salen cuarenta y cinco grados con dos catetos iguales, por eso tangente de cuarenta y cinco vale uno.",
       visual: {
         type: "table",
         width: 1120,
@@ -31,7 +31,7 @@ export default {
       eq: "sen α = 9/18 = 0,5  ⇒  α = {{30°}}",
     },
     {
-      say: "Y si el dato es coseno de alfa igual a cero coma cinco, el medio equilátero te responde directo: alfa es sesenta grados. También sirve para hallar un lado: con un ángulo de sesenta grados y cateto adyacente dos, como adyacente partido en hipotenusa es cero coma cinco, la hipotenusa vale cuatro.",
+      say: "Y si el dato es coseno de alfa igual a cero coma cinco, el medio equilátero te responde directo: alfa es sesenta grados. También sirve para hallar un lado: con un ángulo de sesenta grados y cateto adyacente dos, como adyacente partido en hipotenusa es cero coma cinco, la hipotenusa vale cuatro. Ojo con la trampa: nunca confundas seno con coseno; cero coma cinco es seno de treinta y coseno de sesenta, nunca coseno de treinta.",
       visual: {
         type: "lines",
         lines: [
@@ -62,6 +62,7 @@ export default {
           "📐 Sin calculadora: sen 30° = cos 60° = 0,5  ·  tan 45° = 1.",
           "🔺 Medio equilátero: 30° y 60° · ◪ Medio cuadrado: 45°.",
           "➕ Los dos ángulos agudos siempre suman 90° (complementarios).",
+          "⚠️ Trampa: no cruces sen y cos (0,5 es sen 30° y cos 60°, nunca cos 30°).",
         ],
       },
       eq: "",

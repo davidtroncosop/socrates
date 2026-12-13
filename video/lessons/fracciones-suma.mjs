@@ -7,7 +7,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Imagina una barra de chocolate cortada en cinco trozos iguales. Si comes un quinto y luego dos quintos más, puedes juntarlos directo porque son trozos del mismo tamaño.",
+      say: "Sumar o restar fracciones consiste en juntar o quitar partes del mismo tamaño con igual denominador. Imagina una barra de chocolate cortada en cinco trozos iguales: si comes un quinto y luego dos quintos más, puedes juntarlos directo porque son trozos del mismo tamaño.",
       visual: barra(5, 1, "1/5", "Un quinto, y vienen dos más"),
       eq: "1/5 + 2/5",
     },

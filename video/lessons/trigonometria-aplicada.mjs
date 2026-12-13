@@ -28,7 +28,7 @@ export default {
       eq: "altura = 1,5 · 12 = {{18 m}}",
     },
     {
-      say: "¿Cómo saber cuál razón elegir? Mira qué dos lados participan: opuesto e hipotenusa usan seno; adyacente e hipotenusa usan coseno; los dos catetos usan tangente.",
+      say: "¿Cómo saber cuál razón elegir? Usa el truco SOH-CAH-TOA como una canción: SOH, seno es opuesto partido por hipotenusa; CAH, coseno es adyacente partido por hipotenusa; y TOA, tangente es opuesto partido por adyacente.",
       visual: {
         type: "cards",
         items: [
@@ -38,7 +38,7 @@ export default {
       eq: "",
     },
     {
-      say: "Por ejemplo, en una rampa de catorce metros inclinada treinta grados, conocemos la hipotenusa y buscamos la altura opuesta. Usamos seno de treinta grados, que es cero coma cinco: catorce por cero coma cinco da siete metros.",
+      say: "Por ejemplo, en una rampa de catorce metros inclinada treinta grados, conocemos la hipotenusa y buscamos la altura opuesta. Usamos seno de treinta grados, que es cero coma cinco: catorce por cero coma cinco da siete metros. Ojo con la trampa: nunca confundas el cateto opuesto con el adyacente respecto del ángulo, ni olvides revisar si el despeje multiplica o divide.",
       visual: {
         type: "triangle",
         a: 7,
@@ -58,6 +58,7 @@ export default {
           "📐 Elevación (mirar arriba) y depresión (mirar abajo) arman el triángulo.",
           "🎯 Elige según tus datos: O y H → sen; A y H → cos; O y A → tan.",
           "⚙️ Despeja el lado desconocido multiplicando o dividiendo.",
+          "⚠️ Ojo con la trampa: no confundas opuesto con adyacente; usa siempre SOH-CAH-TOA.",
         ],
       },
       eq: "",

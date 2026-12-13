@@ -14,7 +14,7 @@ export default {
       eq: "Planas = Poliedros  ·  Curvas = Redondos",
     },
     {
-      say: "Si tiene alguna cara curva, como el cilindro, el cono o la esfera, puede rodar y se llama cuerpo redondo.",
+      say: "Si tiene alguna cara curva, como el cilindro, el cono o la esfera, puede rodar y se llama cuerpo redondo. Ojo con la trampa: aunque el cilindro y el cono tengan bases planas, basta una sola cara curva para que sean cuerpos redondos, nunca poliedros.",
       visual: {
         type: "cards",
         items: [
@@ -55,6 +55,7 @@ export default {
           "📦 Poliedro: todas las caras planas (prismas y pirámides).",
           "🔵 Cuerpo redondo: tiene cara curva y rueda (cilindro, cono, esfera).",
           "💡 Euler: Caras + Vértices − 2 = Aristas.",
+          "⚠️ Trampa: cilindro y cono tienen bases planas, pero NO son poliedros.",
         ],
       },
       eq: "",

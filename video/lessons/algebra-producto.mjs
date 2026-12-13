@@ -21,7 +21,7 @@ export default {
       visual: area(4),
     },
     {
-      say: "Junta las partes del medio: cinco equis más dos equis, siete equis. El área completa es equis al cuadrado más siete equis más diez.",
+      say: "Junta las partes del medio: cinco equis más dos equis, siete equis. El área completa es equis al cuadrado más siete equis más diez. Ojo con la trampa: nunca multipliques solo los extremos olvidando los términos del medio ni dejes sin multiplicar el segundo término dentro de un paréntesis.",
       visual: area(4),
       eq: "x² + 7x + 10",
     },
@@ -35,7 +35,7 @@ export default {
       visual: {
         type: "list",
         title: "El Plano de la Casa",
-        items: ["✖️ El de afuera multiplica a todo.", "🟦 (x + a)(x + b): cuatro partes.", "↩️ Factorizar: buscar los lados."],
+        items: ["✖️ El de afuera multiplica a todo.", "🟦 (x + a)(x + b): cuatro partes.", "↩️ Factorizar: buscar los lados.", "⚠️ Trampa: nunca olvides los términos del medio ni el segundo término."],
       },
     },
   ],

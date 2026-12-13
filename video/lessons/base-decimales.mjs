@@ -6,7 +6,7 @@ export default {
   grade: "Base",
   beats: [
     {
-      say: "Los decimales son partes de una unidad, como los centímetros de un metro. Un metro tiene cien centímetros.",
+      say: "Los decimales son partes de una unidad. Imagina una huincha de medir: un metro tiene cien centímetros, y cada centímetro es una centésima de metro.",
       visual: { type: "cards", items: [{ icon: "📏", title: "1 metro = 100 cm", text: "Cada centímetro es una centésima de metro" }] },
     },
     {
@@ -20,7 +20,7 @@ export default {
       eq: "1,35 m = {{135 cm}}",
     },
     {
-      say: "Para sumar decimales, la coma va debajo de la coma. ¿Por qué? Así sumas unidades con unidades, décimas con décimas y centésimas con centésimas. Uno coma seis más dos coma treinta y cinco: escribe uno coma sesenta para que no falte ninguna cifra.",
+      say: "El truco para sumar decimales es poner la coma debajo de la coma, alineadas como botones de una camisa, para sumar unidades con unidades, décimas con décimas y centésimas con centésimas. Uno coma seis más dos coma treinta y cinco: escribe uno coma sesenta para que no falte ninguna cifra. Ojo con la trampa: nunca alinees por la derecha ni creas que uno coma treinta y cinco es mayor que uno coma seis solo por tener más dígitos.",
       visual: { type: "table", headers: ["U", ",", "d", "c"], rows: [["1", ",", "6", "0"], ["+ 2", ",", "3", "5"], ["3", ",", "9", "5"]] },
       eq: "1,60 + 2,35 = {{3,95}}",
     },
@@ -34,7 +34,7 @@ export default {
       visual: {
         type: "list",
         title: "La Huincha de Medir",
-        items: ["📏 1 m = 100 cm: 0,4 m = 40 cm.", "🧱 Coma debajo de la coma: décimas con décimas.", "0️⃣ Si falta una cifra, agrega un cero: 4 = 4,0."],
+        items: ["📏 1 m = 100 cm: 0,4 m = 40 cm.", "🧱 Coma debajo de la coma: décimas con décimas.", "0️⃣ Si falta una cifra, agrega un cero: 4 = 4,0.", "⚠️ Trampa: nunca alinees a la derecha ni confundas 1,6 con 1,06."],
       },
     },
   ],

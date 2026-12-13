@@ -8,7 +8,7 @@ export default {
   grade: "Base",
   beats: [
     {
-      say: "Para sumar y restar usamos el canje: diez monedas chicas se cambian por una grande, y una grande por diez chicas.",
+      say: "El canje consiste en agrupar diez unidades en una decena al sumar, o desarmar una decena en diez unidades cuando no alcanza al restar. Imagina el banco del canje como una caja de monedas: diez monedas chicas se cambian por una grande, y una grande por diez chicas.",
       visual: { type: "cards", items: [{ icon: "🔁", title: "El canje", text: "10 monedas chicas = 1 grande" }] },
     },
     {

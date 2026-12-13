@@ -6,7 +6,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Dividir setecientos treinta y ocho entre tres es repartir por valor posicional de mayor a menor: primero las placas de cien, luego las barras de diez y al final los cubitos de uno.",
+      say: "La división larga consiste en repartir un número grande paso a paso, desde el valor posicional más alto al más bajo. Imagina el truco de repartir billetes en sobres: para dividir setecientos treinta y ocho entre tres, reparte primero las placas de cien, luego las barras de diez y al final los cubitos de uno.",
       visual: {
         type: "blocks3d",
         mode: "base10",

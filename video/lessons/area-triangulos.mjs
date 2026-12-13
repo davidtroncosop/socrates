@@ -5,7 +5,7 @@ export default {
   grade: "7° Básico",
   beats: [
     {
-      say: "Imagina un piso cubierto de baldosas cuadradas de un centímetro. En este rectángulo caben cinco baldosas de largo por tres de alto.",
+      say: "El área mide cuánta superficie cubre una figura por dentro, contada en cuadrados iguales. Imagina un piso cubierto de baldosas cuadradas de un centímetro: en este rectángulo caben cinco baldosas de largo por tres de alto.",
       visual: { type: "shape", kind: "rect", base: 5, height: 3, grid: true, labels: { base: "5 cm", height: "3 cm" } },
     },
     {

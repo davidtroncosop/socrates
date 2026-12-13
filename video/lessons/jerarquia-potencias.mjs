@@ -6,7 +6,7 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "En la fila de PAPOMUDAS, las potencias van segundas: justo después de los paréntesis y antes de multiplicar, dividir, sumar o restar.",
+      say: "La jerarquía de operaciones consiste en seguir el orden de PAPOMUDAS, donde las potencias —que indican cuántas veces se multiplica una base por sí misma— van segundas: justo después de los paréntesis y antes de multiplicar, dividir, sumar o restar.",
       visual: {
         type: "steps",
         title: "PAPOMUDAS",

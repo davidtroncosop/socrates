@@ -5,7 +5,7 @@ export default {
   grade: "1° Medio",
   beats: [
     {
-      say: "Cuando el sol ilumina un patio, sus rayos paralelos proyectan sombras proporcionales a cada altura. Eso es el teorema de Tales: cuando unas rectas paralelas cortan a dos rectas, los trozos quedan en la misma proporción.",
+      say: "Imagina los peldaños paralelos de una escalera o los rayos del sol iluminando un patio: sus rayos paralelos proyectan sombras proporcionales a cada altura. Eso es el teorema de Tales: cuando unas rectas paralelas cortan a dos rectas, los trozos quedan en la misma proporción.",
       visual: { type: "tales", k: 2, labels: ["", "", "", ""] },
     },
     {

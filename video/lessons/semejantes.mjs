@@ -23,7 +23,7 @@ export default {
       eq: "3x + 2y",
     },
     {
-      say: "La letra dice la forma de la pieza. Solo se juntan las que tienen exactamente la misma forma: equis con equis, ye con ye, y equis al cuadrado con equis al cuadrado.",
+      say: "La letra dice la forma de la pieza. Solo se juntan las que tienen exactamente la misma forma: equis con equis, ye con ye, y equis al cuadrado con equis al cuadrado. Ojo con la trampa: nunca sumes los exponentes al reducir, porque tres equis más dos equis son cinco equis y no cinco equis al cuadrado, y jamás juntes equis con equis al cuadrado.",
       visual: { type: "cards", items: [{ icon: "🧩", title: "La letra es la forma de la pieza", text: "Solo se juntan piezas de la misma forma: x con x, y con y, x² con x²" }] },
       eq: "",
     },
@@ -51,7 +51,7 @@ export default {
       visual: {
         type: "list",
         title: "Piezas de la Misma Forma",
-        items: ["🧩 Solo se juntan piezas de la misma forma (la misma letra).", "🔢 Se suman o restan los coeficientes.", "🔒 La parte literal no cambia."],
+        items: ["🧩 Solo se juntan piezas de la misma forma (la misma letra).", "🔢 Se suman o restan los coeficientes.", "🔒 La parte literal no cambia.", "⚠️ Ojo con la trampa: nunca sumes exponentes (3x + 2x = 5x, no 5x²) ni juntes x con x²."],
       },
     },
   ],

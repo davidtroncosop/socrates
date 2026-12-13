@@ -5,7 +5,7 @@ export default {
   grade: "1° Medio",
   beats: [
     {
-      say: "Imagina una lluvia de bolitas cayendo sobre un tablero lleno de clavos: el tablero de Galton. En cada clavo, cada bolita rebota al azar hacia la izquierda o hacia la derecha.",
+      say: "El tablero de Galton es un modelo de probabilidad con filas de clavos que muestra cómo muchos rebotes al azar forman una campana. Imagina una lluvia de bolitas cayendo sobre los clavos: en cada uno, cada bolita rebota al azar hacia la izquierda o hacia la derecha.",
       visual: { type: "galton", rows: 3 },
     },
     {

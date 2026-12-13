@@ -7,7 +7,7 @@ export default {
   grade: "4° Medio",
   beats: [
     {
-      say: "Si mides la estatura de cientos de personas en tu colegio, casi todos quedan cerca del promedio y muy pocos en los extremos: se dibuja la campana de las estaturas.",
+      say: "La distribución normal es una curva simétrica que describe datos agrupados alrededor de un promedio, con pocos casos en los extremos. Imagina medir la estatura de cientos de personas en tu colegio: se apilan como una campana perfecta.",
       visual: { type: "bell", labels },
     },
     {

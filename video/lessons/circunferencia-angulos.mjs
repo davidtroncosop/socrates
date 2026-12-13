@@ -17,7 +17,7 @@ export default {
       eq: "100° ÷ 2 = {{50°}}",
     },
     {
-      say: "¿Por qué justo la mitad? Los dos radios forman un triángulo isósceles con el borde, y el ángulo exterior de ese triángulo es la suma de dos ángulos iguales: el del centro es el doble del inscrito.",
+      say: "¿Por qué justo la mitad? Los dos radios forman un triángulo isósceles con el borde, y el ángulo exterior de ese triángulo es la suma de dos ángulos iguales: el del centro es el doble del inscrito. Ojo con la trampa: nunca dupliques el ángulo del centro para hallar el inscrito, porque el inscrito siempre es el más pequeño y ambos deben mirar el mismo arco.",
       visual: { type: "inscribed", central: 100, show: ["central", "inscribed"] },
     },
     {
@@ -35,7 +35,7 @@ export default {
       visual: {
         type: "list",
         title: "El Faro y el Espectador",
-        items: ["🏟️ Inscrito = mitad del ángulo del centro.", "📐 Sobre un diámetro: 90°.", "✖️ Cuerdas: a · b = c · d."],
+        items: ["🏟️ Inscrito = mitad del ángulo del centro.", "📐 Sobre un diámetro: 90°.", "✖️ Cuerdas: a · b = c · d.", "⚠️ Cuidado: el inscrito es la mitad (nunca el doble) y solo si miran el mismo arco."],
       },
     },
   ],

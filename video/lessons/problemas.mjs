@@ -13,7 +13,7 @@ export default {
       },
     },
     {
-      say: "Escucha esta historia: Martín tiene el doble de monedas que su hermana, y encontró cuatro más. En total tiene dieciséis. Si equis son las monedas de su hermana, primero pasa por multiplicar por dos y luego por sumar cuatro hasta salir dieciséis.",
+      say: "Escucha esta historia: Martín tiene el doble de monedas que su hermana, y encontró cuatro más. En total tiene dieciséis. Si equis son las monedas de su hermana, primero pasa por multiplicar por dos y luego por sumar cuatro hasta salir dieciséis. Ojo con la trampa: nunca confundas el doble, que es multiplicar por dos, con sumar dos, ni olvides revisar qué pregunta exactamente el problema.",
       visual: {
         type: "machine",
         input: "x",
@@ -79,6 +79,7 @@ export default {
           "⚙️ Traduce cada frase a operaciones y al signo =.",
           "⚖️ Resuelve manteniendo la balanza en equilibrio.",
           "🔁 Vuelve a la historia y comprueba si tiene sentido.",
+          "⚠️ Ojo con la trampa: no confundas «el doble» (× 2) con sumar 2, ni respondas x si te piden 2x.",
         ],
       },
       eq: "",

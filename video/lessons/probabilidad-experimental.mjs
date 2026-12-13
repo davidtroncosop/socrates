@@ -7,7 +7,7 @@ export default {
   grade: "7° Básico",
   beats: [
     {
-      say: "Cuando lanzas una moneda o giras una ruleta pocas veces, los resultados saltan para todos lados; pero con muchos intentos, el promedio se calma y se acerca a la probabilidad real. Probemos lanzando una moneda veinte veces.",
+      say: "La probabilidad experimental mide qué tan probable es un evento a partir de resultados reales, dividiendo las veces que ocurrió por el total de ensayos. Imagina una ruleta que se calma como un péndulo: con pocos giros salta para todos lados, pero con muchos intentos se estabiliza. Probemos lanzando una moneda veinte veces.",
       visual: { type: "freq", results: RESULTS, reveal: 0 },
     },
     {

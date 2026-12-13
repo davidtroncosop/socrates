@@ -7,7 +7,7 @@ export default {
   grade: "1° Medio",
   beats: [
     {
-      say: "Enciende una linterna frente a una figura de cartón y mira su sombra en la pared: al acercarla o alejarla, la sombra crece o se achica sin deformarse jamás. Eso es una homotecia.",
+      say: "Imagina encender una linterna frente a una figura de cartón y mirar su sombra en la pared: como un proyector de cine, al acercarla o alejarla la sombra crece o se achica sin deformarse jamás. Eso es una homotecia.",
       visual: { type: "cards", items: [{ icon: "🔦", title: "La Linterna y la Sombra", text: "Desde un centro, k agranda o achica sin deformar" }] },
     },
     {
@@ -30,7 +30,7 @@ export default {
       eq: "16 · 1/2 = {{8 cm}}",
     },
     {
-      say: "Recuerda: la razón k dice cuántas veces. Mayor que uno agranda, menor que uno achica. Cada largo y cada coordenada desde el centro se multiplican por k.",
+      say: "Recuerda el truco de la linterna y la sombra: la razón k dice cuántas veces crece o se achica la figura. Mayor que uno agranda, menor que uno achica, y cada largo y coordenada desde el centro se multiplican por k.",
       visual: {
         type: "list",
         title: "La Linterna y la Sombra",

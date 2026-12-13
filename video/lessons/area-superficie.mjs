@@ -6,7 +6,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "¿Cuánto papel necesitas para envolver una caja de regalo? Despliégala: la caja se abre en seis caras planas. El área de la superficie es la suma de esas seis caras.",
+      say: "Imagina el truco de la caja de regalo desarmada: para saber cuánto papel necesitas para envolverla, despliégala como un cartón plano en seis caras. El área de la superficie es la suma de las áreas de esas seis caras.",
       visual: { type: "geoproof", kind: "net_views_3d", stage: "net" },
     },
     {
@@ -32,7 +32,7 @@ export default {
       visual: { type: "lines", lines: ["15 + 10 + 6 = 31", "31 · 2 = {{62 cm²}}"] },
     },
     {
-      say: "No lo confundas con el volumen. El volumen cuenta los cubitos de adentro. El área de la superficie cuenta el papel de afuera.",
+      say: "Ojo con la trampa: nunca confundas superficie con volumen ni multipliques largo por ancho por alto. El volumen cuenta los cubitos de adentro en centímetros cúbicos; el área de la superficie cuenta el papel de afuera en centímetros cuadrados, y recuerda siempre multiplicar por dos cada par de caras.",
       visual: { type: "cards", items: [{ icon: "🎁", title: "Superficie: el papel de afuera", text: "en cm²" }, { icon: "🧊", title: "Volumen: los cubitos de adentro", text: "en cm³" }] },
     },
     {
@@ -40,7 +40,7 @@ export default {
       visual: {
         type: "list",
         title: "La Caja de Cartón Desarmada",
-        items: ["📦 Una caja tiene 6 caras.", "🧊 Cubo: una cara · 6.", "👯 Caja: (una de cada par) · 2.", "🎁 Es el papel de afuera, no el volumen."],
+        items: ["📦 Una caja tiene 6 caras.", "🧊 Cubo: una cara · 6.", "👯 Caja: (una de cada par) · 2.", "⚠️ Trampa: es el papel de afuera (cm²), nunca el volumen (cm³)."],
       },
     },
   ],

@@ -15,7 +15,7 @@ export default {
       eq: "1/4 de vuelta = {{90°}} (ángulo recto)",
     },
     {
-      say: "Si las manecillas están más cerradas que la esquina del cuaderno, menos de noventa grados, es un ángulo agudo. Si están más abiertas, entre noventa y ciento ochenta grados, es un ángulo obtuso.",
+      say: "Si las manecillas están más cerradas que la esquina del cuaderno, menos de noventa grados, es un ángulo agudo. Si están más abiertas, entre noventa y ciento ochenta grados, es un ángulo obtuso. Ojo con la trampa: la medida de un ángulo depende solo de cuánto se abre, nunca de qué tan largos sean sus lados.",
       visual: {
         type: "angles",
         kind: "straight",
@@ -55,6 +55,7 @@ export default {
           "📐 Agudo: menos de 90° · Recto: justo 90° · Obtuso: entre 90° y 180°.",
           "📏 Llano (media vuelta): 180° · Vuelta completa: 360°.",
           "🎯 En el reloj, cada hora suma 30° de giro.",
+          "⚠️ Trampa: alargar los lados no agranda el ángulo; solo importa su abertura.",
         ],
       },
       eq: "",

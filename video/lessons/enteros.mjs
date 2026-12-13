@@ -31,7 +31,7 @@ export default {
       eq: "−4",
     },
     {
-      say: "Restar nueve es bajar nueve pisos: llegamos al menos trece. Si ya estás abajo y bajas más, quedas todavía más abajo.",
+      say: "Restar nueve es bajar nueve pisos: llegamos al menos trece. Si ya estás abajo y bajas más, quedas todavía más abajo. Ojo con la trampa: nunca apliques la regla de menos por menos es más al restar, porque menos cuatro menos nueve no da trece positivo, sino menos trece.",
       visual: lift(-13, { from: -4, op: "−9" }),
       eq: "−4 − 9 = −13",
     },
@@ -60,7 +60,7 @@ export default {
       visual: {
         type: "list",
         title: "El Ascensor con Subterráneos",
-        items: ["⬆️ Sumar un positivo: subir.", "⬇️ Restar un positivo: bajar.", "💳 Restar un negativo: quitar una deuda, es subir."],
+        items: ["⬆️ Sumar un positivo: subir.", "⬇️ Restar un positivo: bajar.", "💳 Restar un negativo: quitar una deuda, es subir.", "⚠️ Ojo: en −4 − 9 no uses «menos por menos da más»; bajas a −13."],
       },
       eq: "",
     },

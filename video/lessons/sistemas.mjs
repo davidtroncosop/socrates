@@ -22,7 +22,7 @@ export default {
       eq: "2C + J = 5.000  y  C + J = 3.000",
     },
     {
-      say: "En el plano cartesiano, cada ecuación con equis e y dibuja una recta completa de puntos posibles. Resolver el sistema equis más y igual ocho y equis menos y igual dos es encontrar el punto exacto donde las dos rectas se cruzan.",
+      say: "En el plano cartesiano, cada ecuación con equis e y dibuja una recta completa de puntos posibles. Imagina dos calles en un mapa: resolver el sistema equis más y igual ocho y equis menos y igual dos es encontrar la esquina exacta donde las dos calles se cruzan.",
       visual: {
         type: "planes3d",
         mode: "lines",
@@ -62,7 +62,7 @@ export default {
       eq: "5 + y = 8  →  y = {{3}}",
     },
     {
-      say: "Siempre comprueba en las dos ecuaciones: si un par solo cumple una, está en una recta pero no en el cruce. Cinco más tres es ocho, y cinco menos tres es dos.",
+      say: "Ojo con la trampa: nunca te detengas al hallar solo la equis ni compruebes en una sola ecuación, porque un par puede estar en una recta pero no en el cruce. Aquí cinco más tres es ocho, y cinco menos tres es dos.",
       visual: {
         type: "cards",
         items: [{ icon: "⚠️", title: "Comprueba en las dos pistas", text: "x = 5, y = 3 cumple 5 + 3 = 8 ✓  y  5 − 3 = 2 ✓" }],
@@ -79,6 +79,7 @@ export default {
           "➕ Suma o resta las ecuaciones para que una letra desaparezca.",
           "🎯 Gráficamente, la solución es el cruce de las dos rectas.",
           "🔁 Reemplaza y comprueba siempre en las dos ecuaciones.",
+          "⚠️ Ojo con la trampa: no te quedes solo con x; halla ambas letras y comprueba en las dos pistas.",
         ],
       },
     },

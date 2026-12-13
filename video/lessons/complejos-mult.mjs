@@ -6,7 +6,7 @@ export default {
   grade: "3° Medio",
   beats: [
     {
-      say: "En el plano complejo, multiplicar por i es dar un giro de noventa grados. Si giras dos veces, llegas a ciento ochenta grados y aterrizas en menos uno. Por eso i al cuadrado vale menos uno.",
+      say: "Multiplicar números complejos consiste en aplicar la distributiva entre cada parte real e imaginaria y reemplazar i al cuadrado por menos uno. En el plano complejo, multiplicar por i es dar un giro de noventa grados: si giras dos veces, llegas a ciento ochenta grados y aterrizas en menos uno.",
       visual: {
         type: "plane",
         min: -2,

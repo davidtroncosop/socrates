@@ -5,7 +5,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Dos rectas son paralelas cuando mantienen siempre exactamente la misma distancia y jamás se cruzan, por más que las alargues, igual que dos vías de tren. En un rectángulo, el lado de arriba es paralelo al de abajo, y el izquierdo es paralelo al derecho.",
+      say: "Dos rectas son paralelas cuando mantienen siempre exactamente la misma distancia y jamás se cruzan, por más que las alargues. Imagina el truco de las vías de un tren: van lado a lado como dos rieles que nunca se tocan. En un rectángulo, el lado de arriba es paralelo al de abajo, y el izquierdo es paralelo al derecho.",
       visual: {
         type: "shape",
         kind: "rect",

@@ -23,7 +23,7 @@ export default {
       visual: { type: "lines", lines: ["3 + 2i", "real: [[3]]   imaginaria: [[2]]"] },
     },
     {
-      say: "Para sumar, junta como manzanas con manzanas y peras con peras: reales con reales, imaginarios con imaginarios. Seis más i, más dos más tres i, da ocho más cuatro i.",
+      say: "Para sumar, junta como manzanas con manzanas y peras con peras: reales con reales, imaginarios con imaginarios. Seis más i, más dos más tres i, da ocho más cuatro i. Ojo con la trampa: nunca mezcles la parte real con la imaginaria ni creas que i al cuadrado vale uno.",
       visual: { type: "lines", lines: ["(6 + i) + (2 + 3i)", "= (6 + 2) + (1 + 3)i", "= {{8 + 4i}}"] },
     },
     {
@@ -36,7 +36,7 @@ export default {
       visual: {
         type: "list",
         title: "El Giro de 90°",
-        items: ["🔄 Dos giros de 90°: i² = −1.", "➕ Real con real, imaginaria con imaginaria.", "📏 Módulo: √(a² + b²)."],
+        items: ["🔄 Dos giros de 90°: i² = −1.", "➕ Real con real, imaginaria con imaginaria.", "📏 Módulo: √(a² + b²).", "⚠️ Nunca juntes parte real con imaginaria, y en el módulo usa b sin la i."],
       },
       eq: "",
     },

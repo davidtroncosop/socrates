@@ -6,7 +6,7 @@ export default {
   grade: "2° Medio",
   beats: [
     {
-      say: "Imagina una bola de nieve que crece un veinte por ciento cada año. Si parte en dos mil pesos, el primer año sube a dos mil cuatrocientos, y el segundo año el veinte por ciento se calcula sobre dos mil cuatrocientos, llegando a dos mil ochocientos ochenta.",
+      say: "El cambio porcentual constante consiste en aplicar el mismo porcentaje una y otra vez sobre el valor actualizado. Imagina una bola de nieve que crece un veinte por ciento cada año: si parte en dos mil pesos, el primer año sube a dos mil cuatrocientos, y el segundo año el veinte por ciento se calcula sobre dos mil cuatrocientos, llegando a dos mil ochocientos ochenta.",
       visual: {
         type: "bars3d",
         bars: [

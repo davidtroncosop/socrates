@@ -8,7 +8,7 @@ export default {
   grade: "7° Básico",
   beats: [
     {
-      say: "Le preguntamos a un curso de veinte estudiantes cómo llegan al colegio: cuatro a pie, cinco en auto y once en bus. ¿Cómo compararías estos resultados con otro curso más grande? Imaginando qué pasaría si el curso fuera de cien.",
+      say: "Le preguntamos a un curso de veinte estudiantes cómo llegan al colegio: cuatro a pie, cinco en auto y once en bus. Usa este truco para compararlo con otro curso más grande: imagina un curso espejo de exactamente cien estudiantes.",
       visual: bars(),
     },
     {
@@ -29,7 +29,7 @@ export default {
       eq: "5 de 10 = 50 %   vs   5 de 50 = 10 %",
     },
     {
-      say: "La frecuencia relativa compara con el total. A pie: cuatro de veinte. Cuatro dividido en veinte es cero coma dos.",
+      say: "La frecuencia relativa compara con el total. A pie: cuatro de veinte. Cuatro dividido en veinte es cero coma dos. Ojo con la trampa: nunca dividas al revés el total por la frecuencia ni compares frecuencias absolutas de grupos de distinto tamaño, porque la frecuencia relativa siempre es menor o igual a uno.",
       visual: bars(0),
       eq: "4 ÷ 20 = 0,2",
     },
@@ -48,7 +48,7 @@ export default {
       visual: {
         type: "list",
         title: "Si el Curso Fuera de 100",
-        items: ["🔢 Absoluta: cuenta cuántos eligieron cada opción.", "➗ Relativa: veces ÷ total (suma 1).", "💯 Por 100: el porcentaje para comparar grupos."],
+        items: ["🔢 Absoluta: cuenta cuántos eligieron cada opción.", "➗ Relativa: veces ÷ total (suma 1).", "💯 Por 100: el porcentaje para comparar grupos.", "⚠️ Divide siempre frecuencia ÷ total (nunca al revés) y no compares absolutas de grupos distintos."],
       },
       eq: "",
     },

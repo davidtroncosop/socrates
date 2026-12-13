@@ -45,7 +45,7 @@ export default {
       eq: "Varianza = 52 ÷ 4 = {{13}}",
     },
     {
-      say: "Pero la varianza quedó en unidades al cuadrado. Sacar la raíz devuelve la medida a la unidad original: la desviación estándar es raíz de trece, cerca de tres coma seis.",
+      say: "Pero la varianza quedó en unidades al cuadrado. Sacar la raíz devuelve la medida a la unidad original: la desviación estándar es raíz de trece, cerca de tres coma seis. Ojo con la trampa: nunca entregues la varianza como si fuera la desviación estándar, porque sin sacar la raíz todavía está al cuadrado.",
       visual: { type: "lines", lines: ["σ = √13", "≈ {{3,6}}"] },
     },
     {
@@ -57,7 +57,7 @@ export default {
       visual: {
         type: "list",
         title: "Distancias que No se Cancelan",
-        items: ["📏 Rango: mayor − menor.", "⚖️ Las distancias al promedio suman 0.", "🟥 Al cuadrado y promediadas: varianza.", "√ Desviación estándar: misma unidad que los datos."],
+        items: ["📏 Rango: mayor − menor.", "⚖️ Las distancias al promedio suman 0.", "🟥 Al cuadrado y promediadas: varianza.", "√ Desviación estándar: misma unidad que los datos.", "⚠️ No confundas varianza con desviación estándar: recuerda sacar la raíz."],
       },
     },
   ],

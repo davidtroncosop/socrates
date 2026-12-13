@@ -35,7 +35,7 @@ export default {
       eq: "19 + 5 = {{24}}",
     },
     {
-      say: "Ahora con fósforos. Un triángulo usa tres fósforos.",
+      say: "Ahora imagina armar un tren de triángulos de fósforos, como vagones enganchados. El primer triángulo usa tres fósforos.",
       visual: { type: "tokens", size: 58, groups: [sticks(1)] },
     },
     {
@@ -43,7 +43,7 @@ export default {
       visual: { type: "tokens", size: 50, groups: [sticks(2), sticks(3)] },
     },
     {
-      say: "Una tabla deja ver la regla: uno da tres, dos da cinco, tres da siete. La salida es el doble de la entrada, más uno.",
+      say: "Una tabla deja ver la regla: uno da tres, dos da cinco, tres da siete. Ojo con la trampa: nunca multipliques simplemente tres por ene, porque los triángulos pegados comparten lados; el truco es multiplicar el salto, dos, por ene y ajustar sumando uno.",
       visual: { type: "table", headers: ["Triángulos", "Fósforos"], rows: [["1", "3"], ["2", "5"], ["3", "7"], ["n", "{{2n + 1}}"]] },
       eq: "Fósforos = 2 · triángulos + 1",
     },
@@ -65,7 +65,7 @@ export default {
       visual: {
         type: "list",
         title: "Triángulos de Fósforos",
-        items: ["🔎 Mide el salto entre un paso y el siguiente.", "📋 Ordena los datos en una tabla.", "🧮 Escribe la regla y úsala sin dibujar todo."],
+        items: ["🔎 Mide el salto entre un paso y el siguiente.", "📋 Ordena los datos en una tabla.", "🧮 Escribe la regla y úsala sin dibujar todo.", "⚠️ Ojo: si comparten lados, nunca multipliques el primero por n; usa el salto."],
       },
     },
   ],

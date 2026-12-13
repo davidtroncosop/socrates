@@ -6,7 +6,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Vas al almacén con un billete de diez mil pesos y compras dos jugos de ochocientos más dos panes de setecientos. Primero calculamos el gasto total: mil seiscientos más mil cuatrocientos da tres mil pesos.",
+      say: "Un problema de compras y vuelto consiste en calcular el gasto total y restarlo del dinero con que pagas para hallar lo que te devuelven. Vas al almacén con un billete de diez mil pesos y compras dos jugos de ochocientos más dos panes de setecientos. Primero calculamos el gasto total: mil seiscientos más mil cuatrocientos da tres mil pesos.",
       visual: {
         type: "bars3d",
         bars: [
@@ -33,7 +33,7 @@ export default {
       eq: "Vuelto = 10.000 − 3.000 = {{$7.000}}",
     },
     {
-      say: "Gasto más vuelto siempre llenan la barra del billete completa: tres mil de compra más siete mil de vuelto suman exactamente diez mil pesos.",
+      say: "Gasto más vuelto siempre llenan la barra del billete completa: tres mil de compra más siete mil de vuelto suman exactamente diez mil pesos. Ojo con la trampa: nunca respondas solo el gasto cuando te piden el vuelto, ni olvides multiplicar cada precio por su cantidad.",
       visual: {
         type: "bars3d",
         stacked: true,
@@ -81,6 +81,7 @@ export default {
           "📉 Vuelto = billete − gasto.",
           "⚖️ Comprueba siempre: gasto + vuelto = billete.",
           "💡 Ofertas: compara el total sin oferta menos el total con oferta.",
+          "⚠️ Ojo con la trampa: multiplica cada precio por su cantidad y no confundas el gasto con el vuelto.",
         ],
       },
       eq: "",

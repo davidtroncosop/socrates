@@ -5,7 +5,7 @@ export default {
   grade: "8° Básico",
   beats: [
     {
-      say: "¿Cabe una varilla de veintiséis centímetros dentro de una caja de seis por ocho por veinticuatro? Necesitamos la diagonal espacial, de una esquina del piso a la esquina opuesta del techo.",
+      say: "Imagina una caja transparente con dos triángulos escondidos adentro, como una rampa apoyada sobre la diagonal del piso. ¿Cabe una varilla de veintiséis centímetros en una caja de seis por ocho por veinticuatro? Necesitamos la diagonal espacial, de una esquina del piso a la esquina opuesta del techo.",
       visual: { type: "geoproof", kind: "box3d", stage: "floor", aLabel: "8", bLabel: "6", cLabel: "24", floorLabel: "?" },
     },
     {

@@ -6,7 +6,7 @@ export default {
   grade: "7° Básico",
   beats: [
     {
-      say: "En una ruleta con seis tajadas iguales, cada tajada tiene la misma oportunidad de salir. Es como un dado: seis caras, todas igual de probables.",
+      say: "La probabilidad teórica consiste en dividir los casos favorables por todos los casos posibles antes de experimentar, cuando todos tienen igual oportunidad. En una ruleta con seis tajadas iguales, es como un dado: seis caras, todas igual de probables.",
       visual: { type: "pie", slices: [1, 2, 3, 4, 5, 6].map((n) => ({ value: 1, label: String(n), text: String(n) })), total: "6 tajadas iguales" },
     },
     {

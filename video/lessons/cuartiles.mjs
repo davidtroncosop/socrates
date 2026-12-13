@@ -27,7 +27,7 @@ export default {
       eq: "Q3 = {{13}}",
     },
     {
-      say: "Cada grupo es un cuarto de la fila: el veinticinco por ciento de los datos.",
+      say: "Cada grupo es un cuarto de la fila: el veinticinco por ciento de los datos. Ojo con la trampa: nunca calcules los cuartiles con los datos desordenados, y recuerda que son tres cortes que parten la fila en cuatro grupos, no cuatro cortes.",
       visual: { type: "bar", total: "Todos los datos", parts: 4, filled: 4, partLabel: "25 %", caption: "Q1 · Q2 · Q3 son los tres cortes" },
     },
     {
@@ -40,7 +40,7 @@ export default {
       visual: {
         type: "list",
         title: "La Fila en Cuatro Grupos",
-        items: ["📏 Ordena de menor a mayor.", "✂️ Q2: la mediana.", "⬇️⬆️ Q1 y Q3: medianas de cada mitad.", "💯 Percentil: % que queda abajo."],
+        items: ["📏 Ordena de menor a mayor.", "✂️ Q2: la mediana.", "⬇️⬆️ Q1 y Q3: medianas de cada mitad.", "💯 Percentil: % que queda abajo.", "⚠️ Nunca calcules cuartiles sin ordenar los datos primero."],
       },
     },
   ],

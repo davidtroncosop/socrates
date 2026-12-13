@@ -6,7 +6,7 @@ export default {
   grade: "7° Básico",
   beats: [
     {
-      say: "Una receta para cuatro personas usa tres huevos y doscientos gramos de harina. Si llegan ocho personas, el doble, no sumas cuatro gramos ni cuatro huevos: multiplicas toda la receta por dos y la harina sube a cuatrocientos gramos.",
+      say: "Escalar una receta consiste en multiplicar o dividir todos los ingredientes por el mismo factor para mantener la proporción según las personas. Una receta para cuatro personas usa tres huevos y doscientos gramos de harina. Si llegan ocho personas, el doble, no sumas cuatro gramos ni cuatro huevos: multiplicas toda la receta por dos y la harina sube a cuatrocientos gramos.",
       visual: {
         type: "bars3d",
         bars: [

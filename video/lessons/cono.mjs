@@ -5,7 +5,7 @@ export default {
   grade: "1° Medio",
   beats: [
     {
-      say: "Imagina un cono y un cilindro con exactamente la misma base y la misma altura. ¿Cuántos conos de agua necesitas para llenar el cilindro?",
+      say: "El volumen del cono mide el espacio que cabe dentro de este cuerpo y es exactamente un tercio del cilindro con la misma base y altura. Imagina un cono y un cilindro iguales: ¿cuántos conos de agua necesitas para llenar el cilindro?",
       visual: { type: "pouring3d", scene: "cones3", pours: 0 },
     },
     {

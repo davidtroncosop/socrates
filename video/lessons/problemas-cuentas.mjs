@@ -6,7 +6,7 @@ export default {
   grade: "7° Básico",
   beats: [
     {
-      say: "Tres amigos cenan juntos y llega una cuenta de treinta mil pesos. Imagina la boleta como una barra partida en diez porciones iguales: cada diez por ciento vale tres mil pesos.",
+      say: "Resolver problemas de cuentas de la casa consiste en sumar porcentajes como propinas o alzas a una boleta y repartir el total en partes iguales. Tres amigos cenan juntos y llega una cuenta de treinta mil pesos. Imagina la boleta como una barra partida en diez porciones iguales: cada diez por ciento vale tres mil pesos.",
       visual: {
         type: "bar",
         total: "Cuenta $30.000 (100 %)",

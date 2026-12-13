@@ -40,7 +40,7 @@ export default {
       eq: "y = 20 · 0,5 = {{10}}",
     },
     {
-      say: "Y si en vez del ángulo te dan las dos sombras, como seis y ocho, recuperas el largo total de la flecha con Pitágoras: raíz de treinta y seis más sesenta y cuatro, raíz de cien, diez.",
+      say: "Y si en vez del ángulo te dan las dos sombras, como seis y ocho, recuperas el largo total de la flecha con Pitágoras: raíz de treinta y seis más sesenta y cuatro, raíz de cien, diez. Ojo con la trampa: nunca sumes seis más ocho para sacar el módulo, ni intercambies coseno con seno cuando el ángulo se mide desde el eje horizontal.",
       visual: {
         type: "lines",
         lines: [
@@ -59,6 +59,7 @@ export default {
           "📏 Componente horizontal (suelo): x = r · cos(θ).",
           "📐 Componente vertical (pared): y = r · sen(θ).",
           "√ Módulo desde componentes: r = √(x² + y²).",
+          "⚠️ Ojo con la trampa: el módulo nunca es x + y, y no inviertas cos (suelo) con sen (pared).",
         ],
       },
       eq: "",

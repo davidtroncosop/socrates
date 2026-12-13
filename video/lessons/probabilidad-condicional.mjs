@@ -5,7 +5,7 @@ export default {
   grade: "3° Medio",
   beats: [
     {
-      say: "Lanzas un dado común. Antes de saber nada, las seis caras son posibles, así que la probabilidad de sacar un seis es uno de seis.",
+      say: "La probabilidad condicional mide la probabilidad de que ocurra un evento sabiendo que ya se cumplió otra condición. Partamos lanzando un dado común: antes de saber nada, las seis caras son posibles, así que la probabilidad de sacar un seis es uno de seis.",
       visual: {
         type: "probspace",
         kind: "filter",
@@ -31,7 +31,7 @@ export default {
       eq: "P(6 | par) = {{1/3}}",
     },
     {
-      say: "Eso es probabilidad condicional: la información nueva cambia el denominador. Ya no divides por el total general, sino solo por los casos que cumplen la condición.",
+      say: "Ojo con la trampa: nunca dividas por el total general cuando hay una condición. Eso es probabilidad condicional: la información nueva achica el denominador, así que divides solo por los casos que cumplen la condición.",
       visual: { type: "lines", lines: ["P(A | B) = casos con A y B ÷ {{casos con B}}", "El total se achica a B"] },
       eq: "P(A | B) = {{n(A ∩ B) / n(B)}}",
     },
@@ -53,7 +53,7 @@ export default {
       visual: {
         type: "list",
         title: "La Lupa que Apaga lo Imposible",
-        items: ["🔦 Apaga los casos que no cumplen la condición.", "➗ El nuevo denominador es solo el grupo conocido.", "📐 P(A | B) = P(A ∩ B) ÷ P(B)."],
+        items: ["🔦 Apaga los casos que no cumplen la condición.", "➗ El nuevo denominador es solo el grupo conocido.", "📐 P(A | B) = P(A ∩ B) ÷ P(B).", "⚠️ Ojo: nunca uses el total general como denominador; divide solo por la condición."],
       },
       eq: "",
     },

@@ -5,7 +5,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Imagina pintar media mariposa con témpera y doblar la hoja por la mitad. Al abrirla, la otra mitad aparece idéntica, mirando al revés y exactamente a la misma distancia del doblez.",
+      say: "La simetría es una propiedad de las figuras que se pueden doblar por una línea llamada eje de simetría para que ambas mitades calcen exactamente igual. Imagina pintar media mariposa con témpera y doblar la hoja por la mitad: al abrirla, la otra mitad aparece idéntica, mirando al revés y a la misma distancia del doblez.",
       visual: {
         type: "plane",
         min: -4,

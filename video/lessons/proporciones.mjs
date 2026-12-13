@@ -6,7 +6,7 @@ export default {
   grade: "7° Básico",
   beats: [
     {
-      say: "Dos cantidades son directamente proporcionales cuando crecen al mismo ritmo. Si tres cuadernos cuestan seis mil pesos, el truco maestro es buscar primero el valor de uno: seis mil dividido en tres da dos mil pesos por cuaderno.",
+      say: "La proporcionalidad directa es una relación donde dos cantidades crecen o bajan al mismo ritmo manteniendo siempre el mismo cociente. Si tres cuadernos cuestan seis mil pesos, el truco maestro es buscar primero el valor de uno: seis mil dividido en tres da dos mil pesos por cuaderno.",
       visual: {
         type: "bar",
         total: "3 cuadernos = $6.000",

@@ -5,7 +5,7 @@ export default {
   grade: "1° Medio",
   beats: [
     {
-      say: "Imagina agrandar el plano de un patio cubierto de baldosas desde un centro O, sin deformarlo: sus ángulos siguen intactos, sus lados siguen paralelos y cada largo se multiplica por ka.",
+      say: "Una homotecia es una transformación geométrica que agranda o achica una figura desde un centro O manteniendo su forma exacta. Imagina agrandar un patio de baldosas: sus ángulos siguen intactos, sus lados siguen paralelos y cada largo se multiplica por ka.",
       visual: {
         type: "plane",
         min: 0,

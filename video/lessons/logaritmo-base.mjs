@@ -5,7 +5,7 @@ export default {
   grade: "2° Medio",
   beats: [
     {
-      say: "Imagina un ascensor donde la base fija el tamaño del salto en cada piso: en base diez multiplicas por diez, en base dos por dos, y aquí en base tres saltas tres, nueve, veintisiete. Como diste tres saltos, logaritmo en base tres de veintisiete es tres.",
+      say: "La base de un logaritmo indica el número positivo distinto de uno que se eleva a un exponente para obtener el argumento. Imagina un ascensor donde la base fija el tamaño del salto: en base tres saltas tres, nueve, veintisiete; como diste tres saltos, logaritmo en base tres de veintisiete es tres.",
       visual: {
         type: "powerladder",
         base: "3",

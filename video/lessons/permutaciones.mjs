@@ -9,7 +9,7 @@ export default {
   grade: "2° Medio",
   beats: [
     {
-      say: "¿De cuántas formas se pueden sentar cinco personas en una fila de cinco asientos?",
+      say: "Una permutación es un ordenamiento donde el orden sí importa, mientras que una combinación consiste en elegir un grupo sin importar el orden. Empecemos: ¿de cuántas formas se pueden sentar cinco personas en una fila de cinco asientos?",
       visual: { type: "tokens", size: 70, groups: [{ icon: "🧍", count: 5, cols: 5, label: "5 personas" }, { op: "→" }, { icon: "🪑", count: 5, cols: 5, label: "5 asientos" }] },
     },
     {
@@ -28,7 +28,7 @@ export default {
       eq: "6 · 5 · 4 = {{120}}",
     },
     {
-      say: "Pero si eliges dos amigos de seis para un equipo sin cargos, el orden no importa: Ana y Beto es la misma foto que Beto y Ana. Con orden serían seis por cinco, treinta; cada foto aparece dos veces, así que son quince.",
+      say: "Pero si eliges dos amigos de seis para un equipo sin cargos, el orden no importa: Ana y Beto es la misma foto que Beto y Ana. Ojo con la trampa: nunca dejes seis por cinco igual treinta cuando el orden no importa; cada foto aparece dos veces, así que debes dividir por dos y quedan quince.",
       visual: { type: "tokens", size: 64, groups: [{ icon: "👧", count: 1, label: "Ana" }, { icon: "👦", count: 1, label: "Beto" }, { op: "=" }, { icon: "👦", count: 1, label: "Beto" }, { icon: "👧", count: 1, label: "Ana" }] },
       eq: "6 · 5 ÷ 2 = {{15}}",
     },
@@ -37,7 +37,7 @@ export default {
       visual: {
         type: "list",
         title: "El Podio vs. el Equipo",
-        items: ["🪑 Importa el orden: n · (n − 1) · …", "❗ n! ordena a todos.", "📸 Sin orden: divide por las fotos repetidas."],
+        items: ["🪑 Importa el orden: n · (n − 1) · …", "❗ n! ordena a todos.", "📸 Sin orden: divide por las fotos repetidas.", "⚠️ Ojo: si el orden no importa, nunca olvides dividir por las repeticiones."],
       },
     },
   ],

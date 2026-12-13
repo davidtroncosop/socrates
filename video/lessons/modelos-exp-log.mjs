@@ -21,7 +21,7 @@ export default {
       visual: { type: "lines", lines: ["675 ÷ 25 = 27", "3ᵗ = 27 → t = log₃ 27 = {{3}}"] },
     },
     {
-      say: "Cuando algo crece multiplicando, una regla normal se sale de la pantalla: diez, cien, mil, diez mil. Una escala logarítmica es un acordeón: pliega cada multiplicación por diez en un solo paso.",
+      say: "Cuando algo crece multiplicando, una regla normal se sale de la pantalla: diez, cien, mil, diez mil. Imagina una escala logarítmica como un acordeón: ese es el truco, pliega cada multiplicación por diez en un solo paso.",
       visual: { type: "numberline", min: 0, max: 5, tickLabels: ACORDEON, arrows: [{ from: 1, to: 2, label: "× 10 = +1 paso", color: "#145ce6", row: 0 }, { from: 2, to: 3, label: "× 10", color: "#145ce6", row: 1 }] },
     },
     {
@@ -34,7 +34,7 @@ export default {
       visual: { type: "lines", lines: ["[H⁺] = 10⁻⁵", "pH = −log 10⁻⁵ = {{5}}"] },
     },
     {
-      say: "Recuerda el acordeón: el modelo exponencial multiplica por lo mismo en cada paso, el logaritmo cuenta cuántos pasos, y las escalas logarítmicas pliegan cada multiplicación en un paso.",
+      say: "Recuerda el truco del acordeón: el modelo exponencial multiplica por lo mismo en cada paso, el logaritmo cuenta cuántos pasos diste, y la escala logarítmica es como un acordeón que pliega cada multiplicación en un solo paso.",
       visual: {
         type: "list",
         title: "El Acordeón Logarítmico",

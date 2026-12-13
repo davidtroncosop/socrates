@@ -23,7 +23,7 @@ export default {
       eq: "(x + 2)² = 12 + 4 = {{16}}",
     },
     {
-      say: "Aquí llega la clave, la raíz con doble signo: sacamos raíz cuadrada a ambos lados recordando siempre el más menos, porque tanto más cuatro como menos cuatro al cuadrado dan dieciséis.",
+      say: "Aquí llega el truco de la raíz con doble signo: imagina una moneda de dos caras, una con más y otra con menos. Al sacar raíz cuadrada a ambos lados siempre salen ambas caras, el más menos, porque tanto más cuatro como menos cuatro al cuadrado dan dieciséis.",
       visual: {
         type: "lines",
         lines: [

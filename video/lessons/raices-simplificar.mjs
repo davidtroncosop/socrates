@@ -22,7 +22,7 @@ export default {
       eq: "√32 = √(16 · 2)",
     },
     {
-      say: "Cada cuadrado de dieciséis tiene lado cuatro. Ese lado cuatro sale libre afuera de la raíz, y el dos que no forma cuadrado se queda adentro: cuatro raíz de dos.",
+      say: "Imagina la raíz como una cárcel de donde solo escapan los cuadrados perfectos dejando su lado afuera: cada cuadrado de dieciséis tiene lado cuatro, así que ese cuatro sale libre y el dos que no forma cuadrado se queda adentro: cuatro raíz de dos.",
       visual: {
         type: "blocks3d",
         mode: "squares",

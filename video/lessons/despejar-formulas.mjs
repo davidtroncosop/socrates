@@ -18,7 +18,7 @@ export default {
       eq: "v = v₀ + a · t",
     },
     {
-      say: "Para desvestirla, quitas primero la última capa que se puso afuera: primero restas ve cero, y recién después divides por a.",
+      say: "Imagina el truco de la chaqueta: si primero te pusiste la polera y encima la chaqueta, para desvestir la letra quitas primero la última capa que quedó afuera; primero restas ve cero, y recién después divides por a.",
       visual: {
         type: "machine",
         reverse: true,

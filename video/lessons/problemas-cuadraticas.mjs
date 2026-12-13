@@ -27,7 +27,7 @@ export default {
       eq: "x = {{6 m}}   ~~(−8 imposible)~~",
     },
     {
-      say: "Aquí actúa el filtro de la realidad: tachamos menos ocho porque un jardín no puede tener un ancho negativo. El ancho real es seis metros y el largo ocho.",
+      say: "Imagina un colador o filtro de la realidad que solo deja pasar números posibles: aquí tachamos menos ocho porque un jardín no puede tener un ancho negativo. El ancho real es seis metros y el largo ocho.",
       visual: {
         type: "cards",
         items: [
@@ -37,7 +37,7 @@ export default {
       eq: "",
     },
     {
-      say: "Lo mismo ocurre al lanzar una pelota con altura menos cinco te al cuadrado más quince te. Al factorizar por menos cinco te queda te igual cero al despegar, y te igual tres segundos al volver al suelo.",
+      say: "Lo mismo ocurre al lanzar una pelota con altura menos cinco te al cuadrado más quince te. Al factorizar por menos cinco te queda te igual cero al despegar, y te igual tres segundos al volver al suelo. Ojo con la trampa: nunca entregues una solución negativa ni te igual cero cuando el problema pide un largo o cuándo cae el objeto.",
       visual: {
         type: "parabola",
         a: -5,
@@ -58,6 +58,7 @@ export default {
           "📐 Plantea la ecuación desde el dibujo (área, producto o altura).",
           "√ Resuelve hallando las dos raíces de la cuadrática.",
           "🔦 Aplica el filtro físico: descarta negativos o t = 0 si piden regreso.",
+          "⚠️ Ojo con la trampa: nunca aceptes medidas negativas ni t = 0 cuando preguntan por la caída.",
         ],
       },
       eq: "",

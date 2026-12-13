@@ -6,7 +6,7 @@ export default {
   grade: "Base",
   beats: [
     {
-      say: "Un paquete de azúcar pesa un kilogramo. Un clip pesa cerca de un gramo. Un kilo son mil gramos: mil clips en la balanza equilibran un paquete de azúcar.",
+      say: "La masa mide cuánta materia tiene un objeto, y la expresamos en kilogramos y gramos. Un paquete de azúcar tiene una masa de un kilogramo y un clip pesa cerca de un gramo. Un kilo son mil gramos: mil clips en la balanza equilibran un paquete de azúcar.",
       visual: { type: "cards", items: [{ icon: "🍚", title: "1 kg", text: "un paquete de azúcar" }, { icon: "📎", title: "1 g", text: "un clip" }] },
       eq: "1 kg = 1.000 g",
     },

@@ -21,7 +21,7 @@ export default {
       eq: "IPC = variación % de la canasta",
     },
     {
-      say: "Si un servicio costaba veinte mil pesos y el IPC sube un cinco por ciento, multiplicas veinte mil por uno coma cero cinco: ahora cuesta veintiún mil pesos.",
+      say: "Si un servicio costaba veinte mil pesos y el IPC sube un cinco por ciento, multiplicas veinte mil por uno coma cero cinco: ahora cuesta veintiún mil pesos. Ojo con la trampa: si el IPC sube dos veces seguidas un cinco por ciento, nunca sumes diez por ciento; cada alza se multiplica sobre el nuevo valor.",
       visual: {
         type: "lines",
         lines: [
@@ -60,6 +60,7 @@ export default {
           "🛒 Reajuste por IPC: multiplica por (1 + IPC/100).",
           "✖️ UF a pesos: multiplica por valor UF; pesos a UF: divide.",
           "📈 Aumento real aproximado ≈ aumento nominal − IPC.",
+          "⚠️ Ojo: alzas seguidas de IPC se multiplican sobre el nuevo valor, no se suman.",
         ],
       },
       eq: "",

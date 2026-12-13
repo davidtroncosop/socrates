@@ -5,7 +5,7 @@ export default {
   grade: "1° Medio",
   beats: [
     {
-      say: "Cuando comparas dos grupos en un gráfico de dispersión, imagina dos enjambres de puntos frente a frente en el mismo plano: el grupo azul y el grupo ámbar.",
+      say: "Una nube de puntos es un gráfico de dispersión que muestra la relación entre dos variables ubicando cada par de datos en el plano. Cuando comparas dos grupos, imagina dos enjambres de puntos frente a frente: el grupo azul y el grupo ámbar.",
       visual: {
         type: "plane",
         min: 0,
@@ -40,7 +40,7 @@ export default {
       eq: "",
     },
     {
-      say: "También comparas el centro y qué tan apretado está cada enjambre. Si los puntos están muy pegados a la recta, la relación es fuerte; si están muy desparramados, es débil.",
+      say: "También comparas el centro y qué tan apretado está cada enjambre. Ojo con la trampa: nunca confundas una relación fuerte con una recta más empinada; la fuerza depende de qué tan pegados están los puntos a la recta, no de su inclinación.",
       visual: {
         type: "plane",
         min: 0,
@@ -81,6 +81,7 @@ export default {
           "📈 Dirección: positiva (sube) vs negativa (baja) y cuál crece más rápido.",
           "🎯 Centro: compara promedios o predicciones en un mismo valor de x.",
           "🔦 Dispersión: puntos pegados a la recta = relación fuerte.",
+          "⚠️ Ojo: relación fuerte significa puntos pegados, no recta más empinada.",
         ],
       },
       eq: "",

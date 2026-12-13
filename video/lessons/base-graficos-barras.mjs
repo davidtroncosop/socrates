@@ -5,7 +5,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Cuando mires un pictograma, nunca cuentes los dibujos a la rápida: busca primero la clave. Si cada ícono vale cuatro bicicletas y hay seis íconos, son seis por cuatro, veinticuatro bicicletas.",
+      say: "Un pictograma es un gráfico que representa cantidades usando dibujos repetidos donde cada dibujo tiene un valor fijo. Imagina la clave como un mapa del tesoro que traduce cada figura: nunca cuentes los dibujos a la rápida, busca primero la clave. Si cada ícono vale cuatro bicicletas y hay seis íconos, son seis por cuatro, veinticuatro bicicletas.",
       visual: {
         type: "tokens",
         groups: [
@@ -26,7 +26,7 @@ export default {
       eq: "Íconos = total ÷ valor de cada ícono",
     },
     {
-      say: "En un gráfico de barras lees la altura en el eje vertical. Si el lunes marcó cincuenta, el martes treinta y el miércoles veinte, la diferencia entre lunes y martes es veinte; y el total de los tres días es cincuenta más treinta más veinte: cien.",
+      say: "Un gráfico de barras es un diagrama donde la altura de cada columna indica la cantidad de cada categoría, como torres de bloques frente a una regla vertical. Si el lunes marcó cincuenta, el martes treinta y el miércoles veinte, la diferencia entre lunes y martes es veinte; y el total de los tres días es cincuenta más treinta más veinte: cien.",
       visual: {
         type: "bars3d",
         ymax: 60,

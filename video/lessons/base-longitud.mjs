@@ -6,7 +6,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Imagina una huincha de un metro: dentro de esa sola zancada caben exactamente diez tiras de diez centímetros, o sea cien centímetros. Cuando pasas a una unidad más chica, caben muchos más.",
+      say: "La longitud mide la distancia de un extremo a otro usando unidades como kilómetros, metros, centímetros y milímetros. Imagina una huincha de un metro: dentro de esa sola zancada caben exactamente diez tiras de diez centímetros, o sea cien centímetros. Cuando pasas a una unidad más chica, caben muchos más.",
       visual: {
         type: "bar",
         total: "1 metro = 100 cm",

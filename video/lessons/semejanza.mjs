@@ -7,7 +7,7 @@ export default {
   grade: "1° Medio",
   beats: [
     {
-      say: "Cuando sacas una fotocopia ampliada de un dibujo, la figura crece pero jamás se deforma: mantiene exactamente la misma forma y los mismos ángulos. En geometría, esas figuras se llaman semejantes.",
+      say: "Imagina que haces zoom con los dedos o sacas una fotocopia ampliada de un dibujo: la figura crece como una versión gigante, pero jamás se deforma y mantiene exactamente la misma forma y los mismos ángulos. En geometría, esas figuras se llaman semejantes.",
       visual: { type: "plane", max: 7, polygons: [tri(1), tri(2)] },
     },
     {

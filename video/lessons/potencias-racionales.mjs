@@ -5,7 +5,7 @@ export default {
   grade: "1° Medio",
   beats: [
     {
-      say: "Imagina una fracción dentro de un ascensor de potencias: cuando el paréntesis la protege, el exponente positivo entra arriba y abajo a la vez. Así, dos tercios al cubo es dos al cubo partido en tres al cubo: ocho veintisieteavos.",
+      say: "Una potencia de base racional consiste en multiplicar una fracción por sí misma tantas veces como indica el exponente. Imagina la fracción dentro de un ascensor: cuando el paréntesis la protege, el exponente positivo entra arriba y abajo a la vez, así que dos tercios al cubo es dos al cubo partido en tres al cubo: ocho veintisieteavos.",
       visual: {
         type: "powerladder",
         base: "2/3",

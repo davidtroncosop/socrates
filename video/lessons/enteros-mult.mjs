@@ -22,7 +22,7 @@ export default {
       eq: "3 · 4 = {{12}}",
     },
     {
-      say: "Cada signo menos es una media vuelta de ciento ochenta grados. En menos cuatro por tres hay un solo signo menos: das una media vuelta, quedas mirando a la izquierda y tres saltos de cuatro te llevan al menos doce.",
+      say: "Imagina el truco de la media vuelta como girar sobre tus talones: cada signo menos te da media vuelta de ciento ochenta grados. En menos cuatro por tres hay un solo signo menos: giras hacia la izquierda y tres saltos de cuatro te llevan al menos doce.",
       visual: {
         type: "numberline",
         min: -14,
@@ -54,7 +54,7 @@ export default {
       eq: "(−4) · (−3) = {{+12}}",
     },
     {
-      say: "De esas medias vueltas nace la regla de los signos: signos iguales dan cero o dos vueltas y el resultado es positivo; signos distintos dan una vuelta y el resultado es negativo.",
+      say: "De esas medias vueltas nace la regla de los signos: signos iguales dan cero o dos vueltas y el resultado es positivo; signos distintos dan una vuelta y el resultado es negativo. Ojo con la trampa: nunca creas que menos por menos da menos, y tampoco uses esta regla en la suma, donde menos cuatro menos tres sigue siendo menos siete.",
       visual: {
         type: "cards",
         items: [
@@ -82,6 +82,7 @@ export default {
           "🧭 Cada signo menos da una media vuelta de 180°.",
           "➕ Cantidad par de signos menos (signos iguales) → positivo.",
           "➗ Cantidad impar de signos menos (signos distintos) → negativo.",
+          "⚠️ Cuidado: menos por menos da más solo al multiplicar o dividir, nunca al sumar.",
         ],
       },
       eq: "",

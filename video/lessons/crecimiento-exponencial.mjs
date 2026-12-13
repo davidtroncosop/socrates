@@ -7,7 +7,7 @@ export default {
   grade: "1° Medio",
   beats: [
     {
-      say: "Imagina tres bacterias que suben un piso cada hora, y cada piso las duplica. Al comienzo parecen pocas, pero no suman igual cada hora: se multiplican.",
+      say: "El crecimiento exponencial es un aumento en que una cantidad se multiplica por el mismo factor en cada paso de tiempo. Imagina tres bacterias que suben un piso cada hora, y cada piso las duplica: al comienzo parecen pocas, pero no suman igual cada hora, se multiplican.",
       visual: { type: "tokens", size: 44, groups: [bact(3, "hora 0: 3")] },
     },
     {

@@ -5,7 +5,7 @@ export default {
   grade: "6° Básico",
   beats: [
     {
-      say: "Para ubicar una fracción en la recta numérica, imagina una huincha entre cero y uno. El número de abajo te dice en cuántos saltos iguales cortas la huincha, y el de arriba cuántos saltos avanzas.",
+      say: "La recta numérica es una línea ordenada donde cada número y cada fracción ocupa un lugar exacto según su valor. Para ubicar una fracción, imagina una huincha entre cero y uno: el número de abajo indica en cuántos saltos iguales cortas la huincha, y el de arriba cuántos saltos avanzas.",
       visual: {
         type: "numberline",
         min: 0,
@@ -34,7 +34,7 @@ export default {
       eq: "1 y 2/3 = {{5/3}}",
     },
     {
-      say: "En la recta, siempre es mayor la fracción que queda más a la derecha. Y si buscas el punto medio exacto entre cero y un tercio, divide un tercio en dos: un sexto.",
+      say: "En la recta, siempre es mayor la fracción que queda más a la derecha. Y si buscas el punto medio exacto entre cero y un tercio, divide un tercio en dos: un sexto. Ojo con la trampa: cuenta siempre los espacios o saltos entre cero y uno, nunca las rayitas incluyendo el cero, y recuerda que un denominador más grande produce trozos más chicos.",
       visual: {
         type: "numberline",
         min: 0,
@@ -58,6 +58,7 @@ export default {
           "📏 Denominador = en cuántas partes iguales se corta del 0 al 1.",
           "🪜 Numerador = cuántos saltos avanzas desde el 0.",
           "🎯 Más a la derecha en la recta = número mayor.",
+          "⚠️ Trampa: cuenta los saltos (espacios), nunca las rayitas contando el 0.",
         ],
       },
       eq: "",

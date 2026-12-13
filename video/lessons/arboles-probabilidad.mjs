@@ -5,7 +5,7 @@ export default {
   grade: "1° Medio",
   beats: [
     {
-      say: "Imagina una urna con cinco bolitas: dos verdes y tres azules. Sacamos dos seguidas sin devolver la primera. El diagrama de árbol abre cada camino posible.",
+      say: "Un diagrama de árbol es un esquema de ramas que muestra todos los caminos posibles de un experimento paso a paso con sus probabilidades. Imagina una urna con cinco bolitas: dos verdes y tres azules. Sacamos dos seguidas sin devolver la primera.",
       visual: {
         type: "probspace",
         kind: "tree",
