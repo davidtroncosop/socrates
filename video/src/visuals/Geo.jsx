@@ -211,7 +211,7 @@ export function Angles({ prev, cur, t, beat }) {
     const shown = cur.show ?? 3;
     return (
       <svg width={1920} height={1080} style={svgFill}>
-        <polygon points={T.map((p) => p.join(",")).join(" ")} fill="#f1f5f9" stroke={C.beam} strokeWidth={6} strokeLinejoin="round" />
+        <polygon points={T.map((p) => p.join(",")).join(" ")} fill={C.surface} stroke={C.beam} strokeWidth={6} strokeLinejoin="round" />
         {T.slice(0, shown).map((v, i) => {
           const m = mid(T[(i + 1) % 3], T[(i + 2) % 3]);
           return (
@@ -257,7 +257,7 @@ export function Angles({ prev, cur, t, beat }) {
   });
   return (
     <svg width={1920} height={1080} style={svgFill}>
-      <polygon points={pts.map((p) => p.join(",")).join(" ")} fill="#f1f5f9" stroke={C.beam} strokeWidth={6} strokeLinejoin="round" />
+      <polygon points={pts.map((p) => p.join(",")).join(" ")} fill={C.surface} stroke={C.beam} strokeWidth={6} strokeLinejoin="round" />
       {marks.map(({ p, start, span }, i) => (
         <AngleMark key={i} cx={p[0]} cy={p[1]} start={start} span={span} label={labels[i]} color={labels[i] === "?" ? C.red : PAIR[i % 2]} soft={labels[i] === "?" ? C.redSoft : SOFT[i % 2]} o={o} r={70} />
       ))}
@@ -373,7 +373,7 @@ export function Poly({ prev, cur, t, beat }) {
         ? pts.slice(1, -1).map((p, i) => (
             <polygon key={i} points={[pts[0], p, pts[i + 2]].map((q) => q.join(",")).join(" ")} fill={fills[i % fills.length]} opacity={Math.min(1, Math.max(0, o * (n - 2) - i))} />
           ))
-        : <polygon points={pts.map((p) => p.join(",")).join(" ")} fill="#f1f5f9" />}
+        : <polygon points={pts.map((p) => p.join(",")).join(" ")} fill={C.surface} />}
       {cur.diagonals &&
         pts.slice(2, -1).map((p, i) => (
           <line key={i} x1={pts[0][0]} y1={pts[0][1]} x2={p[0]} y2={p[1]} stroke={C.blue} strokeWidth={5} strokeDasharray="14 10" opacity={o} />
@@ -411,7 +411,7 @@ export function Trapezoid({ prev, cur, t, beat }) {
   const pts = (list) => list.map((p) => p.join(",")).join(" ");
   return (
     <svg width={1920} height={1080} style={svgFill}>
-      <polygon points={pts(trap(x0, false))} fill="#bfdbfe" stroke={C.blue} strokeWidth={5} />
+      <polygon points={pts(trap(x0, false))} fill={C.blueSoft} stroke={C.blue} strokeWidth={5} />
       {cur.double && <polygon points={pts(copy)} fill={C.amberSoft} stroke={C.amber} strokeWidth={5} opacity={o} />}
       <line x1={x0 + off} y1={y0} x2={x0 + off} y2={y0 - h * u} stroke={C.red} strokeWidth={4} strokeDasharray="10 8" />
       <text x={x0 + off + 16} y={y0 - (h * u) / 2 + 16} fontSize={44} fontWeight={800} fill={C.red}>{h}</text>
@@ -518,7 +518,7 @@ export function Plane({ prev, cur, t, beat }) {
         </marker>
       </defs>
       {(cur.polygons ?? []).map((list, i) => (
-        <polygon key={`p${i}`} points={list.map(P).map((p) => p.join(",")).join(" ")} fill={i ? C.greenSoft : "#bfdbfe"} stroke={i ? C.green : C.blue} strokeWidth={5} opacity={i && !prev?.polygons?.[i] ? o : 0.9} />
+        <polygon key={`p${i}`} points={list.map(P).map((p) => p.join(",")).join(" ")} fill={i ? C.greenSoft : C.blueSoft} stroke={i ? C.green : C.blue} strokeWidth={5} opacity={i && !prev?.polygons?.[i] ? o : 0.9} />
       ))}
       {(cur.points ?? []).map(([x, y, label, col], i) => {
         const [px, py] = P([x, y]);
@@ -543,11 +543,11 @@ export function Sector({ prev, cur, t, beat }) {
   const span = cur.angle * o;
   return (
     <svg width={1920} height={1080} style={svgFill}>
-      <circle cx={cx} cy={cy} r={R} fill="#f1f5f9" stroke={C.beam} strokeWidth={5} />
+      <circle cx={cx} cy={cy} r={R} fill={C.surface} stroke={C.beam} strokeWidth={5} />
       {span >= 359.9 ? (
-        <circle cx={cx} cy={cy} r={R} fill="#bfdbfe" stroke={C.blue} strokeWidth={5} />
+        <circle cx={cx} cy={cy} r={R} fill={C.blueSoft} stroke={C.blue} strokeWidth={5} />
       ) : (
-        <path d={arc(cx, cy, R, 90, span)} fill="#bfdbfe" stroke={C.blue} strokeWidth={5} />
+        <path d={arc(cx, cy, R, 90, span)} fill={C.blueSoft} stroke={C.blue} strokeWidth={5} />
       )}
       {cur.arc && <path d={(() => { const [x1, y1] = at(cx, cy, R, 90); const [x2, y2] = at(cx, cy, R, 90 + span); return `M ${x1} ${y1} A ${R} ${R} 0 ${span > 180 ? 1 : 0} 0 ${x2} ${y2}`; })()} fill="none" stroke={C.red} strokeWidth={12} />}
       {cur.chord && span > 1 && span < 359 && (() => {
@@ -628,7 +628,7 @@ export function Galton({ prev, cur, t, beat }) {
         const [x, y] = peg(rows, i);
         return (
           <g key={i}>
-            <rect x={x - dx / 2 + 8} y={y - 20} width={dx - 16} height={90} rx={10} fill={cur.highlight === i ? C.amberSoft : "#f1f5f9"} stroke={C.line} strokeWidth={3} />
+            <rect x={x - dx / 2 + 8} y={y - 20} width={dx - 16} height={90} rx={10} fill={cur.highlight === i ? C.amberSoft : C.surface} stroke={C.line} strokeWidth={3} />
             {cur.counts && <text x={x} y={y + 40} textAnchor="middle" fontSize={40} fontWeight={800} fill={C.ink}>{cur.counts[i]}</text>}
           </g>
         );
@@ -662,7 +662,7 @@ export function Parabola({ prev, cur, t, beat }) {
   }
   return (
     <svg width={1920} height={1080} style={svgFill}>
-      <rect x={x0} y={y0} width={W} height={H} fill="#ffffff" stroke={C.soft} strokeWidth={2} />
+      <rect x={x0} y={y0} width={W} height={H} rx={22} fill={C.surface} stroke={C.soft} strokeWidth={2.5} />
       <line x1={x0} y1={Y(0)} x2={x0 + W} y2={Y(0)} stroke={C.beam} strokeWidth={4} />
       <line x1={X(0)} y1={y0} x2={X(0)} y2={y0 + H} stroke={C.beam} strokeWidth={4} />
       <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke={C.blue} strokeWidth={7} />
@@ -672,15 +672,15 @@ export function Parabola({ prev, cur, t, beat }) {
         const happy = a > 0;
         const eyeY = happy ? Math.max(y0 + 72, vy - 195) : Math.max(y0 + 42, vy - 54);
         const pillY = happy ? y0 + 22 : y0 + H - 86;
-        const pillFill = happy ? C.greenSoft : "#fee2e2";
+        const pillFill = happy ? "rgba(6, 78, 59, 0.88)" : "rgba(69, 10, 26, 0.88)";
         const pillStroke = happy ? C.green : C.red;
         const label = happy ? "a > 0  ·  carita feliz (mínimo)" : "a < 0  ·  carita triste (máximo)";
         return (
           <g>
-            <circle cx={vx - 54} cy={eyeY} r={16} fill={pillStroke} stroke="#ffffff" strokeWidth={5} />
-            <circle cx={vx + 54} cy={eyeY} r={16} fill={pillStroke} stroke="#ffffff" strokeWidth={5} />
+            <circle cx={vx - 54} cy={eyeY} r={16} fill={pillStroke} stroke="#070e1f" strokeWidth={5} />
+            <circle cx={vx + 54} cy={eyeY} r={16} fill={pillStroke} stroke="#070e1f" strokeWidth={5} />
             <rect x={x0 + W - 510} y={pillY} width={488} height={64} rx={32} fill={pillFill} stroke={pillStroke} strokeWidth={3} />
-            <text x={x0 + W - 266} y={pillY + 42} textAnchor="middle" fontSize={30} fontWeight={800} fill={pillStroke}>{label}</text>
+            <text x={x0 + W - 266} y={pillY + 42} textAnchor="middle" fontSize={30} fontWeight={800} fill="#ffffff">{label}</text>
           </g>
         );
       })()}
@@ -722,11 +722,11 @@ export function Inscribed({ prev, cur, t, beat }) {
   const iSpan = (((dir(P, B) - iStart) % 360) + 360) % 360;
   return (
     <svg width={1920} height={1080} style={svgFill}>
-      <circle cx={cx} cy={cy} r={R} fill="#f8fafc" stroke={C.beam} strokeWidth={5} />
+      <circle cx={cx} cy={cy} r={R} fill={C.surface} stroke={C.beam} strokeWidth={5} />
       <path d={(() => { const [x1, y1] = at(cx, cy, R, -90 - half); const [x2, y2] = at(cx, cy, R, -90 + half); return `M ${x1} ${y1} A ${R} ${R} 0 ${cur.central > 180 ? 1 : 0} 0 ${x2} ${y2}`; })()} fill="none" stroke={C.red} strokeWidth={12} />
       {show.includes("central") && (
         <g opacity={o}>
-          <path d={arc(cx, cy, 70, -90 - half, cur.central)} fill="#bfdbfe" stroke={C.blue} strokeWidth={4} />
+          <path d={arc(cx, cy, 70, -90 - half, cur.central)} fill={C.blueSoft} stroke={C.blue} strokeWidth={4} />
           <line x1={cx} y1={cy} x2={A[0]} y2={A[1]} stroke={C.blue} strokeWidth={6} />
           <line x1={cx} y1={cy} x2={B[0]} y2={B[1]} stroke={C.blue} strokeWidth={6} />
           <text x={cx} y={cy + 120} textAnchor="middle" fontSize={44} fontWeight={800} fill={C.blueDark}>{cur.labels?.central ?? `${cur.central}°`}</text>
@@ -808,7 +808,7 @@ export function Curve({ prev, cur, t, beat }) {
   }
   return (
     <svg width={1920} height={1080} style={svgFill}>
-      <rect x={x0} y={y0} width={W} height={H} fill="#ffffff" stroke={C.soft} strokeWidth={2} />
+      <rect x={x0} y={y0} width={W} height={H} rx={22} fill={C.surface} stroke={C.soft} strokeWidth={2.5} />
       {ymin < 0 && ymax > 0 && <line x1={x0} y1={Y(0)} x2={x0 + W} y2={Y(0)} stroke={C.beam} strokeWidth={4} />}
       {xmin < 0 && xmax > 0 && <line x1={X(0)} y1={y0} x2={X(0)} y2={y0 + H} stroke={C.beam} strokeWidth={4} />}
       {(cur.hlines ?? []).map(([y, label]) => (

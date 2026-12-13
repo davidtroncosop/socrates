@@ -64,7 +64,7 @@ export function NumberLine({ prev, cur, t, beat }) {
     <svg width={1920} height={1080} style={svgFill}>
       {vertical && cur.zero && (
         <g>
-          <rect x={620} y={z.y} width={980} height={880 - z.y + 20} fill="#f1f5f9" />
+          <rect x={620} y={z.y} width={980} height={880 - z.y + 20} fill="rgba(15, 23, 42, 0.55)" />
           <line x1={620} y1={z.y} x2={1600} y2={z.y} stroke={C.green} strokeWidth={5} strokeDasharray="14 10" />
           <text x={1600} y={z.y - 14} textAnchor="end" fontSize={34} fontWeight={700} fill={C.green}>{cur.zero}</text>
           <text x={1600} y={880} textAnchor="end" fontSize={30} fontWeight={600} fill={C.muted}>subterráneos</text>
@@ -260,12 +260,28 @@ export function Bar({ prev, cur, t, beat }) {
         const o = interpolate(f - i, [0, 1], [0, 1], clamp01);
         return (
           <g key={i}>
-            <rect x={x0 + i * partW} y={y0} width={partW} height={H} fill={o > 0 ? C.blue : "#e2e8f0"} opacity={o > 0 ? 0.25 + 0.75 * o : 1} stroke="#ffffff" strokeWidth={4} />
-            {cur.parts <= 10 && cur.partLabel && (
-              <text x={x0 + i * partW + partW / 2} y={y0 + H / 2 + 14} textAnchor="middle" fontSize={cur.parts > 6 ? 32 : 44} fontWeight={800} fill={o > 0.5 ? "#ffffff" : C.muted}>
-                {cur.partLabel}
-              </text>
-            )}
+            <rect x={x0 + i * partW} y={y0} width={partW} height={H} fill={o > 0 ? C.blue : "rgba(255,255,255,0.08)"} opacity={o > 0 ? 0.35 + 0.65 * o : 1} stroke="rgba(148,197,255,0.45)" strokeWidth={4} />
+            {cur.parts <= 10 && cur.partLabel && (() => {
+              const fm = String(cur.partLabel).match(/^(\d+)\s*\/\s*(\d+)$/);
+              const cx = x0 + i * partW + partW / 2;
+              const cy = y0 + H / 2;
+              const col = o > 0.5 ? "#ffffff" : C.muted;
+              if (fm) {
+                const fs = cur.parts > 6 ? 28 : 36;
+                return (
+                  <g fill={col}>
+                    <text x={cx} y={cy - 10} textAnchor="middle" fontSize={fs} fontWeight={800}>{fm[1]}</text>
+                    <line x1={cx - fs * 0.55} y1={cy} x2={cx + fs * 0.55} y2={cy} stroke={col} strokeWidth={4} strokeLinecap="round" />
+                    <text x={cx} y={cy + fs + 2} textAnchor="middle" fontSize={fs} fontWeight={800}>{fm[2]}</text>
+                  </g>
+                );
+              }
+              return (
+                <text x={cx} y={cy + 14} textAnchor="middle" fontSize={cur.parts > 6 ? 32 : 44} fontWeight={800} fill={col}>
+                  {cur.partLabel}
+                </text>
+              );
+            })()}
           </g>
         );
       })}
@@ -295,7 +311,7 @@ export function Area({ prev, cur, t, beat }) {
   const y0 = 300;
   const labels = cur.labels;
   const pieces = [
-    { x: x0, y: y0, w: A, h: A, fill: "#bfdbfe", text: labels.a2 },
+    { x: x0, y: y0, w: A, h: A, fill: C.blueSoft, text: labels.a2 },
     { x: x0 + A, y: y0, w: B, h: A, fill: C.amberSoft, text: labels.ab },
     // Con `c` (otro número al costado) es (a + b)(a + c): la pieza de abajo es «ac».
     { x: x0, y: y0 + A, w: A, h: B, fill: C.amberSoft, text: labels.ac ?? labels.ab },
@@ -387,7 +403,7 @@ export function Triangle({ prev, cur, t, beat }) {
   const n = { x: a / c, y: -b / c };
   const add = (p, v, k) => ({ x: p.x + v.x * k, y: p.y + v.y * k });
   const squares = {
-    sqA: { s: P, e: R, n: { x: -1, y: 0 }, L: a * u, m: a, fill: "#bfdbfe" },
+    sqA: { s: P, e: R, n: { x: -1, y: 0 }, L: a * u, m: a, fill: "rgba(37, 99, 235, 0.36)" },
     sqB: { s: P, e: Q, n: { x: 0, y: 1 }, L: b * u, m: b, fill: C.amberSoft },
     sqC: { s: R, e: Q, n, L: c * u, m: c, fill: C.greenSoft },
   };
@@ -416,14 +432,14 @@ export function Triangle({ prev, cur, t, beat }) {
             {lines.map(([p1, p2], i) => (
               <line key={i} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke="#ffffff" strokeWidth={2.5} />
             ))}
-            <text x={mid.x} y={mid.y + 20} textAnchor="middle" fontSize={Math.min(64, q.L / 3.1)} fontWeight={800} fill={C.ink} stroke="#ffffff" strokeWidth={8} paintOrder="stroke">
+            <text x={mid.x} y={mid.y + 20} textAnchor="middle" fontSize={Math.min(64, q.L / 3.1)} fontWeight={800} fill={C.ink} stroke="#070e1f" strokeWidth={8} paintOrder="stroke">
               {cur.squareLabels?.[k] ?? `${q.m}² = ${q.m * q.m}`}
             </text>
           </g>
         );
       })}
       <g opacity={cur.show.includes("tri") ? fade("tri") : 0}>
-        <polygon points={pts([P, Q, R])} fill="#ffffff" stroke={C.beam} strokeWidth={7} strokeLinejoin="round" />
+        <polygon points={pts([P, Q, R])} fill={C.surface} stroke={C.beam} strokeWidth={7} strokeLinejoin="round" />
         <rect x={P.x} y={P.y - 26} width={26} height={26} fill="none" stroke={C.beam} strokeWidth={4} />
         {/* La medida de cada lado va por fuera; si su cuadrado está a la vista, el cuadrado ya la dice. */}
         {!cur.show.includes("sqA") && <text x={P.x - 24} y={(P.y + R.y) / 2 + 16} textAnchor="end" fontSize={48} fontWeight={800} fill={C.blueDark}>{labels.a}</text>}
@@ -568,7 +584,7 @@ export function Shape({ prev, cur, t, beat }) {
     <svg width={1920} height={1080} style={svgFill}>
       {kind === "rect" && (
         <g>
-          <rect x={x0} y={y0} width={W} height={H} fill="#bfdbfe" stroke={C.beam} strokeWidth={5} />
+          <rect x={x0} y={y0} width={W} height={H} fill={C.blueSoft} stroke={C.beam} strokeWidth={5} />
           {grid.map(([a, b, c, d], i) => (
             <line key={i} x1={a} y1={b} x2={c} y2={d} stroke="#ffffff" strokeWidth={3} />
           ))}
@@ -576,7 +592,7 @@ export function Shape({ prev, cur, t, beat }) {
       )}
       {kind === "triangle" && (
         <g>
-          <rect x={x0} y={y0} width={W} height={H} fill="#f1f5f9" stroke={C.muted} strokeWidth={3} strokeDasharray="12 10" />
+          <rect x={x0} y={y0} width={W} height={H} fill={C.surface} stroke={C.muted} strokeWidth={3} strokeDasharray="12 10" />
           <polygon points={pts([[x0, y0 + H], [x0 + W, y0 + H], [x0, y0]])} fill={C.amberSoft} stroke={C.amberDark} strokeWidth={5} />
           <text x={x0 + W * 0.68} y={y0 + H * 0.35} textAnchor="middle" fontSize={40} fontWeight={700} fill={C.muted}>la otra mitad</text>
         </g>

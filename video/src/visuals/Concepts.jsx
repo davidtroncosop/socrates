@@ -52,7 +52,7 @@ export function PowerLadder({ prev, cur, t, beat }) {
               width={boxW}
               height={rowH - 14}
               rx={18}
-              fill={isFocus ? C.blueSoft : "#ffffff"}
+              fill={isFocus ? C.blueSoft : C.surface}
               stroke={isFocus ? C.blue : C.line}
               strokeWidth={isFocus ? 6 : 3}
             />
@@ -209,7 +209,7 @@ export function FunctionMachine({ prev, cur, t, beat }) {
               width={270}
               height={184}
               rx={28}
-              fill={rev ? "#fffbeb" : "#ffffff"}
+              fill={rev ? C.amberSoft : C.surface}
               stroke={flowColor}
               strokeWidth={6}
             />
@@ -295,7 +295,7 @@ export function ProbSpace({ prev, cur, t, beat }) {
                 width={size}
                 height={size}
                 rx={24}
-                fill={isTarget ? C.greenSoft : isKept ? C.blueSoft : "#f1f5f9"}
+                fill={isTarget ? C.greenSoft : isKept ? C.blueSoft : C.surface}
                 stroke={isTarget ? C.green : isKept ? C.blue : C.line}
                 strokeWidth={isTarget ? 7 : 4}
               />
@@ -342,7 +342,7 @@ export function ProbSpace({ prev, cur, t, beat }) {
             <text x={(rootX + midX) / 2 - 10} y={(rootY + y) / 2 - 16} textAnchor="middle" fontSize={34} fontWeight={800} fill={C.blue}>
               {b.p1}
             </text>
-            <rect x={midX - 60} y={y - 42} width={170} height={84} rx={20} fill={lit ? C.blueSoft : "#ffffff"} stroke={lit ? C.blue : C.line} strokeWidth={4} />
+            <rect x={midX - 60} y={y - 42} width={170} height={84} rx={20} fill={lit ? C.blueSoft : C.surface} stroke={lit ? C.blue : C.line} strokeWidth={4} />
             <text x={midX + 25} y={y + 13} textAnchor="middle" fontSize={36} fontWeight={800} fill={C.ink}>
               {b.label}
             </text>
@@ -353,7 +353,7 @@ export function ProbSpace({ prev, cur, t, beat }) {
                 <text x={(midX + 110 + endX - 80) / 2} y={y - 18} textAnchor="middle" fontSize={34} fontWeight={800} fill={C.green}>
                   {b.p2}
                 </text>
-                <rect x={endX - 80} y={y - 42} width={280} height={84} rx={20} fill={lit ? C.greenSoft : "#ffffff"} stroke={lit ? C.green : C.line} strokeWidth={5} />
+                <rect x={endX - 80} y={y - 42} width={280} height={84} rx={20} fill={lit ? C.greenSoft : C.surface} stroke={lit ? C.green : C.line} strokeWidth={5} />
                 <text x={endX + 60} y={y + 13} textAnchor="middle" fontSize={36} fontWeight={800} fill={lit ? C.green : C.muted}>
                   {b.end}
                 </text>

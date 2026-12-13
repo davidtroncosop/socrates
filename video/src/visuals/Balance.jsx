@@ -73,7 +73,7 @@ const Bag = ({ x, y, opacity, value, reveal, half }) => (
       {half ? "½x" : "x"}
     </text>
     <g opacity={reveal}>
-      <circle cy={-44} r={27} fill="#ffffff" />
+      <circle cy={-44} r={27} fill="#070e1f" stroke={C.amberDark} strokeWidth={3} />
       <text y={-29} textAnchor="middle" fontSize={40} fontWeight={800} fill={C.amberDark}>
         {half ? value / 2 : value}
       </text>
@@ -139,7 +139,7 @@ export function Balance({ prev, cur, t }) {
       <line x1={ends.left.x} y1={ends.left.y} x2={ends.right.x} y2={ends.right.y} stroke={C.beam} strokeWidth={16} strokeLinecap="round" />
       {plate("left")}
       {plate("right")}
-      <circle cx={PX} cy={PY} r={34 + 8 * pivot} fill={pivot > 0.5 ? C.blue : C.beam} />
+      <circle cx={PX} cy={PY} r={34 + 8 * pivot} fill={pivot > 0.5 ? C.blue : "#1e3a5f"} stroke={C.beam} strokeWidth={4} />
       <text x={PX} y={PY + 17} textAnchor="middle" fontSize={50 + 10 * pivot} fontWeight={800} fill="#ffffff">
         =
       </text>

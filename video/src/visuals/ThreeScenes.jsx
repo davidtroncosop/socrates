@@ -415,7 +415,7 @@ function useThreeRenderer(renderFrame, deps) {
   return { canvasRef, overlay };
 }
 
-function CalloutPill({ x, y, text, sub, color = C.ink, bg = "#ffffff", border = C.soft, align = "center" }) {
+function CalloutPill({ x, y, text, sub, color = C.ink, bg = C.surface, border = C.soft, align = "center" }) {
   const anchor = align === "left" ? "start" : align === "right" ? "end" : "middle";
   const w = Math.max(130, Math.max(text.length * 19, (sub?.length ?? 0) * 14.5) + 52);
   const bx = align === "left" ? x : align === "right" ? x - w : x - w / 2;
@@ -760,7 +760,7 @@ export function ThreePouring3D({ prev, cur, t, beat }) {
             {/* Tarjetas de deducción a la derecha */}
             <g transform="translate(880, 310)">
               {[
-                { key: "cylinder", title: "1. Cilindro completo", expr: "V = π·r² · 2r = 2πr³", color: C.ink, bg: "#ffffff", active: overlay.step === "cylinder" || overlay.step === "full" },
+                { key: "cylinder", title: "1. Cilindro completo", expr: "V = π·r² · 2r = 2πr³", color: C.ink, bg: C.surface, active: overlay.step === "cylinder" || overlay.step === "full" },
                 { key: "cones", title: "2. Los 2 conos (amarillo)", expr: "Ocupan 1/3 del cilindro", color: C.amberDark, bg: C.amberSoft, active: overlay.step === "cones" || overlay.step === "full" },
                 { key: "sphere", title: "3. La esfera (azul)", expr: "V = 2/3 · 2πr³ = 4/3 · π · r³", color: C.blueDark, bg: C.blueSoft, active: overlay.step === "sphere" || overlay.step === "full" },
               ].map((card, i) => {
@@ -773,7 +773,7 @@ export function ThreePouring3D({ prev, cur, t, beat }) {
                       width={880}
                       height={146}
                       rx={26}
-                      fill={isEmph ? card.bg : "#ffffff"}
+                      fill={isEmph ? card.bg : C.surface}
                       stroke={isEmph ? card.color : C.soft}
                       strokeWidth={isEmph ? 4 : 2.5}
                       filter="url(#pill-shadow)"
@@ -1610,7 +1610,7 @@ export function ThreeCubeNetViews({ cur, t, beat }) {
             <g transform="translate(1030, 300)">
               {/* Vista de Frente: L de 3 base + 1 arriba izq */}
               <g transform="translate(0, 0)">
-                <rect x={0} y={0} width={250} height={240} rx={22} fill="#ffffff" stroke={C.blue} strokeWidth={4} filter="url(#pill-shadow)" />
+                <rect x={0} y={0} width={250} height={240} rx={22} fill={C.surface} stroke={C.blue} strokeWidth={4} filter="url(#pill-shadow)" />
                 <text x={125} y={44} textAnchor="middle" fontSize={28} fontWeight={800} fill={C.blueDark}>Frente</text>
                 <rect x={44} y={145} width={52} height={52} fill="#3b82f6" stroke={C.beam} strokeWidth={3} />
                 <rect x={96} y={145} width={52} height={52} fill="#3b82f6" stroke={C.beam} strokeWidth={3} />
@@ -1619,7 +1619,7 @@ export function ThreeCubeNetViews({ cur, t, beat }) {
               </g>
               {/* Vista desde Arriba: 3 cuadrados en fila */}
               <g transform="translate(280, 0)">
-                <rect x={0} y={0} width={250} height={240} rx={22} fill="#ffffff" stroke={C.green} strokeWidth={4} filter="url(#pill-shadow)" />
+                <rect x={0} y={0} width={250} height={240} rx={22} fill={C.surface} stroke={C.green} strokeWidth={4} filter="url(#pill-shadow)" />
                 <text x={125} y={44} textAnchor="middle" fontSize={28} fontWeight={800} fill={C.green}>Desde arriba</text>
                 <rect x={44} y={115} width={52} height={52} fill="#f59e0b" stroke={C.beam} strokeWidth={3} />
                 <rect x={96} y={115} width={52} height={52} fill="#3b82f6" stroke={C.beam} strokeWidth={3} />
@@ -1627,7 +1627,7 @@ export function ThreeCubeNetViews({ cur, t, beat }) {
               </g>
               {/* Vista de Lado: 2 cuadrados en columna */}
               <g transform="translate(560, 0)">
-                <rect x={0} y={0} width={230} height={240} rx={22} fill="#ffffff" stroke={C.amber} strokeWidth={4} filter="url(#pill-shadow)" />
+                <rect x={0} y={0} width={230} height={240} rx={22} fill={C.surface} stroke={C.amber} strokeWidth={4} filter="url(#pill-shadow)" />
                 <text x={115} y={44} textAnchor="middle" fontSize={28} fontWeight={800} fill={C.amberDark}>De lado</text>
                 <rect x={89} y={145} width={52} height={52} fill="#3b82f6" stroke={C.beam} strokeWidth={3} />
                 <rect x={89} y={93} width={52} height={52} fill="#f59e0b" stroke={C.beam} strokeWidth={3} />
@@ -1721,7 +1721,7 @@ const PALETTE_3D = [
   { name: "green", hex: 0x10b981, emissive: 0x047857, css: C.green, soft: C.greenSoft, border: "#a7f3d0" },
   { name: "purple", hex: 0x7c3aed, emissive: 0x5b21b6, css: "#5b21b6", soft: "#f3e8ff", border: "#ddd6fe" },
   { name: "red", hex: 0xef4444, emissive: 0xb91c1c, css: C.red, soft: C.redSoft, border: "#fecaca" },
-  { name: "slate", hex: 0x64748b, emissive: 0x334155, css: C.ink, soft: "#f1f5f9", border: C.line },
+  { name: "slate", hex: 0x64748b, emissive: 0x334155, css: C.ink, soft: C.surfaceAlt, border: C.line },
 ];
 
 function resolveColor3D(color, fallbackIndex = 0) {
@@ -1737,13 +1737,13 @@ function resolveColor3D(color, fallbackIndex = 0) {
     if (key.startsWith("#")) {
       const parsed = parseInt(key.slice(1), 16);
       if (Number.isFinite(parsed)) {
-        return { name: key, hex: parsed, emissive: parsed, css: key, soft: "#ffffff", border: C.line };
+        return { name: key, hex: parsed, emissive: parsed, css: key, soft: C.surface, border: C.line };
       }
     }
   }
   if (typeof color === "number" && Number.isFinite(color)) {
     const css = `#${color.toString(16).padStart(6, "0")}`;
-    return { name: css, hex: color, emissive: color, css, soft: "#ffffff", border: C.line };
+    return { name: css, hex: color, emissive: color, css, soft: C.surface, border: C.line };
   }
   return PALETTE_3D[fallbackIndex % PALETTE_3D.length];
 }
@@ -1864,7 +1864,7 @@ export function ThreeBars3D({ prev, cur, t, beat }) {
             y: clampSafeY(topPt.y, hasEq),
             text: b.display ?? formatDisplay(totalV),
             color: isHi ? C.blueDark : col0.css,
-            bg: isHi ? C.blueSoft : "#ffffff",
+            bg: isHi ? C.blueSoft : C.surface,
             border: isHi ? C.blue : C.soft,
           });
         } else {
@@ -1888,7 +1888,7 @@ export function ThreeBars3D({ prev, cur, t, beat }) {
               y: clampSafeY(topPt.y, hasEq),
               text: b.disps[si] ?? formatDisplay(v),
               color: col.css,
-              bg: isHi ? col.soft : "#ffffff",
+              bg: isHi ? col.soft : C.surface,
               border: isHi ? col.css : col.border,
               compact: m > 1 || n > 5,
             });
@@ -2129,7 +2129,7 @@ export function ThreeProbUrn3D({ cur, t, beat }) {
             y={clampSafeY(overlay.pUrnBot.y, hasEq)}
             text={cur.caption ?? `Total: ${totalCount} bolitas`}
             color={C.ink}
-            bg="#ffffff"
+            bg={C.surface}
             border={C.line}
           />
         )}
@@ -2149,7 +2149,7 @@ export function ThreeProbUrn3D({ cur, t, beat }) {
                   width={680}
                   height={88}
                   rx={22}
-                  fill={isHi ? col.soft : "#ffffff"}
+                  fill={isHi ? col.soft : C.surface}
                   stroke={isHi ? col.css : C.soft}
                   strokeWidth={isHi ? 4.5 : 3}
                   filter="url(#pill-shadow)"
@@ -2445,7 +2445,7 @@ export function ThreeBlocks3D({ cur, t, beat }) {
               <CalloutPill key={i} x={clampSafeX(c.pos.x)} y={clampSafeY(c.pos.y, hasEq)} text={c.label} color={i === 0 ? C.blueDark : C.amberDark} bg={i === 0 ? C.blueSoft : C.amberSoft} border={i === 0 ? "#bfdbfe" : "#fde68a"} />
             ))}
             {overlay.totalLabel && (
-              <CalloutPill x={960} y={785} text={overlay.totalLabel} color={C.ink} bg="#ffffff" border={C.line} />
+              <CalloutPill x={960} y={785} text={overlay.totalLabel} color={C.ink} bg={C.surface} border={C.line} />
             )}
           </>
         )}
@@ -2469,7 +2469,7 @@ export function ThreeBlocks3D({ cur, t, beat }) {
                 y={c.y}
                 text={c.text}
                 color={c.isHi ? C.red : c.col.css}
-                bg={c.isHi ? C.redSoft : "#ffffff"}
+                bg={c.isHi ? C.redSoft : C.surface}
                 border={c.isHi ? C.red : c.col.border}
               />
             ))}
@@ -2487,7 +2487,7 @@ export function ThreeBlocks3D({ cur, t, beat }) {
               y={it.y}
               text={it.text}
               color={it.col.css}
-              bg={it.isFocus ? it.col.soft : "#ffffff"}
+              bg={it.isFocus ? it.col.soft : C.surface}
               border={it.isFocus ? it.col.css : it.col.border}
             />
           ))}
@@ -2793,7 +2793,7 @@ export function ThreePlanes3D({ cur, t, beat }) {
               />
             )}
             {cur.caption && (
-              <CalloutPill x={960} y={785} text={cur.caption} color={C.ink} bg="#ffffff" border={C.line} />
+              <CalloutPill x={960} y={785} text={cur.caption} color={C.ink} bg={C.surface} border={C.line} />
             )}
           </>
         )}

@@ -361,7 +361,7 @@ function _LegacyPouring3D({ prev, cur, t, beat }) {
             width={880}
             height={110}
             rx={22}
-            fill={step === "cylinder" ? C.blueSoft : "#ffffff"}
+            fill={step === "cylinder" ? C.blueSoft : C.surface}
             stroke={step === "cylinder" ? C.blue : C.line}
             strokeWidth={step === "cylinder" ? 5 : 3}
           />
@@ -375,7 +375,7 @@ function _LegacyPouring3D({ prev, cur, t, beat }) {
             width={880}
             height={110}
             rx={22}
-            fill={step === "cones" ? C.amberSoft : "#ffffff"}
+            fill={step === "cones" ? C.amberSoft : C.surface}
             stroke={step === "cones" ? C.amber : C.line}
             strokeWidth={step === "cones" ? 5 : 3}
             opacity={step === "cylinder" ? 0.35 : 1}
@@ -390,7 +390,7 @@ function _LegacyPouring3D({ prev, cur, t, beat }) {
             width={880}
             height={130}
             rx={24}
-            fill={step === "sphere" || step === "full" ? C.blueSoft : "#ffffff"}
+            fill={step === "sphere" || step === "full" ? C.blueSoft : C.surface}
             stroke={step === "sphere" || step === "full" ? C.blue : C.line}
             strokeWidth={step === "sphere" || step === "full" ? 6 : 3}
             opacity={step === "sphere" || step === "full" ? 1 : 0.3}
@@ -580,7 +580,7 @@ export function GeometryProof({ prev, cur, t, beat }) {
     const cateto = stage === "cateto";
     return (
       <svg width={1920} height={1080} style={svgFill}>
-        <polygon points={`${A[0]},${A[1]} ${B[0]},${B[1]} ${V[0]},${V[1]}`} fill="#f1f5f9" stroke={C.beam} strokeWidth={6} strokeLinejoin="round" />
+        <polygon points={`${A[0]},${A[1]} ${B[0]},${B[1]} ${V[0]},${V[1]}`} fill={C.surface} stroke={C.beam} strokeWidth={6} strokeLinejoin="round" />
         {/* Proyección p */}
         <line x1={A[0]} y1={A[1]} x2={H[0]} y2={H[1]} stroke={C.blue} strokeWidth={10} />
         {/* Proyección q */}

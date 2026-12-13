@@ -16,24 +16,26 @@ export function stagger(t, k, n, speak) {
   return ease(t, start, start + 14);
 }
 
-// Colores de la app (public/styles.css).
+// Paleta nocturna cinematográfica (estilo editorial oscuro luminoso).
 export const C = {
-  bg: "#f8fafc",
-  ink: "#0f172a",
-  muted: "#64748b",
-  line: "#cbd5e1",
-  soft: "#e2e8f0",
-  blue: "#145ce6",
-  blueDark: "#1d4ed8",
-  blueSoft: "#eff6ff",
-  green: "#047857",
-  greenSoft: "#dcfce7",
-  red: "#dc2626",
-  redSoft: "#fee2e2",
-  amber: "#d97706",
-  amberDark: "#92400e",
-  amberSoft: "#fef3c7",
-  beam: "#1e293b",
+  bg: "#070e1f",
+  surface: "rgba(11, 20, 42, 0.80)",
+  surfaceAlt: "rgba(18, 32, 64, 0.72)",
+  ink: "#f8fafc",
+  muted: "#94a3b8",
+  line: "rgba(148, 163, 184, 0.36)",
+  soft: "rgba(148, 197, 255, 0.26)",
+  blue: "#60a5fa",
+  blueDark: "#93c5fd",
+  blueSoft: "rgba(37, 99, 235, 0.28)",
+  green: "#34d399",
+  greenSoft: "rgba(16, 185, 129, 0.24)",
+  red: "#fb7185",
+  redSoft: "rgba(244, 63, 94, 0.24)",
+  amber: "#fbbf24",
+  amberDark: "#fde68a",
+  amberSoft: "rgba(245, 158, 11, 0.24)",
+  beam: "#cbd5e1",
 };
 
 // Marcas en textos y ecuaciones: [[…]] operación o pista, {{…}} idea clave o
