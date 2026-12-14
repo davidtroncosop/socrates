@@ -215,9 +215,13 @@ function Frac({ n, d, size = 132, color = "#ffffff", nColor, dColor, barColor = 
   );
 }
 
+function popAt(t, fps, delay = 0) {
+  return spring({ frame: t - delay, fps, config: { damping: 15, stiffness: 130 } });
+}
+
 function usePop(t, delay = 0) {
   const { fps } = useVideoConfig();
-  return spring({ frame: t - delay, fps, config: { damping: 15, stiffness: 130 } });
+  return popAt(t, fps, delay);
 }
 
 function HookScene({ v, t }) {
@@ -388,6 +392,7 @@ function SmileTrickScene({ v, t }) {
 }
 
 function BarMergeScene({ v, t }) {
+  const { fps } = useVideoConfig();
   const head = usePop(t, 4);
   const mid = usePop(t, 24);
   const res = usePop(t, 46);
@@ -450,7 +455,7 @@ function BarMergeScene({ v, t }) {
         {Array.from({ length: v.total }, (_, i) => {
           const isFirst = i < v.first;
           const isSecond = i >= v.first && i < v.first + v.second;
-          const p = usePop(t, 12 + i * 5);
+          const p = popAt(t, fps, 12 + i * 5);
           const bg = isFirst
             ? "linear-gradient(180deg, #3b82f6, #1d4ed8)"
             : isSecond
@@ -813,6 +818,7 @@ function BalanceNightScene({ v, t }) {
 }
 
 function StepsCardScene({ v, t }) {
+  const { fps } = useVideoConfig();
   const head = usePop(t, 2);
   const tones = {
     blue: { border: "rgba(96,165,250,0.75)", tag: "#60a5fa", bg: "rgba(15, 29, 62, 0.78)" },
@@ -829,7 +835,7 @@ function StepsCardScene({ v, t }) {
         </div>
       )}
       {(v.steps ?? []).map((st, i) => {
-        const p = usePop(t, 12 + i * 18);
+        const p = popAt(t, fps, 12 + i * 18);
         const pal = tones[st.tone] ?? tones.blue;
         return (
           <div
@@ -1132,7 +1138,7 @@ export function CinemaReel({ lesson, timeline }) {
           zIndex: 10,
         }}
       >
-        <Scene v={beat.visual} t={t} beat={beat} />
+        <Scene key={index} v={beat.visual} t={t} beat={beat} />
       </AbsoluteFill>
 
       {/* Píldora flotante glassmorphism */}
