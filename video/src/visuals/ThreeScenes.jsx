@@ -376,6 +376,7 @@ function useThreeRenderer(renderFrame, deps) {
   useEffect(() => {
     return () => {
       if (rendererRef.current) {
+        rendererRef.current.forceContextLoss();
         rendererRef.current.dispose();
         rendererRef.current = null;
       }
