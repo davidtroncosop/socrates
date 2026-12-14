@@ -11,8 +11,8 @@ const MARK = {
 
 // Renderiza automáticamente fracciones matemáticas como apiladas verticales (a/b → a sobre b)
 // al estilo escolar/Daniel Carreón, evitando tocar URLs o unidades como km/h, m/s, alumnos/mes.
-const FRAC_RE = /(\([^()]{1,22}\)|[−-]?\d+(?:[.,]\d+)?|[a-zA-Z](?:²|³|ⁿ)?)\s*\/\s*(\([^()]{1,22}\)|\d+(?:[.,]\d+)?|[a-zA-Z](?:²|³|ⁿ)?)/g;
-const UNIT_SKIP = /^(km\/h|m\/s|cm\/s|kg\/m|l\/s|g\/cm|n\/a|s\/n)$/i;
+const FRAC_RE = /(\([^()]{1,22}\)|[−-]?\d+(?:[.,]\d+)?|[−-]?[a-zA-Z]{1,3}(?:²|³|ⁿ)?)\s*\/\s*(\([^()]{1,22}\)|\d+(?:[.,]\d+)?|[a-zA-Z]{1,3}(?:²|³|ⁿ)?)/g;
+const UNIT_SKIP = /^(km\/h|m\/s|cm\/s|kg\/m|l\/s|g\/cm|n\/a|s\/n|y\/o|o\/y)$/i;
 
 function InlineFrac({ n, d }) {
   const clean = (s) => (s.startsWith("(") && s.endsWith(")") ? s.slice(1, -1) : s);

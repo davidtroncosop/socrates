@@ -1,19 +1,27 @@
 import { registerRoot, Composition } from "remotion";
 import { CinemaReel } from "./CinemaReel.jsx";
 import { buildTimeline, FPS } from "./timeline.js";
-import fraccionesCine from "../reels/fracciones-cine.mjs";
-import narration from "./generated/reel-fracciones-cine.json";
+import { cinemaReels } from "../reels/cinema-index.mjs";
 
-const timeline = buildTimeline(fraccionesCine, narration);
+const manifests = require.context("./generated", false, /^\.\/reel-.*-cine\.json$/);
+const narrated = Object.fromEntries(manifests.keys().map((k) => [manifests(k).id, manifests(k)]));
 
-registerRoot(() => (
-  <Composition
-    id={fraccionesCine.id}
-    component={CinemaReel}
-    durationInFrames={timeline.duration}
-    fps={FPS}
-    width={1080}
-    height={1920}
-    defaultProps={{ lesson: fraccionesCine, timeline }}
-  />
-));
+registerRoot(() =>
+  cinemaReels
+    .filter((r) => narrated[r.id])
+    .map((lesson) => {
+      const timeline = buildTimeline(lesson, narrated[lesson.id]);
+      return (
+        <Composition
+          key={lesson.id}
+          id={lesson.id}
+          component={CinemaReel}
+          durationInFrames={timeline.duration}
+          fps={FPS}
+          width={1080}
+          height={1920}
+          defaultProps={{ lesson, timeline }}
+        />
+      );
+    }),
+);

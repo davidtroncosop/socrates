@@ -2,6 +2,7 @@ import { AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, spring, static
 import { loadFont } from "@remotion/google-fonts/Fustat";
 import { LEAD } from "./timeline.js";
 import { clamp01 } from "./anim.js";
+import { Marked } from "./visuals/Text.jsx";
 
 const { fontFamily } = loadFont("normal", { weights: ["500", "600", "700", "800"], subsets: ["latin"] });
 
@@ -722,6 +723,332 @@ function ChallengeScene({ v, t }) {
   );
 }
 
+// --- Escenas reutilizables para toda la serie Top 10 (ecuaciones, PAPOMUDAS, signos,
+//     porcentajes, regla de 3, división, cuadrática carita feliz/triste, Pitágoras, SOH-CAH-TOA) ---
+
+function HeroEqScene({ v, t }) {
+  const a = usePop(t, 4);
+  const b = usePop(t, 16);
+  const sz = v.size ?? (String(v.expr ?? "").length > 12 ? 78 : 104);
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 38 }}>
+      <div
+        style={{
+          width: 780,
+          minHeight: 540,
+          padding: "56px 52px",
+          borderRadius: 64,
+          background: "radial-gradient(circle at 38% 32%, rgba(255,255,255,0.16), rgba(96,165,250,0.08) 58%, rgba(10,16,32,0.52) 100%)",
+          border: "2.5px solid rgba(148, 197, 255, 0.34)",
+          boxShadow: "0 0 110px rgba(59, 130, 246, 0.28)",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 30,
+          textAlign: "center",
+          opacity: a,
+          transform: `scale(${0.86 + 0.14 * a})`,
+        }}
+      >
+        {v.eyebrow && (
+          <div style={{ fontSize: 34, fontWeight: 800, color: "#fde68a", letterSpacing: 2, textTransform: "uppercase" }}>
+            {v.eyebrow}
+          </div>
+        )}
+        <div style={{ fontSize: sz, fontWeight: 800, color: "#ffffff", lineHeight: 1.15, textShadow: "0 6px 28px rgba(0,0,0,0.55)" }}>
+          <Marked text={v.expr} />
+        </div>
+        {v.sub && (
+          <div style={{ fontSize: 42, fontWeight: 700, color: "#cbd5e1", opacity: b, lineHeight: 1.3 }}>
+            <Marked text={v.sub} />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function BalanceNightScene({ v, t }) {
+  const a = usePop(t, 4);
+  const tilt = interpolate(t, [0, 24], [v.tiltFrom ?? 0, v.tiltTo ?? 0], { ...clamp01, easing: Easing.out(Easing.cubic) });
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 36, width: 900, opacity: a }}>
+      {v.eq && (
+        <div style={{ fontSize: 72, fontWeight: 800, color: "#ffffff", textShadow: "0 4px 24px rgba(0,0,0,0.6)" }}>
+          <Marked text={v.eq} />
+        </div>
+      )}
+      <svg width={880} height={470} viewBox="0 0 880 470">
+        {/* Base y poste luminoso */}
+        <rect x={426} y={190} width={28} height={225} rx={12} fill="#cbd5e1" />
+        <rect x={290} y={405} width={300} height={24} rx={12} fill="#cbd5e1" />
+        {/* Brazo de la balanza */}
+        <g transform={`rotate(${tilt} 440 190)`}>
+          <line x1={130} y1={190} x2={750} y2={190} stroke="#e2e8f0" strokeWidth={14} strokeLinecap="round" />
+          {/* Platillo izquierdo */}
+          <line x1={180} y1={190} x2={125} y2={290} stroke="#94a3b8" strokeWidth={5} />
+          <line x1={180} y1={190} x2={235} y2={290} stroke="#94a3b8" strokeWidth={5} />
+          <rect x={60} y={290} width={240} height={22} rx={11} fill="#60a5fa" />
+          <rect x={68} y={198} width={224} height={86} rx={24} fill="rgba(37, 99, 235, 0.34)" stroke="#60a5fa" strokeWidth={3} />
+          <text x={180} y={256} textAnchor="middle" fontSize={48} fontWeight={800} fill="#ffffff">{v.left}</text>
+          {/* Platillo derecho */}
+          <line x1={700} y1={190} x2={645} y2={290} stroke="#94a3b8" strokeWidth={5} />
+          <line x1={700} y1={190} x2={755} y2={290} stroke="#94a3b8" strokeWidth={5} />
+          <rect x={580} y={290} width={240} height={22} rx={11} fill="#fbbf24" />
+          <rect x={588} y={198} width={224} height={86} rx={24} fill="rgba(245, 158, 11, 0.30)" stroke="#fbbf24" strokeWidth={3} />
+          <text x={700} y={256} textAnchor="middle" fontSize={48} fontWeight={800} fill="#ffffff">{v.right}</text>
+        </g>
+        {/* Pivote = */}
+        <circle cx={440} cy={190} r={42} fill="#1e3a5f" stroke="#93c5fd" strokeWidth={5} />
+        <text x={440} y={208} textAnchor="middle" fontSize={54} fontWeight={800} fill="#ffffff">=</text>
+      </svg>
+      {v.note && (
+        <div style={{ fontSize: 40, fontWeight: 700, color: "#93c5fd", textAlign: "center" }}>
+          <Marked text={v.note} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function StepsCardScene({ v, t }) {
+  const head = usePop(t, 2);
+  const tones = {
+    blue: { border: "rgba(96,165,250,0.75)", tag: "#60a5fa", bg: "rgba(15, 29, 62, 0.78)" },
+    gold: { border: "rgba(251,191,36,0.75)", tag: "#fbbf24", bg: "rgba(38, 25, 12, 0.72)" },
+    green: { border: "rgba(52,211,153,0.85)", tag: "#34d399", bg: "rgba(6, 56, 44, 0.72)" },
+    red: { border: "rgba(251,113,133,0.8)", tag: "#fb7185", bg: "rgba(56, 12, 24, 0.72)" },
+  };
+  const compact = (v.steps?.length ?? 0) >= 4;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: compact ? 22 : 30, width: 880 }}>
+      {v.title && (
+        <div style={{ fontSize: compact ? 54 : 64, fontWeight: 800, color: "#ffffff", textAlign: "center", opacity: head, marginBottom: 6 }}>
+          <Marked text={v.title} />
+        </div>
+      )}
+      {(v.steps ?? []).map((st, i) => {
+        const p = usePop(t, 12 + i * 18);
+        const pal = tones[st.tone] ?? tones.blue;
+        return (
+          <div
+            key={i + st.label}
+            style={{
+              width: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 24,
+              padding: compact ? "22px 36px" : "28px 42px",
+              borderRadius: 32,
+              background: pal.bg,
+              border: `2.5px solid ${pal.border}`,
+              boxShadow: "0 18px 48px rgba(0,0,0,0.45)",
+              opacity: p,
+              transform: `translateX(${(i % 2 === 0 ? -1 : 1) * 52 * (1 - p)}px)`,
+            }}
+          >
+            <span style={{ fontSize: compact ? 30 : 34, fontWeight: 800, color: pal.tag, textTransform: "uppercase", letterSpacing: 1.2, flexShrink: 0 }}>
+              {st.label}
+            </span>
+            <span style={{ fontSize: compact ? 46 : 54, fontWeight: 800, color: "#ffffff", textAlign: "right" }}>
+              <Marked text={st.expr} />
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function TrapBoxScene({ v, t }) {
+  const w = usePop(t, 6);
+  const strike = interpolate(t, [22, 36], [0, 1], clamp01);
+  const r = usePop(t, 42);
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 42, width: 880 }}>
+      <div
+        style={{
+          padding: "36px 44px",
+          borderRadius: 40,
+          background: "rgba(69, 10, 26, 0.74)",
+          border: "3px solid rgba(251, 113, 133, 0.78)",
+          boxShadow: "0 24px 60px rgba(225, 29, 72, 0.25)",
+          opacity: w,
+          transform: `scale(${0.9 + 0.1 * w})`,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: 18,
+          textAlign: "center",
+        }}
+      >
+        <div style={{ fontSize: 34, fontWeight: 800, color: "#fda4af", letterSpacing: 1.2, textTransform: "uppercase" }}>✗ {v.wrongNote}</div>
+        <div style={{ position: "relative", display: "inline-block", padding: "6px 22px", fontSize: 64, fontWeight: 800, color: "#fecdd3" }}>
+          <Marked text={v.wrong} />
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: "50%",
+              width: `${100 * strike}%`,
+              height: 11,
+              borderRadius: 99,
+              background: "#f43f5e",
+              boxShadow: "0 0 22px rgba(244,63,94,0.8)",
+              transform: "translateY(-50%) rotate(-3deg)",
+            }}
+          />
+        </div>
+      </div>
+      <div
+        style={{
+          padding: "36px 44px",
+          borderRadius: 40,
+          background: "rgba(6, 78, 59, 0.68)",
+          border: "3px solid rgba(52, 211, 153, 0.85)",
+          boxShadow: "0 24px 60px rgba(16, 185, 129, 0.28)",
+          opacity: r,
+          transform: `translateY(${34 * (1 - r)}px)`,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: 18,
+          textAlign: "center",
+        }}
+      >
+        <div style={{ fontSize: 34, fontWeight: 800, color: "#6ee7b7", letterSpacing: 1.2, textTransform: "uppercase" }}>✓ {v.rightNote}</div>
+        <div style={{ fontSize: 66, fontWeight: 800, color: "#ffffff" }}>
+          <Marked text={v.right} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ParabolaNightScene({ v, t }) {
+  const happy = (v.a ?? 1) > 0;
+  const p = interpolate(t, [0, 26], [0, 1], { ...clamp01, easing: Easing.out(Easing.cubic) });
+  const eyes = usePop(t, 22);
+  const W = 820;
+  const H = 560;
+  const pts = [];
+  for (let i = 0; i <= 80 * p; i++) {
+    const u = -1 + (2 * i) / 80; // -1..1
+    const x = W / 2 + u * 310;
+    const y = happy ? H - 90 - u * u * 390 : 120 + u * u * 390;
+    pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+  const stroke = happy ? "#34d399" : "#fb7185";
+  const eyeY = happy ? 245 : 70;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 34, width: 880 }}>
+      {v.eq && (
+        <div style={{ fontSize: 64, fontWeight: 800, color: "#ffffff", textAlign: "center" }}>
+          <Marked text={v.eq} />
+        </div>
+      )}
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+        <rect x={8} y={8} width={W - 16} height={H - 16} rx={44} fill="rgba(10, 17, 36, 0.72)" stroke={stroke} strokeWidth={3} />
+        <line x1={48} y1={happy ? H - 180 : H - 110} x2={W - 48} y2={happy ? H - 180 : H - 110} stroke="rgba(203,213,225,0.4)" strokeWidth={4} />
+        <line x1={W / 2} y1={36} x2={W / 2} y2={H - 36} stroke="rgba(203,213,225,0.4)" strokeWidth={4} />
+        <polyline points={pts.join(" ")} fill="none" stroke={stroke} strokeWidth={13} strokeLinecap="round" />
+        {/* Ojos carita feliz / triste */}
+        <g opacity={eyes}>
+          <circle cx={W / 2 - 76} cy={eyeY} r={22} fill={stroke} stroke="#070e1f" strokeWidth={6} />
+          <circle cx={W / 2 + 76} cy={eyeY} r={22} fill={stroke} stroke="#070e1f" strokeWidth={6} />
+        </g>
+        {v.vertexLabel && (
+          <g opacity={eyes}>
+            <circle cx={W / 2} cy={happy ? H - 90 : 120} r={14} fill="#fbbf24" />
+            <text x={W / 2} y={happy ? H - 36 : 360} textAnchor="middle" fontSize={36} fontWeight={800} fill="#fde68a">
+              {v.vertexLabel}
+            </text>
+          </g>
+        )}
+      </svg>
+    </div>
+  );
+}
+
+function TriangleNightScene({ v, t }) {
+  const p = usePop(t, 4);
+  const lbl = usePop(t, 18);
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 36, width: 880, opacity: p }}>
+      {v.eq && (
+        <div style={{ fontSize: 64, fontWeight: 800, color: "#ffffff", textAlign: "center" }}>
+          <Marked text={v.eq} />
+        </div>
+      )}
+      <svg width={820} height={540} viewBox="0 0 820 540">
+        <rect x={10} y={10} width={800} height={520} rx={44} fill="rgba(10, 17, 36, 0.72)" stroke="rgba(148,197,255,0.34)" strokeWidth={3} />
+        {/* Triángulo rectángulo luminoso */}
+        <polygon points="210,410 610,410 210,120" fill="rgba(37, 99, 235, 0.20)" stroke="#e2e8f0" strokeWidth={9} strokeLinejoin="round" />
+        {/* Ángulo recto */}
+        <rect x={210} y={372} width={38} height={38} fill="none" stroke="#93c5fd" strokeWidth={5} />
+        {/* Arco del ángulo α si es trigonometría */}
+        {v.angleLabel && (
+          <g>
+            <path d="M 520 410 A 90 90 0 0 1 537 357" fill="none" stroke="#fbbf24" strokeWidth={7} strokeLinecap="round" />
+            <text x={486} y={392} textAnchor="middle" fontSize={40} fontWeight={800} fill="#fde68a">{v.angleLabel}</text>
+          </g>
+        )}
+        {/* Etiquetas de lados */}
+        <g opacity={lbl}>
+          <text x={182} y={278} textAnchor="end" fontSize={42} fontWeight={800} fill="#60a5fa">{v.a}</text>
+          <text x={410} y={472} textAnchor="middle" fontSize={42} fontWeight={800} fill="#fbbf24">{v.b}</text>
+          <text x={450} y={232} textAnchor="start" fontSize={42} fontWeight={800} fill="#34d399">{v.c}</text>
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+function ChallengeBoxScene({ v, t }) {
+  const a = usePop(t, 4);
+  const b = usePop(t, 18);
+  const sz = v.size ?? (String(v.expr ?? "").length > 14 ? 72 : 96);
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 44 }}>
+      <div
+        style={{
+          width: 780,
+          minHeight: 490,
+          padding: "50px 48px",
+          borderRadius: 56,
+          background: "rgba(18, 12, 34, 0.72)",
+          border: "3px solid rgba(253, 224, 71, 0.72)",
+          boxShadow: "0 0 110px rgba(251, 191, 36, 0.30)",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 32,
+          textAlign: "center",
+          opacity: a,
+          transform: `scale(${0.86 + 0.14 * a})`,
+        }}
+      >
+        <div style={{ fontSize: 40, fontWeight: 800, color: "#fde68a", letterSpacing: 2, textTransform: "uppercase" }}>Tu turno</div>
+        <div style={{ fontSize: sz, fontWeight: 800, color: "#ffffff", lineHeight: 1.2 }}>
+          <Marked text={v.expr} />
+        </div>
+        {v.sub && (
+          <div style={{ fontSize: 38, fontWeight: 700, color: "#cbd5e1" }}>
+            <Marked text={v.sub} />
+          </div>
+        )}
+      </div>
+      <div style={{ display: "flex", alignItems: "center", gap: 20, opacity: b, transform: `translateY(${24 * (1 - b)}px)` }}>
+        <Img src={staticFile("promo/logo.png")} style={{ width: 74, height: 74, objectFit: "contain" }} />
+        <span style={{ fontSize: 46, fontWeight: 800, color: "#ffffff" }}>{v.url ?? "socatres.pages.dev"}</span>
+      </div>
+    </div>
+  );
+}
+
 const SCENES = {
   hook: HookScene,
   barsCompare: BarsCompareScene,
@@ -730,6 +1057,13 @@ const SCENES = {
   workedSteps: WorkedStepsScene,
   trapCompare: TrapCompareScene,
   challenge: ChallengeScene,
+  heroEq: HeroEqScene,
+  balanceNight: BalanceNightScene,
+  stepsCard: StepsCardScene,
+  trapBox: TrapBoxScene,
+  parabolaNight: ParabolaNightScene,
+  triangleNight: TriangleNightScene,
+  challengeBox: ChallengeBoxScene,
 };
 
 export function CinemaReel({ lesson, timeline }) {
