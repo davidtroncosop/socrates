@@ -9,6 +9,7 @@ import { Angles, Bars, Bell, Curve, Galton, Inscribed, Parabola, Pie, Plane, Pol
 import { Area, Bar, Chart, Circle, Freq, Grid100, NumberLine, Shape, Tokens, Triangle } from "./visuals/Math.jsx";
 import { Bars3D, Blocks3D, GeometryProof, Planes3D, Pouring3D, ProbUrn3D } from "./visuals/Proofs.jsx";
 import { FunctionMachine, PowerLadder, ProbSpace } from "./visuals/Concepts.jsx";
+import { LongDivision } from "./visuals/LongDivision.jsx";
 
 const { fontFamily } = loadFont("normal", { weights: ["500", "600", "700", "800"], subsets: ["latin"] });
 
@@ -54,6 +55,7 @@ export const VISUALS = {
   powerladder: PowerLadder,
   machine: FunctionMachine,
   probspace: ProbSpace,
+  longdiv: LongDivision,
 };
 
 const PARTICLES = Array.from({ length: 28 }, (_, i) => ({

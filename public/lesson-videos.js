@@ -123,7 +123,7 @@ export const lessonVideos = {
   "logaritmo-base": {"src":"/media/lessons/logaritmo-base-7da81b44c1.mp4","title":"La base de un logaritmo: explicado en video","duration":86},
   "numero-e": {"src":"/media/lessons/numero-e-431da2591f.mp4","title":"El número e y el logaritmo natural: explicado en video","duration":103},
   "base-mult-dos-cifras": {"src":"/media/lessons/base-mult-dos-cifras-6da0ac4caa.mp4","title":"Multiplicar por dos cifras: explicado en video","duration":96},
-  "base-division-larga": {"src":"/media/lessons/base-division-larga-ce5e8bc649.mp4","title":"División larga paso a paso: explicado en video","duration":110},
+  "base-division-larga": {"src":"/media/lessons/base-division-larga-5126cd707b.mp4","title":"División larga paso a paso: explicado en video","duration":148},
   "base-redondeo": {"src":"/media/lessons/base-redondeo-b364e2dc4a.mp4","title":"Redondear y estimar: explicado en video","duration":97},
   "base-longitud": {"src":"/media/lessons/base-longitud-1a953f91ba.mp4","title":"Medidas de longitud: explicado en video","duration":95},
   "base-tiempo": {"src":"/media/lessons/base-tiempo-0f5b646ad8.mp4","title":"Medidas de tiempo: explicado en video","duration":97},
