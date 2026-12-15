@@ -588,6 +588,48 @@ export const IDEA_VISUALS = {
       ),
       "Solo sirve la zona donde se cruzan las dos flechas: enteros 3, 4, 5, 6 y 7.",
     ),
+  "regla-de-tres-compuesta": () =>
+    figure(
+      "Tabla de regla de tres compuesta: cada magnitud se compara con la incógnita para decidir si multiplica directa o inversa",
+      svg(
+        "0 0 290 132",
+        `<rect x="14" y="16" width="80" height="72" rx="8" class="sv-sq b" />
+        <text x="54" y="36" class="sv-note">Factor 1</text>
+        <text x="54" y="58" class="sv-label">Directa</text>
+        <text x="54" y="77" class="sv-note">nuevo ÷ ant.</text>
+        <rect x="105" y="16" width="80" height="72" rx="8" class="sv-sq c" />
+        <text x="145" y="36" class="sv-note">Factor 2</text>
+        <text x="145" y="58" class="sv-label">Inversa</text>
+        <text x="145" y="77" class="sv-note">ant. ÷ nuevo</text>
+        <rect x="196" y="16" width="80" height="72" rx="8" class="sv-fill" />
+        <text x="236" y="36" class="sv-note">Incógnita</text>
+        <text x="236" y="60" class="sv-label accent">x = dato ·</text>
+        <text x="236" y="77" class="sv-note">razón₁ · razón₂</text>
+        <text x="145" y="114" class="sv-note">Compara cada columna contra x antes de multiplicar</text>`,
+      ),
+      "Cada magnitud actúa como un factor independiente: directa pasa igual, inversa se invierte.",
+    ),
+  "fracciones-complejas": () =>
+    figure(
+      "Sándwich de fracciones: extremos (a y d) se multiplican arriba y medios (b y c) se multiplican abajo",
+      svg(
+        "0 0 290 136",
+        `<text x="72" y="34" class="sv-label accent">a</text>
+        <line x1="56" y1="42" x2="88" y2="42" class="sv-axis" />
+        <text x="72" y="61" class="sv-label">b</text>
+        <line x1="40" y1="70" x2="104" y2="70" class="sv-edge" />
+        <text x="72" y="92" class="sv-label">c</text>
+        <line x1="56" y1="100" x2="88" y2="100" class="sv-axis" />
+        <text x="72" y="120" class="sv-label accent">d</text>
+        <path d="M 94 28 C 132 28, 132 114, 94 114" fill="none" stroke="#e45735" stroke-width="2.5" />
+        <path d="M 90 56 C 112 56, 112 88, 90 88" fill="none" stroke="#3b82f6" stroke-width="2.5" />
+        <text x="150" y="75" class="sv-label">=</text>
+        <text x="220" y="58" class="sv-label accent">a · d  (extremos)</text>
+        <line x1="170" y1="70" x2="272" y2="70" class="sv-edge" />
+        <text x="220" y="94" class="sv-label">b · c  (medios)</text>`,
+      ),
+      "Deja una fracción arriba y una abajo; luego multiplica los extremos arriba y los medios abajo.",
+    ),
   credito: () =>
     figure(
       "Comparación entre $100.000 recibidos y $120.000 pagados en cuotas: $20.000 de costo real",

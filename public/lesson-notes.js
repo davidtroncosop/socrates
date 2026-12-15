@@ -108,6 +108,8 @@ const RULES = {
   lecturaMedios: "🚦 Separa hechos comprobables de opiniones e intereses: antes de creer una noticia o aviso, pregúntate si quiere informar, opinar o venderte algo.",
   lecturaSimbolos: "🔑 Un símbolo es un objeto concreto que abre una idea abstracta: fíjate qué objetos se repiten o destacan y confirma su sentido con el contexto de la obra.",
   lecturaCritica: "🕵️ Desarma la falacia antes de comprarla: revisa si ataca a la persona, apela a la mayoría o fuerza un «todo o nada» en vez de dar razones válidas.",
+  reglaTresCompuesta: "⚙️ Compara cada magnitud contra la incógnita: si es directa pasa igual (nuevo ÷ antiguo); si es inversa se invierte (antiguo ÷ nuevo). Luego multiplica todo.",
+  fraccionesComplejas: "🥪 Reduce el numerador a una fracción y el denominador a otra; luego multiplica los extremos arriba y los medios abajo y simplifica.",
 };
 
 const RULE_OF = {
@@ -159,6 +161,8 @@ const RULE_OF = {
   semejantes: ["semejantes"],
   valorUno: ["proporciones"],
   inversa: ["proporcion-inversa"],
+  reglaTresCompuesta: ["regla-de-tres-compuesta"],
+  fraccionesComplejas: ["fracciones-complejas"],
   porciento: ["porcentajes", "problemas-cuentas"],
   variacionPorcentual: ["variacion-porcentual"],
   probabilidadSociedad: ["probabilidad-sociedad"],

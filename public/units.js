@@ -64,7 +64,7 @@ const BASE_UNITS = [
     concepts: "Una ecuación es una balanza en equilibrio perfecto: el signo igual (=) expresa que ambos platillos pesan lo mismo. Para despejar la incógnita x, se aplican operaciones inversas a ambos lados.",
     rule: "⚖️ Regla de oro de la balanza: Cualquier operación (sumar, restar, multiplicar o dividir) que apliques al lado izquierdo, debes aplicarla exactamente igual al lado derecho para conservar la igualdad.",
     notebookTip: "Escribe cada paso en una línea nueva de tu cuaderno, alineando verticalmente los signos igual (=). Así comprobarás que la balanza nunca se desequilibra.",
-    lessonIds: ["patrones", "expresiones", "equations", "enteros", "semejantes", "proporciones", "proporcion-inversa", "porcentajes", "variacion-porcentual", "inecuaciones"],
+    lessonIds: ["patrones", "expresiones", "equations", "enteros", "semejantes", "proporciones", "proporcion-inversa", "regla-de-tres-compuesta", "porcentajes", "variacion-porcentual", "inecuaciones"],
   },
   {
     id: "unit-math-2",
@@ -77,7 +77,7 @@ const BASE_UNITS = [
     concepts: "Al distribuir factores con paréntesis, el término exterior multiplica a cada término interior: a(b + c) = ab + ac. Recuerda que (-) × (-) = (+) y (-) × (+) = (-).",
     rule: "🎯 Método de distribución: Elimina primero los paréntesis multiplicando signo por signo, reduce términos semejantes en cada lado y luego traslada las incógnitas.",
     notebookTip: "Encierra en un círculo las incógnitas y en un cuadrado los números libres antes de moverlos para no confundir signos en tu hoja.",
-    lessonIds: ["enteros-mult", "signs", "algebra-producto", "both", "racionales-mult", "racionales", "combinadas", "ecuaciones-fracciones", "inecuaciones-racionales"],
+    lessonIds: ["enteros-mult", "signs", "algebra-producto", "both", "racionales-mult", "fracciones-complejas", "racionales", "combinadas", "ecuaciones-fracciones", "inecuaciones-racionales"],
   },
   {
     id: "unit-math-3",

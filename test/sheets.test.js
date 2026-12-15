@@ -228,7 +228,7 @@ test("landing page reflects progressive fluency + tutor value proposition, audie
   // Sin jerga interna: un apoderado no entiende «Niveles neutros», «Hoja D1-01» ni «Hojas de 8».
   assert.doesNotMatch(html, /Niveles neutros|A–[OY]|D1-01|Hojas? de 8/i);
   assert.equal(html.match(/de la A a la Y/g)?.length, 1, "levels are explained once, in «Cómo funciona»");
-  assert.match(html, /181 lecciones con minijuegos/);
+  assert.match(html, /183 lecciones con minijuegos/);
   assert.match(html, /5° Básico a 4° Medio/);
   assert.match(html, /property="og:title"/);
   assert.match(html, /id="nav-toggle"/);

@@ -1338,7 +1338,7 @@ function lote16Answer(expr, id) {
 }
 
 // Lote 15: objetivos que estaban cubiertos a medias.
-const LOTE15 = ["base-numeros-mil", "base-rectangulos-disenar", "inecuaciones-racionales", "sistemas-inecuaciones", "nubes-comparar"];
+const LOTE15 = ["base-numeros-mil", "base-rectangulos-disenar", "inecuaciones-racionales", "sistemas-inecuaciones", "regla-de-tres-compuesta", "fracciones-complejas", "nubes-comparar"];
 function lote15Answer(expr, id) {
   let m;
   const n = (v) => Number(String(v).replace(/−/g, "-").replace(/\.(?=\d{3})/g, "").replace(",", "."));
@@ -1393,6 +1393,40 @@ function lote15Answer(expr, id) {
       if ((m = stem.match(/^Mínimo (\d+) cuadernos \(x ≥ \d+\) y presupuesto \$([\d.]+) a \$([\d.]+) c\/u \([\d.]+x ≤ [\d.]+\): mayor entero$/))) {
         const [minQ, budget, price] = [Number(m[1]), n(m[2]), n(m[3])];
         return integers.findLast((x) => x >= minQ && price * x <= budget);
+      }
+      break;
+    }
+    case "regla-de-tres-compuesta": {
+      if ((m = stem.match(/^(\d+) (?:obreros|máquinas|hornos) en (\d+) (?:días|h) (?:cavan|hacen|hornean) (\d+) (?:m|cajas|panes); ¿cuánt[oa]s (?:m|cajas|panes) (?:cavan|hacen|hornean) (\d+) (?:obreros|máquinas|hornos) en (\d+) (?:días|h)\?$/))) {
+        return (Number(m[3]) * Number(m[4]) * Number(m[5])) / (Number(m[1]) * Number(m[2]));
+      }
+      if ((m = stem.match(/^(\d+) pintores pintan (\d+) muros en (\d+) días; ¿cuántos días tardan (\d+) pintores en pintar (\d+) muros\?$/))) {
+        return (Number(m[3]) * Number(m[1]) * Number(m[5])) / (Number(m[4]) * Number(m[2]));
+      }
+      if ((m = stem.match(/^(\d+) costureras en (\d+) días cosen (\d+) camisas; ¿cuántos días tardan (\d+) costureras en coser (\d+) camisas\?$/))) {
+        return (Number(m[2]) * Number(m[1]) * Number(m[5])) / (Number(m[4]) * Number(m[3]));
+      }
+      if ((m = stem.match(/^(\d+) bombas trabajando (\d+) h diarias vacían (?:un estanque|una piscina) en (\d+) días; ¿cuántos días tardan (\d+) bombas trabajando (\d+) h diarias\?$/))) {
+        return (Number(m[1]) * Number(m[2]) * Number(m[3])) / (Number(m[4]) * Number(m[5]));
+      }
+      break;
+    }
+    case "fracciones-complejas": {
+      if ((m = stem.match(/^\((\d+)\/(\d+)\) \/ \((\d+)\/(\d+)\)$/))) {
+        return (Number(m[1]) * Number(m[4])) / (Number(m[2]) * Number(m[3]));
+      }
+      if ((m = stem.match(/^(\d+) \/ \((\d+)\/(\d+)\)$/))) {
+        return (Number(m[1]) * Number(m[3])) / Number(m[2]);
+      }
+      if ((m = stem.match(/^\((\d+)\/(\d+) \+ (\d+)\/(\d+)\) \/ \((\d+)\/(\d+)\)$/))) {
+        const top = Number(m[1]) / Number(m[2]) + Number(m[3]) / Number(m[4]);
+        const bot = Number(m[5]) / Number(m[6]);
+        return Math.round((top / bot) * 1e9) / 1e9;
+      }
+      if ((m = stem.match(/^\((\d+) \+ 1\/(\d+)\) \/ \(1 − (\d+)\/(\d+)\)$/))) {
+        const top = Number(m[1]) + 1 / Number(m[2]);
+        const bot = 1 - Number(m[3]) / Number(m[4]);
+        return Math.round((top / bot) * 1e9) / 1e9;
       }
       break;
     }

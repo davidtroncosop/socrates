@@ -191,9 +191,13 @@ import baseSimetria from "./base-simetria.mjs";
 import baseVolCubitos from "./base-volumen-cubitos.mjs";
 import triClasificar from "./triangulos-clasificar.mjs";
 import sistemasInec from "./sistemas-inecuaciones.mjs";
+import reglaTresCompuesta from "./regla-de-tres-compuesta.mjs";
+import fraccionesComplejas from "./fracciones-complejas.mjs";
 
 const ALL = [
   sistemasInec,
+  reglaTresCompuesta,
+  fraccionesComplejas,
   arbolesProb, completarCuadrado, conoArea, despejarFormulas, ecuacionesFracciones,
   factorizacion, homoteciaProp, notacionCientifica, nubesComparar, potenciasRacionales,
   racionalesProp, rectaPendiente, rectasAxBy, segmentosCirculares, sistemasMetodos,

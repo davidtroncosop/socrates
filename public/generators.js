@@ -4219,6 +4219,154 @@ function logaritmosPropiedades(rng, level) {
   return [`√${a * k * k} ÷ √${a}`, k, "Calcula. El resultado es entero.", "√a ÷ √b = √(a ÷ b).", `√(${a * k * k} ÷ ${a}) = √${k * k} = ${k}.`, [[k * k, "Falta sacar la raíz."]]];
 }
 
+function reglaDeTresCompuesta(rng, level) {
+  if (level === 0 || level === 1) {
+    const rate = int(rng, 2, 5);
+    const a1 = int(rng, 2, 5);
+    const a2 = pick(rng, [2, 3, 4, 5, 6].filter((v) => v !== a1));
+    const b1 = int(rng, 2, 5);
+    const b2 = pick(rng, [2, 3, 4, 5, 6].filter((v) => v !== b1));
+    const c1 = rate * a1 * b1;
+    const ans = rate * a2 * b2;
+    const expr = level === 0
+      ? `${a1} obreros en ${b1} días cavan ${c1} m; ¿cuántos m cavan ${a2} obreros en ${b2} días?`
+      : `${a1} máquinas en ${b1} h hacen ${c1} cajas; ¿cuántas cajas hacen ${a2} máquinas en ${b2} h?`;
+    const unit = level === 0 ? "m" : "cajas";
+    return [
+      expr,
+      ans,
+      "Ambas magnitudes son directas respecto al resultado.",
+      `Multiplica ${c1} por (${a2}/${a1}) y por (${b2}/${b1}).`,
+      `${c1} · (${a2}/${a1}) · (${b2}/${b1}) = ${ans} ${unit}.`,
+      [
+        [rate * a2 * b1, "Ajustaste la primera magnitud, pero faltó multiplicar por el cambio de la segunda."],
+        [rate * a1 * b2, "Ajustaste la segunda magnitud, pero faltó multiplicar por el cambio de la primera."],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const rate = int(rng, 1, 3);
+    const p1 = int(rng, 2, 5);
+    const p2 = pick(rng, [2, 3, 4, 5, 6].filter((v) => v !== p1));
+    const d1 = int(rng, 2, 5);
+    const d2 = pick(rng, [2, 3, 4, 5, 6, 7, 8].filter((v) => v !== d1));
+    const m1 = rate * p1 * d1;
+    const m2 = rate * p2 * d2;
+    return [
+      `${p1} pintores pintan ${m1} muros en ${d1} días; ¿cuántos días tardan ${p2} pintores en pintar ${m2} muros?`,
+      d2,
+      "Pintores vs días es inversa; muros vs días es directa.",
+      `Multiplica ${d1} · (${p1}/${p2}) · (${m2}/${m1}).`,
+      `${d1} · (${p1}/${p2}) · (${m2}/${m1}) = ${d2} días.`,
+      [
+        [Math.round(d1 * (p2 / p1) * (m2 / m1)), "Más pintores tardan menos días: esa razón es inversa y se da vuelta."],
+        [Math.round(d1 * (m2 / m1)), "Ajustaste los muros, pero faltó el factor inverso de los pintores."],
+      ],
+    ];
+  }
+  const a = int(rng, 2, 5);
+  const b = pick(rng, [2, 3, 4, 5, 6].filter((v) => v !== a));
+  const c = int(rng, 2, 4);
+  const d = pick(rng, [2, 3, 4, 5].filter((v) => v !== c));
+  const h1 = c * 2;
+  const h2 = d * 2;
+  const d1 = b * d;
+  const d2 = a * c;
+  return [
+    `${a} bombas trabajando ${h1} h diarias vacían un estanque en ${d1} días; ¿cuántos días tardan ${b} bombas trabajando ${h2} h diarias?`,
+    d2,
+    "Ambas magnitudes (bombas y horas diarias) son inversas respecto a los días.",
+    `Multiplica ${d1} · (${a}/${b}) · (${h1}/${h2}).`,
+    `${d1} · (${a}/${b}) · (${h1}/${h2}) = ${d2} días (total fijo: ${a * h1 * d1} horas-bomba).`,
+    [
+      [a * d, "Ajustaste las bombas, pero faltó aplicar el factor inverso de las horas diarias."],
+      [b * c, "Ajustaste las horas diarias, pero faltó aplicar el factor inverso de las bombas."],
+    ],
+  ];
+}
+
+function fraccionesComplejas(rng, level) {
+  if (level === 0) {
+    const c = pick(rng, [1, 2, 3]);
+    const p = int(rng, 2, 5);
+    const a = c * p;
+    const b = pick(rng, [2, 3, 5, 7].filter((v) => a % v !== 0));
+    const q = int(rng, 2, 4);
+    const d = b * q;
+    const ans = p * q;
+    return [
+      `(${a}/${b}) / (${c}/${d})`,
+      ans,
+      "Aplica el sándwich de fracciones: extremos arriba, medios abajo.",
+      `Multiplica extremos (${a} · ${d}) arriba y medios (${b} · ${c}) abajo.`,
+      `(${a} · ${d}) / (${b} · ${c}) = ${a * d}/${b * c} = ${ans}.`,
+      [
+        [p, "Faltó multiplicar también por el extremo inferior."],
+        [q, "Faltó multiplicar también por el extremo superior."],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const a = pick(rng, [2, 3, 4, 5]);
+    const b = pick(rng, [2, 3, 4, 5, 6, 7].filter((v) => v % a !== 0 && a % v !== 0));
+    const k = int(rng, 2, 6);
+    const n = a * k;
+    const ans = k * b;
+    return [
+      `${n} / (${a}/${b})`,
+      ans,
+      "Escribe el entero sobre 1 y aplica extremos sobre medios.",
+      `${n} / (${a}/${b}) = (${n}/1) / (${a}/${b}) = (${n} · ${b}) / ${a}.`,
+      `(${n} · ${b}) / ${a} = ${n * b}/${a} = ${ans}.`,
+      [
+        [k, `Dividiste ${n} ÷ ${a} = ${k}, pero faltó multiplicar por el extremo inferior (${b}).`],
+        [n * a, `El ${a} va abajo dividiendo; el que multiplica arriba es ${b}.`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const c = pick(rng, [1, 2, 3]);
+    const k = int(rng, 2, 4);
+    const s = c * k;
+    const d = pick(rng, [3, 4, 5, 7].filter((v) => s % v !== 0));
+    const p = int(rng, 1, s - 1);
+    const q = s - p;
+    const m = int(rng, 2, 4);
+    const e = d * m;
+    const ans = k * m;
+    return [
+      `(${p}/${d} + ${q}/${d}) / (${c}/${e})`,
+      ans,
+      "Suma primero el numerador; luego aplica extremos sobre medios.",
+      `Arriba: ${p}/${d} + ${q}/${d} = ${s}/${d}. Ahora divide (${s}/${d}) / (${c}/${e}).`,
+      `(${s} · ${e}) / (${d} · ${c}) = ${s * e}/${d * c} = ${ans}.`,
+      [
+        [k, "Simplificaste los numeradores, pero faltó multiplicar por el factor del denominador inferior."],
+        [ans * c, `Faltó dividir por el medio (${c}).`],
+      ],
+    ];
+  }
+  const b = pick(rng, [2, 3, 4]);
+  const w = int(rng, 1, 3);
+  const numTop = w * b + 1;
+  const m = int(rng, 2, 4);
+  const d = b * m;
+  const rem = rng() < 0.5 && numTop < d ? numTop : 1;
+  const r = d - rem;
+  const ans = (numTop * m) / rem;
+  return [
+    `(${w} + 1/${b}) / (1 − ${r}/${d})`,
+    ans,
+    "Resuelve primero arriba y abajo hasta dejar una fracción en cada piso.",
+    `Arriba: ${w} + 1/${b} = ${numTop}/${b}. Abajo: 1 − ${r}/${d} = ${rem}/${d}. Luego haz el sándwich.`,
+    `(${numTop}/${b}) / (${rem}/${d}) = (${numTop} · ${d}) / (${b} · ${rem}) = ${ans}.`,
+    [
+      [m, "Revisa los extremos: multiplica el numerador de arriba por el denominador de abajo."],
+      [numTop, "Faltó aplicar el denominador de la fracción de abajo."],
+    ],
+  ];
+}
+
 export const generators = {
   equations,
   enteros,
@@ -4379,6 +4527,8 @@ export const generators = {
   "base-rectangulos-disenar": baseRectangulosDisenar,
   "inecuaciones-racionales": inecuacionesRacionales,
   "sistemas-inecuaciones": sistemasInecuaciones,
+  "regla-de-tres-compuesta": reglaDeTresCompuesta,
+  "fracciones-complejas": fraccionesComplejas,
   "nubes-comparar": nubesComparar,
   "sistemas-metodos": sistemasMetodos,
   "rectas-ax-by": rectasAxBy,

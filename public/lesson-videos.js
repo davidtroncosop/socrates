@@ -192,4 +192,6 @@ export const lessonVideos = {
   "base-volumen-cubitos": {"src":"/media/lessons/base-volumen-cubitos-9ce8bd7026.mp4","title":"Volumen con cubitos: explicado en video","duration":75},
   "triangulos-clasificar": {"src":"/media/lessons/triangulos-clasificar-21fb0607ff.mp4","title":"Clasificar triángulos: explicado en video","duration":115},
   "sistemas-inecuaciones": {"src":"/media/lessons/sistemas-inecuaciones-c980840de7.mp4","title":"Sistemas de inecuaciones lineales: explicado en video","duration":76},
+  "regla-de-tres-compuesta": {"src":"/media/lessons/regla-de-tres-compuesta-ddc6208d60.mp4","title":"Regla de tres compuesta: explicado en video","duration":114},
+  "fracciones-complejas": {"src":"/media/lessons/fracciones-complejas-0dc625a8ea.mp4","title":"Fracciones complejas: explicado en video","duration":91},
 };

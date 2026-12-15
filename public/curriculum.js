@@ -15395,5 +15395,241 @@ export const curriculumLessons = [
         ]
       ]
     ]
+  },
+  {
+    "id": "regla-de-tres-compuesta",
+    "since": "2026-12-14",
+    "title": "Regla de tres compuesta",
+    "subject": "matematica",
+    "grade": "7b",
+    "description": "MA07 OA 08 · Tres o más magnitudes juntas",
+    "concept": "Una regla de tres compuesta aparece cuando tres o más magnitudes proporcionales cambian a la vez (por ejemplo, pintores, días y muros). Imagina una fábrica con varios factores: ordena los datos en columnas y compara cada columna conocida contra la incógnita. Si es directa (suben juntas), multiplicas por nuevo ÷ antiguo; si es inversa (una sube y la otra baja), la das vuelta y multiplicas por antiguo ÷ nuevo.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "2 máquinas en 3 h hacen 18 cajas. ¿Cuántas hacen 5 máquinas en 4 h? Ambas son directas: x = 18 · (5/2) · (4/3) = 60 cajas.",
+    "status": "published",
+    "questions": [
+      [
+        "2 obreros en 3 días cavan 12 m; ¿cuántos m cavan 5 obreros en 4 días?",
+        40,
+        "Ambas relaciones son directas respecto a los metros cavados.",
+        "Más obreros → más metros (5/2); más días → más metros (4/3). Multiplica 12 por ambas razones.",
+        "12 · (5/2) · (4/3) = 12 · 20/6 = 40 metros.",
+        [
+          [
+            30,
+            "Multiplicaste por 5/2 (obreros), pero faltó ajustar los días (4/3)."
+          ],
+          [
+            16,
+            "Multiplicaste por 4/3 (días), pero faltó ajustar los obreros (5/2)."
+          ],
+          [
+            20,
+            "Revisa la multiplicación de las dos razones: (5/2) · (4/3) = 20/6, y 12 · 20/6 = 40."
+          ]
+        ]
+      ],
+      [
+        "3 hornos en 2 h hornean 18 panes; ¿cuántos panes hornean 4 hornos en 5 h?",
+        60,
+        "Calcula cuántos panes salen al cambiar hornos y horas a la vez.",
+        "Más hornos y más horas dan más panes: multiplica 18 · (4/3) · (5/2).",
+        "18 · (4/3) · (5/2) = 18 · 20/6 = 60 panes (cada horno hace 3 panes por hora: 4 · 5 · 3 = 60).",
+        [
+          [
+            24,
+            "Ajustaste los hornos (18 · 4/3 = 24), pero faltó multiplicar por el cambio de horas (5/2)."
+          ],
+          [
+            45,
+            "Ajustaste las horas (18 · 5/2 = 45), pero faltó multiplicar por el cambio de hornos (4/3)."
+          ],
+          [
+            36,
+            "Multiplica 18 por las dos razones juntas: 4/3 y 5/2."
+          ]
+        ]
+      ],
+      [
+        "6 pintores pintan 9 muros en 3 días; ¿cuántos días tardan 9 pintores en pintar 18 muros?",
+        4,
+        "Atento: aquí hay una relación inversa (pintores vs días) y una directa (muros vs días).",
+        "Más pintores → menos días (inversa: 6/9). Más muros → más días (directa: 18/9). Multiplica 3 · (6/9) · (18/9).",
+        "3 · (6/9) · (18/9) = 3 · (2/3) · 2 = 4 días.",
+        [
+          [
+            9,
+            "Trataste a los pintores como directa: con más pintores se demoran menos días, así que se invierte (6/9)."
+          ],
+          [
+            2,
+            "Ajustaste los pintores (3 · 6/9 = 2), pero faltó duplicar por los 18 muros (18/9 = 2)."
+          ],
+          [
+            6,
+            "Duplicaste por los muros (3 · 2 = 6), pero faltó reducir el tiempo por tener más pintores (6/9)."
+          ]
+        ]
+      ],
+      [
+        "4 bombas trabajando 6 h diarias vacían una piscina en 10 días; ¿cuántos días tardan 5 bombas trabajando 8 h diarias?",
+        6,
+        "Compara bombas y horas diarias contra los días necesarios.",
+        "Más bombas → menos días (4/5); más horas al día → menos días (6/8). Multiplica 10 · (4/5) · (6/8).",
+        "10 · (4/5) · (6/8) = 8 · 6/8 = 6 días (total: 4 · 6 · 10 = 240 horas-bomba; 240 ÷ (5 · 8) = 6).",
+        [
+          [
+            8,
+            "Ajustaste las bombas (10 · 4/5 = 8), pero faltó aplicar que trabajan más horas al día (6/8)."
+          ],
+          [
+            7.5,
+            "Ajustaste las horas diarias (10 · 6/8 = 7,5), pero faltó aplicar que hay más bombas (4/5)."
+          ],
+          [
+            12,
+            "Ambas son inversas: con más bombas y más horas por día deben tardar menos de 10 días."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "5 costureras en 4 días cosen 20 camisas; ¿cuántos días tardan 4 costureras en coser 32 camisas?",
+      8,
+      "Distingue cuál relación es inversa y cuál es directa respecto a los días.",
+      "Menos costureras → más días (inversa: 5/4). Más camisas → más días (directa: 32/20). Calcula 4 · (5/4) · (32/20).",
+      "4 · (5/4) · (32/20) = 5 · (8/5) = 8 días (1 costurera hace 1 camisa por día).",
+      [
+        [
+          5,
+          "Ajustaste las costureras (4 · 5/4 = 5), pero faltó multiplicar por el aumento de camisas (32/20)."
+        ],
+        [
+          6.4,
+          "Ajustaste las camisas (4 · 32/20 = 6,4), pero faltó el factor inverso de las costureras (5/4)."
+        ],
+        [
+          2,
+          "Si hay menos costureras y más camisas, los días deben aumentar, no bajar."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "fracciones-complejas",
+    "since": "2026-12-14",
+    "title": "Fracciones complejas",
+    "subject": "matematica",
+    "grade": "8b",
+    "description": "MA08 OA 02 · Fracciones dentro de fracciones",
+    "concept": "Una fracción compleja es una fracción que tiene fracciones en el numerador, en el denominador o en ambos: en el fondo es una división disfrazada de torre. Usa el sándwich de fracciones: primero resuelve arriba hasta dejar una sola fracción y abajo hasta dejar otra; luego multiplica los extremos (el de más arriba por el de más abajo) para el numerador, y los medios (los dos del centro) para el denominador, y simplifica.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "(3/4) / (1/8) = (3 · 8) / (4 · 1) = 24/4 = 6. Y si hay un entero, escríbelo sobre 1: 4 / (2/3) = (4/1) / (2/3) = 12/2 = 6.",
+    "status": "published",
+    "questions": [
+      [
+        "(5/2) / (1/4)",
+        10,
+        "Aplica el sándwich de fracciones: extremos arriba, medios abajo.",
+        "Multiplica los extremos (5 · 4) para el numerador y los medios (2 · 1) para el denominador.",
+        "(5 · 4) / (2 · 1) = 20/2 = 10.",
+        [
+          [
+            5,
+            "Multiplica los extremos: 5 · 4 = 20, y divide por los medios 2 · 1 = 2 → 20/2 = 10."
+          ],
+          [
+            0.625,
+            "Multiplicaste en línea (5/2 · 1/4 = 5/8) en vez de dividir: en una torre se invierte la de abajo."
+          ],
+          [
+            2.5,
+            "Faltó dividir por 1/4: dividir por un cuarto multiplica el número por 4."
+          ]
+        ]
+      ],
+      [
+        "6 / (3/4)",
+        8,
+        "Escribe el entero 6 como 6/1 y aplica extremos sobre medios.",
+        "6 / (3/4) = (6/1) / (3/4) = (6 · 4) / (1 · 3).",
+        "(6 · 4) / (1 · 3) = 24/3 = 8.",
+        [
+          [
+            4.5,
+            "Multiplicaste 6 · 3/4 en vez de dividir: dividir por 3/4 es multiplicar por 4/3."
+          ],
+          [
+            2,
+            "Dividiste 6 ÷ 3 = 2, pero faltó multiplicar por el extremo inferior (4)."
+          ],
+          [
+            18,
+            "El 3 es un medio y queda abajo dividiendo, no multiplicando arriba."
+          ]
+        ]
+      ],
+      [
+        "(1/2 + 1/6) / (1/3)",
+        2,
+        "Primero suma arriba para dejar una sola fracción; después aplica el sándwich.",
+        "1/2 + 1/6 = 3/6 + 1/6 = 4/6 = 2/3. Ahora divide (2/3) / (1/3).",
+        "(2/3) / (1/3) = (2 · 3) / (3 · 1) = 6/3 = 2.",
+        [
+          [
+            1,
+            "Revisa la suma de arriba: 1/2 + 1/6 = 3/6 + 1/6 = 4/6 = 2/3, no 1/3."
+          ],
+          [
+            0.5,
+            "Pusiste los medios arriba y los extremos abajo: extremos (2 · 3) van arriba y medios (3 · 1) abajo."
+          ],
+          [
+            6,
+            "Multiplicaste los extremos (2 · 3 = 6), pero faltó dividir por los medios (3 · 1 = 3)."
+          ]
+        ]
+      ],
+      [
+        "(2 + 1/2) / (1 − 3/8)",
+        4,
+        "Reduce primero la suma de arriba y la resta de abajo antes de hacer el sándwich.",
+        "Arriba: 2 + 1/2 = 5/2. Abajo: 1 − 3/8 = 5/8. Luego calcula (5/2) / (5/8).",
+        "(5/2) / (5/8) = (5 · 8) / (2 · 5) = 40/10 = 4.",
+        [
+          [
+            0.25,
+            "Invertiste la fracción: los extremos (5 · 8 = 40) van arriba y los medios (2 · 5 = 10) abajo."
+          ],
+          [
+            2,
+            "Revisa: 5/2 dividido por 5/8 es (5 · 8) / (2 · 5) = 8/2 = 4."
+          ],
+          [
+            5,
+            "Se cancelan los 5 y queda 8/2 = 4."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "(3/5 + 1/5) / (2/15)",
+      6,
+      "Junta primero el numerador en una sola fracción y luego aplica extremos sobre medios.",
+      "Arriba: 3/5 + 1/5 = 4/5. Ahora calcula (4/5) / (2/15) = (4 · 15) / (5 · 2).",
+      "(4 · 15) / (5 · 2) = 60/10 = 6.",
+      [
+        [
+          3,
+          "4 · 15 = 60 y 5 · 2 = 10; 60 ÷ 10 = 6."
+        ],
+        [
+          12,
+          "Dividiste por 5 pero faltó dividir también por el 2 de los medios (5 · 2 = 10)."
+        ],
+        [
+          2,
+          "En 3/5 + 1/5 el denominador queda en 5 (da 4/5), no se suman los denominadores."
+        ]
+      ]
+    ]
   }
 ];
