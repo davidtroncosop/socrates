@@ -19,6 +19,12 @@ Después de `upload`, publica la app (`npm run deploy` en la raíz) para que use
 los videos nuevos. Cada archivo lleva su huella en el nombre: un video nuevo
 nunca choca con la copia vieja en la caché.
 
+## Pendientes de render y subida
+
+> **Nota:** los guiones de video de las 22 lecciones nuevas ya están listos en `video/lessons/`, pero aún falta narrarlos, renderizar sus `.mp4` y subirlos a R2 / registrarlos en `public/lesson-videos.js` (`npm run narrate`, `npm run render`, `npm run upload` desde `video/`, y luego `npm run deploy` en la raíz):
+>
+> `angulo-semi-inscrito`, `areas-sombreadas`, `cilindro-area`, `circunferencia-propiedades`, `cuadrilateros-propiedades`, `cubos-notables`, `decimales-periodicos`, `diagonales-poligonos`, `dominio-recorrido`, `ecuaciones-exponenciales`, `ecuaciones-logaritmicas`, `ecuaciones-trigonometricas`, `ecuaciones-valor-absoluto`, `elegir-razon-trig`, `inecuaciones-exponenciales`, `problemas-edades`, `problemas-sistemas`, `promedio-tablas`, `racionalizacion`, `rotaciones-plano`, `sistemas-3x3`, `triangulos-propiedades`.
+
 Las claves van en `../.env` (ver `../.env.example`): `FISH_AUDIO_API_KEY`,
 `FISH_AUDIO_VOICE_ID` y, opcionales, `FISH_AUDIO_MODEL` y `R2_BUCKET`. La subida
 usa la sesión de wrangler (`npx wrangler login`).
