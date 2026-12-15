@@ -193,11 +193,55 @@ import triClasificar from "./triangulos-clasificar.mjs";
 import sistemasInec from "./sistemas-inecuaciones.mjs";
 import reglaTresCompuesta from "./regla-de-tres-compuesta.mjs";
 import fraccionesComplejas from "./fracciones-complejas.mjs";
+import elegirRazonTrig from "./elegir-razon-trig.mjs";
+import circunferenciaProp from "./circunferencia-propiedades.mjs";
+import racionalizacion from "./racionalizacion.mjs";
+import ecuacionesExp from "./ecuaciones-exponenciales.mjs";
+import cuadrilaterosProp from "./cuadrilateros-propiedades.mjs";
+import triangulosProp from "./triangulos-propiedades.mjs";
+import diagonalesPol from "./diagonales-poligonos.mjs";
+import cubosNotables from "./cubos-notables.mjs";
+import anguloSemiInscrito from "./angulo-semi-inscrito.mjs";
+import decimalesPeriodicos from "./decimales-periodicos.mjs";
+import cilindroArea from "./cilindro-area.mjs";
+import rotacionesPlano from "./rotaciones-plano.mjs";
+import promedioTablas from "./promedio-tablas.mjs";
+import problemasSistemas from "./problemas-sistemas.mjs";
+import dominioRecorrido from "./dominio-recorrido.mjs";
+import problemasEdades from "./problemas-edades.mjs";
+import areasSombreadas from "./areas-sombreadas.mjs";
+import ecuacionesLogaritmicas from "./ecuaciones-logaritmicas.mjs";
+import ecuacionesValorAbsoluto from "./ecuaciones-valor-absoluto.mjs";
+import ecuacionesTrigonometricas from "./ecuaciones-trigonometricas.mjs";
+import sistemas3x3 from "./sistemas-3x3.mjs";
+import inecuacionesExponenciales from "./inecuaciones-exponenciales.mjs";
 
 const ALL = [
   sistemasInec,
   reglaTresCompuesta,
   fraccionesComplejas,
+  elegirRazonTrig,
+  circunferenciaProp,
+  racionalizacion,
+  ecuacionesExp,
+  cuadrilaterosProp,
+  triangulosProp,
+  diagonalesPol,
+  cubosNotables,
+  anguloSemiInscrito,
+  decimalesPeriodicos,
+  cilindroArea,
+  rotacionesPlano,
+  promedioTablas,
+  problemasSistemas,
+  dominioRecorrido,
+  problemasEdades,
+  areasSombreadas,
+  ecuacionesLogaritmicas,
+  ecuacionesValorAbsoluto,
+  ecuacionesTrigonometricas,
+  sistemas3x3,
+  inecuacionesExponenciales,
   arbolesProb, completarCuadrado, conoArea, despejarFormulas, ecuacionesFracciones,
   factorizacion, homoteciaProp, notacionCientifica, nubesComparar, potenciasRacionales,
   racionalesProp, rectaPendiente, rectasAxBy, segmentosCirculares, sistemasMetodos,

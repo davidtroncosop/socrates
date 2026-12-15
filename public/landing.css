@@ -312,6 +312,35 @@ h1 span {
   font-weight: 600;
 }
 
+.hero-demo {
+  margin: 6px 0 0;
+}
+
+.demo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 0;
+  background: transparent;
+  color: var(--blue-ui);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+.demo-link:hover {
+  color: var(--blue-deep);
+}
+
+.demo-link span {
+  font-size: 16px;
+  line-height: 1;
+}
+
 .primary {
   display: inline-flex;
   justify-content: space-between;
@@ -330,7 +359,7 @@ h1 span {
   background: var(--blue-deep);
 }
 
-.primary span {
+.primary span[aria-hidden] {
   font-size: 18px;
   line-height: 1;
 }
@@ -1116,6 +1145,20 @@ h3 {
   grid-template-columns: 1fr 1fr;
   gap: 28px;
   align-items: stretch;
+}
+
+.pricing-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 26px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.pricing-demo .demo-link {
+  font-size: 15px;
 }
 
 .plan-card {
@@ -2049,6 +2092,30 @@ dialog .primary {
   top: 10px;
 }
 
+/* Confirmación antes de reemplazar una cuenta por una demo */
+#session-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+
+.session-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.session-actions .primary {
+  flex: 1 1 auto;
+}
+
+/* Barra fija de inicio en móvil (se muestra solo bajo 720 px) */
+.mobile-cta {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -2167,6 +2234,39 @@ dialog .primary {
     min-height: 44px;
     font-size: 14px;
     padding: 8px 16px;
+  }
+  body.landing {
+    padding-bottom: 84px;
+  }
+  .mobile-cta {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    display: flex;
+    gap: 10px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.94);
+    border-top: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 -8px 24px rgba(37, 35, 84, 0.08);
+  }
+  .mobile-cta .primary {
+    flex: 1;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 18px;
+    font-size: 14px;
+  }
+  .mobile-cta-demo {
+    flex: none;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 1.5px solid #c5d3ea;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--blue-ui);
+    font-size: 14px;
+    font-weight: 700;
   }
   .school-section {
     padding: 56px 0 24px;

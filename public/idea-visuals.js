@@ -630,6 +630,234 @@ export const IDEA_VISUALS = {
       ),
       "Deja una fracción arriba y una abajo; luego multiplica los extremos arriba y los medios abajo.",
     ),
+  "elegir-razon-trig": () =>
+    figure(
+      "Triángulo rectángulo con etiquetas O, A, H y guía rápida SOH-CAH-TOA para elegir seno, coseno o tangente",
+      svg(
+        "0 0 310 142",
+        `<polygon points="24,112 134,112 134,26" class="sv-tri" />
+        <polyline points="122,112 122,100 134,100" class="sv-axis" />
+        <text x="48" y="106" class="sv-label accent">α</text>
+        <text x="79" y="128" class="sv-note">A (adyacente)</text>
+        <text x="142" y="74" class="sv-label start">O</text>
+        <text x="68" y="60" class="sv-label end">H</text>
+        <rect x="174" y="14" width="124" height="32" rx="7" class="sv-sq b" />
+        <text x="236" y="34" class="sv-label">O y H → seno</text>
+        <rect x="174" y="54" width="124" height="32" rx="7" class="sv-sq c" />
+        <text x="236" y="74" class="sv-label">A y H → coseno</text>
+        <rect x="174" y="94" width="124" height="32" rx="7" class="sv-fill" />
+        <text x="236" y="114" class="sv-label accent">O y A → tangente</text>`,
+      ),
+      "Tacha el lado que no participa: las dos etiquetas que quedan deciden entre seno, coseno y tangente.",
+    ),
+  "circunferencia-propiedades": () =>
+    figure(
+      "Circunferencia mostrando radio perpendicular a la tangente en 90° y dos tangentes iguales desde un punto exterior P",
+      svg(
+        "0 0 300 144",
+        `<circle cx="88" cy="72" r="48" class="sv-tri" />
+        <circle cx="88" cy="72" r="3" class="sv-dot" />
+        <line x1="88" y1="72" x2="112" y2="30" class="sv-axis" />
+        <line x1="112" y1="30" x2="216" y2="72" class="sv-edge" />
+        <line x1="112" y1="114" x2="216" y2="72" class="sv-edge" />
+        <circle cx="216" cy="72" r="4" class="sv-dot accent" />
+        <text x="76" y="76" class="sv-note">O</text>
+        <text x="114" y="23" class="sv-label start">T (90°)</text>
+        <text x="174" y="42" class="sv-label accent">PA = PB</text>
+        <text x="226" y="76" class="sv-label start accent">P</text>
+        <text x="174" y="114" class="sv-note">tangentes iguales</text>`,
+      ),
+      "El radio al punto de tangencia forma 90° y las dos tangentes desde el mismo punto exterior miden igual.",
+    ),
+  racionalizacion: () =>
+    figure(
+      "Racionalización: multiplicar arriba y abajo por √b limpia la raíz del denominador porque √b · √b = b",
+      svg(
+        "0 0 300 120",
+        `<text x="44" y="46" class="sv-label">a</text>
+        <line x1="26" y1="54" x2="62" y2="54" class="sv-edge" />
+        <text x="44" y="76" class="sv-label accent">√b</text>
+        <text x="80" y="60" class="sv-label">·</text>
+        <text x="112" y="46" class="sv-label accent">√b</text>
+        <line x1="94" y1="54" x2="130" y2="54" class="sv-axis" />
+        <text x="112" y="76" class="sv-label accent">√b</text>
+        <text x="148" y="60" class="sv-label">=</text>
+        <text x="218" y="46" class="sv-label">a · √b</text>
+        <line x1="184" y1="54" x2="252" y2="54" class="sv-edge" />
+        <text x="218" y="76" class="sv-label">b (sin raíz)</text>
+        <text x="150" y="106" class="sv-note">Con √a − √b abajo, usa el conjugado √a + √b → a − b</text>`,
+      ),
+      "Multiplicar por √b/√b o por el conjugado equivale a multiplicar por 1: no cambia el valor y limpia el denominador.",
+    ),
+  "ecuaciones-exponenciales": () =>
+    figure(
+      "Igualar bases en ecuaciones exponenciales: cuando aᵐ = aⁿ, los exponentes m y n son iguales",
+      svg(
+        "0 0 300 116",
+        `<rect x="18" y="20" width="96" height="58" rx="10" class="sv-sq b" />
+        <text x="66" y="54" class="sv-label">2^(x+1) = 16</text>
+        <text x="130" y="54" class="sv-label">→</text>
+        <rect x="146" y="20" width="136" height="58" rx="10" class="sv-fill" />
+        <text x="214" y="44" class="sv-label accent">2^(x+1) = 2⁴</text>
+        <text x="214" y="66" class="sv-note">x + 1 = 4 → x = 3</text>
+        <text x="150" y="100" class="sv-note">Misma base en ambos lados ⇒ exponentes iguales</text>`,
+      ),
+      "Lleva ambos lados a la misma base; una vez iguales, baja los exponentes a una ecuación común.",
+    ),
+  "cuadrilateros-propiedades": () =>
+    figure(
+      "Trapecio con base mayor B, base menor b y base media igual al promedio (B + b) ÷ 2",
+      svg(
+        "0 0 290 130",
+        `<polygon points="44,104 246,104 206,24 84,24" class="sv-tri" />
+        <line x1="64" y1="64" x2="226" y2="64" class="sv-edge" />
+        <text x="145" y="18" class="sv-label">base menor b</text>
+        <text x="145" y="58" class="sv-label accent">base media = (B + b) ÷ 2</text>
+        <text x="145" y="122" class="sv-label">base mayor B</text>`,
+      ),
+      "Todo cuadrilátero suma 360°; en un paralelogramo los vecinos suman 180° y en un trapecio la base media promedia las bases.",
+    ),
+  "triangulos-propiedades": () =>
+    figure(
+      "Triángulo con ángulos interiores α y β y ángulo exterior igual a α + β",
+      svg(
+        "0 0 290 130",
+        `<polygon points="36,104 184,104 118,22" class="sv-tri" />
+        <line x1="184" y1="104" x2="268" y2="104" class="sv-edge" />
+        <text x="64" y="96" class="sv-label">α</text>
+        <text x="118" y="46" class="sv-label">β</text>
+        <text x="220" y="94" class="sv-label accent">ext = α + β</text>
+        <text x="145" y="124" class="sv-note">El ángulo exterior suma los dos interiores lejanos</text>`,
+      ),
+      "Prolongar un lado forma un ángulo exterior igual a la suma de los dos interiores no adyacentes.",
+    ),
+  "diagonales-poligonos": () =>
+    figure(
+      "Pentágono mostrando las n − 3 diagonales que salen desde un vértice y el total n(n − 3) ÷ 2",
+      svg(
+        "0 0 290 132",
+        `<polygon points="88,20 144,58 122,114 54,114 32,58" class="sv-tri" />
+        <line x1="88" y1="20" x2="122" y2="114" class="sv-edge" />
+        <line x1="88" y1="20" x2="54" y2="114" class="sv-edge" />
+        <circle cx="88" cy="20" r="4" class="sv-dot accent" />
+        <text x="220" y="54" class="sv-label accent">n − 3 por esquina</text>
+        <text x="220" y="82" class="sv-label">n · (n − 3) ÷ 2</text>
+        <text x="220" y="104" class="sv-note">total sin repetir</text>`,
+      ),
+      "Cada vértice tira n − 3 diagonales; dividir por 2 evita contar cada puente dos veces.",
+    ),
+  "cubos-notables": () =>
+    figure(
+      "Bloques del cubo de binomio (1, 3, 3, 1) y factorización de suma y diferencia de cubos",
+      svg(
+        "0 0 300 124",
+        `<rect x="16" y="16" width="268" height="40" rx="8" class="sv-sq b" />
+        <text x="150" y="41" class="sv-label">(a + b)³ = a³ + 3a²b + 3ab² + b³</text>
+        <rect x="16" y="66" width="268" height="42" rx="8" class="sv-fill" />
+        <text x="150" y="92" class="sv-label accent">a³ ± b³ = (a ± b)(a² ∓ ab + b²)</text>`,
+      ),
+      "En el cubo de binomio los coeficientes son 1, 3, 3, 1; en suma/diferencia de cubos el término central no lleva 2.",
+    ),
+  "angulo-semi-inscrito": () =>
+    figure(
+      "Circunferencia con tangente y cuerda tocándose en el borde: el ángulo semi-inscrito vale la mitad del arco",
+      svg(
+        "0 0 290 138",
+        `<circle cx="110" cy="64" r="46" class="sv-tri" />
+        <line x1="26" y1="110" x2="210" y2="110" class="sv-edge" />
+        <line x1="110" y1="110" x2="152" y2="44" class="sv-axis" />
+        <circle cx="110" cy="110" r="4" class="sv-dot accent" />
+        <text x="142" y="102" class="sv-label accent">α = arco ÷ 2</text>
+        <text x="216" y="54" class="sv-label">Misma regla</text>
+        <text x="216" y="76" class="sv-note">que el inscrito</text>`,
+      ),
+      "Entre tangente y cuerda en el borde, el ángulo mide exactamente la mitad del arco encerrado.",
+    ),
+  "decimales-periodicos": () =>
+    figure(
+      "Regla de nueves y ceros: periódico puro lleva 9 abajo; semiperiódico resta el anteperíodo y lleva 9 y 0 abajo",
+      svg(
+        "0 0 300 122",
+        `<rect x="14" y="14" width="126" height="84" rx="10" class="sv-sq b" />
+        <text x="77" y="38" class="sv-note">Periódico puro</text>
+        <text x="77" y="64" class="sv-label">0,4̄ = 4 / 9</text>
+        <text x="77" y="84" class="sv-note">un 9 por periódica</text>
+        <rect x="154" y="14" width="132" height="84" rx="10" class="sv-fill" />
+        <text x="220" y="38" class="sv-note">Semiperiódico</text>
+        <text x="220" y="64" class="sv-label accent">0,13̄ = (13−1)/90</text>
+        <text x="220" y="84" class="sv-note">9 periódica · 0 antep.</text>`,
+      ),
+      "Arriba: todo menos lo no periódico. Abajo: un 9 por cada cifra periódica y un 0 por cada anteperíodo.",
+    ),
+  "cilindro-area": () =>
+    figure(
+      "Red de un cilindro: dos tapas circulares de área πr² y una etiqueta rectangular de 2πr por h",
+      svg(
+        "0 0 300 132",
+        `<circle cx="52" cy="66" r="28" class="sv-tri" />
+        <text x="52" y="70" class="sv-label">πr²</text>
+        <rect x="96" y="32" width="108" height="68" rx="6" class="sv-fill" />
+        <text x="150" y="64" class="sv-label accent">etiqueta</text>
+        <text x="150" y="82" class="sv-note">2πr · h</text>
+        <circle cx="248" cy="66" r="28" class="sv-tri" />
+        <text x="248" y="70" class="sv-label">πr²</text>
+        <text x="150" y="120" class="sv-note">Área total = 2 · πr² + 2 · πrh</text>`,
+      ),
+      "Al despegar la etiqueta del cilindro aparece un rectángulo de ancho 2πr y alto h, más las dos tapas.",
+    ),
+  "rotaciones-plano": () =>
+    figure(
+      "Rotación de (x, y) desde el origen en sentido antihorario: 90° → (−y, x), 180° → (−x, −y), 270° → (y, −x)",
+      svg(
+        "0 0 300 134",
+        `<line x1="20" y1="68" x2="280" y2="68" class="sv-axis" />
+        <line x1="150" y1="10" x2="150" y2="124" class="sv-axis" />
+        <circle cx="215" cy="36" r="5" class="sv-dot" />
+        <text x="224" y="32" class="sv-label start">(x, y)</text>
+        <circle cx="118" cy="24" r="5" class="sv-dot accent" />
+        <text x="108" y="22" class="sv-label end accent">90°: (−y, x)</text>
+        <circle cx="85" cy="100" r="5" class="sv-dot" />
+        <text x="76" y="114" class="sv-note end">180°: (−x, −y)</text>
+        <circle cx="182" cy="112" r="5" class="sv-dot" />
+        <text x="190" y="116" class="sv-note start">270°: (y, −x)</text>`,
+      ),
+      "Cada cuarto de vuelta antihorario intercambia x e y y cambia el signo de la nueva coordenada x.",
+    ),
+  "promedio-tablas": () =>
+    figure(
+      "Promedio en tabla de frecuencias: multiplicar cada valor o marca de clase por su frecuencia y dividir por el total",
+      svg(
+        "0 0 300 120",
+        `<rect x="16" y="16" width="84" height="66" rx="8" class="sv-sq b" />
+        <text x="58" y="42" class="sv-note">Valor o marca</text>
+        <text x="58" y="64" class="sv-label">xᵢ</text>
+        <text x="112" y="54" class="sv-label">·</text>
+        <rect x="124" y="16" width="66" height="66" rx="8" class="sv-sq c" />
+        <text x="157" y="42" class="sv-note">Frec.</text>
+        <text x="157" y="64" class="sv-label">fᵢ</text>
+        <text x="202" y="54" class="sv-label">÷</text>
+        <rect x="214" y="16" width="70" height="66" rx="8" class="sv-fill" />
+        <text x="249" y="42" class="sv-note">Total</text>
+        <text x="249" y="64" class="sv-label accent">Σfᵢ</text>
+        <text x="150" y="106" class="sv-note">Divide siempre por el total de datos, no por las filas</text>`,
+      ),
+      "Multiplica cada dato (o marca de clase) por su frecuencia, suma los productos y divide por el total de datos.",
+    ),
+  "problemas-sistemas": () =>
+    figure(
+      "Dos pistas para plantear un sistema 2x2: ecuación de cantidad (x + y) y ecuación de valor (100x + 500y)",
+      svg(
+        "0 0 300 124",
+        `<rect x="14" y="14" width="126" height="74" rx="10" class="sv-sq b" />
+        <text x="77" y="38" class="sv-note">Pista 1 · Cantidad</text>
+        <text x="77" y="64" class="sv-label">x + y = total</text>
+        <rect x="154" y="14" width="132" height="74" rx="10" class="sv-fill" />
+        <text x="220" y="38" class="sv-note">Pista 2 · Valor</text>
+        <text x="220" y="64" class="sv-label accent">100x + 500y = $</text>
+        <text x="150" y="108" class="sv-note">Simplifica ceros y resta ambas ecuaciones para despejar</text>`,
+      ),
+      "Una ecuación cuenta objetos y la otra cuenta plata o patas: al restarlas queda una sola incógnita.",
+    ),
   credito: () =>
     figure(
       "Comparación entre $100.000 recibidos y $120.000 pagados en cuotas: $20.000 de costo real",
@@ -729,6 +957,150 @@ export const IDEA_VISUALS = {
         <text x="150" y="88" class="sv-note">Líquido = Bruto − descuentos   ·   Precio con IVA = Neto × 1,19</text>`,
       ),
       "Los descuentos se restan del bruto para obtener el líquido; el IVA (19 %) se suma sobre el neto.",
+    ),
+  "dominio-recorrido": () =>
+    figure(
+      "Dos puertas del dominio: dividir por cero (hueco en x = 4) y raíz cuadrada (rayo desde x = 6)",
+      svg(
+        "0 0 300 132",
+        `<text x="150" y="16" class="sv-label">Dos filtros para el dominio (entradas x)</text>
+        <text x="16" y="42" class="sv-note start">1/(x − 4):</text>
+        <line x1="86" y1="38" x2="280" y2="38" class="sv-edge" />
+        <circle cx="176" cy="38" r="6" fill="#ffffff" stroke="#e45735" stroke-width="3" />
+        <text x="176" y="57" class="sv-label accent">x ≠ 4</text>
+        <text x="16" y="92" class="sv-note start">√(x − 6):</text>
+        <line x1="86" y1="88" x2="280" y2="88" class="sv-axis" />
+        <line x1="196" y1="88" x2="274" y2="88" class="sv-arrow" marker-end="url(#sv-ah-dom)" />
+        <circle cx="196" cy="88" r="5.5" class="sv-dot accent" />
+        <text x="234" y="108" class="sv-label accent">x ≥ 6</text>
+        ${arrowHead("sv-ah-dom")}`,
+      ),
+      "En fracciones se excluye donde el denominador da 0; en raíces cuadradas se exige lo de adentro ≥ 0.",
+    ),
+  "problemas-edades": () =>
+    figure(
+      "Tabla pasado, presente y futuro: al avanzar 8 años se suma +8 a todas las personas",
+      svg(
+        "0 0 304 128",
+        `<rect x="14" y="12" width="276" height="28" rx="4" class="sv-sq b" />
+        <rect x="14" y="40" width="276" height="36" class="sv-under" stroke="#cbd5e1" />
+        <rect x="14" y="76" width="276" height="36" class="sv-under" stroke="#cbd5e1" />
+        <line x1="92" y1="12" x2="92" y2="112" class="sv-grid" />
+        <line x1="184" y1="12" x2="184" y2="112" class="sv-grid" />
+        <text x="53" y="30" class="sv-label">Persona</text>
+        <text x="138" y="30" class="sv-label">Hoy</text>
+        <text x="237" y="30" class="sv-label accent">En +8 años</text>
+        <text x="53" y="63" class="sv-label">Luis</text>
+        <text x="138" y="63" class="sv-note">x</text>
+        <text x="237" y="63" class="sv-label">x + 8</text>
+        <text x="53" y="99" class="sv-label">Ana</text>
+        <text x="138" y="99" class="sv-note">3x</text>
+        <text x="237" y="99" class="sv-label accent">3x + 8 = 2(x + 8)</text>`,
+      ),
+      "El tiempo corre parejo para todos: si pasan +8 años, suma 8 en cada fila antes de armar la ecuación.",
+    ),
+  "areas-sombreadas": () =>
+    figure(
+      "Cuadrado con círculo blanco inscrito y corona circular: área sombreada igual a figura grande menos hueco",
+      svg(
+        "0 0 300 124",
+        `<rect x="26" y="14" width="84" height="84" rx="3" class="sv-fill" />
+        <circle cx="68" cy="56" r="42" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+        <text x="68" y="60" class="sv-note">hueco</text>
+        <text x="68" y="114" class="sv-label">L² − π·r²</text>
+        <text x="144" y="62" class="sv-label accent">y</text>
+        <circle cx="222" cy="56" r="42" class="sv-fill" />
+        <circle cx="222" cy="56" r="22" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+        <line x1="222" y1="56" x2="264" y2="56" class="sv-edge thin" />
+        <text x="246" y="50" class="sv-note">R</text>
+        <line x1="222" y1="56" x2="222" y2="34" class="sv-axis" />
+        <text x="213" y="48" class="sv-note">r</text>
+        <text x="222" y="114" class="sv-label">π·(R² − r²)</text>`,
+      ),
+      "Piensa en recortar cartulina: calcula siempre el área exterior completa y réstale el hueco blanco.",
+    ),
+  "ecuaciones-logaritmicas": () =>
+    figure(
+      "Puente de logaritmo a potencia: log₂(x + 5) = 3 se transforma en x + 5 = 2³ = 8",
+      svg(
+        "0 0 300 118",
+        `<rect x="14" y="24" width="118" height="46" rx="8" class="sv-sq b" />
+        <text x="73" y="52" class="sv-label">log₂(x + 5) = 3</text>
+        <line x1="138" y1="47" x2="164" y2="47" class="sv-arrow" marker-end="url(#sv-ah-log)" />
+        <rect x="170" y="24" width="116" height="46" rx="8" class="sv-fill" />
+        <text x="228" y="52" class="sv-label accent">x + 5 = 2³ = 8</text>
+        <text x="150" y="96" class="sv-note">La base (2) empuja al exponente (3) y libera lo de adentro → x = 3</text>
+        ${arrowHead("sv-ah-log")}`,
+      ),
+      "Para liberar x de un logaritmo, aplica la definición al revés: log_b(A) = c ⇔ A = bᶜ.",
+    ),
+  "ecuaciones-valor-absoluto": () =>
+    figure(
+      "Recta numérica de |x − 4| = 6: dos saltos de distancia 6 desde 4 llegan a −2 y a 10",
+      svg(
+        "0 0 300 108",
+        `<line x1="20" y1="68" x2="280" y2="68" class="sv-axis" />
+        <circle cx="150" cy="68" r="5" class="sv-dot" />
+        <text x="150" y="90" class="sv-label">4 (centro)</text>
+        <circle cx="54" cy="68" r="5.5" class="sv-dot accent" />
+        <text x="54" y="90" class="sv-label accent">−2</text>
+        <circle cx="246" cy="68" r="5.5" class="sv-dot accent" />
+        <text x="246" y="90" class="sv-label accent">10</text>
+        <path d="M148,60 Q102,22 58,60" fill="none" class="sv-edge thin" />
+        <path d="M152,60 Q198,22 242,60" fill="none" class="sv-edge thin" />
+        <text x="102" y="32" class="sv-label accent">−6</text>
+        <text x="198" y="32" class="sv-label accent">+6</text>`,
+      ),
+      "|x − 4| = 6 pregunta qué números están a distancia 6 del 4: uno a la izquierda (−2) y otro a la derecha (10).",
+    ),
+  "ecuaciones-trigonometricas": () =>
+    figure(
+      "Circunferencia unitaria mostrando las dos soluciones simétricas de sen x = 0,5 en 30° y 150°",
+      svg(
+        "0 0 280 132",
+        `<line x1="36" y1="88" x2="244" y2="88" class="sv-axis" />
+        <line x1="140" y1="14" x2="140" y2="122" class="sv-axis" />
+        <circle cx="140" cy="88" r="64" fill="none" class="sv-edge thin" />
+        <line x1="48" y1="56" x2="232" y2="56" class="sv-dash" />
+        <line x1="140" y1="88" x2="195.4" y2="56" class="sv-edge" />
+        <line x1="140" y1="88" x2="84.6" y2="56" class="sv-edge" />
+        <circle cx="195.4" cy="56" r="5" class="sv-dot accent" />
+        <circle cx="84.6" cy="56" r="5" class="sv-dot accent" />
+        <text x="206" y="50" class="sv-label start accent">α</text>
+        <text x="74" y="50" class="sv-label end accent">180° − α</text>
+        <text x="140" y="124" class="sv-note">Misma altura (seno) a la derecha y a la izquierda</text>`,
+      ),
+      "Primero despeja sen x, cos x o tan x; luego busca el ángulo notable y su simétrico en la vuelta.",
+    ),
+  "sistemas-3x3": () =>
+    figure(
+      "Escalera de un sistema 3×3: empezar por z = 2, subir a y + z = 7 y terminar en x + y + z = 11",
+      svg(
+        "0 0 300 124",
+        `<rect x="18" y="82" width="84" height="30" rx="6" class="sv-fill" />
+        <text x="60" y="101" class="sv-label accent">z = 2</text>
+        <rect x="86" y="46" width="108" height="30" rx="6" class="sv-sq b" />
+        <text x="140" y="65" class="sv-label">y + 2 = 7 → y = 5</text>
+        <rect x="154" y="10" width="132" height="30" rx="6" class="sv-sq c" />
+        <text x="220" y="29" class="sv-label">x + 5 + 2 = 11 → x = 4</text>`,
+      ),
+      "Reduce una letra para escalonar el sistema y luego sube reemplazando desde la pista más corta.",
+    ),
+  "inecuaciones-exponenciales": () =>
+    figure(
+      "Comparación de base mayor que 1 (mantiene signo) frente a base entre 0 y 1 (invierte signo)",
+      svg(
+        "0 0 300 122",
+        `<rect x="12" y="14" width="132" height="94" rx="8" class="sv-sq b" />
+        <text x="78" y="34" class="sv-label">Base &gt; 1 (crece)</text>
+        <text x="78" y="58" class="sv-note">2ˣ &gt; 2⁴</text>
+        <text x="78" y="84" class="sv-label accent">x &gt; 4 (igual)</text>
+        <rect x="156" y="14" width="132" height="94" rx="8" class="sv-fill" />
+        <text x="222" y="34" class="sv-label">0 &lt; base &lt; 1 (baja)</text>
+        <text x="222" y="58" class="sv-note">(1/2)ˣ &gt; (1/2)³</text>
+        <text x="222" y="84" class="sv-label accent">x &lt; 3 (se invierte)</text>`,
+      ),
+      "Al bajar los exponentes: base mayor que 1 mantiene la desigualdad; base entre 0 y 1 la da vuelta.",
     ),
 };
 // Marco común de los dibujos de la idea clave.

@@ -16,11 +16,11 @@ test("the hook asks about the logic behind the idea, with a fallback from the ti
   assert.equal(hookFor({ id: "nueva", title: "Teselados" }), "¿Sabes la lógica que hay detrás de «Teselados»?");
 });
 
-test("every catalog lesson has a unique, concise, custom hook (193/193)", () => {
+test("every catalog lesson has a unique, concise, custom hook (215/215)", () => {
   const catalog = seedCatalog().lessons;
   const catalogIds = new Set(catalog.map((l) => l.id));
   const hookIds = Object.keys(HOOKS);
-  assert.equal(catalog.length, 193);
+  assert.equal(catalog.length, 215);
   assert.deepEqual(
     hookIds.filter((id) => !catalogIds.has(id)),
     [],

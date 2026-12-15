@@ -15631,5 +15631,2165 @@ export const curriculumLessons = [
         ]
       ]
     ]
+  },
+  {
+    "id": "elegir-razon-trig",
+    "since": "2026-12-15",
+    "title": "¿Seno, coseno o tangente?",
+    "subject": "matematica",
+    "grade": "2m",
+    "description": "MA2M OA 08 · Elegir la razón correcta según los lados",
+    "concept": "Para saber qué razón trigonométrica usar en un triángulo rectángulo, párate en el ángulo conocido y nombra sus lados: opuesto (enfrente), adyacente (al lado) e hipotenusa (el más largo, frente a 90°). Luego tacha el lado que no tiene dato ni incógnita: solo quedan dos etiquetas. Ese par decide con SOH-CAH-TOA: Opuesto e Hipotenusa → seno; Adyacente e Hipotenusa → coseno; Opuesto y Adyacente → tangente.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-08\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Con ángulo β, sabes la hipotenusa = 14 y buscas el cateto opuesto: participan O y H → seno. Si sen β = 0,5, opuesto = 14 · 0,5 = 7.",
+    "status": "published",
+    "questions": [
+      [
+        "Ángulo α conocido; conoces el cateto opuesto y buscas la hipotenusa\n1. Seno\n2. Coseno\n3. Tangente",
+        1,
+        "¿Qué razón trigonométrica une el cateto opuesto con la hipotenusa?",
+        "🎯 Tacha el adyacente (no participa). Con Opuesto (O) e Hipotenusa (H), mira SOH-CAH-TOA.",
+        "Seno = opuesto ÷ hipotenusa (SOH). Como participan O y H, corresponde seno (1).",
+        [
+          [
+            2,
+            "Coseno une adyacente e hipotenusa (CAH). Aquí participan opuesto e hipotenusa: seno (1)."
+          ],
+          [
+            3,
+            "Tangente une opuesto y adyacente (TOA), sin hipotenusa. Con opuesto e hipotenusa va seno (1)."
+          ]
+        ]
+      ],
+      [
+        "Ángulo α conocido; conoces la hipotenusa y buscas el cateto adyacente\n1. Seno\n2. Coseno\n3. Tangente",
+        2,
+        "¿Qué razón trigonométrica une el cateto adyacente con la hipotenusa?",
+        "🎯 Tacha el opuesto (no participa). Con Adyacente (A) e Hipotenusa (H), mira SOH-CAH-TOA.",
+        "Coseno = adyacente ÷ hipotenusa (CAH). Como participan A y H, corresponde coseno (2).",
+        [
+          [
+            1,
+            "Seno une opuesto e hipotenusa (SOH). Aquí buscas el adyacente con la hipotenusa: coseno (2)."
+          ],
+          [
+            3,
+            "Tangente une opuesto y adyacente (TOA), sin hipotenusa. Aquí participa la hipotenusa: coseno (2)."
+          ]
+        ]
+      ],
+      [
+        "Ángulo α (sen α = 0,6 · cos α = 0,8 · tan α = 0,75). Adyacente = 20, ¿opuesto?",
+        15,
+        "Elige primero la razón que une adyacente y opuesto, y luego calcula el cateto opuesto.",
+        "🎯 No conoces ni buscas la hipotenusa: quedan Opuesto y Adyacente → tangente (tan α = opuesto ÷ adyacente).",
+        "Con O y A se usa tangente: opuesto = 20 · tan α = 20 · 0,75 = 15.",
+        [
+          [
+            12,
+            "Usaste seno (20 · 0,6 = 12). Como no participa la hipotenusa (solo O y A), va tangente: 20 · 0,75 = 15."
+          ],
+          [
+            16,
+            "Usaste coseno (20 · 0,8 = 16). Coseno necesita la hipotenusa; con O y A va tangente: 20 · 0,75 = 15."
+          ]
+        ]
+      ],
+      [
+        "Ángulo α (sen α = 0,6 · cos α = 0,8 · tan α = 0,75). Adyacente = 24, ¿hipotenusa?",
+        30,
+        "Elige la razón correcta según los lados que participan y despeja la hipotenusa.",
+        "🎯 Participan Adyacente e Hipotenusa → coseno (cos α = adyacente ÷ hipotenusa). Despeja dividiendo.",
+        "Con A y H se usa coseno: 0,8 = 24 ÷ hipotenusa → hipotenusa = 24 ÷ 0,8 = 30.",
+        [
+          [
+            40,
+            "Usaste seno (24 ÷ 0,6 = 40). Tienes el adyacente y buscas la hipotenusa (A y H): va coseno, 24 ÷ 0,8 = 30."
+          ],
+          [
+            32,
+            "Usaste tangente (24 ÷ 0,75 = 32). Aquí buscas la hipotenusa junto al adyacente (A y H): coseno, 24 ÷ 0,8 = 30."
+          ],
+          [
+            19.2,
+            "Multiplicaste 24 · 0,8. La hipotenusa es el lado más largo y va abajo en la fracción: 24 ÷ 0,8 = 30."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "Ángulo α (sen α = 0,6 · cos α = 0,8 · tan α = 0,75). Hipotenusa = 35, ¿opuesto?",
+      21,
+      "Elige la razón que une hipotenusa y cateto opuesto, y calcula.",
+      "🎯 Participan Opuesto e Hipotenusa → seno (sen α = opuesto ÷ hipotenusa).",
+      "Con O y H se usa seno: opuesto = 35 · sen α = 35 · 0,6 = 21.",
+      [
+        [
+          28,
+          "Usaste coseno (35 · 0,8 = 28). Como buscas el opuesto y conoces la hipotenusa (O y H), va seno: 35 · 0,6 = 21."
+        ],
+        [
+          26.25,
+          "Usaste tangente (35 · 0,75 = 26,25). Tangente no usa hipotenusa; con O y H va seno: 35 · 0,6 = 21."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "circunferencia-propiedades",
+    "since": "2026-12-15",
+    "title": "Propiedades de la circunferencia",
+    "subject": "matematica",
+    "grade": "3m",
+    "description": "FG-3M OA 4 · Radio, tangentes, cuerdas y arcos",
+    "concept": "La circunferencia es perfectamente simétrica, como una rueda apoyada en el suelo. De esa simetría nacen cuatro propiedades clave: 1) El radio trazado al punto de tangencia siempre forma 90° con la recta tangente. 2) Dos cuerdas paralelas encierran arcos iguales entre sí. 3) En una misma circunferencia, arcos iguales corresponden a cuerdas iguales (y viceversa). 4) Las dos tangentes trazadas desde un mismo punto exterior miden exactamente lo mismo.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/3o-4o-medio/matematica/3-medio-fg/fg-3m-oa-4\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Si una tangente desde el punto exterior P mide 11 cm, la otra tangente desde P también mide 11 cm. Entre dos cuerdas paralelas, si un arco lateral mide 52°, el opuesto también mide 52°.",
+    "status": "published",
+    "questions": [
+      [
+        "Desde un punto exterior P, la tangente PA mide 14 cm: ¿cuánto mide la otra tangente PB?",
+        14,
+        "Aplica la propiedad de las dos tangentes trazadas desde un mismo punto exterior.",
+        "⭕ Por simetría de la circunferencia, los dos tramos tangentes desde P tienen la misma longitud.",
+        "Las dos tangentes desde un punto exterior son congruentes: PB = PA = 14 cm.",
+        [
+          [
+            7,
+            "No se divide por 2: las dos tangentes desde el mismo punto exterior miden lo mismo (14 cm)."
+          ],
+          [
+            28,
+            "No se duplica: cada tangente desde P mide exactamente igual que la otra (14 cm)."
+          ]
+        ]
+      ],
+      [
+        "Cuerdas paralelas AB y CD: arco AC = 65°: ¿cuánto mide el arco BD?",
+        65,
+        "Calcula la medida en grados del otro arco comprendido entre las cuerdas paralelas.",
+        "⭕ Dos cuerdas paralelas cortan la circunferencia de forma simétrica: encierran arcos iguales.",
+        "Los arcos comprendidos entre cuerdas paralelas son congruentes: arco BD = arco AC = 65°.",
+        [
+          [
+            115,
+            "180° − 65° sería suplementario, pero los arcos entre cuerdas paralelas son iguales: 65°."
+          ],
+          [
+            130,
+            "No se duplica: ambos arcos laterales entre cuerdas paralelas tienen la misma medida (65°)."
+          ]
+        ]
+      ],
+      [
+        "Radio OT y tangente PT forman ángulo recto en T; si ∠OPT = 32°, ¿cuánto mide ∠POT?",
+        58,
+        "Encuentra el ángulo central ∠POT en el triángulo OTP.",
+        "⭕ El radio al punto de tangencia forma 90° en T, así que los otros dos ángulos suman 90°.",
+        "Como ∠OTP = 90°, ∠POT = 90° − 32° = 58°.",
+        [
+          [
+            32,
+            "Los dos ángulos agudos de un triángulo rectángulo suman 90°, no son iguales: 90° − 32° = 58°."
+          ],
+          [
+            148,
+            "180° − 32° olvida restar los 90° del ángulo recto en el punto de tangencia: 90° − 32° = 58°."
+          ]
+        ]
+      ],
+      [
+        "Radio OT = 6 cm y tangente PT = 8 cm (ángulo recto en T): distancia OP del centro a P",
+        10,
+        "Usa que el radio es perpendicular a la tangente en T para hallar la distancia OP en cm.",
+        "⭕ El triángulo OTP es rectángulo en T: OP es la hipotenusa (Pitágoras).",
+        "OP = √(6² + 8²) = √(36 + 64) = √100 = 10 cm.",
+        [
+          [
+            14,
+            "Sumaste 6 + 8. Como OT ⊥ PT, se forma un triángulo rectángulo y se usa Pitágoras: √(6² + 8²) = 10 cm."
+          ],
+          [
+            2,
+            "Restaste 8 − 6. OP es la hipotenusa del triángulo rectángulo OTP: √(36 + 64) = 10 cm."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "En una circunferencia, los arcos AB y CD miden ambos 74°; si la cuerda AB mide 17 cm, ¿cuánto mide la cuerda CD?",
+      17,
+      "Aplica la propiedad entre arcos congruentes y cuerdas en una misma circunferencia.",
+      "⭕ En una misma circunferencia, a arcos iguales corresponden cuerdas iguales.",
+      "Como arco AB = arco CD = 74°, las cuerdas también son congruentes: CD = AB = 17 cm.",
+      [
+        [
+          74,
+          "74° es la medida del arco en grados; la cuerda CD mide lo mismo que la cuerda AB: 17 cm."
+        ],
+        [
+          34,
+          "No se duplica: arcos congruentes determinan cuerdas congruentes (17 cm)."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "racionalizacion",
+    "since": "2026-12-15",
+    "title": "Racionalización de denominadores",
+    "subject": "matematica",
+    "grade": "2m",
+    "description": "MA2M OA 01 · Quitar raíces del denominador",
+    "concept": "Racionalizar es limpiar la raíz que quedó en el denominador sin cambiar el valor de la fracción: se multiplica arriba y abajo por un «disfraz de 1». Si abajo hay una sola raíz √b, multiplica por √b / √b (porque √b · √b = b). Si abajo hay una suma o resta de raíces (√a − √b), multiplica por su conjugado (√a + √b) para activar suma por su diferencia y obtener a − b sin raíces.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-01\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "10 / √5 = (10 · √5) / (√5 · √5) = 10√5 / 5 = 2√5. Con conjugado: 4 / (√7 − √5) = 4(√7 + √5) / (7 − 5) = 2(√7 + √5).",
+    "status": "published",
+    "questions": [
+      [
+        "12 / √3 = ?√3",
+        4,
+        "Racionaliza el denominador. ¿Qué número va delante de √3?",
+        "🧹 Multiplica arriba y abajo por √3: abajo queda 3 y simplificas 12 ÷ 3.",
+        "(12 · √3) / (√3 · √3) = 12√3 / 3 = 4√3.",
+        [
+          [
+            12,
+            "Olvidaste dividir 12 por el 3 que quedó en el denominador: 12 ÷ 3 = 4."
+          ],
+          [
+            36,
+            "Multiplicaste 12 · 3 en vez de dividir: abajo queda √3 · √3 = 3, así que 12 ÷ 3 = 4."
+          ]
+        ]
+      ],
+      [
+        "15 / √5 = ?√5",
+        3,
+        "Racionaliza el denominador. ¿Qué número va delante de √5?",
+        "🧹 Multiplica arriba y abajo por √5: abajo queda 5 y simplificas 15 ÷ 5.",
+        "(15 · √5) / (√5 · √5) = 15√5 / 5 = 3√5.",
+        [
+          [
+            15,
+            "Faltó dividir el 15 por el 5 que quedó abajo: 15 ÷ 5 = 3."
+          ],
+          [
+            75,
+            "El 5 queda dividiendo abajo, no multiplicando arriba: 15 ÷ 5 = 3."
+          ]
+        ]
+      ],
+      [
+        "18 / (√11 − √2) = ?(√11 + √2)",
+        2,
+        "Racionaliza multiplicando por el conjugado (√11 + √2). ¿Qué número queda delante del paréntesis?",
+        "🧹 Abajo queda (√11 − √2)(√11 + √2) = 11 − 2 = 9. Ahora divide 18 ÷ 9.",
+        "18(√11 + √2) / (11 − 2) = 18(√11 + √2) / 9 = 2(√11 + √2).",
+        [
+          [
+            9,
+            "9 es el denominador (11 − 2). Falta simplificar 18 ÷ 9 = 2."
+          ],
+          [
+            18,
+            "Olvidaste dividir por el denominador 11 − 2 = 9: 18 ÷ 9 = 2."
+          ]
+        ]
+      ],
+      [
+        "12 / (√7 + √3) = ?(√7 − √3)",
+        3,
+        "Racionaliza usando el conjugado (√7 − √3). ¿Qué número va delante del paréntesis?",
+        "🧹 Abajo queda (√7 + √3)(√7 − √3) = 7 − 3 = 4. Luego simplifica 12 ÷ 4.",
+        "12(√7 − √3) / (7 − 3) = 12(√7 − √3) / 4 = 3(√7 − √3).",
+        [
+          [
+            4,
+            "4 es el denominador (7 − 3). Falta dividir 12 ÷ 4 = 3."
+          ],
+          [
+            1.2,
+            "Sumaste 7 + 3 = 10 abajo. Con suma por su diferencia siempre se resta: 7 − 3 = 4, y 12 ÷ 4 = 3."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "21 / √7 = ?√7",
+      3,
+      "Racionaliza el denominador. ¿Qué número va delante de √7?",
+      "🧹 Multiplica arriba y abajo por √7: abajo queda 7 y simplificas 21 ÷ 7.",
+      "(21 · √7) / 7 = 3√7.",
+      [
+        [
+          21,
+          "Olvidaste dividir por el 7 que quedó en el denominador: 21 ÷ 7 = 3."
+        ],
+        [
+          14,
+          "Restaste 21 − 7 en vez de dividir: 21 ÷ 7 = 3."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "ecuaciones-exponenciales",
+    "since": "2026-12-15",
+    "title": "Ecuaciones exponenciales",
+    "subject": "matematica",
+    "grade": "2m",
+    "description": "MA2M OA 02 · Igualar bases para despejar el exponente",
+    "concept": "En una ecuación exponencial la incógnita está arriba, en el exponente (como 2ˣ = 64). Para resolverla sin logaritmos, iguala los peldaños: reescribe ambos lados con la misma base. Cuando las bases son iguales (por ejemplo, 2ˣ = 2⁶), los exponentes tienen que ser iguales, así que bajas la incógnita a una ecuación lineal corriente.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "2^(x + 1) = 16 → 2^(x + 1) = 2⁴ → x + 1 = 4 → x = 3. Con bases distintas: 9ˣ = 27 → (3²)ˣ = 3³ → 2x = 3 → x = 1,5.",
+    "status": "published",
+    "questions": [
+      [
+        "2ˣ = 64",
+        6,
+        "Encuentra el valor de x igualando las bases.",
+        "🪜 Escribe 64 como potencia de 2: 2 · 2 · 2 · 2 · 2 · 2.",
+        "64 = 2⁶, así que 2ˣ = 2⁶ → x = 6.",
+        [
+          [
+            32,
+            "Dividiste 64 ÷ 2 = 32. Aquí x es un exponente, no un factor: 2⁶ = 64, así que x = 6."
+          ],
+          [
+            5,
+            "2⁵ = 32. Falta multiplicar por 2 una vez más: 2⁶ = 64."
+          ]
+        ]
+      ],
+      [
+        "3^(x − 2) = 81",
+        6,
+        "Reescribe 81 en base 3 y despeja x.",
+        "🪜 81 = 3⁴. Iguala los exponentes: x − 2 = 4.",
+        "3^(x − 2) = 3⁴ → x − 2 = 4 → x = 6.",
+        [
+          [
+            4,
+            "4 es el exponente completo (x − 2 = 4). Suma 2: x = 6."
+          ],
+          [
+            2,
+            "Restaste 4 − 2 en vez de sumar 2: x − 2 = 4 → x = 6."
+          ]
+        ]
+      ],
+      [
+        "4ˣ = 32",
+        2.5,
+        "Lleva ambos lados a base 2 y encuentra x.",
+        "🪜 4 = 2² y 32 = 2⁵, así que (2²)ˣ = 2^(2x) = 2⁵.",
+        "2^(2x) = 2⁵ → 2x = 5 → x = 2,5 (o 5/2).",
+        [
+          [
+            8,
+            "Dividiste 32 ÷ 4 = 8. Como x es exponente, pasa todo a base 2: 2x = 5 → x = 2,5."
+          ],
+          [
+            5,
+            "5 es el valor de 2x (porque 4 = 2²). Divide por 2: x = 2,5."
+          ]
+        ]
+      ],
+      [
+        "5^(2x − 1) = 125",
+        2,
+        "Escribe 125 como potencia de 5 y resuelve la ecuación que queda arriba.",
+        "🪜 125 = 5³. Iguala los exponentes: 2x − 1 = 3.",
+        "5^(2x − 1) = 5³ → 2x − 1 = 3 → 2x = 4 → x = 2.",
+        [
+          [
+            3,
+            "3 es el exponente total (2x − 1 = 3). Suma 1 y divide por 2: x = 2."
+          ],
+          [
+            1,
+            "Restaste 1 en vez de sumar 1: 2x − 1 = 3 → 2x = 4 → x = 2."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "3^(x + 1) = 27",
+      2,
+      "Lleva ambos lados a base 3 y encuentra x.",
+      "🪜 27 = 3³. Iguala los exponentes: x + 1 = 3.",
+      "3^(x + 1) = 3³ → x + 1 = 3 → x = 2.",
+      [
+        [
+          3,
+          "3 es el valor de x + 1. Resta 1: x = 2."
+        ],
+        [
+          4,
+          "Sumaste 3 + 1 en vez de restar 1: x + 1 = 3 → x = 2."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cuadrilateros-propiedades",
+    "since": "2026-12-15",
+    "title": "Propiedades de los cuadriláteros",
+    "subject": "matematica",
+    "grade": "7b",
+    "description": "MA07 OA 10 · Ángulos, paralelogramos y trapecios",
+    "concept": "Todo cuadrilátero se puede partir en dos triángulos, por eso sus cuatro ángulos interiores siempre suman 360°. En un paralelogramo (rectángulo, rombo, romboide), los lados y ángulos opuestos son iguales, y dos ángulos vecinos siempre suman 180°. En un trapecio, la base media (el segmento que une los puntos medios de los lados no paralelos) mide el promedio de sus dos bases: (B + b) ÷ 2.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-10\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Cuadrilátero con ángulos 85°, 95° y 110°: el cuarto mide 360° − 290° = 70°. Trapecio de bases 14 cm y 8 cm: base media = (14 + 8) ÷ 2 = 11 cm.",
+    "status": "published",
+    "questions": [
+      [
+        "Cuadrilátero con ángulos 90°, 80° y 115°: cuarto ángulo",
+        75,
+        "¿Cuánto mide el cuarto ángulo interior en grados?",
+        "🔷 Los cuatro ángulos de cualquier cuadrilátero suman 360°.",
+        "90° + 80° + 115° = 285°; 360° − 285° = 75°.",
+        [
+          [
+            285,
+            "285° es la suma de los tres ángulos conocidos. Réstala de 360°: 360° − 285° = 75°."
+          ],
+          [
+            105,
+            "Revisa la suma: 90 + 80 + 115 = 285; 360 − 285 = 75°."
+          ]
+        ]
+      ],
+      [
+        "Paralelogramo con un ángulo de 64°: ángulo vecino",
+        116,
+        "¿Cuánto mide el ángulo consecutivo (vecino) en grados?",
+        "🔷 En todo paralelogramo, dos ángulos vecinos suman 180°.",
+        "180° − 64° = 116°.",
+        [
+          [
+            64,
+            "Los ángulos opuestos son iguales (64°), pero los vecinos suman 180°: 180° − 64° = 116°."
+          ],
+          [
+            296,
+            "Restaste de 360° en vez de 180°: dos ángulos vecinos de un paralelogramo suman 180° (116°)."
+          ]
+        ]
+      ],
+      [
+        "Trapecio de bases 18 cm y 10 cm: base media",
+        14,
+        "Calcula la longitud de la base media (mediana) del trapecio en cm.",
+        "🔷 La base media es el promedio de las dos bases: (B + b) ÷ 2.",
+        "(18 + 10) ÷ 2 = 28 ÷ 2 = 14 cm.",
+        [
+          [
+            28,
+            "Sumaste 18 + 10 = 28, pero faltó dividir por 2: (18 + 10) ÷ 2 = 14 cm."
+          ],
+          [
+            8,
+            "Restaste 18 − 10. La base media es el promedio de las bases: (18 + 10) ÷ 2 = 14 cm."
+          ]
+        ]
+      ],
+      [
+        "Trapecio con base media 15 cm y base menor 9 cm: base mayor",
+        21,
+        "Si la base media mide 15 cm y la base menor 9 cm, ¿cuánto mide la base mayor?",
+        "🔷 Si (B + 9) ÷ 2 = 15, entonces B + 9 = 30. Despeja B.",
+        "B = 2 · 15 − 9 = 30 − 9 = 21 cm.",
+        [
+          [
+            12,
+            "Promediaste 15 y 9. Aquí 15 ya es el promedio: la suma de bases es 30, así que B = 30 − 9 = 21 cm."
+          ],
+          [
+            24,
+            "Sumaste 15 + 9. El doble de la base media es 30: B = 30 − 9 = 21 cm."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "Paralelogramo con un ángulo de 128°: ángulo vecino",
+      52,
+      "¿Cuánto mide el ángulo vecino (agudo) del paralelogramo en grados?",
+      "🔷 Los ángulos consecutivos de un paralelogramo suman 180°.",
+      "180° − 128° = 52°.",
+      [
+        [
+          128,
+          "El ángulo opuesto mide 128°; el vecino suma 180° con él: 180° − 128° = 52°."
+        ],
+        [
+          62,
+          "Revisa la resta: 180 − 128 = 52°."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "triangulos-propiedades",
+    "since": "2026-12-15",
+    "title": "Ángulo exterior y triángulos notables",
+    "subject": "matematica",
+    "grade": "7b",
+    "description": "MA07 OA 10 · Ángulo exterior, isósceles y equilátero",
+    "concept": "En todo triángulo, si prolongas un lado se forma un ángulo exterior que siempre equivale a la suma de los dos ángulos interiores lejanos (los no adyacentes). Además, por simetría, en un triángulo isósceles a lados iguales se oponen ángulos iguales (los dos ángulos de la base miden lo mismo), y en un equilátero los tres ángulos miden exactamente 60°.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-10\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Con interiores de 42° y 53°, el ángulo exterior opuesto mide 42° + 53° = 95°. En un isósceles con ángulo superior de 40°, cada ángulo basal mide (180° − 40°) ÷ 2 = 70°.",
+    "status": "published",
+    "questions": [
+      [
+        "Triángulo con ángulos interiores de 45° y 62°: ángulo exterior opuesto",
+        107,
+        "¿Cuánto mide el ángulo exterior en el tercer vértice, en grados?",
+        "📐 El ángulo exterior es igual a la suma de los dos interiores no adyacentes.",
+        "45° + 62° = 107°.",
+        [
+          [
+            73,
+            "73° es el tercer ángulo interior (180° − 107°). El ángulo exterior de afuera suma los dos interiores lejanos: 45° + 62° = 107°."
+          ],
+          [
+            17,
+            "Restaste 62° − 45°. El ángulo exterior suma ambos interiores lejanos: 45° + 62° = 107°."
+          ]
+        ]
+      ],
+      [
+        "Triángulo isósceles con ángulo superior de 50°: cada ángulo de la base",
+        65,
+        "¿Cuánto mide cada uno de los dos ángulos iguales de la base, en grados?",
+        "📐 Resta 50° a 180° y reparte lo que queda en 2 ángulos iguales.",
+        "(180° − 50°) ÷ 2 = 130° ÷ 2 = 65°.",
+        [
+          [
+            130,
+            "130° es la suma de los dos ángulos de la base juntos. Divide en 2: 65° cada uno."
+          ],
+          [
+            50,
+            "50° es el ángulo superior. Los otros dos suman 130° y son iguales: 65°."
+          ]
+        ]
+      ],
+      [
+        "Triángulo isósceles con ángulos basales de 72°: ángulo superior",
+        36,
+        "Si los dos ángulos iguales de la base miden 72° cada uno, ¿cuánto mide el ángulo superior?",
+        "📐 Entre los dos ángulos de la base suman 2 · 72° = 144°. Resta eso a 180°.",
+        "180° − 2 · 72° = 180° − 144° = 36°.",
+        [
+          [
+            108,
+            "Restaste solo un 72° (180 − 72). Hay dos ángulos basales de 72°: 180 − 144 = 36°."
+          ],
+          [
+            144,
+            "144° es la suma de los dos ángulos de la base. Falta restar a 180°: 36°."
+          ]
+        ]
+      ],
+      [
+        "Ángulo exterior de 128° y un interior lejano de 54°: el otro interior lejano",
+        74,
+        "¿Cuánto mide el otro ángulo interior no adyacente, en grados?",
+        "📐 Como exterior = interior₁ + interior₂, despeja restando: 128° − 54°.",
+        "128° − 54° = 74°.",
+        [
+          [
+            52,
+            "52° es el ángulo interior vecino (180° − 128°), no el otro interior lejano: 128° − 54° = 74°."
+          ],
+          [
+            182,
+            "Sumaste 128° + 54°. Aquí ya conoces el exterior (128°), así que resta: 128° − 54° = 74°."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "Triángulo con ángulos interiores de 38° y 76°: ángulo exterior opuesto",
+      114,
+      "¿Cuánto mide el ángulo exterior no adyacente a esos dos ángulos?",
+      "📐 Suma los dos ángulos interiores lejanos.",
+      "38° + 76° = 114°.",
+      [
+        [
+          66,
+          "66° es el ángulo interior que falta. El exterior suma los dos interiores lejanos: 38° + 76° = 114°."
+        ],
+        [
+          38,
+          "Restaste 76° − 38° en vez de sumar: 38° + 76° = 114°."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "diagonales-poligonos",
+    "since": "2026-12-15",
+    "title": "Diagonales de un polígono",
+    "subject": "matematica",
+    "grade": "7b",
+    "description": "MA07 OA 10 · Puentes desde un vértice y en total",
+    "concept": "Una diagonal es un puente que une dos vértices que no son vecinos en un polígono. Desde una sola esquina salen n − 3 diagonales (porque no puedes unir un vértice consigo mismo ni con sus 2 vecinos, que ya son lados). Como hay n vértices y cada puente se cuenta desde sus dos extremos, el total de diagonales es n · (n − 3) ÷ 2.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/7-basico/ma07-oa-10\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "En un hexágono (n = 6): desde un vértice salen 6 − 3 = 3 diagonales; en total tiene 6 · 3 ÷ 2 = 9 diagonales.",
+    "status": "published",
+    "questions": [
+      [
+        "Diagonales desde un vértice de un polígono de 8 lados",
+        5,
+        "¿Cuántas diagonales salen desde una sola esquina de un octágono (8 lados)?",
+        "🕸️ Descuenta el propio vértice y sus 2 vecinos: n − 3.",
+        "8 − 3 = 5 diagonales desde un vértice.",
+        [
+          [
+            8,
+            "8 es el número de vértices. Descuenta el propio vértice y sus 2 vecinos: 8 − 3 = 5."
+          ],
+          [
+            6,
+            "Descontaste 2 en vez de 3 (son el mismo vértice más sus 2 vecinos): 8 − 3 = 5."
+          ]
+        ]
+      ],
+      [
+        "Total de diagonales de un polígono de 5 lados",
+        5,
+        "¿Cuántas diagonales tiene en total un pentágono (5 lados)?",
+        "🕸️ Usa n · (n − 3) ÷ 2 con n = 5.",
+        "5 · (5 − 3) ÷ 2 = 5 · 2 ÷ 2 = 5 diagonales.",
+        [
+          [
+            10,
+            "Contaste cada diagonal dos veces (ida y vuelta). Falta dividir por 2: 10 ÷ 2 = 5."
+          ],
+          [
+            2,
+            "2 son las diagonales desde un solo vértice. En total son 5 · 2 ÷ 2 = 5."
+          ]
+        ]
+      ],
+      [
+        "Total de diagonales de un polígono de 7 lados",
+        14,
+        "¿Cuántas diagonales tiene en total un heptágono (7 lados)?",
+        "🕸️ Desde cada vértice salen 7 − 3 = 4. Multiplica por 7 y divide por 2.",
+        "7 · (7 − 3) ÷ 2 = 7 · 4 ÷ 2 = 14 diagonales.",
+        [
+          [
+            28,
+            "28 cuenta cada diagonal dos veces. Divide por 2: 28 ÷ 2 = 14."
+          ],
+          [
+            4,
+            "4 salen desde un solo vértice. En todo el polígono hay 7 · 4 ÷ 2 = 14."
+          ]
+        ]
+      ],
+      [
+        "Total de diagonales de un polígono de 10 lados",
+        35,
+        "¿Cuántas diagonales tiene en total un decágono (10 lados)?",
+        "🕸️ Calcula 10 · (10 − 3) ÷ 2.",
+        "10 · 7 ÷ 2 = 70 ÷ 2 = 35 diagonales.",
+        [
+          [
+            70,
+            "Faltó dividir por 2 para no contar cada puente desde los dos extremos: 70 ÷ 2 = 35."
+          ],
+          [
+            7,
+            "7 diagonales salen desde un solo vértice. En total: 10 · 7 ÷ 2 = 35."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "Total de diagonales de un polígono de 8 lados",
+      20,
+      "¿Cuántas diagonales tiene en total un octágono (8 lados)?",
+      "🕸️ Calcula 8 · (8 − 3) ÷ 2.",
+      "8 · 5 ÷ 2 = 40 ÷ 2 = 20 diagonales.",
+      [
+        [
+          40,
+          "Olvidaste dividir por 2 para no contar cada diagonal doble: 40 ÷ 2 = 20."
+        ],
+        [
+          5,
+          "5 salen desde un solo vértice. En todo el octágono hay 8 · 5 ÷ 2 = 20."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cubos-notables",
+    "since": "2026-12-15",
+    "title": "Cubos notables y factorización",
+    "subject": "matematica",
+    "grade": "1m",
+    "description": "MA1M OA 03 · Cubo de binomio y suma/diferencia de cubos",
+    "concept": "Un cubo de lado a + b se corta en 8 bloques: 1 cubo de a³, 3 bloques de a²b, 3 bloques de ab² y 1 cubo de b³. Por eso (a + b)³ = a³ + 3a²b + 3ab² + b³ (y con resta alternan los signos: +, −, +, −). Además, una suma o diferencia de cubos se factoriza siempre en dos factores: a³ + b³ = (a + b)(a² − ab + b²) y a³ − b³ = (a − b)(a² + ab + b²).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-03\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "(x + 2)³ = x³ + 3·x²·2 + 3·x·4 + 8 = x³ + 6x² + 12x + 8. Suma de cubos: x³ + 27 = (x + 3)(x² − 3x + 9).",
+    "status": "published",
+    "questions": [
+      [
+        "En (x + 7)³, ¿cuál es el coeficiente de x²?",
+        21,
+        "Calcula el número que acompaña a x² en el desarrollo de (x + 7)³.",
+        "🧊 El término de x² es 3 · a · x², porque hay 3 bloques iguales de x² · 7.",
+        "3 · 7 · x² = 21x²: el coeficiente es 21.",
+        [
+          [
+            7,
+            "Faltó multiplicar por 3: en el cubo hay 3 bloques de 7x², así que 3 · 7 = 21."
+          ],
+          [
+            147,
+            "147 es el coeficiente de x (3 · 7²). El de x² es 3 · 7 = 21."
+          ]
+        ]
+      ],
+      [
+        "En (x + 5)³, ¿cuál es el coeficiente de x?",
+        75,
+        "Calcula el número que acompaña a x en el desarrollo de (x + 5)³.",
+        "🧊 El término de x es 3 · a² · x, con a = 5.",
+        "3 · 5² · x = 3 · 25 · x = 75x: el coeficiente es 75.",
+        [
+          [
+            15,
+            "15 es el coeficiente de x² (3 · 5). Para x se eleva el 5 al cuadrado: 3 · 25 = 75."
+          ],
+          [
+            25,
+            "Faltó multiplicar por 3: hay 3 bloques de 25x, así que 3 · 25 = 75."
+          ]
+        ]
+      ],
+      [
+        "x³ − 64 = (x − 4)(x² + ?x + 16)",
+        4,
+        "Factoriza la diferencia de cubos: ¿qué número va en lugar de «?»?",
+        "🧊 En a³ − b³ = (a − b)(a² + ab + b²), el término central es +a·b (sin multiplicar por 2).",
+        "Como 64 = 4³, x³ − 4³ = (x − 4)(x² + 4x + 16): el número es 4.",
+        [
+          [
+            8,
+            "En la factorización de cubos el término central es solo a·b (4x), NO 2ab (8x)."
+          ],
+          [
+            16,
+            "16 ya es b² (el último término). El del medio es b = 4."
+          ]
+        ]
+      ],
+      [
+        "x³ + 125 = (x + 5)(x² − 5x + ?)",
+        25,
+        "Factoriza la suma de cubos: ¿qué número falta al final del segundo paréntesis?",
+        "🧊 Como 125 = 5³, el último término es b² = 5².",
+        "x³ + 5³ = (x + 5)(x² − 5x + 25): falta 25.",
+        [
+          [
+            5,
+            "Al final va b², no b: 5² = 25."
+          ],
+          [
+            10,
+            "Multiplicaste 5 · 2 en vez de elevar al cuadrado: 5² = 25."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "En (x + 6)³, ¿cuál es el coeficiente de x?",
+      108,
+      "Calcula el coeficiente del término con x en (x + 6)³.",
+      "🧊 El término de x es 3 · a² · x, con a = 6.",
+      "3 · 6² = 3 · 36 = 108.",
+      [
+        [
+          18,
+          "18 es el coeficiente de x² (3 · 6). Para x se calcula 3 · 6² = 108."
+        ],
+        [
+          36,
+          "Faltó multiplicar por 3: 3 · 36 = 108."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "angulo-semi-inscrito",
+    "since": "2026-12-15",
+    "title": "Ángulo semi-inscrito",
+    "subject": "matematica",
+    "grade": "3m",
+    "description": "FG-3M OA 4 · Ángulo entre una tangente y una cuerda",
+    "concept": "Un ángulo semi-inscrito tiene su vértice justo en la circunferencia, con un lado que es una recta tangente y el otro que es una cuerda. Al igual que un ángulo inscrito, mide exactamente la mitad del arco que encierra entre la cuerda y la tangente: α = arco ÷ 2. Por eso, si un ángulo semi-inscrito y uno inscrito miran el mismo arco, miden exactamente igual.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/3o-4o-medio/matematica/3-medio-fg/fg-3m-oa-4\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Si el arco entre una tangente y una cuerda mide 116°, el ángulo semi-inscrito mide 116° ÷ 2 = 58°. Si el ángulo mide 35°, el arco mide 35° · 2 = 70°.",
+    "status": "published",
+    "questions": [
+      [
+        "Ángulo semi-inscrito: arco de 130°: ¿cuánto mide el ángulo?",
+        65,
+        "Calcula la medida del ángulo semi-inscrito en grados.",
+        "🌗 El ángulo semi-inscrito mide la mitad del arco que abarca.",
+        "130° ÷ 2 = 65°.",
+        [
+          [
+            130,
+            "130° es el arco (o ángulo del centro). El semi-inscrito en el borde mide la mitad: 65°."
+          ],
+          [
+            260,
+            "Duplicaste en vez de dividir por 2: 130° ÷ 2 = 65°."
+          ]
+        ]
+      ],
+      [
+        "Ángulo semi-inscrito de 42°: ¿cuánto mide el arco que abarca?",
+        84,
+        "Si el ángulo semi-inscrito mide 42°, ¿cuántos grados mide su arco?",
+        "🌗 Como el ángulo es la mitad del arco, el arco es el doble del ángulo.",
+        "42° · 2 = 84°.",
+        [
+          [
+            21,
+            "Dividiste por 2. El arco siempre es más grande (el doble del ángulo): 42° · 2 = 84°."
+          ],
+          [
+            42,
+            "42° es el ángulo en el borde; el arco mide el doble: 84°."
+          ]
+        ]
+      ],
+      [
+        "Un ángulo semi-inscrito y uno inscrito abarcan el mismo arco; si el inscrito mide 54°, ¿cuánto mide el semi-inscrito?",
+        54,
+        "Compara ambos ángulos sobre el mismo arco.",
+        "🌗 Tanto el inscrito como el semi-inscrito miden la mitad del mismo arco.",
+        "Ambos miden la mitad del mismo arco, así que son iguales: 54°.",
+        [
+          [
+            108,
+            "108° es la medida del arco. El ángulo semi-inscrito mide la mitad del arco, igual que el inscrito: 54°."
+          ],
+          [
+            27,
+            "Dividiste de nuevo por 2. Ambos valen arco ÷ 2, así que miden lo mismo: 54°."
+          ]
+        ]
+      ],
+      [
+        "Arco de 110° entre cuerda y tangente: ángulo semi-inscrito del otro lado (suplementario)",
+        125,
+        "Encuentra primero el ángulo semi-inscrito del arco de 110° y luego su vecino suplementario sobre la tangente.",
+        "🌗 Sobre el arco de 110° hay 110° ÷ 2 = 55°. Los dos ángulos sobre la tangente suman 180°.",
+        "55° de un lado y 180° − 55° = 125° del otro lado.",
+        [
+          [
+            55,
+            "55° es el ángulo del lado del arco de 110°. Se pide el del otro lado sobre la tangente: 180° − 55° = 125°."
+          ],
+          [
+            70,
+            "Restaste 180° − 110° sin dividir primero el arco por 2: 180° − 55° = 125°."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "Ángulo semi-inscrito: arco de 148°: ¿cuánto mide el ángulo?",
+      74,
+      "Calcula la medida del ángulo semi-inscrito en grados.",
+      "🌗 Divide la medida del arco por 2.",
+      "148° ÷ 2 = 74°.",
+      [
+        [
+          148,
+          "148° es el arco; el ángulo semi-inscrito mide la mitad: 74°."
+        ],
+        [
+          296,
+          "Multiplicaste por 2 en vez de dividir por 2: 148° ÷ 2 = 74°."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "decimales-periodicos",
+    "since": "2026-12-15",
+    "title": "Decimales periódicos y semiperiódicos",
+    "subject": "matematica",
+    "grade": "1m",
+    "description": "MA1M OA 01 · Pasar decimales infinitos periódicos a fracción",
+    "concept": "Un decimal periódico repite cifras para siempre (como 0,444… = 0,4̄) y sigue siendo un número racional. Para escribirlo como fracción, usa la regla de los nueves y ceros en el piso: pon arriba el número completo sin coma menos todo lo que NO se repite; y abajo pon un 9 por cada cifra periódica seguido de un 0 por cada cifra decimal que no se repite (el anteperíodo).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-01\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "0,4̄ = 4/9. Con anteperíodo: 0,13̄ = (13 − 1) / 90 = 12/90 = 2/15.",
+    "status": "published",
+    "questions": [
+      [
+        "0,7̄ = ?/9",
+        7,
+        "Escribe 0,777… como fracción con denominador 9. ¿Qué número va arriba?",
+        "🔁 Es periódico puro con parte entera 0: arriba va la cifra que se repite y abajo un 9.",
+        "0,7̄ = 7/9: arriba va 7.",
+        [
+          [
+            10,
+            "Con 10 abajo sería 0,7 finito (7/10). Como el 7 se repite infinito, va 7/9."
+          ],
+          [
+            6,
+            "Como la parte entera es 0, no se resta nada al 7: 0,7̄ = 7/9."
+          ]
+        ]
+      ],
+      [
+        "1,4̄ = ?/9",
+        13,
+        "Escribe 1,444… como fracción con denominador 9. ¿Qué número va arriba?",
+        "🔁 Junta el número sin coma (14) y réstale lo que no se repite (1): (14 − 1) / 9.",
+        "1,4̄ = (14 − 1) / 9 = 13/9: arriba va 13.",
+        [
+          [
+            14,
+            "Olvidaste restar la parte entera que no se repite (1): (14 − 1)/9 = 13/9."
+          ],
+          [
+            5,
+            "Sumaste 1 + 4. Junta 14 y resta el entero 1: 13/9."
+          ]
+        ]
+      ],
+      [
+        "0,25̄ = ?/90",
+        23,
+        "Escribe 0,2555… como fracción con denominador 90. ¿Qué número va arriba?",
+        "🔁 Es semiperiódico: al número completo (25) réstale el anteperíodo (2).",
+        "0,25̄ = (25 − 2) / 90 = 23/90: arriba va 23.",
+        [
+          [
+            25,
+            "Faltó restar la cifra del anteperíodo que no se repite (2): 25 − 2 = 23."
+          ],
+          [
+            20,
+            "Restaste el período (5) en vez del anteperíodo (2): 25 − 2 = 23."
+          ]
+        ]
+      ],
+      [
+        "0,37̄ = ?/90",
+        34,
+        "Escribe 0,3777… como fracción con denominador 90. ¿Qué número va arriba?",
+        "🔁 Al número completo (37) réstale la cifra que no se repite (3).",
+        "0,37̄ = (37 − 3) / 90 = 34/90: arriba va 34.",
+        [
+          [
+            37,
+            "Olvidaste restar el anteperíodo (3): (37 − 3)/90 = 34/90."
+          ],
+          [
+            30,
+            "Restaste 7 en vez de 3: el anteperíodo es 3, así que 37 − 3 = 34."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "0,8̄ = ?/9",
+      8,
+      "Escribe 0,888… como fracción con denominador 9. ¿Qué número va arriba?",
+      "🔁 Es periódico puro: arriba va la cifra que se repite.",
+      "0,8̄ = 8/9: arriba va 8.",
+      [
+        [
+          9,
+          "9 es el denominador; arriba va la cifra periódica: 8."
+        ],
+        [
+          7,
+          "Como la parte entera es 0, no se resta nada: 8/9."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cilindro-area",
+    "since": "2026-12-15",
+    "title": "Área de la superficie del cilindro",
+    "subject": "matematica",
+    "grade": "8b",
+    "description": "MA08 OA 11 · Etiqueta lateral y las dos tapas circulares",
+    "concept": "Para medir cuánto material cubre una lata cilíndrica, desármala: tiene dos tapas circulares (cada una mide π · r²) y una etiqueta lateral. Si despegas esa etiqueta y la estiras, queda un rectángulo cuyo ancho es el perímetro del círculo (2 · π · r) y cuya altura es h. Por eso, área lateral = 2 · π · r · h, y área total = 2 · π · r² + 2 · π · r · h. Usa π ≈ 3,14.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-11\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Lata de radio 3 cm y altura 4 cm (π = 3,14): lateral = 2 · 3,14 · 3 · 4 = 75,36 cm²; dos tapas = 2 · 3,14 · 9 = 56,52 cm²; total = 131,88 cm².",
+    "status": "published",
+    "questions": [
+      [
+        "Cilindro de radio 2 cm y altura 5 cm: área lateral (π = 3,14)",
+        62.8,
+        "Calcula el área lateral (solo la etiqueta) en cm². Usa π = 3,14.",
+        "🥫 Área lateral = 2 · π · r · h = 2 · 3,14 · 2 · 5.",
+        "2 · 3,14 · 2 · 5 = 3,14 · 20 = 62,8 cm².",
+        [
+          [
+            31.4,
+            "Usaste π · r · h sin el 2: el ancho de la etiqueta es el perímetro completo 2 · π · r → 62,8 cm²."
+          ],
+          [
+            87.92,
+            "87,92 suma las dos tapas (área total). Aquí se pide solo el área lateral: 62,8 cm²."
+          ]
+        ]
+      ],
+      [
+        "Cilindro de radio 5 cm: área de las dos tapas juntas (π = 3,14)",
+        157,
+        "Calcula el área de las dos bases circulares juntas en cm². Usa π = 3,14.",
+        "🥫 Cada tapa mide π · r² = 3,14 · 25 = 78,5; como son dos, multiplica por 2.",
+        "2 · 3,14 · 5² = 2 · 78,5 = 157 cm².",
+        [
+          [
+            78.5,
+            "78,5 cm² es una sola tapa. Un cilindro tiene dos tapas (arriba y abajo): 2 · 78,5 = 157 cm²."
+          ],
+          [
+            31.4,
+            "Calculaste el perímetro (2 · π · r) en vez del área de dos círculos (2 · π · r² = 157 cm²)."
+          ]
+        ]
+      ],
+      [
+        "Cilindro de radio 2 cm y altura 3 cm: área total (π = 3,14)",
+        62.8,
+        "Calcula el área total (etiqueta más las dos tapas) en cm². Usa π = 3,14.",
+        "🥫 Lateral: 2 · 3,14 · 2 · 3 = 37,68. Dos tapas: 2 · 3,14 · 4 = 25,12. Suma ambas.",
+        "37,68 + 25,12 = 62,8 cm².",
+        [
+          [
+            37.68,
+            "37,68 es solo el área lateral. Falta sumar las dos tapas (+25,12): 62,8 cm²."
+          ],
+          [
+            50.24,
+            "Sumaste una sola tapa (+12,56) en vez de dos (+25,12): el área total es 62,8 cm²."
+          ]
+        ]
+      ],
+      [
+        "Cilindro de radio 5 cm y altura 10 cm: área total (π = 3,14)",
+        471,
+        "Calcula el área total de la superficie del cilindro en cm². Usa π = 3,14.",
+        "🥫 Dos tapas: 2 · 3,14 · 25 = 157. Lateral: 2 · 3,14 · 5 · 10 = 314. Suma ambos.",
+        "157 + 314 = 471 cm².",
+        [
+          [
+            314,
+            "314 es solo el área lateral. Falta sumar las dos tapas (+157): 471 cm²."
+          ],
+          [
+            392.5,
+            "Sumaste una sola tapa (78,5 + 314). Un cilindro cerrado tiene dos tapas: 157 + 314 = 471 cm²."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "Cilindro de radio 4 cm y altura 5 cm: área lateral (π = 3,14)",
+      125.6,
+      "Calcula el área lateral (la etiqueta desenrollada) en cm². Usa π = 3,14.",
+      "🥫 Calcula 2 · π · r · h = 2 · 3,14 · 4 · 5.",
+      "2 · 3,14 · 4 · 5 = 3,14 · 40 = 125,6 cm².",
+      [
+        [
+          62.8,
+          "Faltó multiplicar por 2: el perímetro es 2 · π · r, así que lateral = 125,6 cm²."
+        ],
+        [
+          251.2,
+          "251,2 es el volumen (π · r² · h), no el área lateral (2 · π · r · h = 125,6 cm²)."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "rotaciones-plano",
+    "since": "2026-12-15",
+    "title": "Rotaciones de 90°, 180° y 270° en el plano",
+    "subject": "matematica",
+    "grade": "8b",
+    "description": "MA08 OA 13 · Cuartos de vuelta en el plano cartesiano",
+    "concept": "Rotar un punto (x, y) alrededor del origen (0, 0) en sentido antihorario (en contra del reloj) funciona como una brújula de cuartos de vuelta: cada giro de 90° intercambia las coordenadas y le cambia el signo a la nueva x. Así: en 90° antihorario, (x, y) → (−y, x); en 180° → (−x, −y); y en 270° antihorario (que es lo mismo que 90° horario) → (y, −x).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-13\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "El punto (2, 7) rotado 90° antihorario cae en (−7, 2); rotado 180° cae en (−2, −7); y rotado 270° antihorario cae en (7, −2).",
+    "status": "published",
+    "questions": [
+      [
+        "(4, 5) rotado 90° antihorario alrededor del origen: ¿nueva x?",
+        -5,
+        "Rotas el punto (4, 5) un cuarto de vuelta (90° antihorario). ¿Cuál es su nueva coordenada x?",
+        "🧭 En 90° antihorario: (x, y) → (−y, x). La nueva x es −y.",
+        "(4, 5) → (−5, 4): la nueva x es −5.",
+        [
+          [
+            5,
+            "En 90° antihorario el primer cuadrante pasa al segundo (x negativa): (4, 5) → (−5, 4), así que x = −5."
+          ],
+          [
+            -4,
+            "−4 sería en 180° (−4, −5). En 90° las coordenadas se intercambian: (−5, 4), así que x = −5."
+          ]
+        ]
+      ],
+      [
+        "(3, 6) rotado 90° antihorario alrededor del origen: ¿nueva y?",
+        3,
+        "Rotas el punto (3, 6) 90° antihorario. ¿Cuál es su nueva coordenada y?",
+        "🧭 En 90° antihorario: (x, y) → (−y, x). La nueva y es la antigua x.",
+        "(3, 6) → (−6, 3): la nueva y es 3.",
+        [
+          [
+            -6,
+            "−6 es la nueva coordenada x. La nueva y es la antigua x: 3."
+          ],
+          [
+            -3,
+            "En 90° antihorario (3, 6) pasa al segundo cuadrante (−6, 3), donde y sigue positiva: 3."
+          ]
+        ]
+      ],
+      [
+        "(5, 2) rotado 270° antihorario (o 90° horario) alrededor del origen: ¿nueva y?",
+        -5,
+        "Rotas el punto (5, 2) 270° antihorario (un cuarto de vuelta horario). ¿Cuál es su nueva y?",
+        "🧭 En 270° antihorario: (x, y) → (y, −x). La nueva y es −x.",
+        "(5, 2) → (2, −5): la nueva y es −5.",
+        [
+          [
+            5,
+            "En 270° antihorario (5, 2) baja al cuarto cuadrante (y negativa): (2, −5), así que y = −5."
+          ],
+          [
+            -2,
+            "En 270° las coordenadas se intercambian: (2, −5), así que la nueva y es −5."
+          ]
+        ]
+      ],
+      [
+        "(−4, 3) rotado 90° antihorario alrededor del origen: ¿nueva x?",
+        -3,
+        "Rotas (−4, 3) un cuarto de vuelta antihorario. ¿Cuál es su nueva x?",
+        "🧭 Aplica (x, y) → (−y, x) con x = −4 e y = 3.",
+        "(−4, 3) → (−3, −4): la nueva x es −3.",
+        [
+          [
+            3,
+            "La regla cambia el signo de y: como y = 3, la nueva x es −3."
+          ],
+          [
+            -4,
+            "−4 es la nueva y (el punto cae en (−3, −4)). La nueva x es −3."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "(6, 1) rotado 270° antihorario (o 90° horario) alrededor del origen: ¿nueva x?",
+      1,
+      "Rotas (6, 1) 270° antihorario. ¿Cuál es su nueva coordenada x?",
+      "🧭 En 270° antihorario: (x, y) → (y, −x). La nueva x es la antigua y.",
+      "(6, 1) → (1, −6): la nueva x es 1.",
+      [
+        [
+          -1,
+          "En 270° antihorario (6, 1) cae en el cuarto cuadrante (x positiva): (1, −6), así que x = 1."
+        ],
+        [
+          -6,
+          "−6 es la nueva y. La nueva x es 1."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "promedio-tablas",
+    "since": "2026-12-15",
+    "title": "Promedio en tablas de frecuencia e intervalos",
+    "subject": "matematica",
+    "grade": "8b",
+    "description": "MA08 OA 15 · Media ponderada por frecuencia y marca de clase",
+    "concept": "Cuando los datos vienen resumidos en una tabla de frecuencias, cada valor se repite tantas veces como dice su frecuencia f. Para calcular el promedio, multiplica cada valor por su frecuencia, suma todos esos productos y divide por el total de datos (la suma de las frecuencias, NO la cantidad de filas). Si los datos están agrupados en intervalos como [10, 20[, primero calcula la marca de clase (el punto medio: (10 + 20) ÷ 2 = 15) y úsala como representante del intervalo.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-15\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Tabla: nota 4 (f = 2) y nota 6 (f = 3): promedio = (4 · 2 + 6 · 3) ÷ (2 + 3) = 26 ÷ 5 = 5,2. Intervalo [10, 20[: marca de clase = (10 + 20) ÷ 2 = 15.",
+    "status": "published",
+    "questions": [
+      [
+        "Intervalo [20, 30[: marca de clase",
+        25,
+        "¿Cuál es la marca de clase (punto medio) del intervalo [20, 30[?",
+        "📊 Suma los dos extremos del intervalo y divide por 2.",
+        "(20 + 30) ÷ 2 = 50 ÷ 2 = 25.",
+        [
+          [
+            10,
+            "10 es la amplitud (30 − 20). La marca de clase es el punto medio: (20 + 30) ÷ 2 = 25."
+          ],
+          [
+            50,
+            "Sumaste 20 + 30 = 50, pero faltó dividir por 2: 25."
+          ]
+        ]
+      ],
+      [
+        "Tabla de frecuencias: valor 3 (f = 2) y valor 6 (f = 4): promedio",
+        5,
+        "Calcula el promedio ponderado usando las frecuencias.",
+        "📊 Multiplica cada valor por su frecuencia (3·2 + 6·4) y divide por el total de datos (2 + 4 = 6).",
+        "(3 · 2 + 6 · 4) ÷ (2 + 4) = (6 + 24) ÷ 6 = 30 ÷ 6 = 5.",
+        [
+          [
+            4.5,
+            "Promediaste 3 y 6 ignorando las frecuencias. Como el 6 aparece 4 veces y el 3 solo 2, el promedio sube a 5."
+          ],
+          [
+            15,
+            "Dividiste por 2 (las filas) en vez de por 6 (el total de datos): 30 ÷ 6 = 5."
+          ]
+        ]
+      ],
+      [
+        "Tabla de frecuencias: valor 2 (f = 3), valor 5 (f = 4) y valor 8 (f = 3): promedio",
+        5,
+        "Calcula el promedio del conjunto resumido en la tabla.",
+        "📊 Suma 2·3 + 5·4 + 8·3 y divide por el total de datos (3 + 4 + 3 = 10).",
+        "(6 + 20 + 24) ÷ 10 = 50 ÷ 10 = 5.",
+        [
+          [
+            50,
+            "50 es la suma total de los datos. Falta dividir por las 10 observaciones: 50 ÷ 10 = 5."
+          ],
+          [
+            16.67,
+            "Dividiste por 3 filas en vez de por el total de datos (10): 50 ÷ 10 = 5."
+          ]
+        ]
+      ],
+      [
+        "Intervalos: [0, 10[ (f = 3) y [10, 20[ (f = 7): promedio usando marcas de clase",
+        12,
+        "Halla la marca de clase de cada intervalo y calcula el promedio.",
+        "📊 Marcas de clase: 5 (f = 3) y 15 (f = 7). Calcula (5·3 + 15·7) ÷ (3 + 7).",
+        "(15 + 105) ÷ 10 = 120 ÷ 10 = 12.",
+        [
+          [
+            10,
+            "Promediaste las marcas 5 y 15 sin usar las frecuencias (3 y 7): (15 + 105) ÷ 10 = 12."
+          ],
+          [
+            120,
+            "120 es la suma ponderada; divide por el total de datos (3 + 7 = 10): 12."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "Tabla de frecuencias: valor 4 (f = 3) y valor 8 (f = 5): promedio",
+      6.5,
+      "Calcula el promedio usando las frecuencias.",
+      "📊 Calcula (4 · 3 + 8 · 5) ÷ (3 + 5).",
+      "(12 + 40) ÷ 8 = 52 ÷ 8 = 6,5.",
+      [
+        [
+          6,
+          "Promediaste 4 y 8 sin pesar las frecuencias: como el 8 tiene mayor frecuencia, el promedio es 6,5."
+        ],
+        [
+          26,
+          "Dividiste por 2 filas en vez de por 8 datos: 52 ÷ 8 = 6,5."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "problemas-sistemas",
+    "since": "2026-12-15",
+    "title": "Problemas con sistemas 2×2",
+    "subject": "matematica",
+    "grade": "1m",
+    "description": "MA1M OA 04 · Monedas, billetes, entradas y cabezas con dos pistas",
+    "concept": "Muchos problemas clásicos (monedas, billetes, entradas o animales) esconden exactamente dos pistas: una ecuación cuenta la cantidad total de objetos (x + y = total) y la otra cuenta el valor total en plata o patas (a·x + b·y = valor). Para resolver rápido, simplifica la segunda ecuación si tiene ceros (por ejemplo, divide por 100 o por 1.000) y réstale la primera para despejar una incógnita al instante.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-04\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "12 monedas entre $100 y $500 suman $3.200. Pista 1: x + y = 12. Pista 2: 100x + 500y = 3.200 (dividiendo por 100: x + 5y = 32). Al restar: 4y = 20 → y = 5 monedas de $500 y x = 7 de $100.",
+    "status": "published",
+    "questions": [
+      [
+        "Monedas de $100 y $500: 10 monedas suman $2.600: ¿cuántas son de $500?",
+        4,
+        "Plantea el sistema con x (de $100) e y (de $500) y calcula cuántas monedas son de $500.",
+        "🪙 Pista 1: x + y = 10. Pista 2 (sin ceros): x + 5y = 26. Resta ambas: 4y = 16.",
+        "4y = 16 → y = 4 monedas de $500 (y 6 de $100: 600 + 2.000 = $2.600).",
+        [
+          [
+            6,
+            "6 son las monedas de $100. Se preguntan las de $500: 4 · 500 + 6 · 100 = $2.600."
+          ],
+          [
+            5,
+            "Con 5 de $500 y 5 de $100 sumarían $3.000. Son 4 monedas de $500."
+          ]
+        ]
+      ],
+      [
+        "Billetes de $1.000 y $5.000: 9 billetes suman $21.000: ¿cuántos son de $5.000?",
+        3,
+        "Arma las dos ecuaciones y encuentra cuántos billetes son de $5.000.",
+        "🪙 Pista 1: x + y = 9. Pista 2 (dividiendo por 1.000): x + 5y = 21. Resta: 4y = 12.",
+        "4y = 12 → y = 3 billetes de $5.000 (y 6 de $1.000: 6.000 + 15.000 = $21.000).",
+        [
+          [
+            6,
+            "6 son los billetes de $1.000. Los de $5.000 son 3 (3 · 5.000 + 6 · 1.000 = $21.000)."
+          ],
+          [
+            4,
+            "Con 4 billetes de $5.000 y 5 de $1.000 tendrías $25.000. Son 3 de $5.000."
+          ]
+        ]
+      ],
+      [
+        "Granja con gallinas (2 patas) y conejos (4 patas): 14 cabezas y 40 patas: ¿cuántos conejos hay?",
+        6,
+        "Plantea la ecuación de cabezas y la de patas para hallar cuántos conejos hay.",
+        "🪙 g + c = 14 y 2g + 4c = 40 (o g + 2c = 20). Resta ambas: c = 20 − 14.",
+        "c = 6 conejos (y 8 gallinas: 6 · 4 + 8 · 2 = 24 + 16 = 40 patas).",
+        [
+          [
+            8,
+            "8 son las gallinas. Se preguntan los conejos: 6 · 4 + 8 · 2 = 40 patas."
+          ],
+          [
+            10,
+            "Dividiste 40 ÷ 4 = 10, pero también hay gallinas entre las 14 cabezas: hay 6 conejos."
+          ]
+        ]
+      ],
+      [
+        "Entradas adulto ($3.000) y niño ($1.000): 11 personas pagan $23.000: ¿cuántos adultos entraron?",
+        6,
+        "Arma la ecuación de personas y la de plata para calcular cuántos adultos entraron.",
+        "🪙 a + n = 11 y 3a + n = 23 (en miles). Resta ambas: 2a = 12.",
+        "2a = 12 → a = 6 adultos (y 5 niños: 6 · 3.000 + 5 · 1.000 = $23.000).",
+        [
+          [
+            5,
+            "5 son los niños. Se preguntan los adultos: 6 · 3.000 + 5 · 1.000 = $23.000."
+          ],
+          [
+            7,
+            "Con 7 adultos y 4 niños pagarían $25.000. Entraron 6 adultos."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "Monedas de $100 y $500: 15 monedas suman $4.300: ¿cuántas son de $100?",
+      8,
+      "Encuentra primero cuántas son de $500 y luego responde cuántas son de $100.",
+      "🪙 x + y = 15 y x + 5y = 43 → 4y = 28 → y = 7 de $500. Entonces x = 15 − 7.",
+      "Hay 7 monedas de $500 y 8 monedas de $100 (8 · 100 + 7 · 500 = $4.300).",
+      [
+        [
+          7,
+          "7 son las monedas de $500. Fíjate que se preguntan las de $100: 15 − 7 = 8."
+        ],
+        [
+          9,
+          "Con 9 de $100 y 6 de $500 sumarían $3.900. Son 8 monedas de $100."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "dominio-recorrido",
+    "since": "2026-12-15",
+    "title": "Dominio y recorrido de una función",
+    "subject": "matematica",
+    "grade": "2m",
+    "description": "MA2M OA 05 · Valores permitidos en entrada, salida e inversa",
+    "concept": "El dominio de una función son todas las entradas x que la máquina acepta sin romperse. Hay dos puertas cerradas: 1) nunca puedes dividir por cero, así que en 1 / (x − a) queda prohibido x = a; 2) con raíz cuadrada real, lo de adentro no puede ser negativo, así que en √(x − a) debe ser x ≥ a. El recorrido son las salidas que produce la máquina, y en la función inversa los roles se intercambian: el dominio de f⁻¹ es el recorrido de f.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-05\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "En f(x) = 1 / (x − 4), el valor prohibido es x = 4 (porque 4 − 4 = 0). En g(x) = √(x − 6), la menor x permitida es 6 (porque 6 − 6 = 0).",
+    "status": "published",
+    "questions": [
+      [
+        "f(x) = 1 / (x − 7): valor prohibido de x",
+        7,
+        "¿Qué número NO pertenece al dominio porque hace cero el denominador?",
+        "🚧 Iguala el denominador a cero: x − 7 = 0.",
+        "Si x = 7, el denominador es 7 − 7 = 0 (no se puede dividir por cero): valor prohibido x = 7.",
+        [
+          [
+            -7,
+            "Con x = −7 queda −7 − 7 = −14 (sí existe). El denominador se anula en x = 7."
+          ],
+          [
+            0,
+            "Con x = 0 queda 1 / (−7), que sí existe. El cero prohibido ocurre cuando x − 7 = 0 → x = 7."
+          ]
+        ]
+      ],
+      [
+        "f(x) = 5 / (x + 3): valor prohibido de x",
+        -3,
+        "¿Qué valor de x queda fuera del dominio?",
+        "🚧 Iguala el denominador a cero: x + 3 = 0.",
+        "x + 3 = 0 → x = −3 hace cero el denominador.",
+        [
+          [
+            3,
+            "Con x = 3 queda 3 + 3 = 6 (no es cero). El denominador se anula en x = −3."
+          ],
+          [
+            5,
+            "5 está en el numerador y no restringe el dominio. Mira el denominador: x + 3 = 0 → x = −3."
+          ]
+        ]
+      ],
+      [
+        "g(x) = √(x − 9): menor valor de x en el dominio",
+        9,
+        "¿Cuál es el valor mínimo de x para que la raíz cuadrada sea un número real?",
+        "🚧 Lo de adentro de la raíz debe ser mayor o igual que 0: x − 9 ≥ 0.",
+        "x − 9 ≥ 0 → x ≥ 9: el menor valor permitido es 9.",
+        [
+          [
+            -9,
+            "Con x = −9 queda √(−18), que no es real. Debe ser x − 9 ≥ 0 → mínimo x = 9."
+          ],
+          [
+            3,
+            "3 es √9, pero aquí preguntas cuándo x − 9 llega a 0: en x = 9."
+          ]
+        ]
+      ],
+      [
+        "h(x) = x² + 5: menor valor del recorrido (y del dominio de h⁻¹)",
+        5,
+        "Como x² ≥ 0 siempre, ¿cuál es el menor valor de salida que produce h(x)?",
+        "🚧 El mínimo de x² es 0 (en x = 0), así que el mínimo de x² + 5 es 0 + 5.",
+        "h(x) ≥ 5 para todo x: el recorrido (y dominio de h⁻¹) parte en 5.",
+        [
+          [
+            0,
+            "0 es el valor de x donde ocurre el mínimo, pero la salida es h(0) = 0² + 5 = 5."
+          ],
+          [
+            6,
+            "Con x = 0 se obtiene 0² + 5 = 5, que es menor que 6."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "f(x) = 1 / (2x − 10): valor prohibido de x",
+      5,
+      "¿Qué valor de x anula el denominador y queda fuera del dominio?",
+      "🚧 Resuelve 2x − 10 = 0.",
+      "2x = 10 → x = 5 hace cero el denominador.",
+      [
+        [
+          10,
+          "Con x = 10 queda 2·10 − 10 = 10. Resuelve 2x − 10 = 0 → x = 5."
+        ],
+        [
+          -5,
+          "Con x = −5 queda −20. El cero ocurre en x = 5."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "problemas-edades",
+    "since": "2026-12-15",
+    "title": "Problemas de edades",
+    "subject": "matematica",
+    "grade": "1m",
+    "description": "MA1M OA 04 · Tabla pasado, presente y futuro con ecuaciones",
+    "concept": "En los problemas de edades el tiempo pasa exactamente igual para todas las personas: si avanzan k años, a todas las edades se les suma k; si retroceden k años, a todas se les resta k (la diferencia de edad nunca cambia). Arma una tabla de pasado, presente y futuro con x para la edad actual más chica y traduce la condición del futuro o pasado a una ecuación.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-04\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Hoy Ana tiene el triple que Luis (3x y x). En 8 años Ana tendrá el doble: 3x + 8 = 2(x + 8) → 3x + 8 = 2x + 16 → x = 8 años (Luis tiene 8 y Ana 24).",
+    "status": "published",
+    "questions": [
+      [
+        "Hoy Sofía tiene 4 años más que Pedro y sus edades suman 30: ¿edad actual de Pedro?",
+        13,
+        "Plantea la ecuación con x = edad actual de Pedro y resuelve.",
+        "⏳ Pedro tiene x y Sofía tiene x + 4: x + (x + 4) = 30.",
+        "2x + 4 = 30 → 2x = 26 → x = 13 años (Sofía tiene 17).",
+        [
+          [
+            17,
+            "17 es la edad de Sofía. Se pregunta la edad de Pedro: 13 años."
+          ],
+          [
+            15,
+            "15 sería si tuvieran la misma edad. Como Sofía tiene 4 años más, Pedro tiene 13 y Sofía 17."
+          ]
+        ]
+      ],
+      [
+        "Hoy Ana tiene el triple de la edad de Luis; en 6 años Ana tendrá el doble: ¿edad actual de Luis?",
+        6,
+        "Usa x para la edad actual de Luis (Ana tiene 3x) y suma 6 años a ambos.",
+        "⏳ En 6 años: Luis tendrá x + 6 y Ana 3x + 6. Ecuación: 3x + 6 = 2(x + 6).",
+        "3x + 6 = 2x + 12 → x = 6 años (Ana tiene 18; en 6 años tendrán 12 y 24).",
+        [
+          [
+            18,
+            "18 es la edad actual de Ana. Se pregunta la edad actual de Luis: 6 años."
+          ],
+          [
+            12,
+            "12 es la edad que tendrá Luis en 6 años más. Hoy tiene 6 años."
+          ]
+        ]
+      ],
+      [
+        "Hoy un padre tiene 36 años y su hijo 10: ¿en cuántos años el padre tendrá el doble de la edad del hijo?",
+        16,
+        "Suma k años a ambos (36 + k y 10 + k) y resuelve 36 + k = 2(10 + k).",
+        "⏳ Plantea 36 + k = 2(10 + k) = 20 + 2k.",
+        "36 − 20 = 2k − k → k = 16 años (tendrán 52 y 26).",
+        [
+          [
+            26,
+            "26 es la edad futura del hijo (y la diferencia de edad). Los años que deben pasar son 26 − 10 = 16."
+          ],
+          [
+            8,
+            "En 8 años tendrían 44 y 18 (44 no es el doble de 18). Deben pasar 16 años."
+          ]
+        ]
+      ],
+      [
+        "Hace 5 años Camila tenía el doble de la edad de Diego; hoy sus edades suman 40: ¿edad actual de Diego?",
+        15,
+        "Si hace 5 años tenían 2k y k, hoy tienen 2k + 5 y k + 5 y suman 40.",
+        "⏳ (2k + 5) + (k + 5) = 40 → 3k + 10 = 40 → k = 10 (hace 5 años). Hoy Diego tiene k + 5.",
+        "k = 10 hace 5 años, así que hoy Diego tiene 10 + 5 = 15 años (y Camila 25).",
+        [
+          [
+            10,
+            "10 es la edad que tenía Diego hace 5 años. Hoy tiene 10 + 5 = 15 años."
+          ],
+          [
+            25,
+            "25 es la edad actual de Camila. Diego tiene 15 años."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "Hoy Marta tiene el triple de la edad de Tomás; en 11 años tendrá el doble: ¿edad actual de Tomás?",
+      11,
+      "Plantea 3x + 11 = 2(x + 11) y encuentra la edad actual de Tomás.",
+      "⏳ 3x + 11 = 2x + 22.",
+      "x = 11 años (Marta tiene 33; en 11 años tendrán 22 y 44).",
+      [
+        [
+          33,
+          "33 es la edad actual de Marta. Se pide la edad actual de Tomás: 11 años."
+        ],
+        [
+          22,
+          "22 es la edad futura de Tomás en 11 años. Hoy tiene 11 años."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "areas-sombreadas",
+    "since": "2026-12-15",
+    "title": "Áreas de regiones sombreadas",
+    "subject": "matematica",
+    "grade": "8b",
+    "description": "MA08 OA 11 · Recortar figuras compuestas por resta de áreas",
+    "concept": "Para calcular el área de una región sombreada, piensa en recortar cartulina: calcula el área de la figura grande completa y réstale el área del hueco blanco que se sacó de adentro. En un cuadrado de lado 2r con un círculo inscrito, sobra (2r)² − π·r². En una corona circular (anillo), resta el círculo chico al grande: π·(R² − r²). Usa π ≈ 3,14.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/8-basico/ma08-oa-11\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Rectángulo de 12 por 5 cm menos triángulo de base 6 y altura 4 cm: 60 − 12 = 48 cm². Corona con R = 4 cm y r = 2 cm: 3,14 · (16 − 4) = 37,68 cm².",
+    "status": "published",
+    "questions": [
+      [
+        "Rectángulo de 10 cm por 6 cm con un cuadrado blanco de lado 4 cm adentro: área sombreada",
+        44,
+        "Calcula el área sombreada restando el hueco al rectángulo, en cm².",
+        "✂️ Rectángulo: 10 · 6 = 60. Cuadrado blanco: 4 · 4 = 16. Resta 60 − 16.",
+        "60 − 16 = 44 cm².",
+        [
+          [
+            76,
+            "Sumaste 60 + 16 en vez de restar el hueco blanco: 60 − 16 = 44 cm²."
+          ],
+          [
+            56,
+            "Restaste solo el lado (4) en vez del área del cuadrado (4² = 16): 60 − 16 = 44 cm²."
+          ]
+        ]
+      ],
+      [
+        "Rectángulo de 14 cm por 8 cm menos triángulo de base 14 cm y altura 5 cm: área sombreada",
+        77,
+        "Calcula el área que queda tras recortar el triángulo, en cm².",
+        "✂️ Rectángulo: 14 · 8 = 112. Triángulo: 14 · 5 ÷ 2 = 35. Resta 112 − 35.",
+        "112 − 35 = 77 cm².",
+        [
+          [
+            42,
+            "No dividiste por 2 el área del triángulo (restaste 70 en vez de 35): 112 − 35 = 77 cm²."
+          ],
+          [
+            147,
+            "Sumaste ambas áreas en vez de restar el triángulo blanco: 112 − 35 = 77 cm²."
+          ]
+        ]
+      ],
+      [
+        "Cuadrado de lado 10 cm con círculo inscrito de radio 5 cm adentro: área de las esquinas sombreadas (π = 3,14)",
+        21.5,
+        "Calcula el área que sobra fuera del círculo, en cm². Usa π = 3,14.",
+        "✂️ Cuadrado: 10² = 100. Círculo: 3,14 · 5² = 78,5. Resta 100 − 78,5.",
+        "100 − 78,5 = 21,5 cm².",
+        [
+          [
+            78.5,
+            "78,5 cm² es el área del círculo blanco. Las esquinas sombreadas son 100 − 78,5 = 21,5 cm²."
+          ],
+          [
+            68.6,
+            "Restaste el perímetro del círculo (31,4) en vez de su área (78,5): 100 − 78,5 = 21,5 cm²."
+          ]
+        ]
+      ],
+      [
+        "Corona circular de radio mayor R = 5 cm y radio menor r = 3 cm: área sombreada (π = 3,14)",
+        50.24,
+        "Calcula el área del anillo (círculo grande menos círculo chico) en cm². Usa π = 3,14.",
+        "✂️ Usa π · (R² − r²) = 3,14 · (25 − 9) = 3,14 · 16.",
+        "3,14 · (25 − 9) = 3,14 · 16 = 50,24 cm².",
+        [
+          [
+            12.56,
+            "Calculaste π · (5 − 3)² = π · 4 en vez de π · (5² − 3²) = π · 16 = 50,24 cm²."
+          ],
+          [
+            78.5,
+            "78,5 es el círculo grande completo; falta restar el hueco de radio 3 (28,26): 50,24 cm²."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "Cuadrado de lado 20 cm con círculo inscrito de radio 10 cm adentro: área de las esquinas sombreadas (π = 3,14)",
+      86,
+      "Resta el área del círculo al área del cuadrado, en cm². Usa π = 3,14.",
+      "✂️ Cuadrado: 20² = 400. Círculo: 3,14 · 10² = 314. Resta 400 − 314.",
+      "400 − 314 = 86 cm².",
+      [
+        [
+          314,
+          "314 cm² es el círculo interior. Las esquinas sombreadas son 400 − 314 = 86 cm²."
+        ],
+        [
+          337.2,
+          "Restaste el perímetro del círculo (62,8) en vez de su área (314): 400 − 314 = 86 cm²."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "ecuaciones-logaritmicas",
+    "since": "2026-12-15",
+    "title": "Ecuaciones logarítmicas",
+    "subject": "matematica",
+    "grade": "2m",
+    "description": "MA2M OA 02 · Despejar x pasando del logaritmo a potencia",
+    "concept": "Una ecuación logarítmica tiene la incógnita atrapada dentro de un logaritmo (como log₂(x + 3) = 4). Para liberarla, usa el puente de vuelta a potencia: log_b(A) = c significa exactamente A = bᶜ. Si hay dos logaritmos de la misma base sumados o restados, júntalos primero con sus propiedades (suma → producto, resta → cociente) y comprueba siempre que el argumento final quede positivo.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio/ma2m-oa-02\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "log₂(x + 5) = 3 → x + 5 = 2³ = 8 → x = 3. Con suma: log(x) + log(4) = log(28) → 4x = 28 → x = 7.",
+    "status": "published",
+    "questions": [
+      [
+        "log₂(x) = 5",
+        32,
+        "Pasa el logaritmo a potencia y encuentra x.",
+        "🔓 log₂(x) = 5 significa x = 2⁵.",
+        "x = 2⁵ = 32.",
+        [
+          [
+            10,
+            "Multiplicaste 2 · 5 = 10. En log₂(x) = 5 la base 2 se eleva a 5: 2⁵ = 32."
+          ],
+          [
+            25,
+            "Calculaste 5² en vez de 2⁵: la base es 2, así que x = 2⁵ = 32."
+          ]
+        ]
+      ],
+      [
+        "log₂(x + 3) = 4",
+        13,
+        "Libera el paréntesis pasando a potencia y despeja x.",
+        "🔓 x + 3 = 2⁴ = 16. Ahora resta 3.",
+        "x + 3 = 16 → x = 13.",
+        [
+          [
+            16,
+            "16 es el valor de x + 3 (2⁴). Falta restar 3: x = 13."
+          ],
+          [
+            5,
+            "Calculaste 2 · 4 = 8 en vez de 2⁴ = 16: x = 16 − 3 = 13."
+          ]
+        ]
+      ],
+      [
+        "log₃(2x − 1) = 3",
+        14,
+        "Pasa a potencia de base 3 y despeja x.",
+        "🔓 2x − 1 = 3³ = 27. Suma 1 y divide por 2.",
+        "2x − 1 = 27 → 2x = 28 → x = 14.",
+        [
+          [
+            13,
+            "Restaste 1 en vez de sumar 1 (27 − 1 = 26 → 13): 2x = 28 → x = 14."
+          ],
+          [
+            5,
+            "Usaste 3 · 3 = 9 en vez de 3³ = 27: 2x − 1 = 27 → x = 14."
+          ]
+        ]
+      ],
+      [
+        "log(x) + log(5) = log(45)",
+        9,
+        "Junta la suma de logaritmos en un solo producto y despeja x.",
+        "🔓 log(x) + log(5) = log(5x). Como los dos lados tienen log, 5x = 45.",
+        "5x = 45 → x = 9.",
+        [
+          [
+            40,
+            "Restaste 45 − 5 = 40. La suma de logaritmos se transforma en multiplicación: 5x = 45 → x = 9."
+          ],
+          [
+            225,
+            "Multiplicaste 45 · 5 en vez de dividir: 5x = 45 → x = 9."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "log₃(x − 2) = 2",
+      11,
+      "Pasa el logaritmo a potencia y despeja x.",
+      "🔓 x − 2 = 3² = 9. Ahora suma 2.",
+      "x − 2 = 9 → x = 11.",
+      [
+        [
+          9,
+          "9 es el valor de x − 2 (3²). Falta sumar 2: x = 11."
+        ],
+        [
+          7,
+          "Restaste 9 − 2 en vez de sumar 2: x − 2 = 9 → x = 11."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "ecuaciones-valor-absoluto",
+    "since": "2026-12-15",
+    "title": "Ecuaciones con valor absoluto",
+    "subject": "matematica",
+    "grade": "3m",
+    "description": "Electivo · Abrir los dos caminos en |ax + b| = c",
+    "concept": "El valor absoluto |A| mide la distancia de A al cero. Por eso la ecuación |A| = c (con c > 0) siempre abre dos caminos simétricos: A = c (a la derecha del 0) o A = −c (a la izquierda del 0). Resuelve ambos caminos por separado y recuerda que si c < 0 no existe solución real, porque una distancia nunca es negativa.\nReferencia curricular (MINEDUC): Bases Curriculares 3° y 4° Medio, Plan Diferenciado de Matemática (Límites, Derivadas e Integrales).\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "|x − 4| = 6 abre dos casos: x − 4 = 6 → x = 10, y x − 4 = −6 → x = −2. Dos soluciones: 10 y −2.",
+    "status": "published",
+    "questions": [
+      [
+        "|x − 3| = 7: solución mayor",
+        10,
+        "Abre los dos casos de |x − 3| = 7 y escribe la solución mayor.",
+        "↔️ Caso 1: x − 3 = 7 → x = 10. Caso 2: x − 3 = −7 → x = −4.",
+        "Las soluciones son 10 y −4; la mayor es 10.",
+        [
+          [
+            4,
+            "Restaste 7 − 3 = 4. Para deshacer «− 3» se suma 3: x = 7 + 3 = 10."
+          ],
+          [
+            -4,
+            "−4 es la solución menor (x − 3 = −7). Se pide la mayor: 10."
+          ]
+        ]
+      ],
+      [
+        "|x − 3| = 7: solución menor",
+        -4,
+        "Usa el camino negativo (x − 3 = −7) y escribe la solución menor.",
+        "↔️ Plantea x − 3 = −7 y suma 3 en ambos lados.",
+        "x = −7 + 3 = −4.",
+        [
+          [
+            -10,
+            "Restaste 3 en vez de sumar 3: −7 + 3 = −4."
+          ],
+          [
+            10,
+            "10 es la solución mayor. La menor sale de x − 3 = −7 → x = −4."
+          ]
+        ]
+      ],
+      [
+        "|x + 5| = 9: solución menor",
+        -14,
+        "Abre los dos caminos y escribe la solución menor.",
+        "↔️ Caso 1: x + 5 = 9 → x = 4. Caso 2: x + 5 = −9 → x = −14.",
+        "x = −9 − 5 = −14 es la solución menor.",
+        [
+          [
+            -4,
+            "Con x = −4 queda |−4 + 5| = 1 ≠ 9. Plantea x + 5 = −9 → x = −14."
+          ],
+          [
+            4,
+            "4 es la solución mayor (x + 5 = 9). La menor es −14."
+          ]
+        ]
+      ],
+      [
+        "|2x − 1| = 9: solución mayor",
+        5,
+        "Resuelve los dos casos de |2x − 1| = 9 y escribe la solución mayor.",
+        "↔️ Caso 1: 2x − 1 = 9 → 2x = 10 → x = 5. Caso 2: 2x − 1 = −9 → x = −4.",
+        "Las soluciones son 5 y −4; la mayor es 5.",
+        [
+          [
+            4,
+            "Restaste 1 en vez de sumar 1 (9 − 1 = 8 → 4): 2x = 10 → x = 5."
+          ],
+          [
+            -4,
+            "−4 es la solución menor (2x − 1 = −9). Se pide la mayor: 5."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "|2x + 3| = 11: solución mayor",
+      4,
+      "Abre ambos casos y escribe la solución mayor.",
+      "↔️ Caso positivo: 2x + 3 = 11 → 2x = 8.",
+      "2x = 8 → x = 4 (la otra solución es −7).",
+      [
+        [
+          7,
+          "Sumaste 11 + 3 = 14 en vez de restar 3: 2x = 8 → x = 4."
+        ],
+        [
+          -7,
+          "−7 es la solución menor (2x + 3 = −11). Se pide la mayor: 4."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "ecuaciones-trigonometricas",
+    "since": "2026-12-15",
+    "title": "Ecuaciones trigonométricas",
+    "subject": "matematica",
+    "grade": "4m",
+    "description": "FG-4M OA 3 · Despejar sen x, cos x o tan x en grados",
+    "concept": "Una ecuación trigonométrica esconde el ángulo x dentro de sen x, cos x o tan x (como 2·sen x = 1). Primero despeja la razón trigonométrica igual que en cualquier ecuación lineal (sen x = 0,5) y luego identifica el ángulo notable en grados: sen 30° = cos 60° = 0,5; tan 45° = 1; sen 90° = cos 0° = 1; cos 90° = sen 0° = 0. En el intervalo [0°, 360°], recuerda que sen(180° − α) = sen α y cos(360° − α) = cos α.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/3o-4o-medio/matematica/4-medio-fg/fg-4m-oa-3\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "2·sen x − 1 = 0 → sen x = 0,5 → en [0°, 90°] es x = 30° (y la segunda solución en [0°, 180°] es 180° − 30° = 150°).",
+    "status": "published",
+    "questions": [
+      [
+        "2 · cos x = 1 (x en [0°, 90°]): ¿valor de x en grados?",
+        60,
+        "Despeja cos x e identifica el ángulo agudo en grados.",
+        "🌊 Divide por 2: cos x = 0,5. ¿Qué ángulo agudo tiene coseno igual a 0,5?",
+        "cos x = 0,5 → x = 60°.",
+        [
+          [
+            30,
+            "sen 30° = 0,5, pero aquí dice coseno: cos 60° = 0,5, así que x = 60°."
+          ],
+          [
+            45,
+            "Para 45°, cos 45° = √2/2 ≈ 0,71. El coseno vale 0,5 en 60°."
+          ]
+        ]
+      ],
+      [
+        "tan x − 1 = 0 (x en [0°, 90°]): ¿valor de x en grados?",
+        45,
+        "Despeja tan x y encuentra el ángulo agudo en grados.",
+        "🌊 Suma 1: tan x = 1. ¿Cuándo opuesto y adyacente son iguales?",
+        "tan x = 1 → x = 45°.",
+        [
+          [
+            90,
+            "En 90° la tangente se indefine. tan x = 1 ocurre en 45°."
+          ],
+          [
+            60,
+            "tan 60° = √3. La tangente vale 1 en 45°."
+          ]
+        ]
+      ],
+      [
+        "4 · sen x − 2 = 0 (x en [0°, 90°]): ¿valor de x en grados?",
+        30,
+        "Despeja sen x y encuentra el ángulo agudo en grados.",
+        "🌊 4 · sen x = 2 → sen x = 2/4 = 0,5.",
+        "sen x = 0,5 → x = 30°.",
+        [
+          [
+            60,
+            "cos 60° = 0,5, pero aquí despejaste sen x = 0,5: x = 30°."
+          ],
+          [
+            45,
+            "sen 30° = 0,5 (medio triángulo equilátero): x = 30°."
+          ]
+        ]
+      ],
+      [
+        "2 · sen x = 1: segunda solución en [90°, 180°] en grados",
+        150,
+        "Despeja sen x = 0,5 y halla la solución del segundo cuadrante (180° − α).",
+        "🌊 En el primer cuadrante α = 30°. Como el seno también es positivo en el segundo cuadrante: 180° − 30°.",
+        "180° − 30° = 150° (sen 150° = 0,5).",
+        [
+          [
+            30,
+            "30° está en [0°, 90°]. Se pide la segunda solución en [90°, 180°]: 180° − 30° = 150°."
+          ],
+          [
+            120,
+            "120° = 180° − 60° sería para cos = 0,5 (o sen = √3/2). Aquí α = 30° → 180° − 30° = 150°."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "2 · cos x = 1: segunda solución en [270°, 360°] en grados",
+      300,
+      "Despeja cos x = 0,5 y halla la solución del cuarto cuadrante (360° − α).",
+      "🌊 En el primer cuadrante α = 60°. El coseno vuelve a ser positivo en el cuarto cuadrante: 360° − 60°.",
+      "360° − 60° = 300° (cos 300° = 0,5).",
+      [
+        [
+          60,
+          "60° está en el primer cuadrante. En [270°, 360°] es 360° − 60° = 300°."
+        ],
+        [
+          330,
+          "330° = 360° − 30° sería para 30°, pero cos 60° = 0,5 → 360° − 60° = 300°."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "sistemas-3x3",
+    "since": "2026-12-15",
+    "title": "Sistemas de ecuaciones 3×3",
+    "subject": "matematica",
+    "grade": "1m",
+    "description": "MA1M OA 04 · Escalonar tres pistas para hallar x, y, z",
+    "concept": "Un sistema 3×3 tiene tres ecuaciones y tres incógnitas (x, y, z). El secreto es bajar la escalera: elimina primero una letra (por ejemplo z) para convertirlo en un sistema 2×2 que ya sabes resolver, o aprovecha si ya viene escalonado (empezando desde la ecuación con una sola letra y subiendo al reemplazar).\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio/ma1m-oa-04\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "Sistema escalonado: z = 2; y + z = 7 → y = 5; x + y + z = 11 → x = 4. Si x + y = 9, y + z = 13, x + z = 10: suma todo (2(x+y+z) = 32 → x+y+z = 16) y resta cada par.",
+    "status": "published",
+    "questions": [
+      [
+        "z = 4 ; y + z = 11 ; x + y + z = 19: ¿cuánto vale x?",
+        8,
+        "Sube la escalera reemplazando desde z = 4 para encontrar x.",
+        "🪜 Como y + z = 11, reemplaza directo en x + (y + z) = 19.",
+        "x + 11 = 19 → x = 8 (y = 7, z = 4).",
+        [
+          [
+            7,
+            "7 es el valor de y (11 − 4). Se pregunta x: 19 − 11 = 8."
+          ],
+          [
+            15,
+            "Restaste solo z (19 − 4 = 15), pero faltó restar y (7): x = 8."
+          ]
+        ]
+      ],
+      [
+        "x = 3 ; 2x + y = 11 ; x + y + z = 15: ¿cuánto vale z?",
+        7,
+        "Halla primero y usando x = 3, y luego reemplaza ambos para hallar z.",
+        "🪜 2(3) + y = 11 → y = 5. Luego 3 + 5 + z = 15.",
+        "3 + 5 + z = 15 → z = 7.",
+        [
+          [
+            5,
+            "5 es el valor de y. Ahora reemplaza x = 3 e y = 5 en la tercera: z = 15 − 8 = 7."
+          ],
+          [
+            12,
+            "Restaste solo x (15 − 3 = 12) sin restar y = 5: z = 7."
+          ]
+        ]
+      ],
+      [
+        "x + y = 8 ; y + z = 12 ; x + z = 10: ¿cuánto vale x + y + z?",
+        15,
+        "Suma las tres ecuaciones juntas y divide por 2.",
+        "🪜 Al sumar las tres aparece 2x + 2y + 2z = 8 + 12 + 10 = 30.",
+        "2(x + y + z) = 30 → x + y + z = 15.",
+        [
+          [
+            30,
+            "30 es el doble de la suma (2x + 2y + 2z). Divide por 2: x + y + z = 15."
+          ],
+          [
+            10,
+            "Dividiste por 3 en vez de por 2: cada letra aparece exactamente 2 veces, así que 30 ÷ 2 = 15."
+          ]
+        ]
+      ],
+      [
+        "x + y = 9 ; y + z = 15 ; x + z = 12: ¿cuánto vale z?",
+        9,
+        "Halla primero x + y + z sumando las tres ecuaciones y luego resta x + y = 9.",
+        "🪜 2(x + y + z) = 9 + 15 + 12 = 36 → x + y + z = 18. Ahora resta x + y = 9.",
+        "z = (x + y + z) − (x + y) = 18 − 9 = 9.",
+        [
+          [
+            18,
+            "18 es la suma x + y + z. Para despejar z resta x + y = 9: z = 9."
+          ],
+          [
+            6,
+            "6 es el valor de y (18 − 12). Se pregunta z: 18 − 9 = 9."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "x + y = 7 ; y + z = 11 ; x + z = 10: ¿cuánto vale x?",
+      3,
+      "Halla x + y + z sumando las tres ecuaciones y resta y + z = 11.",
+      "🪜 2(x + y + z) = 28 → x + y + z = 14. Resta y + z = 11.",
+      "x = 14 − 11 = 3.",
+      [
+        [
+          14,
+          "14 es x + y + z. Resta y + z = 11 para hallar x = 3."
+        ],
+        [
+          7,
+          "7 es el valor de z (14 − 7). Se pide x: 14 − 11 = 3."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "inecuaciones-exponenciales",
+    "since": "2026-12-15",
+    "title": "Inecuaciones exponenciales",
+    "subject": "matematica",
+    "grade": "3m",
+    "description": "FG-3M OA 3 · Igualar bases cuidando si la base sube o baja",
+    "concept": "Para resolver una inecuación exponencial (como 2ˣ > 16), iguala las bases en ambos lados igual que en una ecuación. Luego mira la base: si la base es mayor que 1 (crece), el sentido de la desigualdad se mantiene al bajar los exponentes (2ˣ > 2⁴ → x > 4). Pero si la base está entre 0 y 1 (como 1/2, que decrece al subir el exponente), el signo de la desigualdad SE DA VUELTA: (1/2)ˣ > (1/2)⁴ → x < 4.\nReferencia curricular (MINEDUC): https://www.curriculumnacional.cl/curriculum/3o-4o-medio/matematica/3-medio-fg/fg-3m-oa-3\nActividad original de socatres; practica aspectos del objetivo, no su cobertura completa.",
+    "examples": "2ˣ > 16 → 2ˣ > 2⁴ → x > 4 (menor entero: 5). Con base 1/2: (1/2)ˣ > 1/8 → (1/2)ˣ > (1/2)³ → x < 3 (se invierte; mayor entero: 2).",
+    "status": "published",
+    "questions": [
+      [
+        "2ˣ > 32: menor número entero que cumple",
+        6,
+        "Iguala las bases y escribe el menor entero estrictamente mayor que el borde.",
+        "📈 32 = 2⁵. Como la base 2 > 1, se mantiene el signo: x > 5.",
+        "x > 5: el menor entero que cumple es 6 (2⁶ = 64 > 32).",
+        [
+          [
+            5,
+            "Con x = 5 da 2⁵ = 32, que no es estrictamente mayor que 32. El menor entero es 6."
+          ],
+          [
+            4,
+            "2⁴ = 16 no supera a 32. Como x > 5, el menor entero es 6."
+          ]
+        ]
+      ],
+      [
+        "3ˣ ≤ 81: mayor número entero que cumple",
+        4,
+        "Iguala las bases en base 3 y escribe el mayor entero que cumple.",
+        "📈 81 = 3⁴. Como la base 3 > 1, se mantiene el signo: x ≤ 4.",
+        "x ≤ 4: como incluye el igual, el mayor entero es 4 (3⁴ = 81).",
+        [
+          [
+            3,
+            "El signo ≤ incluye el igual: 3⁴ = 81 sí cumple, así que el mayor entero es 4."
+          ],
+          [
+            5,
+            "3⁵ = 243 se pasa de 81. El mayor entero es 4."
+          ]
+        ]
+      ],
+      [
+        "2^(x + 1) > 64: menor número entero que cumple",
+        6,
+        "Reescribe 64 en base 2, baja la desigualdad y halla el menor entero.",
+        "📈 64 = 2⁶ → x + 1 > 6 → x > 5.",
+        "x > 5: el menor entero que cumple es 6.",
+        [
+          [
+            5,
+            "Con x = 5 queda 2^(5+1) = 64, que no es mayor que 64. El menor entero es 6."
+          ],
+          [
+            7,
+            "Con x = 6 ya da 2⁷ = 128 > 64, así que 6 es el menor entero."
+          ]
+        ]
+      ],
+      [
+        "(1/2)ˣ > 1/16: mayor número entero que cumple",
+        3,
+        "Atento a la base 1/2 (entre 0 y 1): iguala bases, invierte el signo y escribe el mayor entero.",
+        "📉 1/16 = (1/2)⁴. Como 0 < 1/2 < 1, el signo se da vuelta: x < 4.",
+        "x < 4: el mayor entero es 3 ((1/2)³ = 1/8 > 1/16).",
+        [
+          [
+            5,
+            "Olvidaste invertir el signo con base 1/2: (1/2)⁵ = 1/32 es MENOR que 1/16. Como x < 4, el mayor entero es 3."
+          ],
+          [
+            4,
+            "Con x = 4 da 1/16 (igual, no mayor). Como x < 4, el mayor entero es 3."
+          ]
+        ]
+      ]
+    ],
+    "review": [
+      "(1/3)ˣ ≥ 1/27: mayor número entero que cumple",
+      3,
+      "Iguala en base 1/3, invierte el signo de la desigualdad y escribe el mayor entero.",
+      "📉 1/27 = (1/3)³. Como la base 1/3 está entre 0 y 1, se invierte: x ≤ 3.",
+      "x ≤ 3: como incluye el igual, el mayor entero es 3.",
+      [
+        [
+          2,
+          "El signo ≥ incluye el igual: (1/3)³ = 1/27 sí cumple, así que el mayor entero es 3."
+        ],
+        [
+          4,
+          "(1/3)⁴ = 1/81 es menor que 1/27. Al invertir el signo queda x ≤ 3."
+        ]
+      ]
+    ]
   }
 ];

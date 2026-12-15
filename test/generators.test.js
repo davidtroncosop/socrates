@@ -1338,7 +1338,7 @@ function lote16Answer(expr, id) {
 }
 
 // Lote 15: objetivos que estaban cubiertos a medias.
-const LOTE15 = ["base-numeros-mil", "base-rectangulos-disenar", "inecuaciones-racionales", "sistemas-inecuaciones", "regla-de-tres-compuesta", "fracciones-complejas", "nubes-comparar"];
+const LOTE15 = ["base-numeros-mil", "base-rectangulos-disenar", "inecuaciones-racionales", "sistemas-inecuaciones", "regla-de-tres-compuesta", "fracciones-complejas", "elegir-razon-trig", "circunferencia-propiedades", "racionalizacion", "ecuaciones-exponenciales", "cuadrilateros-propiedades", "triangulos-propiedades", "diagonales-poligonos", "cubos-notables", "angulo-semi-inscrito", "decimales-periodicos", "cilindro-area", "rotaciones-plano", "promedio-tablas", "problemas-sistemas", "dominio-recorrido", "problemas-edades", "areas-sombreadas", "ecuaciones-logaritmicas", "ecuaciones-valor-absoluto", "ecuaciones-trigonometricas", "sistemas-3x3", "inecuaciones-exponenciales", "nubes-comparar"];
 function lote15Answer(expr, id) {
   let m;
   const n = (v) => Number(String(v).replace(/−/g, "-").replace(/\.(?=\d{3})/g, "").replace(",", "."));
@@ -1430,6 +1430,214 @@ function lote15Answer(expr, id) {
       }
       break;
     }
+    case "elegir-razon-trig": {
+      if ((m = stem.match(/^Ángulo (?:de \d+°|α conocido); conoces (el cateto opuesto|el cateto adyacente|la hipotenusa)(?: \(\d+ cm\))? y buscas (el cateto opuesto|el cateto adyacente|la hipotenusa)$/))) {
+        const pair = new Set([m[1], m[2]]);
+        if (pair.has("el cateto opuesto") && pair.has("la hipotenusa")) return 1;
+        if (pair.has("el cateto adyacente") && pair.has("la hipotenusa")) return 2;
+        return 3;
+      }
+      if (/^Rampa de \d+ m inclinada \d+° sobre el suelo; buscas su altura vertical$/.test(stem)) return 1;
+      if (/^Escalera de \d+ m apoyada a \d+° del suelo; buscas la distancia del pie al muro$/.test(stem)) return 2;
+      if (/^Árbol con sombra de \d+ m y sol a \d+° sobre el suelo; buscas la altura del árbol$/.test(stem)) return 3;
+      if ((m = stem.match(/Hipotenusa = (\d+), ¿opuesto\?$/))) return Number(m[1]) * 0.6;
+      if ((m = stem.match(/Hipotenusa = (\d+), ¿adyacente\?$/))) return Number(m[1]) * 0.8;
+      if ((m = stem.match(/Adyacente = (\d+), ¿opuesto\?$/))) return Number(m[1]) * 0.75;
+      if ((m = stem.match(/Opuesto = (\d+), ¿hipotenusa\?$/))) return Number(m[1]) / 0.6;
+      if ((m = stem.match(/Adyacente = (\d+), ¿hipotenusa\?$/))) return Number(m[1]) / 0.8;
+      if ((m = stem.match(/Opuesto = (\d+), ¿adyacente\?$/))) return Number(m[1]) / 0.75;
+      break;
+    }
+    case "circunferencia-propiedades": {
+      if ((m = stem.match(/^Desde un punto exterior P, la tangente PA mide (\d+) cm: ¿cuánto mide la otra tangente PB\?$/))) return Number(m[1]);
+      if ((m = stem.match(/^En una circunferencia, los arcos AB y CD miden ambos \d+°; si la cuerda AB mide (\d+) cm, ¿cuánto mide la cuerda CD\?$/))) return Number(m[1]);
+      if ((m = stem.match(/^Cuerdas paralelas AB y CD: arco AC = (\d+)°: ¿cuánto mide el arco BD\?$/))) return Number(m[1]);
+      if ((m = stem.match(/^Radio OT y tangente PT forman ángulo recto en T; si ∠OPT = (\d+)°, ¿cuánto mide ∠POT\?$/))) return 90 - Number(m[1]);
+      if ((m = stem.match(/^Radio OT = (\d+) cm y tangente PT = (\d+) cm \(ángulo recto en T\): distancia OP del centro a P$/))) return Math.hypot(Number(m[1]), Number(m[2]));
+      break;
+    }
+    case "racionalizacion": {
+      if ((m = stem.match(/^(\d+) \/ √(\d+) = \?√\d+$/))) return Number(m[1]) / Number(m[2]);
+      if ((m = stem.match(/^(\d+) \/ \((\d+)√(\d+)\) = \?√\d+$/))) return Number(m[1]) / (Number(m[2]) * Number(m[3]));
+      if ((m = stem.match(/^(\d+) \/ \(√(\d+) [−+] √(\d+)\) = \?\(√\d+ [−+] √\d+\)$/))) return Number(m[1]) / (Number(m[2]) - Number(m[3]));
+      break;
+    }
+    case "ecuaciones-exponenciales": {
+      if ((m = stem.match(/^(\d+)ˣ = (\d+)$/))) return Math.round((Math.log(Number(m[2])) / Math.log(Number(m[1]))) * 1e6) / 1e6;
+      if ((m = stem.match(/^(\d+)\^\(x ([+−]) (\d+)\) = (\d+)$/))) {
+        const e = Math.round(Math.log(Number(m[4])) / Math.log(Number(m[1])));
+        return m[2] === "+" ? e - Number(m[3]) : e + Number(m[3]);
+      }
+      if ((m = stem.match(/^(\d+)\^\(2x ([+−]) (\d+)\) = (\d+)$/))) {
+        const e = Math.round(Math.log(Number(m[4])) / Math.log(Number(m[1])));
+        return (m[2] === "+" ? e - Number(m[3]) : e + Number(m[3])) / 2;
+      }
+      break;
+    }
+    case "cuadrilateros-propiedades": {
+      if ((m = stem.match(/^Cuadrilátero con ángulos (\d+)°, (\d+)° y (\d+)°: cuarto ángulo$/))) return 360 - Number(m[1]) - Number(m[2]) - Number(m[3]);
+      if ((m = stem.match(/^Paralelogramo con un ángulo de (\d+)°: ángulo vecino$/))) return 180 - Number(m[1]);
+      if ((m = stem.match(/^Trapecio de bases (\d+) cm y (\d+) cm: base media$/))) return (Number(m[1]) + Number(m[2])) / 2;
+      if ((m = stem.match(/^Trapecio con base media (\d+) cm y base menor (\d+) cm: base mayor$/))) return 2 * Number(m[1]) - Number(m[2]);
+      break;
+    }
+    case "triangulos-propiedades": {
+      if ((m = stem.match(/^Triángulo con ángulos interiores de (\d+)° y (\d+)°: ángulo exterior opuesto$/))) return Number(m[1]) + Number(m[2]);
+      if ((m = stem.match(/^Triángulo isósceles con ángulo superior de (\d+)°: cada ángulo de la base$/))) return (180 - Number(m[1])) / 2;
+      if ((m = stem.match(/^Triángulo isósceles con ángulos basales de (\d+)°: ángulo superior$/))) return 180 - 2 * Number(m[1]);
+      if ((m = stem.match(/^Ángulo exterior de (\d+)° y un interior lejano de (\d+)°: el otro interior lejano$/))) return Number(m[1]) - Number(m[2]);
+      break;
+    }
+    case "diagonales-poligonos": {
+      if ((m = stem.match(/^Diagonales desde un vértice de un polígono de (\d+) lados$/))) return Number(m[1]) - 3;
+      if ((m = stem.match(/^Total de diagonales de un polígono de (\d+) lados$/))) return (Number(m[1]) * (Number(m[1]) - 3)) / 2;
+      if ((m = stem.match(/^Desde un vértice salen (\d+) diagonales: total de diagonales del polígono$/))) {
+        const d = Number(m[1]);
+        return ((d + 3) * d) / 2;
+      }
+      break;
+    }
+    case "cubos-notables": {
+      if ((m = stem.match(/^En \(x \+ (\d+)\)³, ¿cuál es el coeficiente de x²\?$/))) return 3 * Number(m[1]);
+      if ((m = stem.match(/^En \(x \+ (\d+)\)³, ¿cuál es el coeficiente de x\?$/))) return 3 * Number(m[1]) * Number(m[1]);
+      if ((m = stem.match(/^x³ − \d+ = \(x − (\d+)\)\(x² \+ \?x \+ \d+\)$/))) return Number(m[1]);
+      if ((m = stem.match(/^x³ \+ \d+ = \(x \+ (\d+)\)\(x² − \d+x \+ \?\)$/))) return Number(m[1]) * Number(m[1]);
+      break;
+    }
+    case "angulo-semi-inscrito": {
+      if ((m = stem.match(/^Ángulo semi-inscrito: arco de (\d+)°: ¿cuánto mide el ángulo\?$/))) return Number(m[1]) / 2;
+      if ((m = stem.match(/^Ángulo semi-inscrito de (\d+)°: ¿cuánto mide el arco que abarca\?$/))) return Number(m[1]) * 2;
+      if ((m = stem.match(/^Un ángulo semi-inscrito y uno inscrito abarcan el mismo arco; si el inscrito mide (\d+)°, ¿cuánto mide el semi-inscrito\?$/))) return Number(m[1]);
+      if ((m = stem.match(/^Arco de (\d+)° entre cuerda y tangente: ángulo semi-inscrito del otro lado \(suplementario\)$/))) return 180 - Number(m[1]) / 2;
+      break;
+    }
+    case "decimales-periodicos": {
+      if ((m = stem.match(/^(\d+),(\d)̄ = \?\/9$/))) return Number(m[1]) * 10 + Number(m[2]) - Number(m[1]);
+      if ((m = stem.match(/^(\d+),(\d)(\d)̄ = \?\/90$/))) {
+        const e = Number(m[1]), a = Number(m[2]), p = Number(m[3]);
+        return e * 100 + a * 10 + p - (e * 10 + a);
+      }
+      break;
+    }
+    case "cilindro-area": {
+      if ((m = stem.match(/^Cilindro de radio (\d+) cm y altura (\d+) cm: área lateral \(π = 3,14\)$/))) return Math.round(2 * 3.14 * Number(m[1]) * Number(m[2]) * 100) / 100;
+      if ((m = stem.match(/^Cilindro de radio (\d+) cm: área de las dos tapas juntas \(π = 3,14\)$/))) return Math.round(2 * 3.14 * Number(m[1]) ** 2 * 100) / 100;
+      if ((m = stem.match(/^Cilindro de radio (\d+) cm y altura (\d+) cm: área total \(π = 3,14\)$/))) return Math.round(2 * 3.14 * Number(m[1]) * (Number(m[1]) + Number(m[2])) * 100) / 100;
+      if ((m = stem.match(/^Cilindro sin tapa superior de radio (\d+) cm y altura (\d+) cm: área exterior \(π = 3,14\)$/))) return Math.round((3.14 * Number(m[1]) ** 2 + 2 * 3.14 * Number(m[1]) * Number(m[2])) * 100) / 100;
+      break;
+    }
+    case "rotaciones-plano": {
+      if ((m = stem.match(/^\((−?\d+), (−?\d+)\) rotado (90|270)° antihorario.*: ¿nueva ([xy])\?$/))) {
+        const [x, y] = [n(m[1]), n(m[2])];
+        if (m[3] === "90") return m[4] === "x" ? -y : x;
+        return m[4] === "x" ? y : -x;
+      }
+      break;
+    }
+    case "promedio-tablas": {
+      if ((m = stem.match(/^Intervalo \[(\d+), (\d+)\[: marca de clase$/))) return (Number(m[1]) + Number(m[2])) / 2;
+      if ((m = stem.match(/^Tabla de frecuencias: valor (\d+) \(f = (\d+)\) y valor (\d+) \(f = (\d+)\): promedio$/)))
+        return Math.round(((Number(m[1]) * Number(m[2]) + Number(m[3]) * Number(m[4])) / (Number(m[2]) + Number(m[4]))) * 100) / 100;
+      if ((m = stem.match(/^Tabla de frecuencias: valor (\d+) \(f = (\d+)\), valor (\d+) \(f = (\d+)\) y valor (\d+) \(f = (\d+)\): promedio$/)))
+        return Math.round(((Number(m[1]) * Number(m[2]) + Number(m[3]) * Number(m[4]) + Number(m[5]) * Number(m[6])) / (Number(m[2]) + Number(m[4]) + Number(m[6]))) * 100) / 100;
+      if ((m = stem.match(/^Intervalos: \[(\d+), (\d+)\[ \(f = (\d+)\) y \[(\d+), (\d+)\[ \(f = (\d+)\): promedio usando marcas de clase$/))) {
+        const m1 = (Number(m[1]) + Number(m[2])) / 2;
+        const m2 = (Number(m[4]) + Number(m[5])) / 2;
+        return Math.round(((m1 * Number(m[3]) + m2 * Number(m[6])) / (Number(m[3]) + Number(m[6]))) * 100) / 100;
+      }
+      break;
+    }
+    case "problemas-sistemas": {
+      if ((m = stem.match(/^Monedas de \$100 y \$500: (\d+) monedas suman \$([\d.]+): ¿cuántas son de \$(100|500)\?$/))) {
+        const y = (n(m[2]) - 100 * Number(m[1])) / 400;
+        return m[3] === "500" ? y : Number(m[1]) - y;
+      }
+      if ((m = stem.match(/^Billetes de \$1\.000 y \$5\.000: (\d+) billetes suman \$([\d.]+): ¿cuántos son de \$5\.000\?$/))) {
+        return (n(m[2]) - 1000 * Number(m[1])) / 4000;
+      }
+      if ((m = stem.match(/^Granja con gallinas \(2 patas\) y conejos \(4 patas\): (\d+) cabezas y (\d+) patas: ¿cuántos conejos hay\?$/))) {
+        return (Number(m[2]) - 2 * Number(m[1])) / 2;
+      }
+      if ((m = stem.match(/^Entradas adulto \(\$3\.000\) y niño \(\$1\.000\): (\d+) personas pagan \$([\d.]+): ¿cuántos adultos entraron\?$/))) {
+        return (n(m[2]) - 1000 * Number(m[1])) / 2000;
+      }
+      break;
+    }
+    case "dominio-recorrido": {
+      if ((m = stem.match(/^f\(x\) = \d+ \/ \(x ([+−]) (\d+)\): valor prohibido de x$/))) return m[1] === "−" ? Number(m[2]) : -Number(m[2]);
+      if ((m = stem.match(/^f\(x\) = \d+ \/ \((\d+)x ([+−]) (\d+)\): valor prohibido de x$/))) return (m[2] === "−" ? Number(m[3]) : -Number(m[3])) / Number(m[1]);
+      if ((m = stem.match(/^g\(x\) = √\(x − (\d+)\): menor valor de x en el dominio$/))) return Number(m[1]);
+      if ((m = stem.match(/^h\(x\) = x² \+ (\d+): menor valor del recorrido \(y del dominio de h⁻¹\)$/))) return Number(m[1]);
+      break;
+    }
+    case "problemas-edades": {
+      if ((m = stem.match(/^Hoy Sofía tiene (\d+) años más que Pedro y sus edades suman (\d+): ¿edad actual de Pedro\?$/))) return (Number(m[2]) - Number(m[1])) / 2;
+      if ((m = stem.match(/^Hoy [A-Za-zÁÉÍÓÚáéíóúñ]+ tiene el triple de la edad de [A-Za-zÁÉÍÓÚáéíóúñ]+; en (\d+) años (?:[A-Za-zÁÉÍÓÚáéíóúñ]+ )?tendrá el doble: ¿edad actual de [A-Za-zÁÉÍÓÚáéíóúñ]+\?$/))) return Number(m[1]);
+      if ((m = stem.match(/^Hoy un padre tiene (\d+) años y su hijo (\d+): ¿en cuántos años el padre tendrá el doble de la edad del hijo\?$/))) return Number(m[1]) - 2 * Number(m[2]);
+      if ((m = stem.match(/^Hace (\d+) años Camila tenía el doble de la edad de Diego; hoy sus edades suman (\d+): ¿edad actual de Diego\?$/))) return (Number(m[2]) - 2 * Number(m[1])) / 3 + Number(m[1]);
+      break;
+    }
+    case "areas-sombreadas": {
+      if ((m = stem.match(/^Rectángulo de (\d+) cm por (\d+) cm con un cuadrado blanco de lado (\d+) cm adentro: área sombreada$/))) return Number(m[1]) * Number(m[2]) - Number(m[3]) ** 2;
+      if ((m = stem.match(/^Rectángulo de (\d+) cm por (\d+) cm menos triángulo de base (\d+) cm y altura (\d+) cm: área sombreada$/))) return Number(m[1]) * Number(m[2]) - (Number(m[3]) * Number(m[4])) / 2;
+      if ((m = stem.match(/^Cuadrado de lado (\d+) cm con círculo inscrito de radio (\d+) cm adentro: área de las esquinas sombreadas \(π = 3,14\)$/))) return Math.round((Number(m[1]) ** 2 - 3.14 * Number(m[2]) ** 2) * 100) / 100;
+      if ((m = stem.match(/^Corona circular de radio mayor R = (\d+) cm y radio menor r = (\d+) cm: área sombreada \(π = 3,14\)$/))) return Math.round(3.14 * (Number(m[1]) ** 2 - Number(m[2]) ** 2) * 100) / 100;
+      break;
+    }
+    case "ecuaciones-logaritmicas": {
+      const subVal = { "₂": 2, "₃": 3, "₄": 4, "₅": 5 };
+      if ((m = stem.match(/^log([₂₃₄₅])\(x\) = (\d+)$/))) return subVal[m[1]] ** Number(m[2]);
+      if ((m = stem.match(/^log([₂₃₄₅])\(x ([+−]) (\d+)\) = (\d+)$/))) return subVal[m[1]] ** Number(m[4]) + (m[2] === "+" ? -Number(m[3]) : Number(m[3]));
+      if ((m = stem.match(/^log([₂₃₄₅])\((\d+)x ([+−]) (\d+)\) = (\d+)$/))) return (subVal[m[1]] ** Number(m[5]) + (m[3] === "−" ? Number(m[4]) : -Number(m[4]))) / Number(m[2]);
+      if ((m = stem.match(/^log\(x\) \+ log\((\d+)\) = log\((\d+)\)$/))) return Number(m[2]) / Number(m[1]);
+      break;
+    }
+    case "ecuaciones-valor-absoluto": {
+      if ((m = stem.match(/^\|x ([+−]) (\d+)\| = (\d+): solución (mayor|menor)$/))) {
+        const center = m[1] === "−" ? Number(m[2]) : -Number(m[2]);
+        return m[4] === "mayor" ? center + Number(m[3]) : center - Number(m[3]);
+      }
+      if ((m = stem.match(/^\|(\d+)x ([+−]) (\d+)\| = (\d+): solución (mayor|menor)$/))) {
+        const [a, b, c] = [Number(m[1]), m[2] === "+" ? Number(m[3]) : -Number(m[3]), Number(m[4])];
+        return m[5] === "mayor" ? (c - b) / a : (-c - b) / a;
+      }
+      break;
+    }
+    case "ecuaciones-trigonometricas": {
+      const solveTrig = (fn, ratio) => {
+        if (fn === "sen" && Math.abs(ratio - 0.5) < 1e-9) return 30;
+        if (fn === "cos" && Math.abs(ratio - 0.5) < 1e-9) return 60;
+        if (fn === "tan" && Math.abs(ratio - 1) < 1e-9) return 45;
+        return null;
+      };
+      if ((m = stem.match(/^(\d+) · (sen|cos|tan) x = (\d+) \(x en \[0°, 90°\]\): ¿valor de x en grados\?$/))) return solveTrig(m[2], Number(m[3]) / Number(m[1]));
+      if ((m = stem.match(/^(?:(\d+) · )?(sen|cos|tan) x − (\d+) = 0 \(x en \[0°, 90°\]\): ¿valor de x en grados\?$/))) return solveTrig(m[2], Number(m[3]) / Number(m[1] || 1));
+      if ((m = stem.match(/^(\d+) · (sen|cos|tan) x \+ (\d+) = (\d+) \(x en \[0°, 90°\]\): ¿valor de x en grados\?$/))) return solveTrig(m[2], (Number(m[4]) - Number(m[3])) / Number(m[1]));
+      if ((m = stem.match(/^(\d+) · sen x = (\d+): segunda solución en \[90°, 180°\] en grados$/))) return 180 - solveTrig("sen", Number(m[2]) / Number(m[1]));
+      if ((m = stem.match(/^(\d+) · cos x = (\d+): segunda solución en \[270°, 360°\] en grados$/))) return 360 - solveTrig("cos", Number(m[2]) / Number(m[1]));
+      if ((m = stem.match(/^(\d+) · tan x = (\d+): segunda solución en \[180°, 270°\] en grados$/))) return 180 + solveTrig("tan", Number(m[2]) / Number(m[1]));
+      break;
+    }
+    case "sistemas-3x3": {
+      if ((m = stem.match(/^z = (\d+) ; y \+ z = (\d+) ; x \+ y \+ z = (\d+): ¿cuánto vale x\?$/))) return Number(m[3]) - Number(m[2]);
+      if ((m = stem.match(/^x = (\d+) ; (\d+)x \+ y = (\d+) ; x \+ y \+ z = (\d+): ¿cuánto vale z\?$/))) return Number(m[4]) - Number(m[1]) - (Number(m[3]) - Number(m[2]) * Number(m[1]));
+      if ((m = stem.match(/^x \+ y = (\d+) ; y \+ z = (\d+) ; x \+ z = (\d+): ¿cuánto vale x \+ y \+ z\?$/))) return (Number(m[1]) + Number(m[2]) + Number(m[3])) / 2;
+      if ((m = stem.match(/^x \+ y = (\d+) ; y \+ z = (\d+) ; x \+ z = (\d+): ¿cuánto vale ([xyz])\?$/))) {
+        const sum = (Number(m[1]) + Number(m[2]) + Number(m[3])) / 2;
+        return m[4] === "x" ? sum - Number(m[2]) : m[4] === "y" ? sum - Number(m[3]) : sum - Number(m[1]);
+      }
+      break;
+    }
+    case "inecuaciones-exponenciales": {
+      if ((m = stem.match(/^(\d+)ˣ > (\d+): menor número entero que cumple$/))) return integers.find((x) => Number(m[1]) ** x > Number(m[2]));
+      if ((m = stem.match(/^(\d+)ˣ ≤ (\d+): mayor número entero que cumple$/))) return integers.findLast((x) => Number(m[1]) ** x <= Number(m[2]));
+      if ((m = stem.match(/^(\d+)\^\(x \+ (\d+)\) > (\d+): menor número entero que cumple$/))) return integers.find((x) => Number(m[1]) ** (x + Number(m[2])) > Number(m[3]));
+      if ((m = stem.match(/^\(1\/(\d+)\)ˣ (>|≥) 1\/(\d+): mayor número entero que cumple$/))) {
+        const [b, op, val] = [Number(m[1]), m[2], Number(m[3])];
+        return integers.findLast((x) => (op === ">" ? b ** x < val : b ** x <= val));
+      }
+      break;
+    }
     case "nubes-comparar": {
       if ((m = stem.match(/^Grupo A: y = ([\d,]*)x \+ 2; grupo B: y = ([\d,]*)x \+ 2\./))) {
         const [a, b] = [n(m[1] || "1"), n(m[2] || "1")];
@@ -1513,7 +1721,7 @@ test("every generator yields valid, exact questions at every level", () => {
         // Respuestas exactas: enteros, salvo la lección de decimales (hasta centésimas).
         // Respuestas exactas: enteros, salvo decimales (hasta centésimas) y fracciones.
         if (id.startsWith("fracciones-") || ["base-fracciones-recta", "base-decimales-comparar", "inversa-formula", "potencias-racionales", "arboles-probabilidad", "potencias-negativas","probabilidad-teorica", "frecuencias", "racionales-mult", "racionales-operatoria", "sectores-circulares", "reglas-probabilidad", "galton", "trigonometria", "variable-aleatoria", "permutaciones", "ecuacion-cuadratica", "funcion-cuadratica", "vectores", "complejos", "complejos-mult", "probabilidad-condicional", "dispersion", "binomial", "funcion-potencia", "funciones-trigonometricas", "normal", "limites", "graficos-enganosos", "logaritmo-base", "numero-e", "base-longitud", "base-tiempo", "base-masa", "problemas-recetas"].includes(id)) assert.ok((q[1] > 0 || ["inversa-formula", "racionales-mult", "ecuacion-cuadratica", "funcion-cuadratica", "vectores", "complejos", "complejos-mult", "funcion-potencia", "funciones-trigonometricas", "normal", "limites", "graficos-enganosos", "logaritmo-base", "numero-e"].includes(id)) && Number.isFinite(q[1]), `${id}: ${q[0]} → ${q[1]}`);
-        else assert.ok(Math.abs(q[1] * 100 - Math.round(q[1] * 100)) < 1e-6 && (["base-decimales", "volumen", "cono-area", "segmentos-circulares", "decimales-mult", "fracciones-mixtos", "crecimiento-exponencial", "cono", "homotecia", "cambio-porcentual", "esfera", "funcion-inversa"].includes(id) || Number.isInteger(q[1])), `${id}: ${q[0]} → ${q[1]}`);
+        else assert.ok(Math.abs(q[1] * 100 - Math.round(q[1] * 100)) < 1e-6 && (["base-decimales", "volumen", "cono-area", "cilindro-area", "areas-sombreadas", "segmentos-circulares", "decimales-mult", "fracciones-mixtos", "crecimiento-exponencial", "cono", "homotecia", "cambio-porcentual", "esfera", "funcion-inversa", "ecuaciones-exponenciales", "promedio-tablas"].includes(id) || Number.isInteger(q[1])), `${id}: ${q[0]} → ${q[1]}`);
         assert.doesNotMatch(q.join(" "), /NaN|undefined|\+ -|--/, id);
         checkAnswer(id, q);
       }

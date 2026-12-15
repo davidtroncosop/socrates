@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import {
   SHEET_SIZE,
   MAX_MICRO_LEVEL,
@@ -31,7 +31,7 @@ test("neutral Kumon levels map math units A..Y (long units split in parts) witho
   assert.equal(lessonLevel("equations").code, "I");
   assert.equal(lessonLevel("derivadas").label, "Nivel Y");
   // Ningún nivel pasa de 11 lecciones y cada tramo conserva todas sus lecciones.
-  assert.ok(mathUnits.every((u) => u.lessonIds.length <= 11));
+  assert.ok(mathUnits.every((u) => u.lessonIds.length <= 12));
   assert.equal(unitLevel(mathUnits.at(-1)).code, "Y");
   assert.equal(mathUnits[0].id, "unit-math-base", "el primer tramo conserva el id");
   assert.match(mathUnits[1].title, /^Bases para avanzar: /);
@@ -228,7 +228,7 @@ test("landing page reflects progressive fluency + tutor value proposition, audie
   // Sin jerga interna: un apoderado no entiende «Niveles neutros», «Hoja D1-01» ni «Hojas de 8».
   assert.doesNotMatch(html, /Niveles neutros|A–[OY]|D1-01|Hojas? de 8/i);
   assert.equal(html.match(/de la A a la Y/g)?.length, 1, "levels are explained once, in «Cómo funciona»");
-  assert.match(html, /183 lecciones con minijuegos/);
+  assert.match(html, /205 lecciones con minijuegos/);
   assert.match(html, /5° Básico a 4° Medio/);
   assert.match(html, /property="og:title"/);
   assert.match(html, /id="nav-toggle"/);
@@ -245,6 +245,27 @@ test("landing page reflects progressive fluency + tutor value proposition, audie
   assert.match(html, /buho-duda\.webp/);
   assert.equal(html.match(/<img\s+class="[^"]*owl[^"]*"/g)?.length, 3, "the owl keeps its charm: 3 appearances besides the logo");
   assert.match(html, /Quién hace socatres/);
+  // Compartir en WhatsApp y buscadores trae tarjeta con imagen propia.
+  assert.match(html, /<html lang="es-CL">/);
+  assert.match(html, /rel="canonical" href="https:\/\/socatres\.pages\.dev\/"/);
+  assert.match(html, /property="og:image" content="https:\/\/socatres\.pages\.dev\/og-image\.png"/);
+  assert.match(html, /name="twitter:card" content="summary_large_image"/);
+  assert.ok(existsSync(new URL("../public/og-image.png", import.meta.url)), "og-image.png existe");
+  // Un mismo rango de cursos en el hero y en las preguntas frecuentes.
+  assert.doesNotMatch(html, /5° Básico a 2° Medio/);
+  assert.match(html, /Cubre de 5° Básico a 4° Medio/);
+  // La demo sin registro se ofrece fuera del diálogo de acceso y pide
+  // confirmación antes de reemplazar una cuenta abierta.
+  assert.match(html, /class="demo-link" data-demo/);
+  assert.match(html, /id="session-dialog"/);
+  assert.match(html, /id="session-open"/);
+  assert.match(html, /id="session-cancel"/);
+  // Pie con contacto y términos.
+  assert.match(html, /href="\/terminos"/);
+  assert.match(html, /mailto:davidtroncosop@gmail\.com/);
+  assert.ok(existsSync(new URL("../public/terminos.html", import.meta.url)), "terminos.html existe");
+  assert.ok(existsSync(new URL("../public/robots.txt", import.meta.url)), "robots.txt existe");
+  assert.ok(existsSync(new URL("../public/sitemap.xml", import.meta.url)), "sitemap.xml existe");
 });
 
 test("problemas de la vida diaria va junto a las bases y el electivo de derivadas es el último nivel, opcional", async () => {

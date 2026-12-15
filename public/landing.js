@@ -172,41 +172,51 @@ if (schoolForm) {
 $("#close-login").onclick = () => dialog.close();
 $("#cancel-login").onclick = () => dialog.close();
 
-$("#demo-login").onclick = () => {
-  try {
-    startSession(localStorage, Date.now(), "student");
-    location.assign(destination("student"));
-  } catch {
-    error.textContent = storageError;
-  }
-};
-const demoTeacherBtn = $("#demo-teacher-login");
-if (demoTeacherBtn) {
-  demoTeacherBtn.onclick = () => {
-    try {
-      startSession(localStorage, Date.now(), "teacher");
-      location.assign("./aprender#sala");
-    } catch {
-      error.textContent = storageError;
-    }
-  };
-}
-document.querySelectorAll("[data-teacher-demo]").forEach((btn) => {
-  btn.onclick = () => {
-    const existing = getSession();
-    if (existing?.role === "teacher") {
-      location.assign("./aprender#sala");
+// Demo sin registro. Si en este navegador hay una cuenta abierta, se avisa
+// antes de reemplazar la sesión: la cuenta no se borra, pero la sesión local sí.
+const sessionDialog = $("#session-dialog");
+let pendingDemoRole = "student";
+function openDemo(role, replace = false) {
+  const existing = getSession();
+  if (existing && !replace) {
+    if (existing.role === role) {
+      location.assign(role === "teacher" ? "./aprender#sala" : destination("student"));
       return;
     }
-    try {
-      startSession(localStorage, Date.now(), "teacher");
-      location.assign("./aprender#sala");
-    } catch {
-      show("panel-demo");
-      dialog.showModal();
-      error.textContent = storageError;
+    if (existing.mode === "account") {
+      pendingDemoRole = role;
+      $("#session-title").textContent =
+        role === "teacher" ? "Abrir la demo docente" : "Abrir la demo de estudiante";
+      $("#session-text").textContent =
+        "Estás con tu cuenta abierta en este navegador. La demo reemplaza la sesión mientras la usas; tu cuenta no se borra y puedes volver a entrar cuando quieras.";
+      $("#session-open-label").textContent =
+        role === "teacher" ? "Abrir demo docente" : "Abrir demo de estudiante";
+      sessionDialog.showModal();
+      return;
     }
-  };
+  }
+  try {
+    startSession(localStorage, Date.now(), role);
+    location.assign(role === "teacher" ? "./aprender#sala" : destination("student"));
+  } catch {
+    show("panel-demo");
+    dialog.showModal();
+    error.textContent = storageError;
+  }
+}
+$("#session-open").onclick = () => {
+  sessionDialog.close();
+  openDemo(pendingDemoRole, true);
+};
+$("#session-cancel").onclick = () => sessionDialog.close();
+$("#close-session").onclick = () => sessionDialog.close();
+$("#demo-login").onclick = () => openDemo("student");
+$("#demo-teacher-login").onclick = () => openDemo("teacher");
+document.querySelectorAll("[data-demo]").forEach((btn) => {
+  btn.onclick = () => openDemo("student");
+});
+document.querySelectorAll("[data-teacher-demo]").forEach((btn) => {
+  btn.onclick = () => openDemo("teacher");
 });
 
 // Tras registrarse o recuperar, se muestra el código antes de entrar.

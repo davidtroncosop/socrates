@@ -13,7 +13,7 @@ export const SUBJECTS = ["matematica", "lenguaje"];
 export const CONTENT_KEY = "socatres.content.v1";
 export const LEGACY_CONTENT_KEY = "tutorai.content.v1";
 // Cabe el currículo completo de 6° Básico a 4° Medio, con espacio para más.
-export const MAX_LESSONS = 200;
+export const MAX_LESSONS = 250;
 const reviews = [
   [
     "5x + 4 = 39",

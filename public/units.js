@@ -90,7 +90,7 @@ const BASE_UNITS = [
     concepts: "Medir es contar unidades: grados para los ángulos, cuadraditos para el área y cubitos para el volumen. En triángulos rectángulos, el Teorema de Pitágoras (a² + b² = c²) relaciona catetos con hipotenusa.",
     rule: "📐 Dibuja primero: anota las medidas en la figura y decide si cuentas grados, cuadraditos o cubitos antes de usar una fórmula.",
     notebookTip: "Dibuja siempre la figura en tu cuaderno anotando las medidas conocidas en cada lado antes de calcular fórmulas.",
-    lessonIds: ["angulos", "angulos-paralelas", "triangulos-clasificar", "teselados", "angulos-poligonos", "construcciones", "plano-cartesiano", "isometrias", "area-superficie", "area-triangulos", "area-trapecio", "circulos", "volumen", "pitagoras", "pitagoras-3d"],
+    lessonIds: ["angulos", "angulos-paralelas", "triangulos-clasificar", "triangulos-propiedades", "teselados", "angulos-poligonos", "diagonales-poligonos", "cuadrilateros-propiedades", "construcciones", "plano-cartesiano", "isometrias", "rotaciones-plano", "area-superficie", "area-triangulos", "area-trapecio", "circulos", "areas-sombreadas", "volumen", "cilindro-area", "pitagoras", "pitagoras-3d"],
   },
   {
     id: "unit-math-datos",
@@ -103,7 +103,7 @@ const BASE_UNITS = [
     concepts: "Los datos se ordenan en tablas y gráficos para compararlos. La probabilidad mide qué tan posible es algo: casos favorables ÷ casos posibles.",
     rule: "📊 Compara con el total: una cantidad sola dice poco; dividida por el total se puede comparar.",
     notebookTip: "Haz una tabla con lo que cuentas antes de calcular promedios, porcentajes o probabilidades.",
-    lessonIds: ["graficos", "tallo-hojas", "graficos-enganosos", "frecuencias", "promedio", "cuartiles", "diagrama-cajon", "muestreo", "probabilidad-experimental", "probabilidad-teorica", "combinatoria"],
+    lessonIds: ["graficos", "tallo-hojas", "graficos-enganosos", "frecuencias", "promedio", "promedio-tablas", "cuartiles", "diagrama-cajon", "muestreo", "probabilidad-experimental", "probabilidad-teorica", "combinatoria"],
   },
   {
     id: "unit-math-4",
@@ -116,7 +116,7 @@ const BASE_UNITS = [
     concepts: "Las potencias representan multiplicaciones reiteradas de una base. La función afín f(x) = mx + n modela fenómenos con tasa de cambio constante (m) y punto de partida (n).",
     rule: "📈 Modelamiento algebraico: Define con precisión la variable independiente (x) y la dependiente (y) antes de plantear la ecuación.",
     notebookTip: "Crea una pequeña tabla de valores (x versus y) en tu cuaderno para comprobar la tasa de variación antes de responder.",
-    lessonIds: ["potencias-10", "potencias", "raices", "potencias-negativas", "potencias-racionales", "notacion-cientifica", "crecimiento-exponencial", "racionales-propiedades", "racionales-operatoria", "funcion", "recta-pendiente", "notables", "factorizacion", "completar-cuadrado", "despejar-formulas", "problemas", "sistemas", "sistemas-metodos", "funcion-dos-variables", "rectas-ax-by"],
+    lessonIds: ["potencias-10", "potencias", "raices", "potencias-negativas", "potencias-racionales", "notacion-cientifica", "crecimiento-exponencial", "racionales-propiedades", "decimales-periodicos", "racionales-operatoria", "funcion", "recta-pendiente", "notables", "factorizacion", "cubos-notables", "completar-cuadrado", "despejar-formulas", "problemas", "sistemas", "sistemas-metodos", "problemas-sistemas", "problemas-edades", "sistemas-3x3", "funcion-dos-variables", "rectas-ax-by"],
   },
   {
     id: "unit-math-1m-geo",
@@ -142,7 +142,7 @@ const BASE_UNITS = [
     concepts: "Potencias, raíces y logaritmos son tres caras de lo mismo: 2³ = 8, ∛8 = 2 y log₂ 8 = 3. En la función cuadrática, la x al cuadrado dibuja una parábola.",
     rule: "🔁 Deshaz en orden contrario: la raíz deshace la potencia, el logaritmo encuentra el exponente y la función inversa recorre la máquina al revés.",
     notebookTip: "Escribe la misma relación de las tres formas: potencia, raíz y logaritmo.",
-    lessonIds: ["irracionales", "raices-simplificar", "raices-enesimas", "logaritmos", "logaritmo-base", "logaritmos-propiedades", "funcion-cuadratica", "parabola-canonica", "ecuacion-cuadratica", "ecuacion-completar", "ecuacion-formula", "problemas-cuadraticas", "funcion-inversa", "inversa-formula", "cambio-porcentual", "cambio-recursivo"],
+    lessonIds: ["irracionales", "raices-simplificar", "racionalizacion", "raices-enesimas", "ecuaciones-exponenciales", "logaritmos", "logaritmo-base", "logaritmos-propiedades", "ecuaciones-logaritmicas", "funcion-cuadratica", "parabola-canonica", "ecuacion-cuadratica", "ecuacion-completar", "ecuacion-formula", "problemas-cuadraticas", "funcion-inversa", "inversa-formula", "dominio-recorrido", "cambio-porcentual", "cambio-recursivo"],
   },
   {
     id: "unit-math-2m-geo",
@@ -155,7 +155,7 @@ const BASE_UNITS = [
     concepts: "En un triángulo rectángulo, las razones entre lados (seno, coseno, tangente) dependen solo del ángulo. Para contar órdenes, cada lugar tiene una opción menos.",
     rule: "📐 Con el mismo ángulo, la razón no cambia con el tamaño: Seno = Opuesto ÷ Hipotenusa, Coseno = Adyacente ÷ Hipotenusa, Tangente = Opuesto ÷ Adyacente.",
     notebookTip: "Marca en el triángulo cuál es el lado opuesto, el adyacente y la hipotenusa antes de calcular.",
-    lessonIds: ["esfera", "trigonometria", "angulos-razones", "trigonometria-aplicada", "vectores-trig", "variable-aleatoria", "permutaciones", "probabilidad-sociedad"],
+    lessonIds: ["esfera", "trigonometria", "angulos-razones", "elegir-razon-trig", "trigonometria-aplicada", "vectores-trig", "variable-aleatoria", "permutaciones", "probabilidad-sociedad"],
   },
   {
     id: "unit-math-3m",
@@ -168,7 +168,7 @@ const BASE_UNITS = [
     concepts: "Los números complejos agregan i, con i² = −1. Para decidir con datos, no basta el promedio: también importa qué tan repartidos están y qué información ya sabes.",
     rule: "🔍 Antes de calcular, pregúntate qué sabes: en la probabilidad condicional, el total son solo los casos que cumplen lo que ya sabes.",
     notebookTip: "Haz una tabla o un diagrama con los casos antes de calcular probabilidades.",
-    lessonIds: ["complejos", "complejos-mult", "complejos-division", "dispersion", "probabilidad-condicional", "modelos-exp-log", "numero-e", "circunferencia-angulos", "circunferencia-secantes"],
+    lessonIds: ["complejos", "complejos-mult", "complejos-division", "dispersion", "probabilidad-condicional", "modelos-exp-log", "inecuaciones-exponenciales", "numero-e", "circunferencia-propiedades", "circunferencia-angulos", "angulo-semi-inscrito", "circunferencia-secantes"],
   },
   {
     id: "unit-math-4m",
@@ -181,7 +181,7 @@ const BASE_UNITS = [
     concepts: "Las decisiones de dinero se apoyan en porcentajes: interés, CAE, IVA y descuentos del sueldo. En el azar, la binomial cuenta éxitos y la normal describe la campana.",
     rule: "💰 Compara siempre lo que pagas en total con lo que recibes: la diferencia es el costo real.",
     notebookTip: "Anota cada porcentaje como número (19 % = 0,19) antes de multiplicar.",
-    lessonIds: ["interes-simple", "interes-compuesto", "credito", "sueldo-impuestos", "ipc-uf", "binomial", "normal", "funcion-potencia", "funciones-trigonometricas", "geometria-analitica", "sistemas-inecuaciones"],
+    lessonIds: ["interes-simple", "interes-compuesto", "credito", "sueldo-impuestos", "ipc-uf", "binomial", "normal", "funcion-potencia", "funciones-trigonometricas", "ecuaciones-trigonometricas", "geometria-analitica", "sistemas-inecuaciones"],
   },
   {
     id: "unit-math-electivo",
@@ -197,7 +197,7 @@ const BASE_UNITS = [
     concepts: "El cálculo estudia el cambio. El límite dice a qué valor se acerca una función, la derivada mide qué tan rápido cambia y la integral suma lo acumulado: el área bajo la curva.",
     rule: "🎯 Primero simplifica: factoriza antes de calcular un límite y usa las reglas de derivación antes de reemplazar.",
     notebookTip: "Dibuja la función y marca el punto o el área que te piden antes de calcular.",
-    lessonIds: ["valor-absoluto", "composicion", "limites", "derivadas", "integrales"],
+    lessonIds: ["valor-absoluto", "ecuaciones-valor-absoluto", "composicion", "limites", "derivadas", "integrales"],
   },
   {
     id: "unit-lang-1",
@@ -252,22 +252,22 @@ const PARTS = {
     ["Formas, gráficos y azar", 9],
   ],
   "unit-math-3": [
-    ["Ángulos y figuras", 8],
-    ["Áreas, volumen y Pitágoras", 7],
+    ["Ángulos y figuras", 12],
+    ["Áreas, volumen y Pitágoras", 9],
   ],
   "unit-math-4": [
-    ["Potencias y raíces", 9],
-    ["Funciones y factorización", 6],
-    ["Problemas y sistemas", 5],
+    ["Potencias y raíces", 10],
+    ["Funciones y factorización", 7],
+    ["Problemas y sistemas", 8],
   ],
   "unit-math-1m-geo": [
     ["Círculo, cono y semejanza", 10],
     ["Datos y azar", 6],
   ],
   "unit-math-2m-alg": [
-    ["Raíces y logaritmos", 6],
+    ["Raíces y logaritmos", 9],
     ["Función y ecuación cuadrática", 6],
-    ["Función inversa y cambio", 4],
+    ["Función inversa y cambio", 5],
   ],
 };
 

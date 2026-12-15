@@ -30,11 +30,11 @@ const videoSpokenAndVisible = (v) =>
     .map((b) => [b.say, b.caption ?? "", b.eq ?? "", b.visual?.title ?? "", JSON.stringify(b.visual?.items ?? ""), JSON.stringify(b.visual?.lines ?? "")].join(" "))
     .join("\n");
 
-test("catálogo base y currículo (193/193): validación limpia, 181 pies MINEDUC intactos y cero fugas en forStudent()", () => {
-  assert.equal(lessons.length, 193);
-  assert.equal(lessons.filter((l) => l.subject === "matematica").length, 183);
+test("catálogo base y currículo (215/215): validación limpia, 203 pies MINEDUC intactos y cero fugas en forStudent()", () => {
+  assert.equal(lessons.length, 215);
+  assert.equal(lessons.filter((l) => l.subject === "matematica").length, 205);
   assert.equal(lessons.filter((l) => l.subject === "lenguaje").length, 10);
-  assert.equal(curriculumLessons.length, 181);
+  assert.equal(curriculumLessons.length, 203);
 
   for (const l of curriculumLessons) {
     assert.ok(l.concept.includes(MINEDUC_FOOTER), `${l.id}: falta pie legal MINEDUC`);
@@ -87,10 +87,10 @@ test("METAPHORS (190/190): cobertura exacta, nombres únicos de 2–8 palabras, 
     assert.ok(iconOf(id).length > 0, `${id}: iconOf vacío`);
     assert.ok(toneOf(id).length > 0, `${id}: toneOf vacío`);
   }
-  assert.equal(seenNames.size, 193);
+  assert.equal(seenNames.size, 215);
 });
 
-test("HOOKS en coach.js (193/193): ganchos de predicción únicos, ≤22 palabras, con una pregunta en español y sin códigos MINEDUC", () => {
+test("HOOKS en coach.js (215/215): ganchos de predicción únicos, ≤22 palabras, con una pregunta en español y sin códigos MINEDUC", () => {
   const hIds = Object.keys(HOOKS);
   assert.deepEqual(
     lessonIds.filter((id) => !(id in HOOKS)),
@@ -116,10 +116,10 @@ test("HOOKS en coach.js (193/193): ganchos de predicción únicos, ≤22 palabra
     assert.ok(!seen.has(h), `${l.id}: hook duplicado con ${seen.get(h)}`);
     seen.set(h, l.id);
   }
-  assert.equal(seen.size, 193);
+  assert.equal(seen.size, 215);
 });
 
-test("lesson-notes.js (193/193): regla memorable no vacía por lección, sin códigos MINEDUC y ningún bucket > 5", () => {
+test("lesson-notes.js (215/215): regla memorable no vacía por lección, sin códigos MINEDUC y ningún bucket > 5", () => {
   const ruled = ruledLessonIds();
   assert.equal(new Set(ruled).size, ruled.length, "sin IDs duplicados en RULE_OF");
   assert.deepEqual(
@@ -194,9 +194,9 @@ test("guiones de video (190/190): importación limpia, estructura, visual.type v
     .readdirSync(path.join(ROOT, "video/lessons"))
     .filter((f) => f.endsWith(".mjs") && f !== "index.mjs")
     .sort();
-  assert.equal(files.length, 193, "existen exactamente 193 archivos en video/lessons/*.mjs");
-  assert.equal(videoLessons.length, 193, "video/lessons/index.mjs exporta 193 lecciones");
-  assert.equal(videoById.size, 193, "sin IDs duplicados en video/lessons/index.mjs");
+  assert.equal(files.length, 215, "existen exactamente 215 archivos en video/lessons/*.mjs");
+  assert.equal(videoLessons.length, 215, "video/lessons/index.mjs exporta 215 lecciones");
+  assert.equal(videoById.size, 215, "sin IDs duplicados en video/lessons/index.mjs");
   assert.deepEqual(
     lessonIds.filter((id) => !videoById.has(id)),
     [],

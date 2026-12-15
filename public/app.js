@@ -1460,6 +1460,8 @@ const wordsPending = (l) => {
   const unitId = unitIdOf(l.id);
   return WORDS.beforeSection && unitId && sectionTerms(unitId).length && !(state.words ?? []).includes(unitId) && !state.completed.includes(l.id) ? unitId : null;
 };
+const WORD_SPEAKER_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+const WORD_CHEVRON_SVG = `<svg class="words-mini-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`;
 function wordsView(unitId, nextLesson = null) {
   const unit = UNIT_DEFINITIONS.find((u) => u.id === unitId);
   const terms = sectionTerms(unitId);
@@ -1469,30 +1471,65 @@ function wordsView(unitId, nextLesson = null) {
     state.words = [...(state.words ?? []), unitId];
     save();
   }
+  const lvl = unitLevel(unit);
   const go = nextLesson ? button("Entendido, a la lección →", `lesson-go:${nextLesson}`, "primary") : button("Volver a mi ruta", "exit", "primary");
   app.innerHTML = `${button("← Volver a mi ruta", "exit", "back")}
-    <section class="card words-view">
-      <div class="eyebrow">SECCIÓN ${unit.unitNumber} · ANTES DE EMPEZAR</div>
-      <h1>📖 Palabras clave</h1>
-      <p class="intro">Estas son las palabras que vas a usar en «${escape(unit.title)}». Léelas con calma: si una se te olvida, la encuentras también dentro de cada lección.</p>
+    <section class="words-view">
+      <header class="words-hero">
+        <div class="words-hero-copy">
+          <div class="words-kicker">
+            <span class="words-kicker-tag">📖 Palabras clave</span>
+            <span class="words-kicker-meta">${escape(lvl.label)} · ${terms.length} ${terms.length === 1 ? "término" : "términos"}</span>
+          </div>
+          <h1>${escape(unit.title)}</h1>
+          <p class="words-lead">Conocer estas palabras antes de empezar hace que todo sea más claro. Léelas a tu ritmo: si alguna se te olvida, la tienes siempre a mano dentro de cada lección.</p>
+        </div>
+        <img class="words-hero-owl" src="buho-lee.webp" alt="" width="108" height="112" />
+      </header>
+      ${
+        terms.length > 3
+          ? `<nav class="words-index" aria-label="Ir a una palabra">${terms
+              .map(
+                (t, i) => `<button type="button" class="words-jump" data-action="jump-word:${t.key}"><span class="words-jump-num">${String(i + 1).padStart(2, "0")}</span><span>${escape(t.word.replace(/ \(.*\)$/, ""))}</span></button>`,
+              )
+              .join("")}</nav>`
+          : ""
+      }
       <div class="word-cards">${terms
         .map(
-          (t) => `<article class="word-card" id="word-${t.key}">
-            <h3>${escape(t.word)}</h3>
-            <p class="word-def">${escape(t.def)}</p>
-            <p class="word-example"><strong>Ejemplo:</strong> ${escape(t.example)}</p>
-            ${canSpeak() ? `<button type="button" class="speak-btn" data-action="speak-word:${t.key}" aria-label="Escuchar «${escape(t.word)}» en voz alta">🔊 Escuchar</button>` : ""}
+          (t, i) => `<article class="word-card" id="word-${t.key}">
+            <div class="word-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</div>
+            <div class="word-body">
+              <div class="word-head">
+                <h3>${escape(t.word)}</h3>
+                ${canSpeak() ? `<button type="button" class="word-speak" data-action="speak-word:${t.key}" aria-label="Escuchar «${escape(t.word)}» en voz alta" title="Escuchar en voz alta">${WORD_SPEAKER_SVG}</button>` : ""}
+              </div>
+              <p class="word-def">${escape(t.def)}</p>
+            </div>
+            <div class="word-example">
+              <span class="word-example-label">Por ejemplo</span>
+              <p class="word-example-text">${escape(t.example)}</p>
+            </div>
           </article>`,
         )
         .join("")}</div>
-      <div class="actions">${go}</div>
+      <footer class="words-footer">
+        <p class="words-footer-note">No hace falta memorizarlas ahora — las encontrarás de nuevo dentro de cada lección.</p>
+        <div class="actions">${go}</div>
+      </footer>
     </section>`;
   window.scrollTo?.(0, 0);
 }
 const wordsMini = (terms) =>
   terms.length
-    ? `<details class="words-mini"><summary>📖 Palabras de esta lección: ${terms.map((t) => escape(t.word.replace(/ \(.*\)$/, ""))).join(" · ")}</summary><dl>${terms
-        .map((t) => `<dt>${escape(t.word)}</dt><dd>${escape(t.def)} <em>Ejemplo: ${escape(t.example)}</em></dd>`)
+    ? `<details class="words-mini"><summary><span class="words-mini-head"><span class="words-mini-label">Vocabulario</span><span class="words-mini-chips">${terms
+        .map((t) => `<span class="words-mini-chip">${escape(t.word.replace(/ \(.*\)$/, ""))}</span>`)
+        .join("")}</span></span>${WORD_CHEVRON_SVG}</summary><dl class="words-mini-list">${terms
+        .map(
+          (t) => `<div class="words-mini-row"><dt><span>${escape(t.word)}</span>${
+            canSpeak() ? `<button type="button" class="word-speak word-speak-sm" data-action="speak-word:${t.key}" aria-label="Escuchar «${escape(t.word)}» en voz alta" title="Escuchar">${WORD_SPEAKER_SVG}</button>` : ""
+          }</dt><dd><span class="words-mini-def">${escape(t.def)}</span><em class="words-mini-ex"><span>Por ejemplo:</span> ${escape(t.example)}</em></dd></div>`,
+        )
         .join("")}</dl></details>`
     : "";
 function start(id, mode = "lesson") {
@@ -3227,6 +3264,14 @@ app.addEventListener("click", (e) => {
     start(id);
   } else if (action === "words") {
     wordsView(id);
+  } else if (action === "jump-word") {
+    const el = document.getElementById?.(`word-${id}`);
+    if (el) {
+      el.scrollIntoView?.({ behavior: "smooth", block: "center" });
+      el.classList?.remove("word-card-focus");
+      void el.offsetWidth;
+      el.classList?.add("word-card-focus");
+    }
   } else if (action === "speak-word") {
     const t = termOf(id);
     if (t) speak(`${t.word}. ${t.def} Por ejemplo: ${t.example}`);

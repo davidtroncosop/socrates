@@ -1,13 +1,14 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-CL">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#3572db" />
     <meta
       name="description"
-      content="socatres combina videos cortos y minijuegos con hojas cortas en papel que se repiten hasta dominarlas y un búho tutor IA. 14 días gratis sin tarjeta."
+      content="Videos cortos, minijuegos y hojas en papel revisadas por un búho tutor. Matemática MINEDUC de 5° Básico a 4° Medio. 14 días gratis sin tarjeta."
     />
+    <link rel="canonical" href="https://socatres.pages.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CL" />
     <meta property="og:site_name" content="socatres" />
@@ -17,11 +18,18 @@
     />
     <meta
       property="og:description"
-      content="Sube una foto del cuaderno y el búho tutor muestra en qué paso te equivocaste. 183 lecciones MINEDUC de 5° Básico a 4° Medio. 14 días gratis sin tarjeta."
+      content="Sube una foto del cuaderno y el búho tutor muestra en qué paso te equivocaste. 205 lecciones MINEDUC de 5° Básico a 4° Medio. 14 días gratis sin tarjeta."
     />
     <meta property="og:url" content="https://socatres.pages.dev/" />
-    <meta property="og:image" content="https://socatres.pages.dev/icon-512.png" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://socatres.pages.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="socatres, el búho tutor y una hoja de práctica de matemática"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
       content="socatres · Cree en ti · Entiende la matemática en 10 min al día"
@@ -30,7 +38,7 @@
       name="twitter:description"
       content="Videos cortos, minijuegos, hojas en papel y búho tutor IA. 14 días gratis sin tarjeta."
     />
-    <meta name="twitter:image" content="https://socatres.pages.dev/icon-512.png" />
+    <meta name="twitter:image" content="https://socatres.pages.dev/og-image.png" />
     <title>socatres · Cree en ti · Entiende la matemática en 10 min al día</title>
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2" />
     <link rel="icon" href="favicon.ico?v=2" sizes="any" />
@@ -49,7 +57,7 @@
     <link rel="stylesheet" href="landing.css" />
     <script type="module" src="landing.js"></script>
   </head>
-  <body>
+  <body class="landing">
     <a class="skip" href="#principal">Saltar al contenido</a>
 
     <header class="nav wrap">
@@ -125,11 +133,18 @@
             <p class="hero-meta tabular" data-hero-price>
               $0 hoy · Después desde $11.990/mes · Cancelas cuando quieras
             </p>
+            <p class="hero-demo">
+              <button type="button" class="demo-link" data-demo>
+                ¿Solo quieres mirar? Prueba la demo sin registro
+                <span aria-hidden="true">↗</span>
+              </button>
+            </p>
           </div>
         </div>
 
         <div
           class="hero-visual"
+          role="img"
           aria-label="Ejemplo real de hoja progresiva y revisión del búho tutor"
         >
           <svg
@@ -210,7 +225,7 @@
       <div class="subject-strip">
         <div class="wrap">
           <span class="strip-label">Currículum MINEDUC</span>
-          <span class="tabular">183 lecciones con minijuegos <b class="accent-coral">✦</b></span>
+          <span class="tabular">205 lecciones con minijuegos <b class="accent-coral">✦</b></span>
           <span>Del nivel que necesita, no del curso <b class="accent-blue">↗</b></span>
           <span>Cada hoja se repite hasta el 100 % <b class="accent-indigo">✓</b></span>
         </div>
@@ -222,6 +237,7 @@
           <div class="method-media">
             <div
               class="brand-scene scene-method"
+              role="img"
               aria-label="Vista de minijuego de balanza y hoja progresiva junto al búho lector"
             >
               <svg
@@ -428,6 +444,7 @@
           <div class="support-visual">
             <div
               class="brand-scene scene-family"
+              role="img"
               aria-label="Vista del resumen semanal para apoderados junto al búho saludando"
             >
               <svg
@@ -609,7 +626,7 @@
                 <li>
                   <span aria-hidden="true">✓</span>
                   <div>
-                    183 lecciones con minijuegos y videos, desde el nivel que necesite
+                    205 lecciones con minijuegos y videos, desde el nivel que necesite
                   </div>
                 </li>
                 <li>
@@ -685,6 +702,12 @@
               </div>
             </article>
           </div>
+          <p class="pricing-demo">
+            ¿Prefieres mirar antes de crear una cuenta?
+            <button type="button" class="demo-link" data-demo>
+              Explora la demo sin registro <span aria-hidden="true">↗</span>
+            </button>
+          </p>
         </div>
       </section>
 
@@ -718,8 +741,9 @@
                 <strong class="school-price tabular"
                   >$1.500/alumno al mes</strong
                 >
-                (desde 1 curso, con factura a sostenedor o vía SEP/PIE), con 10
-                minutos diarios sin carga administrativa.
+                (desde 1 curso, con factura a sostenedor). Consulta por
+                financiamiento SEP/PIE, con práctica diaria de 10 minutos que no
+                suma planificación al profesor.
               </p>
               <ul class="school-points">
                 <li>
@@ -852,9 +876,8 @@
           <details>
             <summary>¿Para qué cursos sirve?</summary>
             <p>
-              El foco principal va de 5° Básico a 2° Medio, e incluye nivelación
-              desde 3° Básico y unidades hasta 4° Medio: 183 lecciones, y cada
-              estudiante parte del nivel que necesita.
+              Cubre de 5° Básico a 4° Medio, con nivelación desde 3° Básico:
+              205 lecciones, y cada estudiante parte del nivel que necesita.
             </p>
           </details>
           <details>
@@ -929,6 +952,20 @@
       </section>
     </main>
 
+    <div class="mobile-cta" role="region" aria-label="Empezar en socatres">
+      <button type="button" class="mobile-cta-demo" data-demo>
+        Probar demo
+      </button>
+      <button
+        type="button"
+        class="primary"
+        data-signup
+        data-signup-role="parent"
+      >
+        Empezar gratis <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+
     <footer class="wrap">
       <a class="logo" href="./"
         ><span class="logo-mark"
@@ -936,8 +973,11 @@
         >socatres</a
       ><span>Comprensión y fluidez matemática, paso a paso.</span
       ><span
-        >Hecho en Chile · <a href="#colegios">Colegios y contacto</a> ·
-        <a href="/privacidad">Privacidad</a></span
+        >Hecho en Chile ·
+        <a href="mailto:davidtroncosop@gmail.com">Contacto</a> ·
+        <a href="/privacidad">Privacidad</a> ·
+        <a href="/terminos">Términos</a> ·
+        <a href="#colegios">Colegios</a></span
       >
     </footer>
 
@@ -1174,6 +1214,25 @@
       </div>
       <p id="login-error" role="alert"></p>
       <button class="cancel" id="cancel-login">Volver a explorar</button>
+    </dialog>
+
+    <dialog
+      id="session-dialog"
+      aria-labelledby="session-title"
+      aria-describedby="session-text"
+    >
+      <button id="close-session" class="close" aria-label="Cerrar">×</button>
+      <h2 id="session-title">Abrir la demo</h2>
+      <p id="session-text"></p>
+      <div class="session-actions">
+        <button class="primary" id="session-open" type="button">
+          <span id="session-open-label">Abrir demo</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <button class="pill-outline" id="session-cancel" type="button">
+          Cancelar
+        </button>
+      </div>
     </dialog>
   </body>
 </html>

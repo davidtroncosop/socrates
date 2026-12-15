@@ -4367,6 +4367,1667 @@ function fraccionesComplejas(rng, level) {
   ];
 }
 
+function elegirRazonTrig(rng, level) {
+  if (level === 0) {
+    const ratio = int(rng, 1, 3);
+    const angle = pick(rng, [25, 30, 35, 40, 45, 50, 55, 60]);
+    const len = int(rng, 4, 24);
+    const swap = rng() < 0.5;
+    const pairs = {
+      1: {
+        a: "el cateto opuesto",
+        b: "la hipotenusa",
+        tag: "Opuesto (O) e Hipotenusa (H)",
+        rule: "SOH: seno = opuesto ÷ hipotenusa",
+        name: "seno",
+        mistakes: [
+          [2, "Coseno une adyacente e hipotenusa (CAH). Aquí participan opuesto e hipotenusa: seno (1)."],
+          [3, "Tangente une opuesto y adyacente (TOA). Aquí participa la hipotenusa con el opuesto: seno (1)."],
+        ],
+      },
+      2: {
+        a: "el cateto adyacente",
+        b: "la hipotenusa",
+        tag: "Adyacente (A) e Hipotenusa (H)",
+        rule: "CAH: coseno = adyacente ÷ hipotenusa",
+        name: "coseno",
+        mistakes: [
+          [1, "Seno une opuesto e hipotenusa (SOH). Aquí participan adyacente e hipotenusa: coseno (2)."],
+          [3, "Tangente une opuesto y adyacente (TOA), sin hipotenusa. Aquí participan A y H: coseno (2)."],
+        ],
+      },
+      3: {
+        a: "el cateto opuesto",
+        b: "el cateto adyacente",
+        tag: "Opuesto (O) y Adyacente (A)",
+        rule: "TOA: tangente = opuesto ÷ adyacente",
+        name: "tangente",
+        mistakes: [
+          [1, "Seno necesita la hipotenusa (SOH). Aquí solo participan opuesto y adyacente: tangente (3)."],
+          [2, "Coseno necesita la hipotenusa (CAH). Aquí no está la hipotenusa: tangente (3)."],
+        ],
+      },
+    };
+    const p = pairs[ratio];
+    const [known, wanted] = swap ? [p.b, p.a] : [p.a, p.b];
+    return [
+      `Ángulo de ${angle}°; conoces ${known} (${len} cm) y buscas ${wanted}\n1. Seno\n2. Coseno\n3. Tangente`,
+      ratio,
+      "¿Qué razón trigonométrica une el dato conocido con el lado que buscas?",
+      `🎯 Tacha el tercer lado. Quedan ${p.tag}: revisa SOH-CAH-TOA.`,
+      `${p.rule}. Como participan ${p.tag}, corresponde ${p.name} (${ratio}).`,
+      p.mistakes,
+    ];
+  }
+  if (level === 1) {
+    const angle = pick(rng, [25, 30, 35, 40, 50, 55, 60]);
+    const len = int(rng, 5, 22);
+    const scenes = [
+      {
+        ratio: 1,
+        stem: `Rampa de ${len} m inclinada ${angle}° sobre el suelo; buscas su altura vertical`,
+        hint: "La rampa es la hipotenusa (H) y la altura está frente al ángulo (O).",
+        exp: "Participan altura (O) y rampa (H): con O y H se usa seno (1).",
+        mistakes: [
+          [2, "Coseno usaría el piso horizontal (adyacente). La altura es el opuesto (O) junto a la rampa (H): seno (1)."],
+          [3, "Tangente no usa la hipotenusa; aquí conoces el largo de la rampa (H): seno (1)."],
+        ],
+      },
+      {
+        ratio: 2,
+        stem: `Escalera de ${len} m apoyada a ${angle}° del suelo; buscas la distancia del pie al muro`,
+        hint: "La escalera es la hipotenusa (H) y el suelo junto al ángulo es el adyacente (A).",
+        exp: "Participan distancia al muro (A) y escalera (H): con A y H se usa coseno (2).",
+        mistakes: [
+          [1, "Seno calcularía la altura en el muro (opuesto). La distancia en el suelo es adyacente (A): coseno (2)."],
+          [3, "Tangente no usa la hipotenusa; aquí conoces el largo de la escalera (H): coseno (2)."],
+        ],
+      },
+      {
+        ratio: 3,
+        stem: `Árbol con sombra de ${len} m y sol a ${angle}° sobre el suelo; buscas la altura del árbol`,
+        hint: "La sombra es el adyacente (A) y la altura del árbol es el opuesto (O). No conoces la hipotenusa.",
+        exp: "Participan altura (O) y sombra (A), sin hipotenusa: se usa tangente (3).",
+        mistakes: [
+          [1, "Seno necesita la hipotenusa, pero aquí solo tienes sombra (A) y buscas altura (O): tangente (3)."],
+          [2, "Coseno necesita la hipotenusa; con sombra (A) y altura (O) va tangente (3)."],
+        ],
+      },
+    ];
+    const sc = pick(rng, scenes);
+    return [
+      `${sc.stem}\n1. Seno\n2. Coseno\n3. Tangente`,
+      sc.ratio,
+      "Identifica las dos etiquetas (O, A o H) y elige la razón correcta.",
+      `🎯 ${sc.hint}`,
+      sc.exp,
+      sc.mistakes,
+    ];
+  }
+  if (level === 2) {
+    const mode = int(rng, 0, 2);
+    const k = int(rng, 2, 12);
+    if (mode === 0) {
+      const H = 5 * k;
+      const ans = 3 * k;
+      return [
+        `Ángulo α (sen α = 0,6 · cos α = 0,8 · tan α = 0,75). Hipotenusa = ${H}, ¿opuesto?`,
+        ans,
+        "Elige la razón correcta según los lados que participan y calcula el cateto opuesto.",
+        "🎯 Participan Opuesto e Hipotenusa → seno (sen α = opuesto ÷ hipotenusa).",
+        `Con O y H se usa seno: opuesto = ${H} · 0,6 = ${ans}.`,
+        [
+          [4 * k, `Usaste coseno (${H} · 0,8 = ${4 * k}). Para opuesto con hipotenusa (O y H) va seno: ${H} · 0,6 = ${ans}.`],
+          [cents(H * 0.75), `Usaste tangente (${H} · 0,75). Tangente no usa hipotenusa; con O y H va seno: ${ans}.`],
+        ],
+      ];
+    }
+    if (mode === 1) {
+      const H = 5 * k;
+      const ans = 4 * k;
+      return [
+        `Ángulo α (sen α = 0,6 · cos α = 0,8 · tan α = 0,75). Hipotenusa = ${H}, ¿adyacente?`,
+        ans,
+        "Elige la razón correcta según los lados que participan y calcula el cateto adyacente.",
+        "🎯 Participan Adyacente e Hipotenusa → coseno (cos α = adyacente ÷ hipotenusa).",
+        `Con A y H se usa coseno: adyacente = ${H} · 0,8 = ${ans}.`,
+        [
+          [3 * k, `Usaste seno (${H} · 0,6 = ${3 * k}). Para adyacente con hipotenusa (A y H) va coseno: ${H} · 0,8 = ${ans}.`],
+          [cents(H * 0.75), `Usaste tangente (${H} · 0,75). Con adyacente e hipotenusa (A y H) va coseno: ${ans}.`],
+        ],
+      ];
+    }
+    const A = 4 * k;
+    const ans = 3 * k;
+    return [
+      `Ángulo α (sen α = 0,6 · cos α = 0,8 · tan α = 0,75). Adyacente = ${A}, ¿opuesto?`,
+      ans,
+      "Elige la razón correcta según los lados que participan y calcula el cateto opuesto.",
+      "🎯 Participan Opuesto y Adyacente (sin hipotenusa) → tangente (tan α = opuesto ÷ adyacente).",
+      `Con O y A se usa tangente: opuesto = ${A} · 0,75 = ${ans}.`,
+      [
+        [cents(A * 0.6), `Usaste seno (${A} · 0,6). Sin hipotenusa (O y A) va tangente: ${A} · 0,75 = ${ans}.`],
+        [cents(A * 0.8), `Usaste coseno (${A} · 0,8). Coseno requiere hipotenusa; con O y A va tangente: ${A} · 0,75 = ${ans}.`],
+      ],
+    ];
+  }
+  const mode = int(rng, 0, 2);
+  const k = int(rng, 2, 12);
+  if (mode === 0) {
+    const O = 3 * k;
+    const ans = 5 * k;
+    return [
+      `Ángulo α (sen α = 0,6 · cos α = 0,8 · tan α = 0,75). Opuesto = ${O}, ¿hipotenusa?`,
+      ans,
+      "Elige la razón correcta y despeja la hipotenusa.",
+      "🎯 Participan Opuesto e Hipotenusa → seno (0,6 = opuesto ÷ hipotenusa). Despeja dividiendo.",
+      `Con O y H se usa seno: hipotenusa = ${O} ÷ 0,6 = ${ans}.`,
+      [
+        [cents(O * 0.6), `Multiplicaste ${O} · 0,6. La hipotenusa va abajo en seno = O ÷ H, así que se divide: ${O} ÷ 0,6 = ${ans}.`],
+        [4 * k, `Usaste tangente (${O} ÷ 0,75 = ${4 * k}). Aquí buscas la hipotenusa con el opuesto (O y H): seno, ${O} ÷ 0,6 = ${ans}.`],
+      ],
+    ];
+  }
+  if (mode === 1) {
+    const A = 4 * k;
+    const ans = 5 * k;
+    return [
+      `Ángulo α (sen α = 0,6 · cos α = 0,8 · tan α = 0,75). Adyacente = ${A}, ¿hipotenusa?`,
+      ans,
+      "Elige la razón correcta y despeja la hipotenusa.",
+      "🎯 Participan Adyacente e Hipotenusa → coseno (0,8 = adyacente ÷ hipotenusa). Despeja dividiendo.",
+      `Con A y H se usa coseno: hipotenusa = ${A} ÷ 0,8 = ${ans}.`,
+      [
+        [cents(A * 0.8), `Multiplicaste ${A} · 0,8. La hipotenusa va abajo en cos = A ÷ H, así que se divide: ${A} ÷ 0,8 = ${ans}.`],
+        [cents(A / 0.6), `Usaste seno (${A} ÷ 0,6). Tienes el adyacente y buscas la hipotenusa (A y H): coseno, ${A} ÷ 0,8 = ${ans}.`],
+      ],
+    ];
+  }
+  const O = 3 * k;
+  const ans = 4 * k;
+  return [
+    `Ángulo α (sen α = 0,6 · cos α = 0,8 · tan α = 0,75). Opuesto = ${O}, ¿adyacente?`,
+    ans,
+    "Elige la razón correcta y despeja el cateto adyacente.",
+    "🎯 Participan Opuesto y Adyacente (sin hipotenusa) → tangente (0,75 = opuesto ÷ adyacente). Despeja dividiendo.",
+    `Con O y A se usa tangente: adyacente = ${O} ÷ 0,75 = ${ans}.`,
+    [
+      [5 * k, `Usaste seno (${O} ÷ 0,6 = ${5 * k}). No participa la hipotenusa; con O y A va tangente: ${O} ÷ 0,75 = ${ans}.`],
+      [cents(O * 0.75), `Multiplicaste ${O} · 0,75. El adyacente va abajo en tan = O ÷ A, así que se divide: ${O} ÷ 0,75 = ${ans}.`],
+    ],
+  ];
+}
+
+function circunferenciaPropiedades(rng, level) {
+  if (level === 0) {
+    if (rng() < 0.5) {
+      const d = int(rng, 4, 28);
+      return [
+        `Desde un punto exterior P, la tangente PA mide ${d} cm: ¿cuánto mide la otra tangente PB?`,
+        d,
+        "Aplica la propiedad de las dos tangentes trazadas desde un mismo punto exterior.",
+        "⭕ Por simetría de la circunferencia, las dos tangentes desde un mismo punto exterior tienen la misma longitud.",
+        `Las dos tangentes desde P son congruentes: PB = PA = ${d} cm.`,
+        [
+          [d * 2, `No se duplica: ambas tangentes desde P miden lo mismo (${d} cm).`],
+          [cents(d / 2), `No se divide por 2: las dos tangentes desde P son iguales (${d} cm).`],
+        ],
+      ];
+    }
+    const deg = int(rng, 35, 130);
+    const d = int(rng, 5, 24);
+    return [
+      `En una circunferencia, los arcos AB y CD miden ambos ${deg}°; si la cuerda AB mide ${d} cm, ¿cuánto mide la cuerda CD?`,
+      d,
+      "Aplica la relación entre arcos iguales y cuerdas en una misma circunferencia.",
+      "⭕ En una misma circunferencia, a arcos iguales corresponden cuerdas iguales.",
+      `Como los dos arcos miden ${deg}°, sus cuerdas son iguales: CD = AB = ${d} cm.`,
+      [
+        [deg, `${deg}° es la medida del arco en grados; la cuerda CD mide lo mismo que AB: ${d} cm.`],
+        [d * 2, `No se duplica: arcos congruentes determinan cuerdas congruentes (${d} cm).`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const arc = int(rng, 25, 125);
+    return [
+      `Cuerdas paralelas AB y CD: arco AC = ${arc}°: ¿cuánto mide el arco BD?`,
+      arc,
+      "Calcula la medida en grados del otro arco comprendido entre las cuerdas paralelas.",
+      "⭕ Dos cuerdas paralelas encierran arcos congruentes entre sí.",
+      `Los arcos comprendidos entre cuerdas paralelas son iguales: arco BD = ${arc}°.`,
+      [
+        [180 - arc, `180° − ${arc}° sería suplementario, pero los arcos entre cuerdas paralelas son congruentes: ${arc}°.`],
+        [arc * 2, `No se duplica: ambos arcos laterales entre cuerdas paralelas miden lo mismo (${arc}°).`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const ang = int(rng, 18, 72);
+    const ans = 90 - ang;
+    return [
+      `Radio OT y tangente PT forman ángulo recto en T; si ∠OPT = ${ang}°, ¿cuánto mide ∠POT?`,
+      ans,
+      "Encuentra el ángulo central ∠POT en el triángulo rectángulo OTP.",
+      "⭕ El radio al punto de tangencia siempre forma 90° en T, así que los dos ángulos agudos suman 90°.",
+      `Como ∠OTP = 90°, ∠POT = 90° − ${ang}° = ${ans}°.`,
+      [
+        [ang, `Los ángulos agudos suman 90°, no son iguales: 90° − ${ang}° = ${ans}°.`],
+        [180 - ang, `Restaste de 180° sin descontar los 90° del punto de tangencia: 90° − ${ang}° = ${ans}°.`],
+      ],
+    ];
+  }
+  const [r, pt, op] = pick(rng, [
+    [3, 4, 5],
+    [6, 8, 10],
+    [9, 12, 15],
+    [12, 16, 20],
+    [15, 20, 25],
+    [5, 12, 13],
+    [10, 24, 26],
+    [18, 24, 30],
+  ]);
+  return [
+    `Radio OT = ${r} cm y tangente PT = ${pt} cm (ángulo recto en T): distancia OP del centro a P`,
+    op,
+    "Usa que el radio es perpendicular a la tangente en T para calcular OP en cm.",
+    "⭕ En el triángulo rectángulo OTP (recto en T), OP es la hipotenusa: aplica Pitágoras.",
+    `OP = √(${r}² + ${pt}²) = √(${r * r} + ${pt * pt}) = √${op * op} = ${op} cm.`,
+    [
+      [r + pt, `Sumaste ${r} + ${pt}. Como OT ⊥ PT, se aplica Pitágoras: √(${r}² + ${pt}²) = ${op} cm.`],
+      [Math.abs(pt - r), `Restaste los catetos. OP es la hipotenusa: √(${r}² + ${pt}²) = ${op} cm.`],
+    ],
+  ];
+}
+
+function racionalizacion(rng, level) {
+  if (level === 0) {
+    const b = pick(rng, [2, 3, 5, 7]);
+    const k = int(rng, 2, 9);
+    const top = k * b;
+    return [
+      `${top} / √${b} = ?√${b}`,
+      k,
+      `Racionaliza el denominador. ¿Qué número va delante de √${b}?`,
+      `🧹 Multiplica arriba y abajo por √${b}: abajo queda ${b} y simplificas ${top} ÷ ${b}.`,
+      `(${top} · √${b}) / ${b} = ${k}√${b}.`,
+      [
+        [top, `Olvidaste dividir ${top} por el ${b} que quedó abajo: ${top} ÷ ${b} = ${k}.`],
+        [top * b, `El ${b} queda dividiendo abajo, no multiplicando: ${top} ÷ ${b} = ${k}.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const b = pick(rng, [2, 3, 5, 7]);
+    const c = pick(rng, [2, 3, 4]);
+    const k = int(rng, 2, 7);
+    const top = k * c * b;
+    return [
+      `${top} / (${c}√${b}) = ?√${b}`,
+      k,
+      `Racionaliza y simplifica. ¿Qué número va delante de √${b}?`,
+      `🧹 Multiplica arriba y abajo por √${b}: abajo queda ${c} · ${b} = ${c * b}. Divide ${top} ÷ ${c * b}.`,
+      `${top}√${b} / ${c * b} = ${k}√${b}.`,
+      [
+        [k * c, `Dividiste por ${b} pero olvidaste el factor ${c} del denominador: ${top} ÷ ${c * b} = ${k}.`],
+        [k * b, `Dividiste por ${c} pero faltó dividir por ${b}: ${top} ÷ ${c * b} = ${k}.`],
+      ],
+    ];
+  }
+  const [a, b] = pick(rng, [
+    [5, 2],
+    [7, 3],
+    [11, 2],
+    [10, 3],
+    [11, 5],
+    [13, 6],
+    [10, 6],
+    [13, 5],
+  ]);
+  const diff = a - b;
+  const k = int(rng, 2, 7);
+  const top = k * diff;
+  if (level === 2) {
+    return [
+      `${top} / (√${a} − √${b}) = ?(√${a} + √${b})`,
+      k,
+      `Racionaliza con el conjugado (√${a} + √${b}). ¿Qué número queda delante del paréntesis?`,
+      `🧹 Abajo queda (√${a} − √${b})(√${a} + √${b}) = ${a} − ${b} = ${diff}. Divide ${top} ÷ ${diff}.`,
+      `${top}(√${a} + √${b}) / ${diff} = ${k}(√${a} + √${b}).`,
+      [
+        [diff, `${diff} es el denominador (${a} − ${b}). Falta dividir ${top} ÷ ${diff} = ${k}.`],
+        [top, `Olvidaste dividir por ${a} − ${b} = ${diff}: ${top} ÷ ${diff} = ${k}.`],
+      ],
+    ];
+  }
+  return [
+    `${top} / (√${a} + √${b}) = ?(√${a} − √${b})`,
+    k,
+    `Racionaliza con el conjugado (√${a} − √${b}). ¿Qué número queda delante del paréntesis?`,
+    `🧹 Abajo queda (√${a} + √${b})(√${a} − √${b}) = ${a} − ${b} = ${diff}. Divide ${top} ÷ ${diff}.`,
+    `${top}(√${a} − √${b}) / ${diff} = ${k}(√${a} − √${b}).`,
+    [
+      [diff, `${diff} es el denominador (${a} − ${b}). Falta simplificar ${top} ÷ ${diff} = ${k}.`],
+      [top, `Olvidaste dividir por ${diff}: ${top} ÷ ${diff} = ${k}.`],
+    ],
+  ];
+}
+
+function ecuacionesExponenciales(rng, level) {
+  if (level === 0) {
+    const [b, e] = pick(rng, [
+      [2, 3],
+      [2, 4],
+      [2, 5],
+      [2, 6],
+      [2, 7],
+      [3, 2],
+      [3, 3],
+      [3, 4],
+      [3, 5],
+      [5, 2],
+      [5, 3],
+      [5, 4],
+    ]);
+    const val = b ** e;
+    return [
+      `${b}ˣ = ${val}`,
+      e,
+      "Encuentra el valor de x igualando las bases.",
+      `🪜 Escribe ${val} como potencia de ${b}.`,
+      `${val} = ${b}^${e}, así que x = ${e}.`,
+      [
+        [val / b, `Dividiste ${val} ÷ ${b}. Aquí x es un exponente: ${b}^${e} = ${val}, así que x = ${e}.`],
+        [e - 1, `${b}^${e - 1} = ${b ** (e - 1)}, todavía falta multiplicar por ${b} una vez más: x = ${e}.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const [b, e] = pick(rng, [
+      [2, 4],
+      [2, 5],
+      [2, 6],
+      [3, 3],
+      [3, 4],
+      [3, 5],
+      [5, 3],
+      [5, 4],
+    ]);
+    const plus = rng() < 0.5;
+    const k = int(rng, 1, Math.min(3, e - 1));
+    const ans = plus ? e - k : e + k;
+    const val = b ** e;
+    return [
+      `${b}^(x ${plus ? "+" : "−"} ${k}) = ${val}`,
+      ans,
+      `Reescribe ${val} en base ${b} y despeja x.`,
+      `🪜 ${val} = ${b}^${e}. Iguala exponentes: x ${plus ? "+" : "−"} ${k} = ${e}.`,
+      `x ${plus ? "+" : "−"} ${k} = ${e} → x = ${ans}.`,
+      [
+        [e, `${e} es el exponente completo. Falta despejar x: x = ${ans}.`],
+        [plus ? e + k : e - k, `Hiciste la operación al revés al despejar: x ${plus ? "+" : "−"} ${k} = ${e} → x = ${ans}.`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const [b, e] = pick(rng, [
+      [2, 5],
+      [2, 7],
+      [3, 3],
+      [3, 5],
+      [5, 3],
+    ]);
+    const plus = rng() < 0.5;
+    const k = pick(rng, [1, 3]);
+    const numE = plus ? e - k : e + k;
+    const ans = numE / 2;
+    const val = b ** e;
+    return [
+      `${b}^(2x ${plus ? "+" : "−"} ${k}) = ${val}`,
+      ans,
+      `Lleva ambos lados a base ${b} y despeja x.`,
+      `🪜 ${val} = ${b}^${e}. Iguala exponentes: 2x ${plus ? "+" : "−"} ${k} = ${e}.`,
+      `2x = ${numE} → x = ${ans}.`,
+      [
+        [numE, `${numE} es el valor de 2x. Falta dividir por 2: x = ${ans}.`],
+        [e, `${e} es el exponente total (2x ${plus ? "+" : "−"} ${k} = ${e}). Despeja x = ${ans}.`],
+      ],
+    ];
+  }
+  const [b, e] = pick(rng, [
+    [2, 3],
+    [2, 5],
+    [2, 7],
+    [3, 3],
+    [3, 5],
+    [5, 3],
+  ]);
+  const base2 = b * b;
+  const val = b ** e;
+  const ans = e / 2;
+  return [
+    `${base2}ˣ = ${val}`,
+    ans,
+    `Lleva ambos lados a base ${b} y encuentra x.`,
+    `🪜 ${base2} = ${b}² y ${val} = ${b}^${e}, así que ${b}^(2x) = ${b}^${e}.`,
+    `2x = ${e} → x = ${dec(ans)}.`,
+    [
+      [e, `${e} es el valor de 2x (porque ${base2} = ${b}²). Divide por 2: x = ${dec(ans)}.`],
+      [cents(val / base2), `Dividiste ${val} ÷ ${base2}. Pasa todo a base ${b}: 2x = ${e} → x = ${dec(ans)}.`],
+    ],
+  ];
+}
+
+function cuadrilaterosPropiedades(rng, level) {
+  if (level === 0) {
+    const a = int(rng, 60, 120);
+    const b = int(rng, 60, 120);
+    const c = int(rng, 60, Math.min(125, 315 - a - b));
+    const ans = 360 - a - b - c;
+    return [
+      `Cuadrilátero con ángulos ${a}°, ${b}° y ${c}°: cuarto ángulo`,
+      ans,
+      "¿Cuánto mide el cuarto ángulo interior en grados?",
+      "🔷 Los cuatro ángulos de todo cuadrilátero suman 360°.",
+      `${a}° + ${b}° + ${c}° = ${a + b + c}°; 360° − ${a + b + c}° = ${ans}°.`,
+      [
+        [a + b + c, `${a + b + c}° es la suma de los tres ángulos conocidos. Resta de 360°: ${ans}°.`],
+        [Math.abs(180 - ans), `Recuerda que un cuadrilátero suma 360° (dos triángulos): 360° − ${a + b + c}° = ${ans}°.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const a = int(rng, 35, 145);
+    const ans = 180 - a;
+    return [
+      `Paralelogramo con un ángulo de ${a}°: ángulo vecino`,
+      ans,
+      "¿Cuánto mide el ángulo consecutivo (vecino) en grados?",
+      "🔷 En un paralelogramo, dos ángulos vecinos suman 180°.",
+      `180° − ${a}° = ${ans}°.`,
+      [
+        [a, `El ángulo opuesto mide ${a}°; el vecino suma 180° con él: 180° − ${a}° = ${ans}°.`],
+        [360 - a, `Restaste de 360° en vez de 180°: dos ángulos vecinos suman 180° (${ans}°).`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const b = 2 * int(rng, 3, 12);
+    const B = b + 2 * int(rng, 2, 10);
+    const ans = (B + b) / 2;
+    return [
+      `Trapecio de bases ${B} cm y ${b} cm: base media`,
+      ans,
+      "Calcula la longitud de la base media del trapecio en cm.",
+      "🔷 La base media es el promedio de las dos bases: (B + b) ÷ 2.",
+      `(${B} + ${b}) ÷ 2 = ${B + b} ÷ 2 = ${ans} cm.`,
+      [
+        [B + b, `Sumaste ${B} + ${b} = ${B + b}, pero faltó dividir por 2: ${ans} cm.`],
+        [B - b, `Restaste las bases. La base media es el promedio: (${B} + ${b}) ÷ 2 = ${ans} cm.`],
+      ],
+    ];
+  }
+  const b = int(rng, 5, 16);
+  const m = b + int(rng, 3, 12);
+  const ans = 2 * m - b;
+  return [
+    `Trapecio con base media ${m} cm y base menor ${b} cm: base mayor`,
+    ans,
+    "Encuentra la longitud de la base mayor en cm.",
+    `🔷 Si (B + ${b}) ÷ 2 = ${m}, entonces B + ${b} = ${2 * m}. Despeja B.`,
+    `B = 2 · ${m} − ${b} = ${2 * m} − ${b} = ${ans} cm.`,
+    [
+      [m + b, `Sumaste ${m} + ${b}. Primero duplica la base media (${2 * m}) y resta ${b}: ${ans} cm.`],
+      [cents((m + b) / 2), `Promediaste ${m} y ${b}, pero ${m} ya es el promedio: B = 2 · ${m} − ${b} = ${ans} cm.`],
+    ],
+  ];
+}
+
+function triangulosPropiedades(rng, level) {
+  if (level === 0) {
+    const a = int(rng, 25, 80);
+    const b = int(rng, 25, Math.min(85, 155 - a));
+    const ans = a + b;
+    return [
+      `Triángulo con ángulos interiores de ${a}° y ${b}°: ángulo exterior opuesto`,
+      ans,
+      "¿Cuánto mide el ángulo exterior no adyacente, en grados?",
+      "📐 El ángulo exterior suma los dos ángulos interiores lejanos.",
+      `${a}° + ${b}° = ${ans}°.`,
+      [
+        [180 - ans, `${180 - ans}° es el tercer ángulo interior. El exterior suma los dos interiores lejanos: ${ans}°.`],
+        [Math.abs(a - b), `Restaste los ángulos en vez de sumarlos: ${a}° + ${b}° = ${ans}°.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const top = 2 * int(rng, 15, 70);
+    const ans = (180 - top) / 2;
+    return [
+      `Triángulo isósceles con ángulo superior de ${top}°: cada ángulo de la base`,
+      ans,
+      "¿Cuánto mide cada uno de los dos ángulos iguales de la base, en grados?",
+      `📐 Resta ${top}° a 180° y divide por 2.`,
+      `(180° − ${top}°) ÷ 2 = ${180 - top}° ÷ 2 = ${ans}°.`,
+      [
+        [180 - top, `${180 - top}° es la suma de los dos ángulos basales juntos. Divide por 2: ${ans}°.`],
+        [top, `${top}° es el ángulo superior; los otros dos son iguales y valen ${ans}°.`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const base = int(rng, 30, 80);
+    const ans = 180 - 2 * base;
+    return [
+      `Triángulo isósceles con ángulos basales de ${base}°: ángulo superior`,
+      ans,
+      "¿Cuánto mide el ángulo superior en grados?",
+      `📐 Los dos ángulos iguales suman 2 · ${base}° = ${2 * base}°. Resta de 180°.`,
+      `180° − 2 · ${base}° = 180° − ${2 * base}° = ${ans}°.`,
+      [
+        [180 - base, `Restaste solo un ${base}°. Hay dos ángulos basales iguales: 180° − ${2 * base}° = ${ans}°.`],
+        [2 * base, `${2 * base}° es la suma de los dos ángulos de la base. Falta restar de 180°: ${ans}°.`],
+      ],
+    ];
+  }
+  const a = int(rng, 25, 75);
+  const ans = int(rng, 25, Math.min(80, 155 - a));
+  const ext = a + ans;
+  return [
+    `Ángulo exterior de ${ext}° y un interior lejano de ${a}°: el otro interior lejano`,
+    ans,
+    "¿Cuánto mide el otro ángulo interior no adyacente, en grados?",
+    `📐 Como exterior = interior₁ + interior₂, despeja restando: ${ext}° − ${a}°.`,
+    `${ext}° − ${a}° = ${ans}°.`,
+    [
+      [180 - ext, `${180 - ext}° es el interior vecino al exterior, no el otro interior lejano: ${ext}° − ${a}° = ${ans}°.`],
+      [ext + a, `Sumaste en vez de restar: ya tienes el exterior (${ext}°), así que resta ${a}°: ${ans}°.`],
+    ],
+  ];
+}
+
+function diagonalesPoligonos(rng, level) {
+  if (level === 0) {
+    const n = int(rng, 5, 16);
+    const ans = n - 3;
+    return [
+      `Diagonales desde un vértice de un polígono de ${n} lados`,
+      ans,
+      "¿Cuántas diagonales salen desde una sola esquina?",
+      "🕸️ Descuenta el mismo vértice y sus 2 vecinos: n − 3.",
+      `${n} − 3 = ${ans} diagonales desde un vértice.`,
+      [
+        [n, `${n} es el total de vértices. Descuenta el vértice y sus 2 vecinos: ${n} − 3 = ${ans}.`],
+        [n - 2, `Descontaste 2 en vez de 3 (son el propio vértice y sus 2 vecinos): ${n} − 3 = ${ans}.`],
+      ],
+    ];
+  }
+  if (level === 1 || level === 2) {
+    const n = level === 1 ? int(rng, 4, 9) : int(rng, 10, 16);
+    const ans = (n * (n - 3)) / 2;
+    return [
+      `Total de diagonales de un polígono de ${n} lados`,
+      ans,
+      "¿Cuántas diagonales tiene el polígono en total?",
+      `🕸️ Usa n · (n − 3) ÷ 2 con n = ${n}.`,
+      `${n} · (${n} − 3) ÷ 2 = ${n} · ${n - 3} ÷ 2 = ${ans} diagonales.`,
+      [
+        [n * (n - 3), `Faltó dividir por 2 para no contar cada diagonal dos veces: ${n * (n - 3)} ÷ 2 = ${ans}.`],
+        [n - 3, `${n - 3} salen desde un solo vértice. En total son ${n} · ${n - 3} ÷ 2 = ${ans}.`],
+      ],
+    ];
+  }
+  const d = int(rng, 2, 11);
+  const n = d + 3;
+  const ans = (n * d) / 2;
+  return [
+    `Desde un vértice salen ${d} diagonales: total de diagonales del polígono`,
+    ans,
+    "Primero halla cuántos lados tiene (n = d + 3) y luego calcula el total de diagonales.",
+    `🕸️ Si n − 3 = ${d}, entonces n = ${n}. Total: ${n} · ${d} ÷ 2.`,
+    `n = ${d} + 3 = ${n} lados; total = ${n} · ${d} ÷ 2 = ${ans} diagonales.`,
+    [
+      [n, `${n} es el número de lados del polígono. El total de diagonales es ${n} · ${d} ÷ 2 = ${ans}.`],
+      [n * d, `Olvidaste dividir por 2 para no repetir diagonales: ${n * d} ÷ 2 = ${ans}.`],
+    ],
+  ];
+}
+
+function cubosNotables(rng, level) {
+  if (level === 0) {
+    const a = int(rng, 2, 9);
+    return [
+      `En (x + ${a})³, ¿cuál es el coeficiente de x²?`,
+      3 * a,
+      `Calcula el número que acompaña a x² en (x + ${a})³.`,
+      `🧊 El término de x² es 3 · ${a} · x².`,
+      `3 · ${a} = ${3 * a}.`,
+      [
+        [a, `Faltó multiplicar por 3: hay 3 bloques de ${a}x², así que 3 · ${a} = ${3 * a}.`],
+        [3 * a * a, `${3 * a * a} es el coeficiente de x (3 · ${a}²). El de x² es 3 · ${a} = ${3 * a}.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const a = int(rng, 2, 8);
+    return [
+      `En (x + ${a})³, ¿cuál es el coeficiente de x?`,
+      3 * a * a,
+      `Calcula el número que acompaña a x en (x + ${a})³.`,
+      `🧊 El término de x es 3 · ${a}² · x.`,
+      `3 · ${a}² = 3 · ${a * a} = ${3 * a * a}.`,
+      [
+        [3 * a, `${3 * a} es el coeficiente de x². Para x se eleva ${a} al cuadrado: 3 · ${a * a} = ${3 * a * a}.`],
+        [a * a, `Faltó multiplicar por 3: 3 · ${a * a} = ${3 * a * a}.`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const a = int(rng, 2, 9);
+    return [
+      `x³ − ${a ** 3} = (x − ${a})(x² + ?x + ${a * a})`,
+      a,
+      "Factoriza la diferencia de cubos: ¿qué número va en lugar de «?»?",
+      "🧊 En a³ − b³ = (a − b)(a² + ab + b²), el término del medio es solo a·b (sin factor 2).",
+      `x³ − ${a}³ = (x − ${a})(x² + ${a}x + ${a * a}): el número es ${a}.`,
+      [
+        [2 * a, `En diferencia de cubos el término central es a·b (${a}x), NO 2ab (${2 * a}x).`],
+        [a * a, `${a * a} es el último término (b²). El coeficiente central es ${a}.`],
+      ],
+    ];
+  }
+  const a = int(rng, 2, 9);
+  return [
+    `x³ + ${a ** 3} = (x + ${a})(x² − ${a}x + ?)`,
+    a * a,
+    "Factoriza la suma de cubos: ¿qué número falta al final?",
+    `🧊 En a³ + b³ = (a + b)(a² − ab + b²), al final va b² = ${a}².`,
+    `x³ + ${a}³ = (x + ${a})(x² − ${a}x + ${a * a}): falta ${a * a}.`,
+    [
+      [a, `Al final va b², no b: ${a}² = ${a * a}.`],
+      [2 * a, `Multiplicaste ${a} · 2 en vez de elevar al cuadrado: ${a}² = ${a * a}.`],
+    ],
+  ];
+}
+
+function anguloSemiInscrito(rng, level) {
+  if (level === 0) {
+    const arc = 2 * int(rng, 20, 86);
+    const ans = arc / 2;
+    return [
+      `Ángulo semi-inscrito: arco de ${arc}°: ¿cuánto mide el ángulo?`,
+      ans,
+      "Calcula la medida del ángulo semi-inscrito en grados.",
+      "🌗 El ángulo semi-inscrito mide la mitad del arco que encierra.",
+      `${arc}° ÷ 2 = ${ans}°.`,
+      [
+        [arc, `${arc}° es el arco. El semi-inscrito en el borde mide la mitad: ${ans}°.`],
+        [arc * 2, `Duplicaste en vez de dividir por 2: ${arc}° ÷ 2 = ${ans}°.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const ang = int(rng, 20, 84);
+    const ans = ang * 2;
+    return [
+      `Ángulo semi-inscrito de ${ang}°: ¿cuánto mide el arco que abarca?`,
+      ans,
+      "Calcula la medida del arco en grados.",
+      "🌗 Como el ángulo es la mitad del arco, el arco es el doble del ángulo.",
+      `${ang}° · 2 = ${ans}°.`,
+      [
+        [cents(ang / 2), `Dividiste por 2. El arco mide el doble del ángulo: ${ang}° · 2 = ${ans}°.`],
+        [ang, `${ang}° es el ángulo en el borde; el arco mide el doble: ${ans}°.`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const ang = int(rng, 22, 82);
+    return [
+      `Un ángulo semi-inscrito y uno inscrito abarcan el mismo arco; si el inscrito mide ${ang}°, ¿cuánto mide el semi-inscrito?`,
+      ang,
+      "Compara ambos ángulos que miran el mismo arco.",
+      "🌗 Tanto el inscrito como el semi-inscrito miden arco ÷ 2.",
+      `Ambos miden la mitad del mismo arco, así que son iguales: ${ang}°.`,
+      [
+        [ang * 2, `${ang * 2}° es la medida del arco; el semi-inscrito mide la mitad, igual que el inscrito: ${ang}°.`],
+        [cents(ang / 2), `Dividiste de nuevo por 2. Ambos valen arco ÷ 2, así que miden igual: ${ang}°.`],
+      ],
+    ];
+  }
+  const arc = 2 * int(rng, 25, 84);
+  const semi = arc / 2;
+  const ans = 180 - semi;
+  return [
+    `Arco de ${arc}° entre cuerda y tangente: ángulo semi-inscrito del otro lado (suplementario)`,
+    ans,
+    "Halla primero el ángulo semi-inscrito sobre el arco dado y luego su suplementario sobre la tangente.",
+    `🌗 Sobre el arco de ${arc}° hay ${semi}°. Los dos ángulos sobre la tangente suman 180°.`,
+    `${semi}° de un lado y 180° − ${semi}° = ${ans}° del otro lado.`,
+    [
+      [semi, `${semi}° es el ángulo del lado del arco de ${arc}°. Se pide el del otro lado: 180° − ${semi}° = ${ans}°.`],
+      [180 - arc, `Restaste 180° − ${arc}° sin dividir primero el arco por 2: 180° − ${semi}° = ${ans}°.`],
+    ],
+  ];
+}
+
+function decimalesPeriodicos(rng, level) {
+  if (level === 0) {
+    const d = int(rng, 1, 8);
+    return [
+      `0,${d}̄ = ?/9`,
+      d,
+      `Escribe 0,${d}${d}${d}… como fracción con denominador 9. ¿Qué número va arriba?`,
+      "🔁 Es periódico puro con parte entera 0: arriba va la cifra que se repite.",
+      `0,${d}̄ = ${d}/9: arriba va ${d}.`,
+      [
+        [10, `Con 10 abajo sería 0,${d} finito; al repetirse infinito va ${d}/9.`],
+        [d === 1 ? 2 : d - 1, `No se resta nada porque la parte entera es 0: ${d}/9.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const e = int(rng, 1, 4);
+    const d = int(rng, 1, 8);
+    const full = 10 * e + d;
+    const ans = full - e;
+    return [
+      `${e},${d}̄ = ?/9`,
+      ans,
+      `Escribe ${e},${d}${d}${d}… como fracción con denominador 9. ¿Qué número va arriba?`,
+      `🔁 Al número sin coma (${full}) réstale la parte entera (${e}).`,
+      `(${full} − ${e}) / 9 = ${ans}/9: arriba va ${ans}.`,
+      [
+        [full, `Olvidaste restar la parte entera (${e}): ${full} − ${e} = ${ans}.`],
+        [e + d, `Sumaste ${e} + ${d}. Junta ${full} y resta ${e}: ${ans}/9.`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const a = int(rng, 1, 8);
+    const p = pick(rng, [1, 2, 3, 4, 5, 6, 7, 8].filter((v) => v !== a));
+    const full = 10 * a + p;
+    const ans = full - a;
+    return [
+      `0,${a}${p}̄ = ?/90`,
+      ans,
+      `Escribe 0,${a}${p}${p}${p}… como fracción con denominador 90. ¿Qué número va arriba?`,
+      `🔁 Es semiperiódico: al número sin coma (${full}) réstale el anteperíodo (${a}).`,
+      `(${full} − ${a}) / 90 = ${ans}/90: arriba va ${ans}.`,
+      [
+        [full, `Olvidaste restar el anteperíodo (${a}): ${full} − ${a} = ${ans}.`],
+        [full - p, `Restaste el período (${p}) en vez del anteperíodo (${a}): ${full} − ${a} = ${ans}.`],
+      ],
+    ];
+  }
+  const e = int(rng, 1, 3);
+  const a = int(rng, 1, 8);
+  const p = pick(rng, [1, 2, 3, 4, 5, 6, 7, 8].filter((v) => v !== a));
+  const full = 100 * e + 10 * a + p;
+  const noRep = 10 * e + a;
+  const ans = full - noRep;
+  return [
+    `${e},${a}${p}̄ = ?/90`,
+    ans,
+    `Escribe ${e},${a}${p}${p}${p}… como fracción con denominador 90. ¿Qué número va arriba?`,
+    `🔁 Al número completo sin coma (${full}) réstale todo lo que no se repite (${noRep}).`,
+    `(${full} − ${noRep}) / 90 = ${ans}/90: arriba va ${ans}.`,
+    [
+      [full, `Faltó restar lo no periódico (${noRep}): ${full} − ${noRep} = ${ans}.`],
+      [full - e, `Restaste solo la parte entera (${e}), pero también hay que restar el anteperíodo (${noRep}): ${ans}.`],
+    ],
+  ];
+}
+
+function cilindroArea(rng, level) {
+  if (level === 0) {
+    const r = int(rng, 2, 8);
+    const h = int(rng, 3, 12);
+    const ans = cents(2 * 3.14 * r * h);
+    return [
+      `Cilindro de radio ${r} cm y altura ${h} cm: área lateral (π = 3,14)`,
+      ans,
+      "Calcula el área lateral (la etiqueta) en cm². Usa π = 3,14.",
+      `🥫 Área lateral = 2 · π · r · h = 2 · 3,14 · ${r} · ${h}.`,
+      `2 · 3,14 · ${r} · ${h} = ${dec(ans)} cm².`,
+      [
+        [cents(3.14 * r * h), `Faltó multiplicar por 2: el perímetro del círculo es 2 · π · r → ${dec(ans)} cm².`],
+        [cents(2 * 3.14 * r * (r + h)), `Sumaste las dos tapas (área total). Aquí se pide solo el área lateral: ${dec(ans)} cm².`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const r = int(rng, 2, 9);
+    const ans = cents(2 * 3.14 * r * r);
+    return [
+      `Cilindro de radio ${r} cm: área de las dos tapas juntas (π = 3,14)`,
+      ans,
+      "Calcula el área de las dos bases circulares juntas en cm². Usa π = 3,14.",
+      `🥫 Cada tapa mide π · r² = 3,14 · ${r * r}; como son dos, multiplica por 2.`,
+      `2 · 3,14 · ${r}² = ${dec(ans)} cm².`,
+      [
+        [cents(3.14 * r * r), `Esa es una sola tapa. El cilindro tiene dos tapas: ${dec(ans)} cm².`],
+        [cents(2 * 3.14 * r), `Calculaste el perímetro (2 · π · r) en vez del área de dos círculos (2 · π · r² = ${dec(ans)} cm²).`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const r = int(rng, 2, 7);
+    const h = int(rng, 3, 10);
+    const tapas = cents(2 * 3.14 * r * r);
+    const lat = cents(2 * 3.14 * r * h);
+    const ans = cents(tapas + lat);
+    return [
+      `Cilindro de radio ${r} cm y altura ${h} cm: área total (π = 3,14)`,
+      ans,
+      "Calcula el área total (etiqueta más las dos tapas) en cm². Usa π = 3,14.",
+      `🥫 Dos tapas: ${dec(tapas)} cm². Lateral: ${dec(lat)} cm². Suma ambas.`,
+      `${dec(tapas)} + ${dec(lat)} = ${dec(ans)} cm².`,
+      [
+        [lat, `${dec(lat)} cm² es solo el área lateral. Falta sumar las dos tapas: ${dec(ans)} cm².`],
+        [cents(3.14 * r * r + lat), `Sumaste una sola tapa en vez de las dos: el área total es ${dec(ans)} cm².`],
+      ],
+    ];
+  }
+  const r = int(rng, 2, 7);
+  const h = int(rng, 4, 10);
+  const base = cents(3.14 * r * r);
+  const lat = cents(2 * 3.14 * r * h);
+  const ans = cents(base + lat);
+  return [
+    `Cilindro sin tapa superior de radio ${r} cm y altura ${h} cm: área exterior (π = 3,14)`,
+    ans,
+    "Un vaso cilíndrico abierto arriba tiene solo 1 base y su etiqueta lateral. Calcula su área en cm². Usa π = 3,14.",
+    `🥫 Una base: ${dec(base)} cm². Lateral: ${dec(lat)} cm². Suma ambas.`,
+    `${dec(base)} + ${dec(lat)} = ${dec(ans)} cm².`,
+    [
+      [cents(2 * base + lat), `Sumaste dos tapas, pero el cilindro está abierto arriba (solo 1 base): ${dec(ans)} cm².`],
+      [lat, `${dec(lat)} cm² es solo el área lateral; falta sumar la base inferior: ${dec(ans)} cm².`],
+    ],
+  ];
+}
+
+function rotacionesPlano(rng, level) {
+  const x = nonZero(rng, -8, 8);
+  const y = pick(rng, [-8, -7, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8].filter((v) => Math.abs(v) !== Math.abs(x)));
+  const pt = `(${num(x)}, ${num(y)})`;
+  if (level === 0) {
+    return [
+      `${pt} rotado 90° antihorario alrededor del origen: ¿nueva x?`,
+      -y,
+      `Rotas ${pt} un cuarto de vuelta (90° antihorario). ¿Cuál es la nueva coordenada x?`,
+      "🧭 En 90° antihorario: (x, y) → (−y, x). La nueva x es −y.",
+      `${pt} → (${num(-y)}, ${num(x)}): la nueva x es ${num(-y)}.`,
+      [
+        [y, `Faltó cambiar el signo de y: (x, y) → (−y, x), así que x = ${num(-y)}.`],
+        [-x, `${num(-x)} sería en 180°; en 90° las coordenadas se intercambian: x = ${num(-y)}.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    return [
+      `${pt} rotado 90° antihorario alrededor del origen: ¿nueva y?`,
+      x,
+      `Rotas ${pt} un cuarto de vuelta (90° antihorario). ¿Cuál es la nueva coordenada y?`,
+      "🧭 En 90° antihorario: (x, y) → (−y, x). La nueva y es la antigua x.",
+      `${pt} → (${num(-y)}, ${num(x)}): la nueva y es ${num(x)}.`,
+      [
+        [-y, `${num(-y)} es la nueva coordenada x. La nueva y es ${num(x)}.`],
+        [-x, `En 90° antihorario (x, y) → (−y, x): la nueva y conserva el signo de x (${num(x)}).`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    return [
+      `${pt} rotado 270° antihorario (o 90° horario) alrededor del origen: ¿nueva y?`,
+      -x,
+      `Rotas ${pt} 270° antihorario (90° horario). ¿Cuál es la nueva coordenada y?`,
+      "🧭 En 270° antihorario: (x, y) → (y, −x). La nueva y es −x.",
+      `${pt} → (${num(y)}, ${num(-x)}): la nueva y es ${num(-x)}.`,
+      [
+        [x, `Faltó cambiar el signo de x: en 270° antihorario (x, y) → (y, −x), así que y = ${num(-x)}.`],
+        [y, `${num(y)} es la nueva coordenada x. La nueva y es ${num(-x)}.`],
+      ],
+    ];
+  }
+  return [
+    `${pt} rotado 270° antihorario (o 90° horario) alrededor del origen: ¿nueva x?`,
+    y,
+    `Rotas ${pt} 270° antihorario (90° horario). ¿Cuál es la nueva coordenada x?`,
+    "🧭 En 270° antihorario: (x, y) → (y, −x). La nueva x es la antigua y.",
+    `${pt} → (${num(y)}, ${num(-x)}): la nueva x es ${num(y)}.`,
+    [
+      [-y, `En 270° antihorario (x, y) → (y, −x): la nueva x conserva el signo de y (${num(y)}).`],
+      [-x, `${num(-x)} es la nueva coordenada y. La nueva x es ${num(y)}.`],
+    ],
+  ];
+}
+
+function promedioTablas(rng, level) {
+  if (level === 0) {
+    const a = 2 * int(rng, 2, 25);
+    const w = 2 * int(rng, 3, 12);
+    const b = a + w;
+    const ans = (a + b) / 2;
+    return [
+      `Intervalo [${a}, ${b}[: marca de clase`,
+      ans,
+      `¿Cuál es la marca de clase (punto medio) del intervalo [${a}, ${b}[?`,
+      "📊 Suma los extremos del intervalo y divide por 2.",
+      `(${a} + ${b}) ÷ 2 = ${a + b} ÷ 2 = ${ans}.`,
+      [
+        [w, `${w} es la amplitud (${b} − ${a}). La marca de clase es el punto medio: ${ans}.`],
+        [a + b, `Sumaste ${a} + ${b} = ${a + b}, pero faltó dividir por 2: ${ans}.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const [f1, f2] = pick(rng, [
+      [2, 6],
+      [3, 5],
+      [2, 8],
+      [3, 7],
+      [4, 6],
+      [1, 3],
+      [2, 3],
+    ]);
+    const v1 = int(rng, 2, 10);
+    const v2 = v1 + int(rng, 2, 8);
+    const total = f1 + f2;
+    const sum = v1 * f1 + v2 * f2;
+    const ans = cents(sum / total);
+    return [
+      `Tabla de frecuencias: valor ${v1} (f = ${f1}) y valor ${v2} (f = ${f2}): promedio`,
+      ans,
+      "Calcula el promedio ponderado usando las frecuencias.",
+      `📊 Suma ${v1}·${f1} + ${v2}·${f2} = ${sum} y divide por el total de datos (${f1} + ${f2} = ${total}).`,
+      `${sum} ÷ ${total} = ${dec(ans)}.`,
+      [
+        [cents((v1 + v2) / 2), `Promediaste ${v1} y ${v2} ignorando las frecuencias. Con los pesos el promedio es ${dec(ans)}.`],
+        [cents(sum / 2), `Dividiste por 2 filas en vez de por ${total} datos: ${sum} ÷ ${total} = ${dec(ans)}.`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const [f1, f2, f3] = pick(rng, [
+      [2, 5, 3],
+      [3, 4, 3],
+      [2, 3, 5],
+      [4, 2, 4],
+      [1, 4, 5],
+    ]);
+    const v1 = int(rng, 2, 6);
+    const v2 = v1 + int(rng, 2, 5);
+    const v3 = v2 + int(rng, 2, 5);
+    const sum = v1 * f1 + v2 * f2 + v3 * f3;
+    const ans = cents(sum / 10);
+    return [
+      `Tabla de frecuencias: valor ${v1} (f = ${f1}), valor ${v2} (f = ${f2}) y valor ${v3} (f = ${f3}): promedio`,
+      ans,
+      "Calcula el promedio usando la tabla de frecuencias.",
+      `📊 Suma ${v1}·${f1} + ${v2}·${f2} + ${v3}·${f3} = ${sum} y divide por el total de datos (10).`,
+      `${sum} ÷ 10 = ${dec(ans)}.`,
+      [
+        [sum, `${sum} es la suma total de los datos. Falta dividir por las 10 observaciones: ${dec(ans)}.`],
+        [cents((v1 + v2 + v3) / 3), `Promediaste los 3 valores ignorando sus frecuencias: el promedio ponderado es ${dec(ans)}.`],
+      ],
+    ];
+  }
+  const a = 2 * int(rng, 0, 10);
+  const w = pick(rng, [6, 8, 10, 12]);
+  const [f1, f2] = pick(rng, [
+    [2, 8],
+    [3, 7],
+    [4, 6],
+    [6, 4],
+    [7, 3],
+  ]);
+  const m1 = a + w / 2;
+  const m2 = a + w + w / 2;
+  const sum = m1 * f1 + m2 * f2;
+  const ans = cents(sum / 10);
+  return [
+    `Intervalos: [${a}, ${a + w}[ (f = ${f1}) y [${a + w}, ${a + 2 * w}[ (f = ${f2}): promedio usando marcas de clase`,
+    ans,
+    "Calcula la marca de clase de cada intervalo y obtén el promedio ponderado.",
+    `📊 Marcas de clase: ${m1} (f = ${f1}) y ${m2} (f = ${f2}). Calcula (${m1}·${f1} + ${m2}·${f2}) ÷ 10.`,
+    `(${m1 * f1} + ${m2 * f2}) ÷ 10 = ${sum} ÷ 10 = ${dec(ans)}.`,
+    [
+      [cents((m1 + m2) / 2), `Promediaste las marcas ${m1} y ${m2} sin pesar las frecuencias (${f1} y ${f2}): da ${dec(ans)}.`],
+      [sum, `${sum} es la suma ponderada; divide por el total de datos (10): ${dec(ans)}.`],
+    ],
+  ];
+}
+
+function problemasSistemas(rng, level) {
+  const money = (v) => String(v).replace(/\B(?=(\d{3})+$)/g, ".");
+  if (level === 0) {
+    const x = int(rng, 2, 10);
+    const y = pick(rng, [2, 3, 4, 5, 6, 7, 8, 9].filter((v) => v !== x));
+    const total = x + y;
+    const plata = 100 * x + 500 * y;
+    return [
+      `Monedas de $100 y $500: ${total} monedas suman $${money(plata)}: ¿cuántas son de $500?`,
+      y,
+      "Plantea las dos ecuaciones (cantidad y plata) y calcula cuántas monedas son de $500.",
+      `🪙 x + y = ${total} y x + 5y = ${plata / 100}. Resta ambas: 4y = ${4 * y}.`,
+      `4y = ${4 * y} → y = ${y} monedas de $500 (y ${x} de $100).`,
+      [
+        [x, `${x} son las monedas de $100. Se preguntan las de $500: ${y}.`],
+        [y + 1, `Con ${y + 1} de $500 y ${x - 1} de $100 tendrías $${money(plata + 400)}. Son ${y} de $500.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const x = int(rng, 2, 10);
+    const y = pick(rng, [2, 3, 4, 5, 6, 7, 8].filter((v) => v !== x));
+    const total = x + y;
+    const plata = 1000 * x + 5000 * y;
+    return [
+      `Billetes de $1.000 y $5.000: ${total} billetes suman $${money(plata)}: ¿cuántos son de $5.000?`,
+      y,
+      "Arma la ecuación de billetes y la de dinero para hallar cuántos son de $5.000.",
+      `🪙 x + y = ${total} y x + 5y = ${plata / 1000}. Resta ambas: 4y = ${4 * y}.`,
+      `4y = ${4 * y} → y = ${y} billetes de $5.000 (y ${x} de $1.000).`,
+      [
+        [x, `${x} son los billetes de $1.000. Los de $5.000 son ${y}.`],
+        [y + 1, `Con ${y + 1} de $5.000 sumarían $${money(plata + 4000)}. Son ${y} billetes de $5.000.`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const g = int(rng, 3, 12);
+    const c = pick(rng, [2, 3, 4, 5, 6, 7, 8, 9, 10].filter((v) => v !== g));
+    const cab = g + c;
+    const patas = 2 * g + 4 * c;
+    return [
+      `Granja con gallinas (2 patas) y conejos (4 patas): ${cab} cabezas y ${patas} patas: ¿cuántos conejos hay?`,
+      c,
+      "Plantea la ecuación de cabezas y la de patas para calcular cuántos conejos hay.",
+      `🪙 g + c = ${cab} y 2g + 4c = ${patas} (o g + 2c = ${patas / 2}). Resta ambas: c = ${patas / 2} − ${cab}.`,
+      `c = ${c} conejos (y ${g} gallinas: ${c} · 4 + ${g} · 2 = ${patas} patas).`,
+      [
+        [g, `${g} son las gallinas. Se preguntan los conejos: ${c}.`],
+        [c + 1, `Con ${c + 1} conejos y ${g - 1} gallinas habría ${patas + 2} patas. Hay ${c} conejos.`],
+      ],
+    ];
+  }
+  const a = int(rng, 2, 10);
+  const ni = pick(rng, [2, 3, 4, 5, 6, 7, 8, 9, 10].filter((v) => v !== a));
+  const total = a + ni;
+  const plata = 3000 * a + 1000 * ni;
+  return [
+    `Entradas adulto ($3.000) y niño ($1.000): ${total} personas pagan $${money(plata)}: ¿cuántos adultos entraron?`,
+    a,
+    "Plantea la ecuación de personas y la de dinero para hallar cuántos adultos entraron.",
+    `🪙 a + n = ${total} y 3a + n = ${plata / 1000}. Resta ambas: 2a = ${2 * a}.`,
+    `2a = ${2 * a} → a = ${a} adultos (y ${ni} niños).`,
+    [
+      [ni, `${ni} son los niños. Se preguntan los adultos: ${a}.`],
+      [a + 1, `Con ${a + 1} adultos y ${ni - 1} niños pagarían $${money(plata + 2000)}. Entraron ${a} adultos.`],
+    ],
+  ];
+}
+
+function dominioRecorrido(rng, level) {
+  if (level === 0) {
+    const a = int(rng, 2, 16);
+    return [
+      `f(x) = 1 / (x − ${a}): valor prohibido de x`,
+      a,
+      "¿Qué número NO pertenece al dominio porque hace cero el denominador?",
+      `🚧 Iguala el denominador a cero: x − ${a} = 0.`,
+      `Si x = ${a}, el denominador es ${a} − ${a} = 0: valor prohibido x = ${a}.`,
+      [
+        [-a, `Con x = −${a} queda −${2 * a} (sí existe). El denominador se anula en x = ${a}.`],
+        [0, `Con x = 0 queda 1 / (−${a}), que sí existe. El cero ocurre en x = ${a}.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const [k, a] = [int(rng, 2, 9), int(rng, 2, 15)];
+    return [
+      `f(x) = ${k} / (x + ${a}): valor prohibido de x`,
+      -a,
+      "¿Qué valor de x queda fuera del dominio?",
+      `🚧 Iguala el denominador a cero: x + ${a} = 0.`,
+      `x + ${a} = 0 → x = −${a} hace cero el denominador.`,
+      [
+        [a, `Con x = ${a} queda ${2 * a} (no es cero). El denominador se anula en x = −${a}.`],
+        [k, `${k} está en el numerador y no restringe el dominio. Mira el denominador: x = −${a}.`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const a = int(rng, 2, 16);
+    return [
+      `g(x) = √(x − ${a}): menor valor de x en el dominio`,
+      a,
+      "¿Cuál es el valor mínimo de x para que la raíz cuadrada sea un número real?",
+      `🚧 Lo de adentro de la raíz debe ser mayor o igual que 0: x − ${a} ≥ 0.`,
+      `x − ${a} ≥ 0 → x ≥ ${a}: el menor valor permitido es ${a}.`,
+      [
+        [-a, `Con x = −${a} queda √(−${2 * a}), que no es real. El mínimo es x = ${a}.`],
+        [0, `Con x = 0 queda √(−${a}), que no es real. Debe ser x ≥ ${a}.`],
+      ],
+    ];
+  }
+  const c = int(rng, 2, 18);
+  return [
+    `h(x) = x² + ${c}: menor valor del recorrido (y del dominio de h⁻¹)`,
+    c,
+    "Como x² ≥ 0 siempre, ¿cuál es el menor valor de salida que produce h(x)?",
+    `🚧 El mínimo de x² es 0 (en x = 0), así que el mínimo de x² + ${c} es 0 + ${c}.`,
+    `h(x) ≥ ${c} para todo x: el recorrido (y dominio de h⁻¹) parte en ${c}.`,
+    [
+      [0, `0 es el valor de x donde ocurre el mínimo, pero la salida es h(0) = 0² + ${c} = ${c}.`],
+      [c + 1, `Con x = 0 se obtiene ${c}, que es menor que ${c + 1}.`],
+    ],
+  ];
+}
+
+function problemasEdades(rng, level) {
+  if (level === 0) {
+    const d = int(rng, 2, 12);
+    const x = int(rng, 5, 22);
+    const sum = 2 * x + d;
+    return [
+      `Hoy Sofía tiene ${d} años más que Pedro y sus edades suman ${sum}: ¿edad actual de Pedro?`,
+      x,
+      "Plantea la ecuación con x = edad actual de Pedro y resuelve.",
+      `⏳ Pedro tiene x y Sofía tiene x + ${d}: x + (x + ${d}) = ${sum}.`,
+      `2x + ${d} = ${sum} → 2x = ${2 * x} → x = ${x} años (Sofía tiene ${x + d}).`,
+      [
+        [x + d, `${x + d} es la edad de Sofía. Se pregunta la edad de Pedro: ${x} años.`],
+        [Math.floor(sum / 2), `Como Sofía tiene ${d} años más, las edades no son iguales: Pedro tiene ${x} y Sofía ${x + d}.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const k = int(rng, 3, 18);
+    return [
+      `Hoy Ana tiene el triple de la edad de Luis; en ${k} años Ana tendrá el doble: ¿edad actual de Luis?`,
+      k,
+      `Usa x para la edad actual de Luis (Ana tiene 3x) y suma ${k} años a ambos.`,
+      `⏳ En ${k} años: Luis tendrá x + ${k} y Ana 3x + ${k}. Ecuación: 3x + ${k} = 2(x + ${k}).`,
+      `3x + ${k} = 2x + ${2 * k} → x = ${k} años (Ana tiene ${3 * k}).`,
+      [
+        [3 * k, `${3 * k} es la edad actual de Ana. Se pregunta la edad actual de Luis: ${k} años.`],
+        [2 * k, `${2 * k} es la edad futura de Luis en ${k} años. Hoy tiene ${k} años.`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const h = int(rng, 4, 15);
+    const k = int(rng, 5, 24);
+    const p = 2 * h + k;
+    return [
+      `Hoy un padre tiene ${p} años y su hijo ${h}: ¿en cuántos años el padre tendrá el doble de la edad del hijo?`,
+      k,
+      `Suma k años a ambos (${p} + k y ${h} + k) y resuelve ${p} + k = 2(${h} + k).`,
+      `⏳ Plantea ${p} + k = 2(${h} + k) = ${2 * h} + 2k.`,
+      `${p} − ${2 * h} = k → k = ${k} años (tendrán ${p + k} y ${h + k}).`,
+      [
+        [h + k, `${h + k} es la edad futura del hijo. Los años que deben pasar son ${k}.`],
+        [p - h, `${p - h} es la diferencia de edad entre ambos. Deben pasar ${k} años.`],
+      ],
+    ];
+  }
+  const t = int(rng, 2, 9);
+  const k = int(rng, 5, 16);
+  const sum = 3 * k + 2 * t;
+  return [
+    `Hace ${t} años Camila tenía el doble de la edad de Diego; hoy sus edades suman ${sum}: ¿edad actual de Diego?`,
+    k + t,
+    `Si hace ${t} años tenían 2k y k, hoy tienen 2k + ${t} y k + ${t} y suman ${sum}.`,
+    `⏳ (2k + ${t}) + (k + ${t}) = ${sum} → 3k + ${2 * t} = ${sum} → k = ${k} (hace ${t} años). Hoy Diego tiene k + ${t}.`,
+    `k = ${k} hace ${t} años, así que hoy Diego tiene ${k} + ${t} = ${k + t} años (y Camila ${2 * k + t}).`,
+    [
+      [k, `${k} es la edad que tenía Diego hace ${t} años. Hoy tiene ${k} + ${t} = ${k + t} años.`],
+      [2 * k + t, `${2 * k + t} es la edad actual de Camila. Diego tiene ${k + t} años.`],
+    ],
+  ];
+}
+
+function areasSombreadas(rng, level) {
+  if (level === 0) {
+    const w = int(rng, 8, 18);
+    const h = int(rng, 6, 12);
+    const s = int(rng, 2, Math.min(h - 1, 7));
+    const ans = w * h - s * s;
+    return [
+      `Rectángulo de ${w} cm por ${h} cm con un cuadrado blanco de lado ${s} cm adentro: área sombreada`,
+      ans,
+      "Calcula el área sombreada restando el hueco al rectángulo, en cm².",
+      `✂️ Rectángulo: ${w} · ${h} = ${w * h}. Cuadrado blanco: ${s}² = ${s * s}. Resta ${w * h} − ${s * s}.`,
+      `${w * h} − ${s * s} = ${ans} cm².`,
+      [
+        [w * h + s * s, `Sumaste las áreas en vez de restar el hueco blanco: ${w * h} − ${s * s} = ${ans} cm².`],
+        [w * h - s, `Restaste el lado (${s}) en vez del área del cuadrado (${s * s}): ${ans} cm².`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const w = 2 * int(rng, 4, 10);
+    const h = int(rng, 6, 14);
+    const th = int(rng, 2, h - 1);
+    const tri = (w * th) / 2;
+    const ans = w * h - tri;
+    return [
+      `Rectángulo de ${w} cm por ${h} cm menos triángulo de base ${w} cm y altura ${th} cm: área sombreada`,
+      ans,
+      "Calcula el área que queda tras recortar el triángulo, en cm².",
+      `✂️ Rectángulo: ${w} · ${h} = ${w * h}. Triángulo: ${w} · ${th} ÷ 2 = ${tri}. Resta ${w * h} − ${tri}.`,
+      `${w * h} − ${tri} = ${ans} cm².`,
+      [
+        [w * h - w * th, `No dividiste por 2 el área del triángulo (restaste ${w * th} en vez de ${tri}): ${ans} cm².`],
+        [w * h + tri, `Sumaste ambas áreas en vez de restar el triángulo blanco: ${ans} cm².`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const r = int(rng, 2, 12);
+    const L = 2 * r;
+    const sq = L * L;
+    const circ = cents(PI * r * r);
+    const ans = cents(sq - circ);
+    return [
+      `Cuadrado de lado ${L} cm con círculo inscrito de radio ${r} cm adentro: área de las esquinas sombreadas (π = 3,14)`,
+      ans,
+      "Calcula el área que sobra fuera del círculo, en cm². Usa π = 3,14.",
+      `✂️ Cuadrado: ${L}² = ${sq}. Círculo: 3,14 · ${r}² = ${dec(circ)}. Resta ${sq} − ${dec(circ)}.`,
+      `${sq} − ${dec(circ)} = ${dec(ans)} cm².`,
+      [
+        [circ, `${dec(circ)} cm² es el área del círculo blanco. Las esquinas sombreadas son ${sq} − ${dec(circ)} = ${dec(ans)} cm².`],
+        [cents(sq - 2 * PI * r), `Restaste el perímetro del círculo en vez de su área: ${dec(ans)} cm².`],
+      ],
+    ];
+  }
+  const r = int(rng, 2, 7);
+  const R = r + int(rng, 2, 6);
+  const diff = R * R - r * r;
+  const ans = cents(PI * diff);
+  return [
+    `Corona circular de radio mayor R = ${R} cm y radio menor r = ${r} cm: área sombreada (π = 3,14)`,
+    ans,
+    "Calcula el área del anillo (círculo grande menos círculo chico) en cm². Usa π = 3,14.",
+    `✂️ Usa π · (R² − r²) = 3,14 · (${R * R} − ${r * r}) = 3,14 · ${diff}.`,
+    `3,14 · ${diff} = ${dec(ans)} cm².`,
+    [
+      [cents(PI * (R - r) * (R - r)), `Calculaste π · (${R} − ${r})² en vez de π · (${R}² − ${r}²) = ${dec(ans)} cm².`],
+      [cents(PI * R * R), `${dec(cents(PI * R * R))} es el círculo grande completo; falta restar el hueco de radio ${r}: ${dec(ans)} cm².`],
+    ],
+  ];
+}
+
+function ecuacionesLogaritmicas(rng, level) {
+  const bases = [
+    [2, "₂", [3, 4, 5, 6]],
+    [3, "₃", [2, 3, 4]],
+    [4, "₄", [2, 3]],
+    [5, "₅", [2, 3]],
+  ];
+  if (level === 0) {
+    const [b, sub, exps] = pick(rng, bases);
+    const e = pick(rng, exps);
+    const ans = b ** e;
+    return [
+      `log${sub}(x) = ${e}`,
+      ans,
+      "Pasa el logaritmo a potencia y encuentra x.",
+      `🔓 log${sub}(x) = ${e} significa x = ${b}^${e}.`,
+      `x = ${b}^${e} = ${ans}.`,
+      [
+        [b * e, `Multiplicaste ${b} · ${e} = ${b * e}. La base ${b} se eleva a ${e}: ${ans}.`],
+        [e ** b, `Invertiste base y exponente (${e}^${b}): la base es ${b}, así que x = ${ans}.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const [b, sub, exps] = pick(rng, bases.slice(0, 3));
+    const e = pick(rng, exps);
+    const p = b ** e;
+    const a = int(rng, 2, Math.min(9, p - 2));
+    const x = p - a;
+    return [
+      `log${sub}(x + ${a}) = ${e}`,
+      x,
+      "Libera el paréntesis pasando a potencia y despeja x.",
+      `🔓 x + ${a} = ${b}^${e} = ${p}. Ahora resta ${a}.`,
+      `x + ${a} = ${p} → x = ${x}.`,
+      [
+        [p, `${p} es el valor de x + ${a}. Falta restar ${a}: x = ${x}.`],
+        [p + a, `Sumaste ${a} en vez de restar ${a}: x = ${p} − ${a} = ${x}.`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const [b, sub, exps] = pick(rng, [
+      [2, "₂", [3, 4, 5]],
+      [3, "₃", [2, 3]],
+    ]);
+    const e = pick(rng, exps);
+    const p = b ** e;
+    const m = pick(rng, [2, 3]);
+    const x = Math.ceil((p + 1) / m) + int(rng, 0, 4);
+    const a = m * x - p;
+    return [
+      `log${sub}(${m}x − ${a}) = ${e}`,
+      x,
+      `Pasa a potencia de base ${b} y despeja x.`,
+      `🔓 ${m}x − ${a} = ${b}^${e} = ${p}. Suma ${a} y divide por ${m}.`,
+      `${m}x = ${p + a} → x = ${x}.`,
+      [
+        [p + a, `${p + a} es el valor de ${m}x. Falta dividir por ${m}: x = ${x}.`],
+        [Math.max(1, x - a), `Cuidado con los signos al despejar: ${m}x = ${p} + ${a} = ${p + a} → x = ${x}.`],
+      ],
+    ];
+  }
+  const k = int(rng, 2, 9);
+  const x = int(rng, 3, 15);
+  const prod = k * x;
+  return [
+    `log(x) + log(${k}) = log(${prod})`,
+    x,
+    "Junta la suma de logaritmos en un solo producto y despeja x.",
+    `🔓 log(x) + log(${k}) = log(${k}x). Como los dos lados tienen log, ${k}x = ${prod}.`,
+    `${k}x = ${prod} → x = ${x}.`,
+    [
+      [prod - k, `Restaste ${prod} − ${k}. La suma de logaritmos es multiplicación: ${k}x = ${prod} → x = ${x}.`],
+      [prod * k, `Multiplicaste ${prod} · ${k} en vez de dividir: x = ${x}.`],
+    ],
+  ];
+}
+
+function ecuacionesValorAbsoluto(rng, level) {
+  if (level === 0) {
+    const a = int(rng, 2, 12);
+    const c = int(rng, 3, 14);
+    const ans = a + c;
+    return [
+      `|x − ${a}| = ${c}: solución mayor`,
+      ans,
+      `Abre los dos casos de |x − ${a}| = ${c} y escribe la solución mayor.`,
+      `↔️ Caso 1: x − ${a} = ${c} → x = ${ans}. Caso 2: x − ${a} = −${c} → x = ${num(a - c)}.`,
+      `Las soluciones son ${ans} y ${num(a - c)}; la mayor es ${ans}.`,
+      [
+        [a - c, `${num(a - c)} es la solución menor. Se pide la mayor: ${ans}.`],
+        [Math.abs(c - a), `Restaste en vez de sumar ${a}: x = ${c} + ${a} = ${ans}.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const a = int(rng, 2, 10);
+    const c = a + int(rng, 2, 10);
+    const ans = a - c;
+    return [
+      `|x − ${a}| = ${c}: solución menor`,
+      ans,
+      `Usa el camino negativo (x − ${a} = −${c}) y escribe la solución menor.`,
+      `↔️ Plantea x − ${a} = −${c} y suma ${a} en ambos lados.`,
+      `x = −${c} + ${a} = ${num(ans)}.`,
+      [
+        [-c - a, `Restaste ${a} en vez de sumar ${a}: −${c} + ${a} = ${num(ans)}.`],
+        [a + c, `${a + c} es la solución mayor. La menor es ${num(ans)}.`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const a = int(rng, 2, 11);
+    const c = int(rng, 3, 14);
+    const ans = -c - a;
+    return [
+      `|x + ${a}| = ${c}: solución menor`,
+      ans,
+      "Abre los dos caminos y escribe la solución menor.",
+      `↔️ Caso 1: x + ${a} = ${c} → x = ${num(c - a)}. Caso 2: x + ${a} = −${c} → x = ${num(ans)}.`,
+      `x = −${c} − ${a} = ${num(ans)} es la solución menor.`,
+      [
+        [c - a, `${num(c - a)} es la solución mayor. La menor sale de x + ${a} = −${c} → ${num(ans)}.`],
+        [-c + a, `Sumaste ${a} en vez de restar ${a}: −${c} − ${a} = ${num(ans)}.`],
+      ],
+    ];
+  }
+  const b = pick(rng, [1, 3, 5, 7]);
+  const x = int(rng, 5, 13);
+  const c = 2 * x - b;
+  const x2 = (b - c) / 2;
+  return [
+    `|2x − ${b}| = ${c}: solución mayor`,
+    x,
+    `Resuelve los dos casos de |2x − ${b}| = ${c} y escribe la solución mayor.`,
+    `↔️ Caso 1: 2x − ${b} = ${c} → 2x = ${c + b} → x = ${x}. Caso 2: 2x − ${b} = −${c} → x = ${num(x2)}.`,
+    `Las soluciones son ${x} y ${num(x2)}; la mayor es ${x}.`,
+    [
+      [x2, `${num(x2)} es la solución menor. Se pide la mayor: ${x}.`],
+      [c + b, `${c + b} es el valor de 2x. Falta dividir por 2: x = ${x}.`],
+    ],
+  ];
+}
+
+function ecuacionesTrigonometricas(rng, level) {
+  const cases = [
+    ["sen", 0.5, 30, "sen 30° = 0,5"],
+    ["cos", 0.5, 60, "cos 60° = 0,5"],
+    ["tan", 1, 45, "tan 45° = 1"],
+  ];
+  if (level === 0) {
+    const [fn, ratio, ang, note] = pick(rng, cases);
+    const k = pick(rng, [2, 4, 6, 8, 10]);
+    const rhs = k * ratio;
+    return [
+      `${k} · ${fn} x = ${rhs} (x en [0°, 90°]): ¿valor de x en grados?`,
+      ang,
+      `Despeja ${fn} x e identifica el ángulo agudo en grados.`,
+      `🌊 Divide por ${k}: ${fn} x = ${dec(ratio)}.`,
+      `${note} → x = ${ang}°.`,
+      [
+        [90 - ang === ang ? 90 : 90 - ang, `Revisa cuál razón es: ${note}, así que x = ${ang}°.`],
+        [45 === ang ? 60 : 45, `Recuerda los ángulos notables: ${note}.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const [fn, ratio, ang, note] = pick(rng, cases);
+    const k = pick(rng, [2, 4, 6, 8, 10, 12]);
+    const rhs = k * ratio;
+    return [
+      `${k} · ${fn} x − ${rhs} = 0 (x en [0°, 90°]): ¿valor de x en grados?`,
+      ang,
+      `Despeja ${fn} x y encuentra el ángulo agudo en grados.`,
+      `🌊 ${k} · ${fn} x = ${rhs} → ${fn} x = ${dec(ratio)}.`,
+      `${note} → x = ${ang}°.`,
+      [
+        [90 - ang === ang ? 90 : 90 - ang, `Cuidado al confundir seno y coseno: ${note} → x = ${ang}°.`],
+        [ang * 2, `El ángulo agudo en [0°, 90°] es ${ang}°, no ${ang * 2}°.`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const k = pick(rng, [2, 4, 6, 8, 10]);
+    const variant = pick(rng, [
+      [`${k} · sen x = ${k / 2}: segunda solución en [90°, 180°] en grados`, 150, 30, "180° − 30° = 150°", 120],
+      [`${k} · cos x = ${k / 2}: segunda solución en [270°, 360°] en grados`, 300, 60, "360° − 60° = 300°", 330],
+      [`${k} · tan x = ${k}: segunda solución en [180°, 270°] en grados`, 225, 45, "180° + 45° = 225°", 135],
+    ]);
+    return [
+      variant[0],
+      variant[1],
+      "Despeja la razón trigonométrica y usa la simetría en la vuelta completa.",
+      `🌊 En [0°, 90°] el ángulo base es ${variant[2]}°. Aplica simetría: ${variant[3]}.`,
+      `${variant[3]}.`,
+      [
+        [variant[2], `${variant[2]}° está en el primer cuadrante. En el tramo pedido da ${variant[1]}°.`],
+        [variant[4], `Revisa el ángulo base (${variant[2]}°): ${variant[3]}.`],
+      ],
+    ];
+  }
+  const [fn, ratio, ang, note] = pick(rng, cases);
+  const k = pick(rng, [2, 4, 6, 8]);
+  const b = int(rng, 1, 9);
+  const rhs = k * ratio;
+  return [
+    `${k} · ${fn} x + ${b} = ${b + rhs} (x en [0°, 90°]): ¿valor de x en grados?`,
+    ang,
+    `Resta ${b}, despeja ${fn} x e identifica el ángulo en grados.`,
+    `🌊 ${k} · ${fn} x = ${rhs} → ${fn} x = ${dec(ratio)}.`,
+    `${note} → x = ${ang}°.`,
+    [
+      [90 - ang === ang ? 90 : 90 - ang, `${note}, así que x = ${ang}°.`],
+      [rhs, `${rhs} es el resultado de restar ${b}, no el ángulo en grados: x = ${ang}°.`],
+    ],
+  ];
+}
+
+function sistemas3x3(rng, level) {
+  if (level === 0) {
+    const [x, y, z] = [int(rng, 2, 12), int(rng, 2, 12), int(rng, 2, 10)];
+    return [
+      `z = ${z} ; y + z = ${y + z} ; x + y + z = ${x + y + z}: ¿cuánto vale x?`,
+      x,
+      `Sube la escalera reemplazando desde z = ${z} para encontrar x.`,
+      `🪜 Como y + z = ${y + z}, reemplaza directo en x + (y + z) = ${x + y + z}.`,
+      `x + ${y + z} = ${x + y + z} → x = ${x} (y = ${y}, z = ${z}).`,
+      [
+        [y, `${y} es el valor de y (${y + z} − ${z}). Se pregunta x: ${x}.`],
+        [x + y, `Restaste solo z (${z}), pero faltó restar y (${y}): x = ${x}.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const [m, x, y, z] = [pick(rng, [2, 3]), int(rng, 2, 8), int(rng, 2, 10), int(rng, 2, 11)];
+    return [
+      `x = ${x} ; ${m}x + y = ${m * x + y} ; x + y + z = ${x + y + z}: ¿cuánto vale z?`,
+      z,
+      `Halla primero y usando x = ${x}, y luego reemplaza ambos para hallar z.`,
+      `🪜 ${m}(${x}) + y = ${m * x + y} → y = ${y}. Luego ${x} + ${y} + z = ${x + y + z}.`,
+      `${x + y} + z = ${x + y + z} → z = ${z}.`,
+      [
+        [y, `${y} es el valor de y. Reemplaza x = ${x} e y = ${y} en la tercera: z = ${z}.`],
+        [y + z, `Restaste solo x sin restar y = ${y}: z = ${z}.`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const [x, y, z] = [int(rng, 2, 11), int(rng, 2, 11), int(rng, 2, 11)];
+    const [s1, s2, s3] = [x + y, y + z, x + z];
+    const sum = x + y + z;
+    return [
+      `x + y = ${s1} ; y + z = ${s2} ; x + z = ${s3}: ¿cuánto vale x + y + z?`,
+      sum,
+      "Suma las tres ecuaciones juntas y divide por 2.",
+      `🪜 Al sumar las tres aparece 2(x + y + z) = ${s1} + ${s2} + ${s3} = ${2 * sum}.`,
+      `2(x + y + z) = ${2 * sum} → x + y + z = ${sum}.`,
+      [
+        [2 * sum, `${2 * sum} es el doble de la suma (2x + 2y + 2z). Divide por 2: ${sum}.`],
+        [Math.round((2 * sum) / 3), `Cada letra aparece 2 veces (no 3): divide por 2 → ${sum}.`],
+      ],
+    ];
+  }
+  const [x, y, z] = [int(rng, 2, 11), int(rng, 3, 12), int(rng, 2, 11)];
+  const [s1, s2, s3] = [x + y, y + z, x + z];
+  const sum = x + y + z;
+  const [ask, ans, pairLabel, pairVal] = pick(rng, [
+    ["x", x, "y + z", s2],
+    ["y", y, "x + z", s3],
+    ["z", z, "x + y", s1],
+  ]);
+  return [
+    `x + y = ${s1} ; y + z = ${s2} ; x + z = ${s3}: ¿cuánto vale ${ask}?`,
+    ans,
+    `Halla primero x + y + z sumando las tres ecuaciones y luego resta ${pairLabel} = ${pairVal}.`,
+    `🪜 2(x + y + z) = ${2 * sum} → x + y + z = ${sum}. Ahora resta ${pairLabel} = ${pairVal}.`,
+    `${ask} = ${sum} − ${pairVal} = ${ans}.`,
+    [
+      [sum, `${sum} es x + y + z. Resta ${pairLabel} = ${pairVal} para despejar ${ask} = ${ans}.`],
+      [pairVal, `${pairVal} es ${pairLabel}, no ${ask}. Resta ${sum} − ${pairVal} = ${ans}.`],
+    ],
+  ];
+}
+
+function inecuacionesExponenciales(rng, level) {
+  const pool = [
+    [2, [3, 4, 5, 6, 7]],
+    [3, [2, 3, 4]],
+    [4, [2, 3]],
+    [5, [2, 3]],
+  ];
+  if (level === 0) {
+    const [b, exps] = pick(rng, pool);
+    const e = pick(rng, exps);
+    const val = b ** e;
+    return [
+      `${b}ˣ > ${val}: menor número entero que cumple`,
+      e + 1,
+      "Iguala las bases y escribe el menor entero estrictamente mayor que el borde.",
+      `📈 ${val} = ${b}^${e}. Como la base ${b} > 1, se mantiene el signo: x > ${e}.`,
+      `x > ${e}: el menor entero que cumple es ${e + 1}.`,
+      [
+        [e, `Con x = ${e} da justo ${val} (no es mayor). El menor entero es ${e + 1}.`],
+        [e - 1, `${b}^${e - 1} es menor que ${val}. Como x > ${e}, el menor entero es ${e + 1}.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const [b, exps] = pick(rng, pool);
+    const e = pick(rng, exps);
+    const val = b ** e;
+    return [
+      `${b}ˣ ≤ ${val}: mayor número entero que cumple`,
+      e,
+      `Iguala las bases en base ${b} y escribe el mayor entero que cumple.`,
+      `📈 ${val} = ${b}^${e}. Como la base ${b} > 1, se mantiene el signo: x ≤ ${e}.`,
+      `x ≤ ${e}: como incluye el igual, el mayor entero es ${e}.`,
+      [
+        [e - 1, `El signo ≤ incluye el igual: ${b}^${e} = ${val} sí cumple, así que el mayor entero es ${e}.`],
+        [e + 1, `${b}^${e + 1} se pasa de ${val}. El mayor entero es ${e}.`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const [b, exps] = pick(rng, [
+      [2, [4, 5, 6, 7, 8]],
+      [3, [3, 4, 5]],
+    ]);
+    const e = pick(rng, exps);
+    const a = int(rng, 1, e - 1);
+    const val = b ** e;
+    const ans = e - a + 1;
+    return [
+      `${b}^(x + ${a}) > ${val}: menor número entero que cumple`,
+      ans,
+      `Reescribe ${val} en base ${b}, baja la desigualdad y halla el menor entero.`,
+      `📈 ${val} = ${b}^${e} → x + ${a} > ${e} → x > ${e - a}.`,
+      `x > ${e - a}: el menor entero que cumple es ${ans}.`,
+      [
+        [e - a, `Con x = ${e - a} da justo ${val} (no es estrictamente mayor). El menor entero es ${ans}.`],
+        [e + a + 1, `Para despejar x + ${a} > ${e} se resta ${a}, no se suma: x > ${e - a} → ${ans}.`],
+      ],
+    ];
+  }
+  const [b, exps] = pick(rng, [
+    [2, [2, 3, 4, 5, 6]],
+    [3, [2, 3, 4]],
+    [4, [2, 3]],
+    [5, [2, 3]],
+  ]);
+  const e = pick(rng, exps);
+  const strict = rng() < 0.5;
+  const val = b ** e;
+  const ans = strict ? e - 1 : e;
+  return [
+    `(1/${b})ˣ ${strict ? ">" : "≥"} 1/${val}: mayor número entero que cumple`,
+    ans,
+    `Atento a la base 1/${b} (entre 0 y 1): iguala bases, invierte el signo y escribe el mayor entero.`,
+    `📉 1/${val} = (1/${b})^${e}. Como 0 < 1/${b} < 1, el signo se da vuelta: x ${strict ? "<" : "≤"} ${e}.`,
+    `x ${strict ? "<" : "≤"} ${e}: el mayor entero que cumple es ${ans}.`,
+    [
+      [e + 1, `Olvidaste invertir el signo con base 1/${b}: con x = ${e + 1} la fracción es MENOR que 1/${val}. Respuesta: ${ans}.`],
+      [strict ? e : e - 1, strict ? `Con x = ${e} da igualdad (no es >): el mayor entero es ${ans}.` : `Con ≥ el borde x = ${e} sí está incluido: ${ans}.`],
+    ],
+  ];
+}
+
 export const generators = {
   equations,
   enteros,
@@ -4520,8 +6181,30 @@ export const generators = {
   "triangulos-clasificar": triangulosClasificar,
   "angulos-paralelas": angulosParalelas,
   "trigonometria-aplicada": trigonometriaAplicada,
+  "elegir-razon-trig": elegirRazonTrig,
   "complejos-division": complejosDivision,
   "circunferencia-secantes": circunferenciaSecantes,
+  "circunferencia-propiedades": circunferenciaPropiedades,
+  racionalizacion,
+  "ecuaciones-exponenciales": ecuacionesExponenciales,
+  "cuadrilateros-propiedades": cuadrilaterosPropiedades,
+  "triangulos-propiedades": triangulosPropiedades,
+  "diagonales-poligonos": diagonalesPoligonos,
+  "cubos-notables": cubosNotables,
+  "angulo-semi-inscrito": anguloSemiInscrito,
+  "decimales-periodicos": decimalesPeriodicos,
+  "cilindro-area": cilindroArea,
+  "rotaciones-plano": rotacionesPlano,
+  "promedio-tablas": promedioTablas,
+  "problemas-sistemas": problemasSistemas,
+  "dominio-recorrido": dominioRecorrido,
+  "problemas-edades": problemasEdades,
+  "areas-sombreadas": areasSombreadas,
+  "ecuaciones-logaritmicas": ecuacionesLogaritmicas,
+  "ecuaciones-valor-absoluto": ecuacionesValorAbsoluto,
+  "ecuaciones-trigonometricas": ecuacionesTrigonometricas,
+  "sistemas-3x3": sistemas3x3,
+  "inecuaciones-exponenciales": inecuacionesExponenciales,
   "ipc-uf": ipcUf,
   "base-numeros-mil": baseNumerosMil,
   "base-rectangulos-disenar": baseRectangulosDisenar,
