@@ -6028,6 +6028,220 @@ function inecuacionesExponenciales(rng, level) {
   ];
 }
 
+function problemas(rng, level) {
+  if (level === 0) {
+    const [m, word] = pick(rng, [[2, "doble"], [3, "triple"], [4, "cuádruple"]]);
+    const b = int(rng, 2, 12);
+    const x = int(rng, 3, 15);
+    const res = m * x + b;
+    return [
+      `El ${word} de un número aumentado en ${b} es ${res}`,
+      x,
+      "¿Cuál es el número? Escribe la ecuación en tu cuaderno y resuélvela.",
+      `x es el número: ${m}x + ${b} = ${res}. Resta ${b} y luego divide por ${m}.`,
+      `${m}x + ${b} = ${res} → ${m}x = ${m * x} → x = ${x}.`,
+      [
+        [m * x, `Ese es ${m}x. Falta dividir entre ${m}: x = ${x}.`],
+        [Math.round((res + b) / m), `Para deshacer «aumentado en ${b}» se resta ${b}: ${m}x = ${m * x} y x = ${x}.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const [m, word] = pick(rng, [[2, "doble"], [3, "triple"], [4, "cuádruple"]]);
+    const b = int(rng, 2, 11);
+    const x = int(rng, Math.ceil((b + 2) / m) + 1, 15);
+    const res = m * x - b;
+    return [
+      `El ${word} de un número disminuido en ${b} es ${res}`,
+      x,
+      "¿Cuál es el número? Escribe la ecuación en tu cuaderno y resuélvela.",
+      `x es el número: ${m}x − ${b} = ${res}. Suma ${b} y luego divide por ${m}.`,
+      `${m}x − ${b} = ${res} → ${m}x = ${m * x} → x = ${x}.`,
+      [
+        [m * x, `Ese es ${m}x. Falta dividir entre ${m}: x = ${x}.`],
+        [Math.max(1, Math.round((res - b) / m)), `Para deshacer «disminuido en ${b}» se suma ${b}: ${m}x = ${m * x} y x = ${x}.`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const a2 = int(rng, 2, 6);
+    const diff = int(rng, 2, 5);
+    const a1 = a2 + diff;
+    const x = int(rng, 3, 14);
+    const b1 = int(rng, 5, 25);
+    const b2 = b1 + diff * x;
+    return [
+      `Plan A: $${a1} por hora + $${b1}; Plan B: $${a2} por hora + $${b2}`,
+      x,
+      "Dos servicios cobran lo mismo después de x horas. ¿Cuántas horas x igualan el costo?",
+      `Traduce: ${a1}x + ${b1} = ${a2}x + ${b2}. Resta ${a2}x y resta ${b1}: ${diff}x = ${diff * x}.`,
+      `${a1}x + ${b1} = ${a2}x + ${b2} → ${diff}x = ${diff * x} → x = ${x} horas.`,
+      [
+        [diff * x, `Ese es el valor de ${diff}x. Falta dividir por ${diff}: x = ${x} horas.`],
+        [x + 1, `Comprueba: Plan A cobra ${a1 * x + b1} y Plan B cobra ${a2 * x + b2} a las ${x} horas.`],
+      ],
+    ];
+  }
+  const a2 = int(rng, 2, 5);
+  const diff = int(rng, 2, 4);
+  const a1 = a2 + diff;
+  const x = int(rng, 6, 18);
+  const b1 = int(rng, 4, Math.min(16, diff * x - 4));
+  const b2 = diff * x - b1;
+  return [
+    `${a1} paquetes − ${b1} g equilibran ${a2} paquetes + ${b2} g`,
+    x,
+    `En una balanza, ${a1} paquetes iguales menos ${b1} gramos equilibran a ${a2} paquetes más ${b2} gramos. ¿Cuánto pesa cada paquete x?`,
+    `Traduce: ${a1}x − ${b1} = ${a2}x + ${b2}. Agrupa: ${diff}x = ${b2} + ${b1}.`,
+    `${a1}x − ${b1} = ${a2}x + ${b2} → ${diff}x = ${diff * x} → x = ${x} g.`,
+    [
+      [diff * x, `Ese es el peso de ${diff} paquetes. Cada uno pesa ${diff * x} ÷ ${diff} = ${x} g.`],
+      [Math.max(1, Math.round(Math.abs(b2 - b1) / diff)), `Para deshacer «− ${b1}» se suma ${b1}: ${diff}x = ${diff * x} y x = ${x} g.`],
+    ],
+  ];
+}
+
+function circulos(rng, level) {
+  if (level === 0) {
+    const r = int(rng, 2, 24);
+    return [
+      `Radio: ${r} cm`,
+      2 * r,
+      "¿Cuánto mide el diámetro en cm?",
+      "El diámetro son dos radios: multiplica por 2.",
+      `2 · ${r} = ${2 * r} cm.`,
+      [
+        [r / 2, `Dividiste por 2. El diámetro es el doble del radio: 2 · ${r} = ${2 * r} cm.`],
+        [r + 2, `Sumaste 2 en vez de multiplicar por 2: 2 · ${r} = ${2 * r} cm.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const r = int(rng, 3, 24);
+    const d = 2 * r;
+    return [
+      `Diámetro: ${d} cm`,
+      r,
+      "¿Cuánto mide el radio en cm?",
+      "El radio es la mitad del diámetro: divide por 2.",
+      `${d} ÷ 2 = ${r} cm.`,
+      [
+        [2 * d, `Multiplicaste por 2. El radio es la mitad del diámetro: ${d} ÷ 2 = ${r} cm.`],
+        [d - 2, `Restaste 2 en vez de dividir por 2: ${d} ÷ 2 = ${r} cm.`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const r = int(rng, 2, 15);
+    const ans = cents(2 * PI * r);
+    return [
+      `Una rueda tiene radio ${r} cm. Usa π = 3,14.`,
+      ans,
+      "Calcula su perímetro en cm.",
+      "Aplica 2 · π · r.",
+      `2 · 3,14 · ${r} = ${dec(ans)} cm.`,
+      [
+        [cents(PI * r), `Te faltó multiplicar por 2: el perímetro es 2 · π · r = ${dec(ans)} cm.`],
+        [cents(PI * r * r), `Ese es el área (π · r²). El perímetro es 2 · π · r = ${dec(ans)} cm.`],
+      ],
+    ];
+  }
+  const r = int(rng, 2, 12);
+  const ans = cents(PI * r * r);
+  if (rng() < 0.5) {
+    return [
+      `Un jardín circular tiene radio ${r} m. Usa π = 3,14.`,
+      ans,
+      "Calcula su área en m².",
+      "Eleva el radio al cuadrado antes de multiplicar por π: π · r².",
+      `3,14 · ${r}² = 3,14 · ${r * r} = ${dec(ans)} m².`,
+      [
+        [cents(2 * PI * r), `Usaste 2 · π · r (perímetro). El área es π · r² = ${dec(ans)} m².`],
+        [cents(PI * r), `Falta elevar el radio al cuadrado (${r}² = ${r * r}): ${dec(ans)} m².`],
+      ],
+    ];
+  }
+  const d = 2 * r;
+  return [
+    `Una mesa circular tiene diámetro ${d} dm. Usa π = 3,14.`,
+    ans,
+    "Calcula el área en dm².",
+    `Primero halla el radio (${d} ÷ 2 = ${r}) y luego calcula π · r².`,
+    `r = ${r}; 3,14 · ${r}² = ${dec(ans)} dm².`,
+    [
+      [cents(PI * d * d), `Usaste el diámetro (${d}) en vez del radio (${r}): el área es 3,14 · ${r}² = ${dec(ans)} dm².`],
+      [cents(PI * d), `Ese es el perímetro (π · d). El área es π · r² = ${dec(ans)} dm².`],
+    ],
+  ];
+}
+
+function probabilidadExperimental(rng, level) {
+  if (level === 0) {
+    const [total, step] = pick(rng, [[20, 1], [25, 1], [40, 2], [50, 1], [100, 1]]);
+    const k = step * int(rng, Math.ceil((total * 0.2) / step), Math.floor((total * 0.8) / step));
+    const ans = cents(k / total);
+    return [
+      `En ${total} lanzamientos de moneda se obtienen ${k} caras.`,
+      ans,
+      "Calcula la frecuencia relativa de cara como decimal o fracción.",
+      `Divide los casos favorables (${k}) por el total de lanzamientos (${total}).`,
+      `${k} ÷ ${total} = ${dec(ans)}.`,
+      [
+        [cents((total - k) / total), `Calculaste la frecuencia de sellos (${total - k}/${total}). Para caras es ${k}/${total} = ${dec(ans)}.`],
+        [Math.round(ans * 100), `Ese es el porcentaje (${Math.round(ans * 100)} %). Como decimal es ${dec(ans)}.`],
+      ],
+    ];
+  }
+  if (level === 1) {
+    const [total, step] = pick(rng, [[20, 1], [25, 1], [40, 2], [50, 1]]);
+    const k = step * int(rng, Math.ceil((total * 0.15) / step), Math.floor((total * 0.85) / step));
+    const pct = Math.round((k * 100) / total);
+    return [
+      `En ${total} giros de una ruleta, ${k} terminan en azul.`,
+      pct,
+      "¿Qué porcentaje de los giros terminó en azul? Escribe sin %.",
+      `Calcula (${k} ÷ ${total}) · 100.`,
+      `${k} ÷ ${total} = ${dec(cents(k / total))} = ${pct} %.`,
+      [
+        [cents(k / total), `Ese es el decimal; para porcentaje multiplica por 100: ${pct}.`],
+        [100 - pct, `${100 - pct} % es el resto de los giros. En azul terminó el ${pct} %.`],
+      ],
+    ];
+  }
+  if (level === 2) {
+    const [total, step] = pick(rng, [[20, 1], [40, 2], [50, 1], [100, 1]]);
+    const k = step * int(rng, Math.max(1, Math.ceil((total * 0.08) / step)), Math.floor((total * 0.35) / step));
+    const ans = cents(k / total);
+    return [
+      `En ${total} lanzamientos de dado, ${k} muestran un seis.`,
+      ans,
+      "Estima la probabilidad de seis usando estos datos.",
+      `Divide las veces que salió seis (${k}) por el total de lanzamientos (${total}).`,
+      `${k} ÷ ${total} = ${dec(ans)}.`,
+      [
+        [Math.round(ans * 100), `Ese es el porcentaje. Como decimal: ${dec(ans)}.`],
+        [cents(total / k), `Dividiste al revés: es casos favorables ÷ total = ${k} ÷ ${total} = ${dec(ans)}.`],
+      ],
+    ];
+  }
+  const [total, step] = pick(rng, [[20, 1], [25, 1], [40, 2], [50, 1]]);
+  const a = step * int(rng, Math.ceil((total * 0.16) / step), Math.floor((total * 0.56) / step));
+  const r = int(rng, 3, total - a - 3);
+  const v = total - a - r;
+  const ans = cents(a / total);
+  return [
+    `Se registran ${r} rojas, ${a} azules y ${v} verdes en una bolsa con reposición.`,
+    ans,
+    "Estima la probabilidad de azul como decimal o fracción.",
+    `Suma los resultados para obtener el total (${r} + ${a} + ${v} = ${total}) y divide ${a} por ${total}.`,
+    `Hay ${total} extracciones; ${a}/${total} = ${dec(ans)}.`,
+    [
+      [Math.round(ans * 100), `Ese es el porcentaje. Como decimal: ${dec(ans)}.`],
+      [cents(r / total), `Calculaste la probabilidad de roja (${r}/${total}). Para azul es ${a}/${total} = ${dec(ans)}.`],
+    ],
+  ];
+}
+
 export const generators = {
   equations,
   enteros,
@@ -6205,6 +6419,9 @@ export const generators = {
   "ecuaciones-trigonometricas": ecuacionesTrigonometricas,
   "sistemas-3x3": sistemas3x3,
   "inecuaciones-exponenciales": inecuacionesExponenciales,
+  problemas,
+  circulos,
+  "probabilidad-experimental": probabilidadExperimental,
   "ipc-uf": ipcUf,
   "base-numeros-mil": baseNumerosMil,
   "base-rectangulos-disenar": baseRectangulosDisenar,

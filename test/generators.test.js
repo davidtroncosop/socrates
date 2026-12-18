@@ -1338,7 +1338,7 @@ function lote16Answer(expr, id) {
 }
 
 // Lote 15: objetivos que estaban cubiertos a medias.
-const LOTE15 = ["base-numeros-mil", "base-rectangulos-disenar", "inecuaciones-racionales", "sistemas-inecuaciones", "regla-de-tres-compuesta", "fracciones-complejas", "elegir-razon-trig", "circunferencia-propiedades", "racionalizacion", "ecuaciones-exponenciales", "cuadrilateros-propiedades", "triangulos-propiedades", "diagonales-poligonos", "cubos-notables", "angulo-semi-inscrito", "decimales-periodicos", "cilindro-area", "rotaciones-plano", "promedio-tablas", "problemas-sistemas", "dominio-recorrido", "problemas-edades", "areas-sombreadas", "ecuaciones-logaritmicas", "ecuaciones-valor-absoluto", "ecuaciones-trigonometricas", "sistemas-3x3", "inecuaciones-exponenciales", "nubes-comparar"];
+const LOTE15 = ["base-numeros-mil", "base-rectangulos-disenar", "inecuaciones-racionales", "sistemas-inecuaciones", "regla-de-tres-compuesta", "fracciones-complejas", "elegir-razon-trig", "circunferencia-propiedades", "racionalizacion", "ecuaciones-exponenciales", "cuadrilateros-propiedades", "triangulos-propiedades", "diagonales-poligonos", "cubos-notables", "angulo-semi-inscrito", "decimales-periodicos", "cilindro-area", "rotaciones-plano", "promedio-tablas", "problemas-sistemas", "dominio-recorrido", "problemas-edades", "areas-sombreadas", "ecuaciones-logaritmicas", "ecuaciones-valor-absoluto", "ecuaciones-trigonometricas", "sistemas-3x3", "inecuaciones-exponenciales", "problemas", "circulos", "probabilidad-experimental", "nubes-comparar"];
 function lote15Answer(expr, id) {
   let m;
   const n = (v) => Number(String(v).replace(/−/g, "-").replace(/\.(?=\d{3})/g, "").replace(",", "."));
@@ -1638,6 +1638,40 @@ function lote15Answer(expr, id) {
       }
       break;
     }
+    case "problemas": {
+      const mult = { doble: 2, triple: 3, cuádruple: 4 };
+      if ((m = stem.match(/^El (doble|triple|cuádruple) de un número (aumentado|disminuido) en (\d+) es (\d+)$/))) {
+        const [k, b, res] = [mult[m[1]], Number(m[3]), Number(m[4])];
+        return m[2] === "aumentado" ? (res - b) / k : (res + b) / k;
+      }
+      if ((m = stem.match(/^Plan A: \$(\d+) por hora \+ \$(\d+); Plan B: \$(\d+) por hora \+ \$(\d+)$/))) {
+        return (Number(m[4]) - Number(m[2])) / (Number(m[1]) - Number(m[3]));
+      }
+      if ((m = stem.match(/^(\d+) (?:paquetes|cajas) ([+−]) (\d+) (?:g|kg) equilibran (\d+) (?:paquetes|cajas) ([+−]) (\d+) (?:g|kg)$/))) {
+        const b1 = (m[2] === "+" ? 1 : -1) * Number(m[3]);
+        const b2 = (m[5] === "+" ? 1 : -1) * Number(m[6]);
+        return (b2 - b1) / (Number(m[1]) - Number(m[4]));
+      }
+      break;
+    }
+    case "circulos": {
+      if ((m = stem.match(/^Radio: (\d+) cm$/))) return 2 * Number(m[1]);
+      if ((m = stem.match(/^Diámetro: (\d+) cm$/))) return Number(m[1]) / 2;
+      if ((m = stem.match(/^Una rueda tiene radio (\d+) cm\. Usa π = 3,14\.$/))) return Math.round(2 * 3.14 * Number(m[1]) * 100) / 100;
+      if ((m = stem.match(/^Un jardín circular tiene radio (\d+) m\. Usa π = 3,14\.$/))) return Math.round(3.14 * Number(m[1]) ** 2 * 100) / 100;
+      if ((m = stem.match(/^Una mesa circular tiene diámetro (\d+) dm\. Usa π = 3,14\.$/))) return Math.round(3.14 * (Number(m[1]) / 2) ** 2 * 100) / 100;
+      break;
+    }
+    case "probabilidad-experimental": {
+      if ((m = stem.match(/^En (\d+) lanzamientos de moneda se obtienen (\d+) caras\.$/))) return Math.round((Number(m[2]) / Number(m[1])) * 100) / 100;
+      if ((m = stem.match(/^En (\d+) giros de una ruleta, (\d+) terminan en azul\.$/))) return Math.round((Number(m[2]) * 100) / Number(m[1]));
+      if ((m = stem.match(/^En (\d+) lanzamientos de dado, (\d+) muestran un seis\.$/))) return Math.round((Number(m[2]) / Number(m[1])) * 100) / 100;
+      if ((m = stem.match(/^En (\d+) giros se obtiene amarillo (\d+) veces\.$/))) return Math.round((Number(m[2]) / Number(m[1])) * 100) / 100;
+      if ((m = stem.match(/^Se registran (\d+) rojas, (\d+) azules y (\d+) verdes en una bolsa con reposición\.$/))) {
+        return Math.round((Number(m[2]) / (Number(m[1]) + Number(m[2]) + Number(m[3]))) * 100) / 100;
+      }
+      break;
+    }
     case "nubes-comparar": {
       if ((m = stem.match(/^Grupo A: y = ([\d,]*)x \+ 2; grupo B: y = ([\d,]*)x \+ 2\./))) {
         const [a, b] = [n(m[1] || "1"), n(m[2] || "1")];
@@ -1721,7 +1755,7 @@ test("every generator yields valid, exact questions at every level", () => {
         // Respuestas exactas: enteros, salvo la lección de decimales (hasta centésimas).
         // Respuestas exactas: enteros, salvo decimales (hasta centésimas) y fracciones.
         if (id.startsWith("fracciones-") || ["base-fracciones-recta", "base-decimales-comparar", "inversa-formula", "potencias-racionales", "arboles-probabilidad", "potencias-negativas","probabilidad-teorica", "frecuencias", "racionales-mult", "racionales-operatoria", "sectores-circulares", "reglas-probabilidad", "galton", "trigonometria", "variable-aleatoria", "permutaciones", "ecuacion-cuadratica", "funcion-cuadratica", "vectores", "complejos", "complejos-mult", "probabilidad-condicional", "dispersion", "binomial", "funcion-potencia", "funciones-trigonometricas", "normal", "limites", "graficos-enganosos", "logaritmo-base", "numero-e", "base-longitud", "base-tiempo", "base-masa", "problemas-recetas"].includes(id)) assert.ok((q[1] > 0 || ["inversa-formula", "racionales-mult", "ecuacion-cuadratica", "funcion-cuadratica", "vectores", "complejos", "complejos-mult", "funcion-potencia", "funciones-trigonometricas", "normal", "limites", "graficos-enganosos", "logaritmo-base", "numero-e"].includes(id)) && Number.isFinite(q[1]), `${id}: ${q[0]} → ${q[1]}`);
-        else assert.ok(Math.abs(q[1] * 100 - Math.round(q[1] * 100)) < 1e-6 && (["base-decimales", "volumen", "cono-area", "cilindro-area", "areas-sombreadas", "segmentos-circulares", "decimales-mult", "fracciones-mixtos", "crecimiento-exponencial", "cono", "homotecia", "cambio-porcentual", "esfera", "funcion-inversa", "ecuaciones-exponenciales", "promedio-tablas"].includes(id) || Number.isInteger(q[1])), `${id}: ${q[0]} → ${q[1]}`);
+        else assert.ok(Math.abs(q[1] * 100 - Math.round(q[1] * 100)) < 1e-6 && (["base-decimales", "volumen", "cono-area", "cilindro-area", "areas-sombreadas", "circulos", "probabilidad-experimental", "segmentos-circulares", "decimales-mult", "fracciones-mixtos", "crecimiento-exponencial", "cono", "homotecia", "cambio-porcentual", "esfera", "funcion-inversa", "ecuaciones-exponenciales", "promedio-tablas"].includes(id) || Number.isInteger(q[1])), `${id}: ${q[0]} → ${q[1]}`);
         assert.doesNotMatch(q.join(" "), /NaN|undefined|\+ -|--/, id);
         checkAnswer(id, q);
       }
