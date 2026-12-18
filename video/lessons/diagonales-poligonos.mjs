@@ -8,9 +8,9 @@ export default {
       say: "Una diagonal es un segmento que une dos vértices no consecutivos de un polígono, como un puente que cruza por adentro entre dos esquinas. En un triángulo no caben diagonales porque todas las esquinas son vecinas; en un cuadrilátero caben dos.",
       visual: {
         type: "poly",
-        sides: 4,
+        n: 4,
         diagonals: true,
-        caption: "Cuadrilátero (n = 4): 2 diagonales",
+        label: "Cuadrilátero (n = 4): 2 diagonales",
       },
       eq: "n = 4  ⇒  4 · (4 − 3) ÷ 2 = {{2}}",
     },

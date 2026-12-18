@@ -8,9 +8,11 @@ export default {
       say: "Rotar un punto alrededor del origen en el plano cartesiano es girarlo como la aguja de una brújula en cuartos de vuelta. En matemática, un giro positivo va siempre en sentido antihorario, es decir, en contra de las agujas del reloj.",
       visual: {
         type: "plane",
+        min: -4,
+        max: 4,
         points: [
-          { x: 3, y: 1, label: "(3, 1)" },
-          { x: -1, y: 3, label: "90°: (−1, 3)", color: "#e45735" },
+          [3, 1, "(3, 1)"],
+          [-1, 3, "90°: (−1, 3)", "#fbbf24"],
         ],
       },
       eq: "90° antihorario: (x, y) → {{(−y, x)}}",
@@ -33,10 +35,12 @@ export default {
       say: "Si giras otro cuarto de vuelta llegas a ciento ochenta grados: menos tres coma menos uno, simplemente ambos cambian de signo. Y un tercer cuarto de vuelta llega a doscientos setenta grados antihorario, que es igual a girar noventa grados a favor del reloj: uno coma menos tres.",
       visual: {
         type: "plane",
+        min: -4,
+        max: 4,
         points: [
-          { x: 3, y: 1, label: "(3, 1)" },
-          { x: -3, y: -1, label: "180°: (−3, −1)" },
-          { x: 1, y: -3, label: "270°: (1, −3)", color: "#e45735" },
+          [3, 1, "(3, 1)"],
+          [-3, -1, "180°: (−3, −1)", "#60a5fa"],
+          [1, -3, "270°: (1, −3)", "#fbbf24"],
         ],
       },
       eq: "270° antihorario = 90° horario: {{(y, −x)}}",

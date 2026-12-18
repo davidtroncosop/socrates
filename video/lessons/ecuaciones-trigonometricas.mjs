@@ -46,11 +46,13 @@ export default {
     {
       say: "Ojo con no mezclar seno y coseno: seno vale cero coma cinco en treinta grados, mientras que coseno vale cero coma cinco en sesenta grados. Además, lee siempre en qué intervalo te piden la respuesta para entregar el ángulo del cuadrante correcto.",
       visual: {
-        type: "bar",
+        type: "bars",
+        ymax: 360,
+        ystep: 90,
         bars: [
-          { label: "sen x = 0,5 (I cuad.)", value: 30, max: 360, text: "30°" },
-          { label: "sen x = 0,5 (II cuad.)", value: 150, max: 360, text: "150°" },
-          { label: "cos x = 0,5 (IV cuad.)", value: 300, max: 360, text: "300°" },
+          { label: "sen=0,5 (I)", values: [30] },
+          { label: "sen=0,5 (II)", values: [150] },
+          { label: "cos=0,5 (IV)", values: [300] },
         ],
       },
       eq: "Revisa siempre el intervalo pedido",

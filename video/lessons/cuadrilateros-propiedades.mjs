@@ -8,9 +8,9 @@ export default {
       say: "Un cuadrilátero es cualquier polígono de cuatro lados. Si trazas una diagonal de esquina a esquina, lo partes exactamente en dos triángulos de ciento ochenta grados cada uno; por eso los cuatro ángulos interiores de todo cuadrilátero siempre suman trescientos sesenta grados.",
       visual: {
         type: "poly",
-        sides: 4,
+        n: 4,
         diagonals: true,
-        caption: "2 triángulos × 180° = 360°",
+        label: "2 triángulos × 180° = 360°",
       },
       eq: "α + β + γ + δ = {{360°}}",
     },

@@ -44,10 +44,12 @@ export default {
     {
       say: "Para el recorrido, mira qué salidas puede fabricar la fórmula. En h de x igual x al cuadrado más once, como x al cuadrado nunca baja de cero, las salidas parten en once hacia arriba. Y en la función inversa, entrada y salida rotan: el dominio de la inversa es justo el recorrido de la función original.",
       visual: {
-        type: "bar",
+        type: "bars",
+        ymax: 15,
+        ystep: 5,
         bars: [
-          { label: "x² (mínimo)", value: 0, max: 15, text: "≥ 0" },
-          { label: "x² + 11 (recorrido)", value: 11, max: 15, text: "≥ 11" },
+          { label: "mín. x²", values: [0] },
+          { label: "mín. x² + 11", values: [11] },
         ],
       },
       eq: "Rec(h) = [{{11}}, +∞[  =  Dom(h⁻¹)",

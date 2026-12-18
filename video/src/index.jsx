@@ -10,7 +10,7 @@ const narrated = Object.fromEntries(manifests.keys().map((k) => [manifests(k).id
 
 const Root = () =>
   lessons
-    .filter((lesson) => narrated[lesson.id])
+    .filter((lesson) => narrated[lesson.id]?.beats?.length === lesson.beats.length)
     .map((lesson) => {
       const timeline = buildTimeline(lesson, narrated[lesson.id]);
       return [

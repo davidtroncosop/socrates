@@ -7,11 +7,13 @@ export default {
     {
       say: "Cuando ves una figura rara pintada con un hueco blanco en medio, no necesitas una fórmula nueva. Piensa en recortar cartulina: primero calculas el área de la figura grande completa y luego le restas el área del pedazo blanco que sacaste.",
       visual: {
-        type: "bar",
+        type: "bars",
+        ymax: 60,
+        ystep: 20,
         bars: [
-          { label: "Rectángulo grande (12 · 5)", value: 60, max: 64, text: "60 cm²" },
-          { label: "Triángulo blanco (6 · 4 ÷ 2)", value: 12, max: 64, text: "12 cm²" },
-          { label: "Sombreada (60 − 12)", value: 48, max: 64, text: "48 cm²" },
+          { label: "Grande (12·5)", values: [60] },
+          { label: "Hueco (6·4÷2)", values: [12] },
+          { label: "Sombreada", values: [48] },
         ],
       },
       eq: "Área sombreada = Grande − Hueco = {{48}} cm²",

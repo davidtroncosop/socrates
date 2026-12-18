@@ -8,11 +8,12 @@ export default {
       say: "Cuando los datos vienen agrupados en una tabla de frecuencias, cada valor no vale lo mismo: pesa según cuántas veces se repite. Si un grupo tiene dos personas con nota tres y ocho personas con nota seis, el promedio queda mucho más cerca de seis que de tres.",
       visual: {
         type: "bars",
-        items: [
-          { label: "Nota 3 (f = 2)", value: 2 },
-          { label: "Nota 6 (f = 8)", value: 8 },
+        ymax: 10,
+        ystep: 2,
+        bars: [
+          { label: "Nota 3 (f = 2)", values: [2] },
+          { label: "Nota 6 (f = 8)", values: [8] },
         ],
-        caption: "El 6 tiene cuatro veces más peso que el 3",
       },
       eq: "(3 · 2 + 6 · 8) ÷ (2 + 8) = {{5,4}}",
     },
